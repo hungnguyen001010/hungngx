@@ -5,7 +5,7 @@ import { useServerInsertedHTML } from 'next/navigation';
 import { StyleProvider, createCache, extractStyle } from '@ant-design/cssinjs';
 import { ConfigProvider } from 'antd';
 import { Provider as ReduxStoreProvider } from 'react-redux';
-import { store, history } from '@/store/store';
+import { store } from '@/store/store';
 
 export default function ThemeProvider({ children }: { children: React.ReactNode }) {
     const [cache] = React.useState(() => createCache()); // gets antd cached styles
@@ -22,19 +22,11 @@ export default function ThemeProvider({ children }: { children: React.ReactNode 
         )
     });
 
-    if (store == null) {
-        return (
-            <ConfigProvider theme={{ hashed: false }}>
-                <StyleProvider cache={cache} hashPriority="high">{children}</StyleProvider>
-            </ConfigProvider>
-        )
-    }
-
     return (
         <ConfigProvider theme={{ hashed: false }}>
-            {/* <ReduxStoreProvider store={store}> */}
-            <StyleProvider cache={cache} hashPriority="high">{children}</StyleProvider>
-            {/* </ReduxStoreProvider> */}
+            <ReduxStoreProvider store={store}>
+                <StyleProvider cache={cache} hashPriority="high">{children}</StyleProvider>
+            </ReduxStoreProvider>
         </ConfigProvider>
     )
 }

@@ -6,49 +6,29 @@ import { createBrowserHistory } from 'history';
 import { combineReducers } from 'redux';
 import { createReduxHistoryContext } from 'redux-first-history';
 import { TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux';
+import webSettingSlice from '@/action/websettingSlice';
+import eventSlice from '@/action/eventSlice';
+import eventHeroSlice from '@/action/eventHeroSlice';
 
 
-let brHistory = null;
-let storeClient = null;
-let createReduxHistoryClient = null;
-try {
-  brHistory = createBrowserHistory();
-  // Setup redux-first-history
-  const { createReduxHistory, routerMiddleware, routerReducer } =
-    createReduxHistoryContext({ history: brHistory });
 
-  createReduxHistoryClient = createReduxHistory;
-  storeClient = configureStore({
-    devTools: process.env.NODE_ENV === 'development',
-    middleware: (getDefaultMiddleware) =>
-      getDefaultMiddleware().concat([
-        // docsApi.middleware,
-        routerMiddleware,
-      ]),
-    reducer: combineReducers({
-      router: routerReducer,
-      // [docsApi.reducerPath]: docsApi.reducer,
-    }),
-  });
-} catch (ex) {
+export const store = configureStore({
+  devTools: process.env.NODE_ENV === 'development',
+  reducer: combineReducers({
+    webSetting: webSettingSlice.reducer,
+    events: eventSlice.reducer,
+    eventHeros: eventHeroSlice.reducer,
+  }),
+});
 
-}
 
 // Infer the `RootState` and `AppDispatch` types from the store itself
-export type RootState = ReturnType<any>;
-// <typeof store.getState>;
+export type RootState = ReturnType<typeof store.getState>;
 // Inferred type: {posts: PostsState, comments: CommentsState, users: UsersState}
-export type AppDispatch = any;
-//  typeof store.dispatch;
+export type AppDispatch = typeof store.dispatch;
 
-
-export const store = storeClient;
-
-if (store != null) {
-  setupListeners(store.dispatch);
-}
-
-export const history = createReduxHistoryClient ? createReduxHistoryClient(store) : null;
+setupListeners(store.dispatch);
 
 export const useAppDispatch = () => useDispatch<AppDispatch>();
+
 export const useAppSelector: TypedUseSelectorHook<RootState> = useSelector;

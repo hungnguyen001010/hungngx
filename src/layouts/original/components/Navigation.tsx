@@ -214,8 +214,8 @@ const Navigation = () => {
   return (
     <Affix offsetTop={0} style={{ fontSize: '14px' }}>
       <nav
-        className={`bg-white shadow-sm ${isMobile ? 'd-flex' : ''}`}
-        style={{ width: '100vw', overflowX: 'auto', whiteSpace: 'nowrap' }}
+        className={`bg-white shadow-sm flex-items-center`}
+        style={{ width: '100%', overflowX: 'auto', whiteSpace: 'nowrap' }}
       >
         {isMobile && (
           <div className="d-flex pl-4 mr-2 w-[24px]">
