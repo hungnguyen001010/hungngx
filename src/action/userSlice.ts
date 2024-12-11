@@ -7,6 +7,7 @@ interface UserState {
     profile: IAuthor;
     status?: IStatus;
     error?: string | null;
+    statusLogin?: IStatus;
 }
 
 const initialState: UserState = {

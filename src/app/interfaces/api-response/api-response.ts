@@ -1,4 +1,4 @@
-import { IAuthor } from "@/models/author";
+import { IAuthor, IRelation } from "@/models/author";
 import { IEventDetail } from "@/models/event";
 import { IPostDetail } from "@/models/post";
 
@@ -8,6 +8,12 @@ export interface ApiResponse<T> {
     data?: T;
     message: string;
 };
+
+export interface GetLoginInfoResponse {
+    user: IAuthor;
+    token: string;
+}
+
 
 export interface GetUserInfoResponse {
     user: IAuthor;
@@ -19,4 +25,8 @@ export interface GetPostDetailResponse {
 
 export interface GetListEventResponse {
     listEvent: IEventDetail[];
+}
+
+export interface RelationResponse {
+    relation: IRelation;
 }

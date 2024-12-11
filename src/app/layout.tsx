@@ -62,9 +62,11 @@ export default function RootLayout({
       </head>
       <body className={`antialiased`}>
         <div></div>
-        <AuthProvider isMobile={isMobile} vLang={vLang}>
-          <ThemeProvider>{children}</ThemeProvider>
-        </AuthProvider>
+        <ThemeProvider>
+          <AuthProvider isMobile={isMobile} vLang={vLang}>
+            {children}
+          </AuthProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

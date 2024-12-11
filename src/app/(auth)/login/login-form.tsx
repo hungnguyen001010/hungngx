@@ -10,12 +10,68 @@ import React, { useState } from 'react';
 import GoogleIcon from '@/components/Icons/GoogleIcon';
 import AppleIcon from '@/components/Icons/AppleIcon';
 import VietNamIcon from '@/components/Icons/VietNamIcon';
-import Header from '@/layouts/original/components/Header';
-import useDevice from '@/hooks/useDevice';
+import { useAuth } from '@/providers/auth';
+import { Button, notification } from 'antd';
+import { validateEmail } from '@/utils/common-utils';
+import { postLogin } from '@/modules/auth/post-login';
+import { TOKEN_COOKIE_NAME } from '@/common/constant';
 
 const LoginForm: React.FC = () => {
     const [show, setShow] = useState(false);
-    const { isMobile } = useDevice();
+    const [email, setEmail] = useState<string>('test@gmail.com');
+    const [password, setPassword] = useState<string>('Aa@123456');
+    const [loading, setLoading] = useState<boolean>(false);
+    const { isMobile } = useAuth();
+
+    async function LoginUser() {
+        setLoading(true);
+
+        postLogin(email, password).then((data) => {
+            console.log('data', data);
+            if (data.error != 0) {
+                notification.error({
+                    message: "Login Error",
+                    description: data.message || `Đã có lỗi xảy ra`
+                })
+            } else {
+                notification.success({
+                    message: "Login success",
+                    description: `Please wait for page redirection`
+                })
+                localStorage.setItem(TOKEN_COOKIE_NAME, data.data?.token);
+                window.open("/", "_self");
+            }
+        }).catch((err) => {
+            console.log('err', err);
+            notification.error({
+                message: "Error",
+                description: `Đã có lỗi xảy ra`
+            })
+            setLoading(false);
+        }).finally(() => {
+        });
+    }
+
+    const handleLogin = () => {
+        if (!password || !email) {
+            return;
+        }
+        if (!validateEmail(email)) {
+            notification.error({
+                message: "Error",
+                description: `Email không hợp lệ`
+            })
+            return;
+        }
+        if (password.length < 8) {
+            notification.error({
+                message: "Error",
+                description: `Password quá ngắn`
+            })
+            return;
+        }
+        LoginUser()
+    }
 
     if (isMobile) {
         return (
@@ -73,6 +129,8 @@ const LoginForm: React.FC = () => {
                                         id="username"
                                         type="text"
                                         placeholder="you@example.com"
+                                        value={email}
+                                        onChange={(e) => setEmail(e.target.value)}
                                     />
                                 </div>
                             </div>
@@ -89,6 +147,8 @@ const LoginForm: React.FC = () => {
                                         className="w-full focus:outline-none ml-1"
                                         id="password"
                                         type={show ? 'text' : 'password'}
+                                        value={password}
+                                        onChange={(e) => setPassword(e.target.value)}
                                         placeholder="Nhập mật khẩu"
                                     />
                                     {show ? (
@@ -125,12 +185,14 @@ const LoginForm: React.FC = () => {
                                 </div>
                             </div>
                             <div className="flex items-center w-full">
-                                <button
+                                <Button
+                                    type="primary"
+                                    variant="solid"
+                                    size="large"
                                     className="bg-primary hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline w-full "
-                                    type="button"
-                                >
-                                    Đăng nhập
-                                </button>
+                                    loading={loading}
+                                    onClick={handleLogin}
+                                >Đăng nhập</Button>
                             </div>
                             <div className="mt-4 text-center">
                                 <p className="text-sm text-gray-700">
@@ -226,6 +288,8 @@ const LoginForm: React.FC = () => {
                                     id="username"
                                     type="text"
                                     placeholder="you@example.com"
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
                                 />
                             </div>
                         </div>
@@ -242,6 +306,8 @@ const LoginForm: React.FC = () => {
                                     className="w-full focus:outline-none ml-1"
                                     id="password"
                                     type={show ? 'text' : 'password'}
+                                    value={password}
+                                    onChange={(e) => setPassword(e.target.value)}
                                     placeholder="Nhập mật khẩu"
                                 />
                                 {show ? (
@@ -278,12 +344,14 @@ const LoginForm: React.FC = () => {
                             </div>
                         </div>
                         <div className="flex items-center w-full">
-                            <button
-                                className="bg-primary hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline w-full "
-                                type="button"
-                            >
-                                Đăng nhập
-                            </button>
+                            <Button
+                                type="primary"
+                                variant="solid"
+                                size="large"
+                                loading={loading}
+                                onClick={handleLogin}
+                                className="bg-primary hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline w-full"
+                            >Đăng nhập</Button>
                         </div>
                         <div className="mt-4 text-center">
                             <p className="text-sm text-gray-700">

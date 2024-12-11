@@ -9,12 +9,16 @@ import { TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux';
 import webSettingSlice from '@/action/websettingSlice';
 import eventSlice from '@/action/eventSlice';
 import eventHeroSlice from '@/action/eventHeroSlice';
+import userSlice from '@/action/userSlice';
+import relationAuthorSlice from '@/action/relationAuthorSlice';
 
 
 
 export const store = configureStore({
   devTools: process.env.NODE_ENV === 'development',
   reducer: combineReducers({
+    user: userSlice.reducer,
+    relationAuthor: relationAuthorSlice.reducer,
     webSetting: webSettingSlice.reducer,
     events: eventSlice.reducer,
     eventHeros: eventHeroSlice.reducer,

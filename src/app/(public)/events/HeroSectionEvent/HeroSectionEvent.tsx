@@ -11,6 +11,7 @@ import { useSelector } from 'react-redux';
 import TimeEvent from '../TimeEvent';
 import { useEffect } from 'react';
 import { fetchHeroEventsByDateAsync, reSetHeroEvents } from '@/action/eventHeroSlice';
+import { useAuth } from '@/providers/auth';
 
 const HeroSectionEvent = () => {
   const settings = {
@@ -24,13 +25,17 @@ const HeroSectionEvent = () => {
   };
 
   const dispatch = useAppDispatch();
+  const eventHeros = useSelector((state: RootState) => state.eventHeros.events);
+  const { statusUser } = useAuth();
 
   useEffect(() => {
+    if (statusUser == 'init' || statusUser == 'loading') {
+      return;
+    }
     dispatch(reSetHeroEvents());
     dispatch(fetchHeroEventsByDateAsync({ date: '', page: 0, pageSize: 6 }));
-  }, [dispatch]);
+  }, [statusUser, dispatch]);
 
-  const eventHeros = useSelector((state: RootState) => state.eventHeros.events);
 
   return (
     <section className="relative h-screen w-full max-h-[51rem]">

@@ -4,6 +4,11 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 import { User } from "@/app/interfaces/types";
 import { AuthContext } from "./types";
 import { isMobile as isMobileDetect } from "react-device-detect";
+import { RootState, useAppDispatch } from "@/store/store";
+import { fetchProfileAsync } from "@/action/userSlice";
+import { useSelector } from "react-redux";
+import LoadingData from "@/components/LoadingData";
+import LoadingPage from "@/components/LoadingPage";
 
 const Context = createContext({} as AuthContext);
 
@@ -15,6 +20,7 @@ export const AuthProvider: React.FC<{
   const [user, setUser] = useState<User | null>();
   const [mobile, setMobile] = useState<boolean>(isMobileDetect || isMobile);
   const [lang, setLang] = useState<string>(vLang || 'vi');
+  const dispatch = useAppDispatch();
 
   function handleWindowSizeChange() {
     if (typeof window === "undefined") {
@@ -32,16 +38,27 @@ export const AuthProvider: React.FC<{
     };
   }, []);
 
+
+  useEffect(() => {
+    const vnToken = localStorage.getItem('vietnam-token') || '';
+    dispatch(fetchProfileAsync({ token: vnToken + "" }));
+  }, [dispatch]);
+
+  const profile = useSelector((state: RootState) => state.user.profile);
+  const status = useSelector((state: RootState) => state.user.status);
+
+
   return (
     <Context.Provider
       value={{
-        user,
+        user: profile,
+        statusUser: status,
         isMobile: mobile,
         lang: lang,
         setLang,
-        setUser,
       }}
     >
+      {(status == 'init' || status == 'loading') && <LoadingPage />}
       {children}
     </Context.Provider>
   );

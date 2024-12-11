@@ -71,7 +71,7 @@ export const makeApiRequest = async <T>(
       return {
         success: false,
         error: -1,
-        message: data.message || response.statusText || "Something went wrong"
+        message: data.message || data.error || response.statusText || "Something went wrong"
       };
     }
 

@@ -1,18 +1,11 @@
-import { GetUserInfoResponse } from "@/app/interfaces/api-response/api-success-response";
+import { GetLoginInfoResponse } from "@/app/interfaces/api-response/api-response";
 import { postApiRequest } from "@/utils/make-api-request";
 
-export const postLogin = async (username: string, password: string) => {
-
-    const data = await postApiRequest<GetUserInfoResponse>("/users/login", {
+export const postLogin = (email: string, password: string) => {
+    return postApiRequest<GetLoginInfoResponse>("/user/login", {
         body: {
-            email: username,
-            password: password,
-        },
+            email: email,
+            password: password
+        }
     });
-
-    if (!data.success || !data.data || !data.data.token || !data.data.user) {
-        return null;
-    }
-    return data.data;
-
-}
+};

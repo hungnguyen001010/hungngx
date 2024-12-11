@@ -8,8 +8,8 @@ import { useState } from 'react';
 import VietNameseFlagIcon from '../../../components/Icons/VietNameseFlagIcon';
 import EnglishFlagIcon from '../../../components/Icons/EnglishFlagIcon';
 import VietNamIcon from '../../../components/Icons/VietNamIcon';
-import useDevice from '../../../hooks/useDevice';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter, } from 'next/navigation';
+import { useAuth } from '@/providers/auth';
 
 interface LanguageOption {
   icon: JSX.Element;
@@ -25,8 +25,10 @@ const Header = () => {
   const [options, setOptions] = useState<LanguageOption[]>([
     { icon: <EnglishFlagIcon />, text: 'English' },
   ]);
-  const { isMobile } = useDevice();
+  const { isMobile } = useAuth();
+
   const router = useRouter();
+  const pathname = usePathname();
 
   const toggleDropdown = () => {
     setDropdownOpen(!dropdownOpen);
@@ -45,7 +47,7 @@ const Header = () => {
     router.push('/login');
   };
 
-  if (isMobile && location.pathname.startsWith('/login')) {
+  if (isMobile && pathname.startsWith('/login')) {
     return <></>
   }
 
