@@ -1,0 +1,69 @@
+import type { Metadata } from 'next';
+import localFont from 'next/font/local';
+import "@fontsource/inter";
+import 'antd/dist/reset.css';
+import 'react-quill/dist/quill.snow.css';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import './globals.css';
+import ThemeProvider from './ThemeProvider';
+import { AuthProvider } from '@/providers/auth';
+import { headers, cookies } from 'next/headers';
+import { LANG_COOKIE_NAME } from "@/common/constant";
+
+
+const geistSans = localFont({
+  src: './fonts/GeistVF.woff',
+  variable: '--font-geist-sans',
+  weight: '100 900',
+});
+const geistMono = localFont({
+  src: './fonts/GeistMonoVF.woff',
+  variable: '--font-geist-mono',
+  weight: '100 900',
+});
+
+export const metadata: Metadata = {
+  title: 'VIETNAM.VN',
+  description: "Vietnam's official website",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  const checkIsMobile = () => {
+    let userAgent;
+    if (typeof window === 'undefined' || navigator == null) {
+      userAgent = headers().get('user-agent');
+    } else {
+      userAgent = navigator.userAgent;
+    }
+
+    return Boolean(userAgent.match(/Android|BlackBerry|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i));
+  };
+
+  function getLang() {
+    return cookies().get(LANG_COOKIE_NAME)?.value || '';
+  }
+
+  const isMobile = checkIsMobile();
+  const vLang = getLang();
+
+  return (
+    <html lang='vi'>
+      <head>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
+        <title>Việt Nam</title>
+      </head>
+      <body className={`antialiased`}>
+        <div></div>
+        <AuthProvider isMobile={isMobile} vLang={vLang}>
+          <ThemeProvider>{children}</ThemeProvider>
+        </AuthProvider>
+      </body>
+    </html>
+  );
+}

@@ -1,0 +1,38 @@
+import { IAuthor } from './author';
+import { ICategory } from './category';
+import { ITag } from './tag';
+
+export interface IEvent {
+  id: number;
+  title: string;
+  slug: string;
+  thumbUrl: string;
+  author: IAuthor;
+  tsPublished: string;
+  tsUpdated: number;
+  tsStart: number;
+  tsEnd: number;
+  location: string;
+  linkGoogleMap: string;
+  content: string;
+}
+
+export interface IEventDetail {
+  id: number;
+  title: string;
+  slug: string;
+  thumbUrl: string;
+  author: IAuthor;
+  tsPublished: string;
+  tsUpdated: number;
+  tsStart: number;
+  tsEnd: number;
+  location: string;
+  address: string;
+  linkGoogleMap: string;
+  content: string;
+}
+
+export interface ILayout {
+  content: string;
+}

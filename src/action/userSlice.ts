@@ -1,0 +1,70 @@
+import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import { IAuthor } from '@/models/author';
+import { IResponseState, IStatus } from '@/models/types';
+import { fetchProfile } from '@/modules/auth/get-me';
+
+interface UserState {
+    profile: IAuthor;
+    status?: IStatus;
+    error?: string | null;
+}
+
+const initialState: UserState = {
+    status: 'init',
+    error: '',
+    profile: { userId: 0, authorId: 0, slug: '', avatarUrl: '', displayName: '', userName: '' },
+};
+export const fetchProfileAsync = createAsyncThunk<IResponseState<IAuthor>, { token: string }>(
+    'user/fetchProfileAsync',
+    async ({ token }, thunkApi) => {
+        try {
+            const response = await fetchProfile(token);
+            if (response.error == -9 || response.error == -18) {
+                return { status: 'notfound' }
+            }
+            if (response.error != 0) {
+                return thunkApi.rejectWithValue({ error: response.message });
+            }
+            return { status: 'succeeded', data: response.data?.user };
+        } catch (err: any) {
+            return thunkApi.rejectWithValue({ error: err.data });
+        }
+    },
+);
+
+const userSlice = createSlice({
+    name: 'user',
+    initialState,
+    reducers: {
+        setStatusError: (state) => {
+            state.status = 'failed';
+            state.error = 'Failed';
+        }
+    },
+    extraReducers: (builder) => {
+        builder
+            .addCase(fetchProfileAsync.pending, (state) => {
+                state.status = 'loading';
+                state.error = '';
+            })
+            .addCase(fetchProfileAsync.fulfilled, (state, action) => {
+                if (action.payload && action.payload.data) {
+                    state.profile = action.payload.data;
+                    state.status = action.payload.status;
+                } else if (action.payload) {
+                    state.status = action.payload.status;
+                    state.error = 'Error';
+                } else {
+                    state.status = 'failed';
+                    state.error = 'Failed';
+                }
+            })
+            .addCase(fetchProfileAsync.rejected, (state, action) => {
+                state.status = 'failed';
+                state.error = action.error.message || null;
+            })
+    },
+});
+export const { setStatusError } = userSlice.actions;
+
+export default userSlice;

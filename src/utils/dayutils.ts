@@ -1,0 +1,45 @@
+import dayjs from 'dayjs';
+import relativeTime from 'dayjs/plugin/relativeTime';
+import 'dayjs/locale/vi';
+// Mở rộng plugin relativeTime cho dayjs
+dayjs.extend(relativeTime);
+dayjs.locale('vi');
+
+export const formatDate = (dateString: string | number): string => {
+    const date = dayjs(dateString);
+    const now = dayjs();
+    const differenceInHours = now.diff(date, 'hour');
+
+    // Nếu quá 24 giờ, hiển thị định dạng ngày
+    if (differenceInHours > 24) {
+        return date.format('YYYY-MM-DD'); // Định dạng theo kiểu 2024-10-18
+    }
+
+    // Nếu dưới 24 giờ, hiển thị dạng thời gian tương đối
+    return dayjs(dateString).fromNow();
+};
+
+export const getTimeStatus = (tsStart: string | number, tsEnd: string | number) => {
+    const now = dayjs();
+    const startDate = dayjs(tsStart);
+    const endDate = dayjs(tsEnd);
+
+    if (now.isAfter(endDate)) {
+        return { type: 0, msg: "Đã diễn ra" };
+    } else if (now.isAfter(startDate) && now.isBefore(endDate)) {
+        return { type: 1, msg: "Đang diễn ra" };
+    } else {
+        const diffDays = now.diff(startDate, 'day');
+        if (diffDays === 0) {
+            return { type: 2, msg: `Hôm nay • ${startDate.format('HH:mm A')}` };
+        } else if (diffDays === 1) {
+            return { type: 3, msg: `Hôm mai • ${startDate.format('HH:mm A')}` };
+        } else if (diffDays >= 0 && diffDays <= 7) {
+            return { type: 4, msg: `${startDate.format('dddd')} • ${startDate.format('HH:mm A')}` };
+        } else {
+            return { type: 5, msg: startDate.format('DD/MM/YYYY') };
+        }
+    }
+}
+
+export default dayjs;

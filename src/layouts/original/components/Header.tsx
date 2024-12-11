@@ -1,0 +1,129 @@
+'use client';
+
+import {
+  ChevronDownIcon,
+  MagnifyingGlassIcon,
+} from '@heroicons/react/24/outline';
+import { useState } from 'react';
+import VietNameseFlagIcon from '../../../components/Icons/VietNameseFlagIcon';
+import EnglishFlagIcon from '../../../components/Icons/EnglishFlagIcon';
+import VietNamIcon from '../../../components/Icons/VietNamIcon';
+import useDevice from '../../../hooks/useDevice';
+import { useRouter } from 'next/navigation';
+
+interface LanguageOption {
+  icon: JSX.Element;
+  text: string;
+}
+
+const Header = () => {
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [selectedOption, setSelectedOption] = useState({
+    icon: <VietNameseFlagIcon className="h-5 w-5 mr-2" />,
+    text: 'Việt nam',
+  });
+  const [options, setOptions] = useState<LanguageOption[]>([
+    { icon: <EnglishFlagIcon />, text: 'English' },
+  ]);
+  const { isMobile } = useDevice();
+  const router = useRouter();
+
+  const toggleDropdown = () => {
+    setDropdownOpen(!dropdownOpen);
+  };
+
+  const handleOptionClick = (option: LanguageOption) => {
+    setOptions(() => {
+      const newOptions = options.filter((o) => o.text !== option.text);
+      return [selectedOption, ...newOptions];
+    });
+    setSelectedOption(option);
+    setDropdownOpen(false);
+  };
+
+  const handleLoginClick = () => {
+    router.push('/login');
+  };
+
+  if (isMobile && location.pathname.startsWith('/login')) {
+    return <></>
+  }
+
+  if (isMobile) {
+    return (
+      <header className="bg-white shadow w-full">
+        <div className="mx-auto flex justify-between items-center p-4">
+          <div className="flex items-center">
+            <VietNamIcon className="h-10 w-22" />
+          </div>
+          <div className="flex items-center gap-4">
+            <div className="relative flex-grow-2 max-w-md w-[40px] h-10">
+              <MagnifyingGlassIcon className="h-5 text-gray-500 absolute left-3 top-1/2 transform -translate-y-1/2" />
+            </div>
+            <button
+              className="px-4 py-2 rounded border-lg h-[40px] w-[112px]"
+              style={{ backgroundColor: '#142A6C', color: '#FFFFFF' }}
+              onClick={handleLoginClick}
+            >
+              Đăng nhập
+            </button>
+          </div>
+        </div>
+      </header>
+    );
+  }
+
+  return (
+    <header className="bg-white shadow w-full">
+      <div className="mx-auto flex justify-between items-center p-4">
+        <div className="flex items-center">
+          <VietNamIcon className="h-12 w-34" />
+        </div>
+        <div className="flex items-center gap-6">
+          <div className="relative flex-grow-2 max-w-md w-[400px] h-10">
+            <input
+              type="text"
+              className="rounded-md p-2 pl-10 h-full w-full focus:outline-none bg-[#F1F3F5]"
+              placeholder="Tìm kiếm nội dung..."
+            />
+            <MagnifyingGlassIcon className="h-5 text-gray-500 absolute left-3 top-1/2 transform -translate-y-1/2" />
+          </div>
+          <div className="relative flex-grow-1 min-w-14">
+            <button
+              onClick={toggleDropdown}
+              className="px-4 py-2 rounded bg-white hover:bg-gray-200 flex items-center gap-2 w-48 h-10"
+            >
+              {selectedOption.icon}
+              {selectedOption.text}
+              <ChevronDownIcon className="h-5 w-5 ml-2" />
+            </button>
+            {dropdownOpen && (
+              <div className="absolute right-0 mt-2 w-48 bg-white border rounded shadow-lg">
+                {options.map((option, index) => (
+                  <a
+                    key={index}
+                    href="#"
+                    className="px-4 py-2 text-gray-800 hover:bg-gray-100 flex items-center"
+                    onClick={() => handleOptionClick(option)}
+                  >
+                    <span className='mr-4'>{option.icon}</span>
+                    {option.text}
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+          <button
+            className="rounded border-lg h-[40px]"
+            style={{ backgroundColor: '#142A6C', color: '#FFFFFF', width: '112px' }}
+            onClick={handleLoginClick}
+          >
+            Đăng nhập
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+};
+
+export default Header;

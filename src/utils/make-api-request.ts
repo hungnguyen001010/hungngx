@@ -1,0 +1,118 @@
+import { ApiResponse } from "../app/interfaces/api-response/api-response";
+import { ProblemDetails } from "../app/interfaces/api-response/prolem-details";
+
+interface ApiRequestOptions {
+  method?: "GET" | "POST" | "PUT" | "DELETE" | "PATCH";
+  headers?: HeadersInit;
+  body?: BodyInit | null | undefined | unknown;
+  queryParams?: Record<string, string>;
+  pathParams?: Record<string, string>;
+  timeout?: number;
+  cache?: RequestCache;
+  next?: NextFetchRequestConfig | undefined
+  signal?: AbortSignal;
+  vLang?: string;
+}
+
+/**
+ * Helper function to make API requests.
+ *
+ * @param endpoint - The API endpoint (relative to the base URL)
+ * @param options - Optional configurations for the request
+ * @returns A promise that resolves to the API response
+ */
+export const makeApiRequest = async <T>(
+  endpoint: string,
+  options: ApiRequestOptions = {}
+): Promise<ApiResponse<T>> => {
+  const { method = "GET", headers = {}, body, queryParams, next, vLang } = options;
+
+  // Construct the full URL with query parameters
+  const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || "";
+  const langeApi = vLang && vLang != 'vi' ? vLang + "" : "";
+  const apiVersion = process.env.NEXT_PUBLIC_API_PREFIX_VERSION || "api/v1";
+  const url = new URL(`${langeApi}${apiVersion}${endpoint}`, baseUrl);
+
+  if (queryParams) {
+    Object.entries(queryParams).forEach(([key, value]) => {
+      url.searchParams.append(key, value);
+    });
+  }
+
+  // Set up headers
+  const defaultHeaders: HeadersInit = {
+    "Content-Type": "application/json",
+    ...headers,
+  };
+
+  // Set up fetch options
+  const fetchOptions: RequestInit = {
+    method,
+    headers: defaultHeaders,
+    body: body ? JSON.stringify(body) : undefined,
+    cache: 'no-cache',
+    next: next
+  };
+
+  try {
+    console.log('url.toString()', url.toString());
+    const response = await fetch(url.toString(), fetchOptions);
+
+    // Parse JSON response
+    const data = await response.json();
+
+    // Handle error responses
+    if (!response.ok || !data) {
+      const problem: ProblemDetails = {
+        title: response.statusText || "An error occurred",
+        status: response.status,
+        detail: data.detail || data.message || "Something went wrong",
+      };
+      return {
+        success: false,
+        error: -1,
+        message: data.message || response.statusText || "Something went wrong"
+      };
+    }
+
+    return {
+      success: true,
+      error: data.error,
+      data: data.data,
+      message: data.message || "Success",
+    };
+  } catch (error) {
+    const problem: ProblemDetails = {
+      title: "Internal Server Error",
+      status: 500,
+      detail: (error as Error).message || "An unknown error occurred",
+    };
+    return {
+      success: false,
+      error: -1,
+      message: (error as Error).message || "Internal Server Error"
+    };
+  }
+};
+
+export const getApiRequest = async <T>(
+  endpoint: string,
+  options: ApiRequestOptions = {}
+): Promise<ApiResponse<T>> => {
+  return makeApiRequest(endpoint, { ...options, method: "GET" });
+}
+
+
+export const postApiRequest = async <T>(
+  endpoint: string,
+  options: ApiRequestOptions = {}
+): Promise<ApiResponse<T>> => {
+  return makeApiRequest(endpoint, { ...options, method: "POST" });
+}
+
+export const deleteApiRequest = async <T>(
+  endpoint: string,
+  options: ApiRequestOptions = {}
+): Promise<ApiResponse<T>> => {
+  return makeApiRequest(endpoint, { ...options, method: "DELETE" });
+}

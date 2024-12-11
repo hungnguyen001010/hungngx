@@ -1,0 +1,326 @@
+'use client';
+
+import {
+    EnvelopeIcon,
+    EyeIcon,
+    EyeSlashIcon,
+    LockClosedIcon,
+} from '@heroicons/react/24/outline';
+import React, { useState } from 'react';
+import GoogleIcon from '@/components/Icons/GoogleIcon';
+import AppleIcon from '@/components/Icons/AppleIcon';
+import VietNamIcon from '@/components/Icons/VietNamIcon';
+import Header from '@/layouts/original/components/Header';
+import useDevice from '@/hooks/useDevice';
+
+const LoginForm: React.FC = () => {
+    const [show, setShow] = useState(false);
+    const { isMobile } = useDevice();
+
+    if (isMobile) {
+        return (
+            <div className="flex h-screen" style={{ minHeight: 900 }}>
+                <div
+                    className="absolute w-full h-full bg-cover bg-center"
+                    style={{
+                        backgroundImage:
+                            "url('https://www.vietnam.vn/wp-content/uploads/2024/10/ndo_br_f525c5123a388366da29-2410-1920x1282.jpeg')",
+                    }}
+                >
+                </div>
+                <div className="relative px-8 py-14 flex items-center justify-center h-[840px] gap-4">
+                    <div className="w-full max-w-md h-full flex flex-col justify-center bg-white">
+                        <div className="flex flex-col items-center mt-4 px-8  gap-[12px]">
+                            <div className="flex items-center">
+                                <VietNamIcon className="h-10 w-40" />
+                            </div>
+                            <div className="text-center text-[#142A6C] font-bold text-2xl">
+                                <p className='mb-0 leading-35'>Đăng nhập</p>
+                                <p className='mb-0 leading-35'>trên Vietnam.vn</p>
+                            </div>
+                            <button
+                                className="bg-white hover:bg-gray-100 text-gray-700 border-[#F7F7F7] 
+                          py-2 px-4 shadow-md rounded-lg focus:shadow-outline w-full flex flex-row items-center justify-center gap-3"
+                            >
+                                <GoogleIcon className="h-5 w-5 text-white" />
+                                Đăng nhập bằng Google
+                            </button>
+                            <button
+                                className="bg-white hover:bg-gray-100 text-gray-700 py-2 px-4 rounded 
+                          focus:outline-none shadow-md focus:shadow-outline w-full flex flex-row items-center justify-center gap-3"
+                            >
+                                <AppleIcon className="h-5 w-5" />
+                                Đăng nhập bằng Apple
+                            </button>
+                        </div>
+                        <div className="relative flex py-5 items-center px-8">
+                            <div className="flex-grow border-t border-gray-400"></div>
+                            <span className="flex-shrink mx-4 text-gray-500">hoặc</span>
+                            <div className="flex-grow border-t border-gray-400"></div>
+                        </div>
+                        <form className="bg-white shadow-md rounded px-8 pt-6 pb-8 flex-grow">
+                            <div className="mb-4">
+                                <label
+                                    className="block text-gray-700 text-sm font-bold mb-2"
+                                    htmlFor="username"
+                                >
+                                    Email
+                                </label>
+                                <div className="flex flex-row items-center border rounded shadow appearance-none w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+                                    <EnvelopeIcon className="h-5 w-5 text-gray-400 " />
+                                    <input
+                                        className="w-full focus:outline-none ml-1"
+                                        id="username"
+                                        type="text"
+                                        placeholder="you@example.com"
+                                    />
+                                </div>
+                            </div>
+                            <div className="mb-6">
+                                <label
+                                    className="block text-gray-700 text-sm font-bold mb-2"
+                                    htmlFor="password"
+                                >
+                                    Mật khẩu
+                                </label>
+                                <div className="flex flex-row items-center border rounded shadow appearance-none w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+                                    <LockClosedIcon className="h-5 w-5 text-gray-400 " />
+                                    <input
+                                        className="w-full focus:outline-none ml-1"
+                                        id="password"
+                                        type={show ? 'text' : 'password'}
+                                        placeholder="Nhập mật khẩu"
+                                    />
+                                    {show ? (
+                                        <EyeIcon className="h-5 w-5" onClick={() => setShow(false)} />
+                                    ) : (
+                                        <EyeSlashIcon
+                                            className="h-5 w-5"
+                                            onClick={() => setShow(true)}
+                                        />
+                                    )}
+                                </div>
+                            </div>
+                            <div
+                                className="mb-6 flex gap-9"
+                                style={{ justifyContent: 'space-between' }}
+                            >
+                                <div className="flex">
+                                    <input
+                                        className="mr-2 leading-tight form-checkbox text-primary bg-primary checked:bg-[#142A6C] checked:border-transparent"
+                                        type="checkbox"
+                                        id="rememberMe"
+                                    />
+                                    <label className="text-sm text-gray-700" htmlFor="rememberMe">
+                                        Ghi nhớ đăng nhập
+                                    </label>
+                                </div>
+                                <div className="flex">
+                                    <a
+                                        className="inline-block align-baseline font-bold text-sm text-primary hover:text-blue-700"
+                                        href="#"
+                                    >
+                                        Quên mật khẩu?
+                                    </a>
+                                </div>
+                            </div>
+                            <div className="flex items-center w-full">
+                                <button
+                                    className="bg-primary hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline w-full "
+                                    type="button"
+                                >
+                                    Đăng nhập
+                                </button>
+                            </div>
+                            <div className="mt-4 text-center">
+                                <p className="text-sm text-gray-700">
+                                    Chưa có tài khoản?{' '}
+                                    <a
+                                        href="/register"
+                                        className="text-primary hover:text-blue-700 font-bold"
+                                    >
+                                        Đăng kí
+                                    </a>
+                                </p>
+                            </div>
+                            <div className="mt-4 flex items-center">
+                                <label className="text-sm text-gray-700" htmlFor="acceptTerms">
+                                    Bạn đăng nhập là đồng ý với{' '}
+                                    <a
+                                        href="/terms"
+                                        className="text-primary hover:text-blue-700 underline"
+                                    >
+                                        điều khoản sử dụng{' '}
+                                    </a>
+                                    và
+                                    <a
+                                        href="/terms"
+                                        className="text-primary hover:text-blue-700 underline"
+                                    >
+                                        {' '}
+                                        chính sách bảo mật{' '}
+                                    </a>
+                                    của VietNam.vn
+                                </label>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        );
+    }
+
+    return (
+        <div className="flex h-screen" style={{ minHeight: 900 }}>
+            <div
+                className="w-3/4 bg-cover bg-center"
+                style={{
+                    backgroundImage:
+                        "url('https://www.vietnam.vn/wp-content/uploads/2024/10/ndo_br_f525c5123a388366da29-2410-1920x1282.jpeg')",
+                }}
+            >
+                {/* Image on the left side */}
+            </div>
+            <div className="w-1/4 flex items-center justify-center h-full">
+                <div className="w-full max-w-md h-full flex flex-col justify-center pt-14">
+                    <div className="flex flex-col items-center space-y-4 mb-6 px-8">
+                        <div className="flex items-center">
+                            <VietNamIcon className="h-10 w-40" />
+                        </div>
+                        <div className="text-center text-[#142A6C] font-bold text-2xl">
+                            <p className='mb-0 leading-35'>Đăng nhập</p>
+                            <p className='mb-0 leading-35'>trên Vietnam.vn</p>
+                        </div>
+                        <button
+                            className="bg-white hover:bg-gray-100 text-gray-700 border-[#F7F7F7] 
+                          py-2 px-4 shadow-md rounded-lg focus:shadow-outline w-full flex flex-row items-center justify-center gap-3"
+                        >
+                            <GoogleIcon className="h-5 w-5 text-white" />
+                            Đăng nhập bằng Google
+                        </button>
+                        <button
+                            className="bg-white hover:bg-gray-100 text-gray-700 py-2 px-4 rounded 
+                          focus:outline-none shadow-md focus:shadow-outline w-full flex flex-row items-center justify-center gap-3"
+                        >
+                            <AppleIcon className="h-5 w-5" />
+                            Đăng nhập bằng Apple
+                        </button>
+                    </div>
+                    <div className="relative flex py-5 items-center px-8">
+                        <div className="flex-grow border-t border-gray-400"></div>
+                        <span className="flex-shrink mx-4 text-gray-500">hoặc</span>
+                        <div className="flex-grow border-t border-gray-400"></div>
+                    </div>
+                    <form className="bg-white shadow-md rounded px-8 pt-6 pb-8 flex-grow">
+                        <div className="mb-4">
+                            <label
+                                className="block text-gray-700 text-sm font-bold mb-2"
+                                htmlFor="username"
+                            >
+                                Email
+                            </label>
+                            <div className="flex flex-row items-center border rounded shadow appearance-none w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+                                <EnvelopeIcon className="h-5 w-5 text-gray-400 " />
+                                <input
+                                    className="w-full focus:outline-none ml-1"
+                                    id="username"
+                                    type="text"
+                                    placeholder="you@example.com"
+                                />
+                            </div>
+                        </div>
+                        <div className="mb-6">
+                            <label
+                                className="block text-gray-700 text-sm font-bold mb-2"
+                                htmlFor="password"
+                            >
+                                Mật khẩu
+                            </label>
+                            <div className="flex flex-row items-center border rounded shadow appearance-none w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+                                <LockClosedIcon className="h-5 w-5 text-gray-400 " />
+                                <input
+                                    className="w-full focus:outline-none ml-1"
+                                    id="password"
+                                    type={show ? 'text' : 'password'}
+                                    placeholder="Nhập mật khẩu"
+                                />
+                                {show ? (
+                                    <EyeIcon className="h-5 w-5" onClick={() => setShow(false)} />
+                                ) : (
+                                    <EyeSlashIcon
+                                        className="h-5 w-5"
+                                        onClick={() => setShow(true)}
+                                    />
+                                )}
+                            </div>
+                        </div>
+                        <div
+                            className="mb-6 flex gap-9"
+                            style={{ justifyContent: 'space-between' }}
+                        >
+                            <div className="flex">
+                                <input
+                                    className="mr-2 leading-tight form-checkbox text-primary bg-primary checked:bg-[#142A6C] checked:border-transparent"
+                                    type="checkbox"
+                                    id="rememberMe"
+                                />
+                                <label className="text-sm text-gray-700" htmlFor="rememberMe">
+                                    Ghi nhớ đăng nhập
+                                </label>
+                            </div>
+                            <div className="flex">
+                                <a
+                                    className="inline-block align-baseline font-bold text-sm text-primary hover:text-blue-700"
+                                    href="#"
+                                >
+                                    Quên mật khẩu?
+                                </a>
+                            </div>
+                        </div>
+                        <div className="flex items-center w-full">
+                            <button
+                                className="bg-primary hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline w-full "
+                                type="button"
+                            >
+                                Đăng nhập
+                            </button>
+                        </div>
+                        <div className="mt-4 text-center">
+                            <p className="text-sm text-gray-700">
+                                Chưa có tài khoản?{' '}
+                                <a
+                                    href="/register"
+                                    className="text-primary hover:text-blue-700 font-bold"
+                                >
+                                    Đăng kí
+                                </a>
+                            </p>
+                        </div>
+                        <div className="mt-4 flex items-center">
+                            <label className="text-sm text-gray-700" htmlFor="acceptTerms">
+                                Bạn đăng nhập là đồng ý với{' '}
+                                <a
+                                    href="/terms"
+                                    className="text-primary hover:text-blue-700 underline"
+                                >
+                                    điều khoản sử dụng{' '}
+                                </a>
+                                và
+                                <a
+                                    href="/terms"
+                                    className="text-primary hover:text-blue-700 underline"
+                                >
+                                    {' '}
+                                    chính sách bảo mật{' '}
+                                </a>
+                                của VietNam.vn
+                            </label>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default LoginForm;
