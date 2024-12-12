@@ -18,7 +18,7 @@ export interface IEvent {
 }
 
 export interface IEventDetail {
-  id: number;
+  eventId: number;
   title: string;
   slug: string;
   thumbUrl: string;

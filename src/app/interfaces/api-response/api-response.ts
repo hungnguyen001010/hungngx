@@ -26,6 +26,9 @@ export interface GetPostDetailResponse {
 export interface GetListEventResponse {
     listEvent: IEventDetail[];
 }
+export interface GetEventResponse {
+    event: IEventDetail;
+}
 
 export interface RelationResponse {
     relation: IRelation;

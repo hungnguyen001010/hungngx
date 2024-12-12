@@ -1,35 +1,53 @@
-import { getPostByCategories, getPostBySlug } from '@/modules/pages/get-post';
-import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import NewsSection from '../../_components/NewsSection';
-import GoolgeIcon from '../../_components/Google-Icon';
-import CommentIcon from '../../_components/Comment-Icon';
-import { getPageBySlug } from '@/modules/pages/get-page';
-import EventCalendar from '../../_components/EventCalendar';
-import MiniDrawer from '../../_components/MiniDrawer';
 import { getEventBySlug } from '@/modules/events/get-event';
-import { Tabs, TabsProps } from 'antd';
-import { CalendarOutlined } from '@ant-design/icons';
-import NewsSection2 from '../../_components/NewsSection2';
-import { LocationEvent } from '../../_components/client/LocationEvent';
-import EventTitle from '../../_components/client/EventTitle';
-import { getSession } from '@/modules/auth/get-session';
-import { getFollowByAuthor, getInteractionsByEventId } from '@/modules/interactions/get-follow';
-import { getAuthorById } from '@/modules/authors/get-author';
-import { Key } from 'react';
+import { Button, Flex, Layout, Tabs, TabsProps } from 'antd';
+import { Header as AntdHeader, Content } from 'antd/lib/layout/layout'; // Alias import for antd Header
+import TitleHeroEvent from './TitleHeroEvent';
+import BodyEvent from './BodyEvent';
+import TitleEvent from './TitleEvent';
 
 export default async function Page({ params: { slug = 'home' } }) {
-  const event = await getEventBySlug(slug);
+  const detailEvent = await getEventBySlug(slug);
 
-  if (!event || !event.content || !event.layout) {
+  if (!detailEvent || !detailEvent.content) {
     return notFound();
   }
 
-  const author = await getAuthorById(event.authors[0]?.id);
-
-  if (!author) {
-    return notFound();
-  }
+  return (
+    <Flex vertical className='w-full items-center' justify="center">
+      <div className='w-full'>
+        <div style={{ height: 515, width: 'auto' }}>
+          <img src={detailEvent.thumbUrl} style={{ width: '100%', height: '100%', objectFit: 'cover' }}></img>
+        </div>
+      </div>
+      <Layout className="bg-white">
+        <div className='w-full flex-center'>
+          <div className="container mx-auto px-4 w-full max-w-[792px]">
+            <AntdHeader className="bg-white mt-4 px-0 h-full">
+              <div className="container mx-auto">
+                <h1
+                  className='font-merr-title color-title'
+                  style={{
+                    marginTop: '20px',
+                    marginBottom: '20px',
+                    textAlign: 'left',
+                  }}
+                >
+                  {detailEvent.title}
+                </h1>
+                <TitleHeroEvent detailEvent={detailEvent} />
+                <TitleEvent detailEvent={detailEvent} />
+              </div>
+            </AntdHeader>
+            <Content>
+              <BodyEvent detailEvent={detailEvent} />
+            </Content>
+          </div>
+        </div>
+      </Layout>
+      {/* <Ne  wsSectionEvent title="Figure" /> */}
+    </Flex>
+  );
 
   // const interactions = await getInteractionsByEventId(event.id);
 
@@ -44,29 +62,29 @@ export default async function Page({ params: { slug = 'home' } }) {
   // }
 
 
-  const user = null;
-  const interactions = [];
-  const authorFollows = [];
+  // const user = null;
+  // const interactions = [];
+  // const authorFollows = [];
 
-  return (
-    <div className='w-full'>
-      <MiniDrawer />
-      <div style={{ height: 515, width: 'auto' }}>
-        <img src={'https://vrviet.vn' + event.image.url} style={{ width: '100%', height: '100%', objectFit: 'cover' }} alt={event.image.url} />
-      </div>
-      <div className='w-full flex items-center justify-center'>
-        <EventTitle event={event} user={user} author={author} interactions={interactions} authorFollows={authorFollows} />
-      </div>
-      <div style={{ marginTop: '20px', marginBottom: '50px', marginLeft: 'min(15vw, 300px)', marginRight: 'min(20vw, 300px)', textAlign: 'left' }}>
-        {event.layout.content.map((content: { id: Key; }) => {
-          return <NewsSection key={content.id} blockLayout={content} tags={event.tags} categories={event.categories} users={event.authors} />;
-        })}
-      </div>
-      <div style={{ marginTop: '20px', marginBottom: '50px', paddingLeft: 'min(15vw, 300px)', paddingRight: 'min(20vw, 300px)', textAlign: 'left', background: '#142A6C' }}>
-        {event.layout.content.map((content: { id: Key; }) => {
-          return <NewsSection2 key={content.id} blockLayout={content} tags={event.tags} categories={event.categories} users={event.authors} />;
-        })}
-      </div>
-    </div>
-  );
+  // return (
+  //   <div className='w-full'>
+  //     <MiniDrawer />
+  //     <div style={{ height: 515, width: 'auto' }}>
+  //       <img src={'https://vrviet.vn' + event.image.url} style={{ width: '100%', height: '100%', objectFit: 'cover' }} alt={event.image.url} />
+  //     </div>
+  //     <div className='w-full flex items-center justify-center'>
+  //       <EventTitle event={event} user={user} author={author} interactions={interactions} authorFollows={authorFollows} />
+  //     </div>
+  //     <div style={{ marginTop: '20px', marginBottom: '50px', marginLeft: 'min(15vw, 300px)', marginRight: 'min(20vw, 300px)', textAlign: 'left' }}>
+  //       {event.layout.content.map((content: { id: Key; }) => {
+  //         return <NewsSection key={content.id} blockLayout={content} tags={event.tags} categories={event.categories} users={event.authors} />;
+  //       })}
+  //     </div>
+  //     <div style={{ marginTop: '20px', marginBottom: '50px', paddingLeft: 'min(15vw, 300px)', paddingRight: 'min(20vw, 300px)', textAlign: 'left', background: '#142A6C' }}>
+  //       {event.layout.content.map((content: { id: Key; }) => {
+  //         return <NewsSection2 key={content.id} blockLayout={content} tags={event.tags} categories={event.categories} users={event.authors} />;
+  //       })}
+  //     </div>
+  //   </div>
+  // );
 }

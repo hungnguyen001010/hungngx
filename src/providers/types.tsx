@@ -14,7 +14,7 @@ export type Login = (args: { email: string; password: string }) => Promise<User>
 export type Logout = () => Promise<void>;
 
 export interface AuthContext {
-  user?: IAuthor | null;
+  profile?: IAuthor | null;
   statusUser?: IStatus | null;
   isMobile: boolean;
   lang: string;

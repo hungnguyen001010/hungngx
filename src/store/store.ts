@@ -18,7 +18,7 @@ export const store = configureStore({
   devTools: process.env.NODE_ENV === 'development',
   reducer: combineReducers({
     user: userSlice.reducer,
-    relationAuthor: relationAuthorSlice.reducer,
+    relation: relationAuthorSlice.reducer,
     webSetting: webSettingSlice.reducer,
     events: eventSlice.reducer,
     eventHeros: eventHeroSlice.reducer,

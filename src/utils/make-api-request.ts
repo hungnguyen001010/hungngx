@@ -39,6 +39,14 @@ export const makeApiRequest = async <T>(
     });
   }
 
+  if (typeof window !== 'undefined') {
+    const vnToken = localStorage.getItem('vietnam-token') || '';
+    console.log('vnToken', vnToken);
+    if (vnToken) {
+      headers['Authorization'] = 'Bearer ' + vnToken;
+    }
+  }
+
   // Set up headers
   const defaultHeaders: HeadersInit = {
     "Content-Type": "application/json",

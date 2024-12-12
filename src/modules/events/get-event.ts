@@ -1,4 +1,4 @@
-import { GetListEventResponse } from "@/app/interfaces/api-response/api-response";
+import { GetEventResponse, GetListEventResponse } from "@/app/interfaces/api-response/api-response";
 import { ListEventResponse } from "@/app/interfaces/api-response/api-success-response";
 import { getApiRequest } from "@/utils/make-api-request";
 import { getLang } from "@/utils/vlang";
@@ -6,12 +6,12 @@ import { getLang } from "@/utils/vlang";
 export const getEventBySlug = async (slug: string) => {
     const lang = await getLang();
 
-    const data = await getApiRequest<ListEventResponse>("/events/?where[slug][equals]=" + slug, { vLang: lang });
+    const data = await getApiRequest<GetEventResponse>("/event/" + slug, { vLang: lang });
 
-    if (!data || !data.success || !data.data || !data.data.docs || data.data.docs.length == 0 || !data.data.docs[0] || !data.data.docs[0].id) {
+    if (!data || !data.success || !data.data || !data.data.event || !data.data.event.eventId) {
         return null;
     }
-    return data.data.docs[0];
+    return data.data.event;
 };
 
 export const getEvents = async (date?: string) => {

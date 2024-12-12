@@ -17,7 +17,6 @@ export const AuthProvider: React.FC<{
   isMobile: boolean;
   vLang: string
 }> = ({ children, isMobile, vLang }) => {
-  const [user, setUser] = useState<User | null>();
   const [mobile, setMobile] = useState<boolean>(isMobileDetect || isMobile);
   const [lang, setLang] = useState<string>(vLang || 'vi');
   const dispatch = useAppDispatch();
@@ -41,7 +40,14 @@ export const AuthProvider: React.FC<{
 
   useEffect(() => {
     const vnToken = localStorage.getItem('vietnam-token') || '';
-    dispatch(fetchProfileAsync({ token: vnToken + "" }));
+    dispatch(fetchProfileAsync({ token: vnToken + "" })).then((action) => {
+
+      if (fetchProfileAsync.fulfilled.match(action)) {
+        if (action.payload.status == 'notfound') {
+          localStorage.removeItem('vietnam-token');
+        }
+      }
+    });
   }, [dispatch]);
 
   const profile = useSelector((state: RootState) => state.user.profile);
@@ -51,7 +57,7 @@ export const AuthProvider: React.FC<{
   return (
     <Context.Provider
       value={{
-        user: profile,
+        profile: profile,
         statusUser: status,
         isMobile: mobile,
         lang: lang,

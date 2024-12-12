@@ -22,14 +22,14 @@ export const fetchRelationAuthorEventAsync = createAsyncThunk<IResponseState<IRe
       const response = await fetchRelationInfoByAuthorId(id);
       console.log('response', response);
       if (response.error == -9) {
-        return { status: 'notfound' }
+        return { success: false, status: 'notfound', error: 'Not found' }
       }
       if (response.error != 0) {
         return thunkApi.rejectWithValue({ error: response.message });
       }
-      return { status: 'succeeded', data: response.data?.relation };
+      return { success: true, status: 'succeeded', data: response.data?.relation };
     } catch (err: any) {
-      return thunkApi.rejectWithValue({ error: err.data });
+      return thunkApi.rejectWithValue({ error: err.data, status: 'failed' });
     }
   },
 );
@@ -41,14 +41,14 @@ export const postRelationFollowByAuthorIdAsync = createAsyncThunk<IResponseState
       const response = await postRelationFollowByAuthorId(id);
       console.log('response', response);
       if (response.error == -9) {
-        return { status: 'notfound' }
+        return { status: 'notfound', error: 'Not found' }
       }
       if (response.error != 0) {
-        return thunkApi.rejectWithValue({ error: response.message });
+        return thunkApi.rejectWithValue({ error: response.message, status: 'failed' });
       }
       return { status: 'succeeded', data: response.data?.relation };
     } catch (err: any) {
-      return thunkApi.rejectWithValue({ error: err.data });
+      return thunkApi.rejectWithValue({ error: err.data, status: 'failed' });
     }
   },
 );
