@@ -1,5 +1,5 @@
 export interface ICategory {
-  categoryId: number;
+  categoryId: string;
   label: string;
   slug: string;
   parentCategoryId: number;

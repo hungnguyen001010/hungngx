@@ -3,3 +3,6 @@
  -> API Liên hệ với đơn vị tổ chức
  
 
+2. Category, Tag:
+    -> Đều phải có SEO
+      -> Tức có title, image, desc

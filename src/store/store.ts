@@ -13,6 +13,8 @@ import userSlice from '@/action/userSlice';
 import relationAuthorSlice from '@/action/relationAuthorSlice';
 import eventAuthorSlice from '@/action/eventAuthorSlice';
 import postAuthorSlice from '@/action/postAuthorSlice';
+import categorySlice from '@/action/categorySlice';
+import postSlice from '@/action/postSlice';
 
 
 
@@ -26,6 +28,8 @@ export const store = configureStore({
     eventHeros: eventHeroSlice.reducer,
     eventAuthor: eventAuthorSlice.reducer,
     postAuthor: postAuthorSlice.reducer,
+    category: categorySlice.reducer,
+    posts: postSlice.reducer,
   }),
 });
 

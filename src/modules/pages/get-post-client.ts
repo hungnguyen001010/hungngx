@@ -13,3 +13,14 @@ export const getPostsByAuthor = async (authorName: string, page: number, pageSiz
     }
     return data.data.listNewsPage;
 };
+
+export const getPostsByCategory = async (cateogryId: string, page: number, pageSize: number) => {
+    const lang = await getLangClient();
+
+    const data = await getApiRequest<GetListPostResponse>(`/page/category/${cateogryId}?page=${page}&limit=${pageSize}`, { vLang: lang });
+
+    if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {
+        return [];
+    }
+    return data.data.listNewsPage;
+};

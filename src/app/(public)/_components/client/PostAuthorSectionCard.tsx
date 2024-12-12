@@ -7,14 +7,14 @@ export const PostAuthorSectionCard = ({ post }: { post: IPost }) => {
         return <></>
     }
     return (
-        <div className="bg-white shadow rounded overflow-hidden mb-4">
+        <div className="rounded overflow-hidden mb-4">
             <img
                 src={post.thumbUrl || 'https://vrviet.vn/media/ttxvn-o-quan-chuong-resize-5240.jpg'}
                 alt={post.title}
-                className={`h-[198px] sm:h-[222px] w-full object-cover cursor-pointer`}
+                className={`h-[198px] sm:h-[222px] w-full object-cover cursor-pointer rounded-md`}
                 onClick={() => { window.open("/" + post.slug, '_self') }}
             />
-            <div className="p-6">
+            <div className="mt-5">
                 <h3 className="text-lg font-semibold cursor-pointer cp-hover" onClick={() => { window.open("/" + post.slug, '_self') }}>{post.title}</h3>
                 <div className="text-sm text-gray-500 flex-items-center gap-2">
                     <img

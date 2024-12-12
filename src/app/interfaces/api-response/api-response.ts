@@ -1,4 +1,5 @@
 import { IAuthor, IRelation } from "@/models/author";
+import { ICategory } from "@/models/category";
 import { IEvent, IEventDetail } from "@/models/event";
 import { IPost, IPostDetail } from "@/models/post";
 
@@ -17,6 +18,10 @@ export interface GetLoginInfoResponse {
 
 export interface GetUserInfoResponse {
     user: IAuthor;
+}
+
+export type GetCategoryResponse = {
+    category: ICategory;
 }
 
 export interface GetListPostResponse {
