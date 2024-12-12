@@ -241,6 +241,11 @@ body {
   justify-content: end;
 }
 
+.flex-justify-between {
+  display: flex;
+  justify-content: space-between;
+}
+
 .text-multi-line {
   display: -webkit-box;
   -webkit-box-orient: vertical;

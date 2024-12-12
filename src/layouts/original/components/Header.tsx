@@ -47,7 +47,7 @@ const Header = () => {
     router.push('/login');
   };
 
-  if (isMobile && pathname.startsWith('/login')) {
+  if (isMobile && (pathname.startsWith('/login') || pathname.startsWith('/signin') || pathname.startsWith('/signup'))) {
     return <></>
   }
 
