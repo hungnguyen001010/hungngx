@@ -1,0 +1,15 @@
+import { GetListEventResponse, GetListPostResponse } from "@/app/interfaces/api-response/api-response";
+import { getApiRequest } from "@/utils/make-api-request";
+import { getLangClient } from "@/utils/vlang-client";
+
+
+export const getPostsByAuthor = async (authorName: string, page: number, pageSize: number) => {
+    const lang = await getLangClient();
+
+    const data = await getApiRequest<GetListPostResponse>(`/page/author/${authorName}?page=${page}&limit=${pageSize}`, { vLang: lang });
+
+    if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {
+        return [];
+    }
+    return data.data.listNewsPage;
+};

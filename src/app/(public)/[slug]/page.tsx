@@ -34,7 +34,7 @@ export default async function Page({ params: { slug = 'home' } }) {
                 <div className="container mx-auto">
                   <h1 className="text-3xl text-gray-900 font-bold mb-4 font-merr-H1">{postDetail.title}</h1>
                   <h3 className="text-3xl text-gray-800 mb-4 font-merr-H3">{postDetail.title}</h3>
-                  <div className="text-lg mt-4">
+                  <div className="text-lg my-4">
                     <div className="text-sm text-gray-900 flex items-center">
                       <img
                         src={postDetail?.author?.avatarUrl}

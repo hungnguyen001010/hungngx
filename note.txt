@@ -1,0 +1,5 @@
+1. Event Author
+ -> API trả về từ authorId trả thêm countEvent (sắp diễn ra, đã diễn ra, đang diễn ra) + count Post.
+ -> API Liên hệ với đơn vị tổ chức
+ 
+

@@ -11,6 +11,8 @@ import eventSlice from '@/action/eventSlice';
 import eventHeroSlice from '@/action/eventHeroSlice';
 import userSlice from '@/action/userSlice';
 import relationAuthorSlice from '@/action/relationAuthorSlice';
+import eventAuthorSlice from '@/action/eventAuthorSlice';
+import postAuthorSlice from '@/action/postAuthorSlice';
 
 
 
@@ -22,6 +24,8 @@ export const store = configureStore({
     webSetting: webSettingSlice.reducer,
     events: eventSlice.reducer,
     eventHeros: eventHeroSlice.reducer,
+    eventAuthor: eventAuthorSlice.reducer,
+    postAuthor: postAuthorSlice.reducer,
   }),
 });
 

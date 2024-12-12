@@ -1,6 +1,6 @@
 import { IAuthor, IRelation } from "@/models/author";
-import { IEventDetail } from "@/models/event";
-import { IPostDetail } from "@/models/post";
+import { IEvent, IEventDetail } from "@/models/event";
+import { IPost, IPostDetail } from "@/models/post";
 
 export interface ApiResponse<T> {
     error: number;
@@ -19,12 +19,16 @@ export interface GetUserInfoResponse {
     user: IAuthor;
 }
 
+export interface GetListPostResponse {
+    listNewsPage: IPost[];
+}
+
 export interface GetPostDetailResponse {
     newspage: IPostDetail;
 }
 
 export interface GetListEventResponse {
-    listEvent: IEventDetail[];
+    listEvent: IEvent[];
 }
 export interface GetEventResponse {
     event: IEventDetail;

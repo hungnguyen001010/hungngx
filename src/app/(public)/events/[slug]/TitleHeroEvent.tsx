@@ -37,12 +37,16 @@ export default function TitleHeroEvent({ detailEvent }: { detailEvent: IEventDet
                     alt={detailEvent.author.displayName}
                     className={`h-[32px] w-[32px] object-cover cp-hover`}
                     onClick={() => {
-                        window.open('/organization/' + detailEvent.author.userName, '_self');
+                        window.open('/organization/' + detailEvent.author.userId, '_self');
                     }}
                 />
                 <div className={`flex items-center gap-event`}>
                     <span className='font-inter-body-2-trong sm-basis-full text-gray-500'>Tổ chức bởi</span>
-                    <span className='font-inter-body-2-trong sm-basis-full text-gray-900'>{detailEvent.author.displayName}</span>
+                    <span className='font-inter-body-2-trong sm-basis-full text-gray-900 cp-hover'
+                        onClick={() => {
+                            window.open('/organization/' + detailEvent.author.userId, '_self');
+                        }}
+                    >{detailEvent.author.displayName}</span>
                     <span className='cicon sm-hidden'>•</span>
                     <span className='font-inter-body-caption font sm-basis-full'>{relation.followerCount} người quan tâm</span>
                 </div>

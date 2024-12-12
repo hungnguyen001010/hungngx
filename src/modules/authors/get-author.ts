@@ -3,15 +3,15 @@ import { UserInfoType } from "@/app/interfaces/types";
 import { getApiRequest } from "@/utils/make-api-request";
 import { getLang } from "@/utils/vlang";
 
-export const getAuthorById = async (slug: string) => {
+export const getAuthorById = async (id: string) => {
     const lang = await getLang();
 
-    const data = await getApiRequest<UserInfoType>("/users/" + slug, { vLang: lang });
+    const data = await getApiRequest<any>("/user/multi?id=" + id, { vLang: lang });
 
-    if (!data || !data.success || !data.data || !data.data.id) {
+    if (!data || !data.success || !data.data || !data.data[id]) {
         return null;
     }
-    return data.data;
+    return data.data[id];
 };
 
 export const getAuthorBySlug = async (slug: string) => {

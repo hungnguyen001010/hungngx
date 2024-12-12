@@ -13,17 +13,23 @@ import BookOutlinedIcon from './BookOutlinedIcon';
 
 const ActionBar = () => {
   return (
-    <div className="action-bar">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-y-4 md:gap-y-0 items-center text-center md:text-left">
       {/* Follow Button */}
-      <Button type="default" className="rounded-full h-10">
-        Theo dõi Vietnam.vn trên
-        <div className="flex row-span-3 items-center gap-1">
-          <GoogleTextLogo></GoogleTextLogo> News
-        </div>
-      </Button>
+      <div className='w-full'>
+        <Button type="default" className="rounded-full h-10" style={{ maxWidth: '300px' }}
+          onClick={() => {
+            window.open('https://news.google.com/publications/CAAqBwgKMMaVowww6Y2yBA?hl=vi&gl=VN&ceid=VN%3Avi', '_bank')
+          }}
+        >
+          Theo dõi Vietnam.vn trên
+          <div className="flex row-span-3 items-center gap-1">
+            <GoogleTextLogo></GoogleTextLogo> News
+          </div>
+        </Button>
+      </div>
 
       {/* Action Icons */}
-      <div className="flex justify-end space-x-4">
+      <div className="flex justify-center md:justify-end space-x-4">
         <Tooltip title="Share">
           <Button
             shape="circle"

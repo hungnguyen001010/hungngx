@@ -1,36 +1,39 @@
 'use client'
 import { formatDate } from '@/lib/dayutils';
+import { IEvent } from '@/models/event';
+import { useEffect, useState } from 'react';
 
-export const SectionCard3 = ({ post }) => {
-    if (!post) {
+export const SectionCard3 = ({ event }: { event: IEvent }) => {
+    if (!event) {
         return <></>
     }
+
     return (
         <div className="bg-white overflow-hidden mb-4">
             <img
-                src={"https://vrviet.vn" + post.image.url}
-                alt={post.image.alt}
+                src={event.thumbUrl}
+                alt={event.title}
                 className={`h-[222px] w-full object-cover cursor-pointer rounded-lg`}
-                onClick={() => { window.open("/events/" + post.slug, '_self') }}
+                onClick={() => { window.open("/events/" + event.slug, '_self') }}
             />
             <div className="p-3 flex flex-col gap-4">
                 <div className="flex flex-col gap-1">
                     <div className="text-sm text-gray-500" style={{ display: 'flex', alignItems: 'center' }}>
                         <img
-                            src={"https://vrviet.vn" + post.authors[0].photo.url}
+                            src={event.author?.avatarUrl}
                             style={{ width: '24px', height: '24px', marginRight: '4px', borderRadius: '200px' }}
-                            alt={post.authors[0].photo.alt}
-                            className={`h-[222px] w-full object-cover cp-hover`}
-                            onClick={() => { window.open("/organization/" + post.authors[0].id, '_self') }}
+                            alt={event.author?.displayName}
+                            className={`h-[24px] w-[24px] object-cover cp-hover`}
+                            onClick={() => { window.open("/organization/" + event.author?.userId, '_self') }}
                         />
-                        <div className="mr-3 font-inter-body-2 cursor-pointer cp-hover text-[#6B7280]" onClick={() => { window.open("/organization/" + post.authors[0].id, '_self') }}>
-                            {post.authors[0].firstName}
+                        <div className="mr-3 font-inter-body-2 cursor-pointer cp-hover text-[#6B7280]" onClick={() => { window.open("/organization/" + event.author?.userId, '_self') }}>
+                            {event.author?.displayName}
                         </div>
                     </div>
 
-                    <h3 className="text-lg font-inter-body-1-strong text-gray-900 cursor-pointer cp-hover overflow-hidden" style={{ maxHeight: '48px' }} onClick={() => { window.open("/events/" + post.slug, '_self') }}>{post.title}</h3>
+                    <h3 className="text-lg font-inter-body-1-strong text-gray-900 cursor-pointer cp-hover overflow-hidden" style={{ maxHeight: '54px' }} onClick={() => { window.open("/events/" + event.slug, '_self') }}>{event.title}</h3>
                     <div className="text-sm  font-inter-body-2-trong text-gray-900" style={{ display: 'flex', alignItems: 'center' }}>
-                        <div>{formatDate(post.publishedOn)}</div>
+                        <div>{formatDate(event.tsEnd)}</div>
                     </div>
                     <div className="text-sm text-gray-500" style={{ display: 'flex', alignItems: 'center' }}>
                         <div>{'Thái Nguyên'}</div>
@@ -53,7 +56,7 @@ export const SectionCard3 = ({ post }) => {
                             fill="#6B7280"
                         />
                     </svg>
-                    <div>756 người quan tâm</div>
+                    <div>0 người quan tâm</div>
                 </div>
             </div>
         </div>
