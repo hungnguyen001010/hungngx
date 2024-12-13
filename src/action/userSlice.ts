@@ -26,6 +26,9 @@ export const fetchProfileAsync = createAsyncThunk<IResponseState<IAuthor>, { tok
             if (response.error != 0) {
                 return thunkApi.rejectWithValue({ error: response.message });
             }
+
+            response.data.user.avatarUrl = "https://media.techcity.cloud/vietnam.vn/2023/07/tienphong.vn_.png";
+
             return { status: 'succeeded', data: response.data?.user };
         } catch (err: any) {
             return thunkApi.rejectWithValue({ error: err.data });

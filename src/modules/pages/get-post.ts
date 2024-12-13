@@ -5,7 +5,6 @@ import { getLang } from "@/utils/vlang";
 
 export const getPostBySlug = async (slug: string) => {
     const data = await getApiRequest<GetPostDetailResponse>("/page/" + slug, { vLang: await getLang() });
-    console.log('data.data.docs[0]', JSON.stringify(data));
 
     if (!data || !data.success || data.error != 0 || !data.data || !data.data.newspage) {
         return null;

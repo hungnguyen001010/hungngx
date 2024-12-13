@@ -4,5 +4,6 @@
  
 
 2. Category, Tag:
-    -> Đều phải có SEO
-      -> Tức có title, image, desc
+    -> Đều phải có SEO ( Tức có thể có title, image, desc)
+    -> Tag thiếu API slug
+

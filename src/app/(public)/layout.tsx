@@ -1,8 +1,8 @@
 import Header from '@/layouts/original/components/Header'
-import { Footer } from './_components/footer'
 import Menu from '@/components/common/menu'
 import { Col, Row } from 'antd'
 import Sidebar from '@/layouts/original/components/Sidebar'
+import Footer from '@/layouts/original/components/Footer'
 
 export default async function LandingLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -17,7 +17,7 @@ export default async function LandingLayout({ children }: { children: React.Reac
           {children}
         </Col>
       </Row>
-      <Footer />
+      {/* <Footer /> */}
     </main>
   )
 }

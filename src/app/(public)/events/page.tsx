@@ -7,6 +7,11 @@ import EventListSection from "./EventListSection";
 import OrganizerSection from "./OrganizerSection";
 
 
+export const metadata = {
+  title: 'Sự kiện -Vietnam.vn',
+  description: 'Thông tin tổ chức các sự kiện chính trị, ngoại giao, lịch sử, văn hoá, xã hội, du lịch, thể thao, khoa học công nghệ, nhân quyền tại Việt Nam và thế giới trên Vietnam.vn',
+};
+
 export default async function Page() {
 
   return (

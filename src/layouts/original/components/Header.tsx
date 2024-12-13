@@ -10,11 +10,27 @@ import EnglishFlagIcon from '../../../components/Icons/EnglishFlagIcon';
 import VietNamIcon from '../../../components/Icons/VietNamIcon';
 import { usePathname, useRouter, } from 'next/navigation';
 import { useAuth } from '@/providers/auth';
+import ButtonLink from '@/components/client/common/btn-link';
+import { UserInfo } from './UserInfo';
 
 interface LanguageOption {
   icon: JSX.Element;
   text: string;
 }
+
+const AuthenTitle = () => {
+  const { profile } = useAuth();
+  console.log('profile', profile);
+  if (profile == null || profile.displayName == null) {
+    return (
+      <ButtonLink className='bg-[#1A2672]' href='/login'>
+        Đăng nhập
+      </ButtonLink>
+    );
+  }
+  return <UserInfo profile={profile} />;
+}
+
 
 const Header = () => {
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -51,6 +67,7 @@ const Header = () => {
     return <></>
   }
 
+
   if (isMobile) {
     return (
       <header className="bg-white shadow w-full">
@@ -62,13 +79,7 @@ const Header = () => {
             <div className="relative flex-grow-2 max-w-md w-[40px] h-10">
               <MagnifyingGlassIcon className="h-5 text-gray-500 absolute left-3 top-1/2 transform -translate-y-1/2" />
             </div>
-            <button
-              className="px-4 py-2 rounded border-lg h-[40px] w-[112px]"
-              style={{ backgroundColor: '#142A6C', color: '#FFFFFF' }}
-              onClick={handleLoginClick}
-            >
-              Đăng nhập
-            </button>
+            <AuthenTitle />
           </div>
         </div>
       </header>
@@ -115,13 +126,7 @@ const Header = () => {
               </div>
             )}
           </div>
-          <button
-            className="rounded border-lg h-[40px]"
-            style={{ backgroundColor: '#142A6C', color: '#FFFFFF', width: '112px' }}
-            onClick={handleLoginClick}
-          >
-            Đăng nhập
-          </button>
+          <AuthenTitle />
         </div>
       </div>
     </header>

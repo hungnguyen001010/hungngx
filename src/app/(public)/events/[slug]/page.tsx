@@ -5,6 +5,27 @@ import { Header as AntdHeader, Content } from 'antd/lib/layout/layout'; // Alias
 import TitleHeroEvent from './TitleHeroEvent';
 import BodyEvent from './BodyEvent';
 import TitleEvent from './TitleEvent';
+import { getMetaSeo } from '@/utils/metaseo-utils';
+
+export async function generateMetadata({ params: { slug = '' } }: { params: { slug: string } }) {
+  if (!slug) {
+    return getMetaSeo();
+  }
+  const detailEvent = await getEventBySlug(slug);
+
+  if (!detailEvent) {
+    return getMetaSeo();
+  }
+
+  const metaSeo = getMetaSeo({
+    ...detailEvent,
+    image: detailEvent.thumbUrl
+  });
+
+  return {
+    ...metaSeo,
+  };
+}
 
 export default async function Page({ params: { slug = 'home' } }) {
   const detailEvent = await getEventBySlug(slug);

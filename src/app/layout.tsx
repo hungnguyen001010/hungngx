@@ -24,8 +24,11 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: 'VIETNAM.VN',
+  title: 'Việt nam',
   description: "Vietnam's official website",
+  icons: {
+    icon: '/favicon.ico'
+  }
 };
 
 export default function RootLayout({
@@ -52,11 +55,10 @@ export default function RootLayout({
   const vLang = getLang();
 
   return (
-    <html lang='vi'>
+    <html lang={vLang != 'en' ? 'vi' : 'en'}>
       <head>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
         <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
-        <title>Việt Nam</title>
         <link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick.css" />
         <link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick-theme.css" />
       </head>

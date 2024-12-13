@@ -141,6 +141,13 @@ body {
   line-height: 24px;
 }
 
+.finter-body-2 {
+  font-family: Inter;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 18px;
+}
+
 .font-inter-body-2 {
   font-family: Inter;
   font-size: 14px;
@@ -431,4 +438,32 @@ body {
 .ql-editor a {
   color: #06c;
   text-decoration: underline;
+}
+
+.marquee {
+  width: 100%; /* Full chiều ngang */
+  overflow: hidden; /* Ẩn nội dung thừa */
+  position: relative;
+  background-color: #fff; /* Màu nền */
+  white-space: nowrap; /* Không xuống dòng */
+}
+
+.marquee-content {
+  display: inline-flex;
+  gap: 20px; /* Khoảng cách giữa các ảnh */
+  animation: scroll 20s linear infinite; /* Hiệu ứng chạy liên tục */
+}
+
+.marquee-content img {
+  height: 80px; /* Chiều cao cố định */
+  object-fit: contain; /* Giữ tỷ lệ ảnh */
+}
+
+@keyframes scroll {
+  from {
+    transform: translateX(0); /* Bắt đầu từ vị trí ban đầu */
+  }
+  to {
+    transform: translateX(-100%); /* Trượt ra ngoài */
+  }
 }

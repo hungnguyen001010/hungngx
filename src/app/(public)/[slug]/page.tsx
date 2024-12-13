@@ -6,18 +6,36 @@ import BreadcrumbNavigation from '@/components/BreadcrumbNavigation/BreadcrumbNa
 import ActionBar from './ActionBar';
 import TagSection from './TagSection';
 import { formatDate } from '@/utils/dayutils';
+import { getMetaSeo } from '@/utils/metaseo-utils';
 
-export default async function Page({ params: { slug = 'home' } }) {
-
+export async function generateMetadata({ params: { slug = '' } }: { params: { slug: string } }) {
+  if (!slug) {
+    return getMetaSeo();
+  }
   const postDetail = await getPostBySlug(slug);
 
-  // if (!page) {
-  //   return <PageDetail params={{ slug: slug }} />
-  // }
+  if (!postDetail) {
+    return getMetaSeo();
+  }
+
+  const metaSeo = getMetaSeo(postDetail);
+
+  return {
+    ...metaSeo,
+  };
+}
+
+export default async function Page({ params: { slug = '' } }: { params: { slug: string } }) {
+  if (!slug) {
+    return notFound();
+  }
+
+  const postDetail = await getPostBySlug(slug);
 
   if (!postDetail) {
     return notFound();
   }
+
 
   return (
     <div className='w-full'>

@@ -2,8 +2,8 @@
 
 import { Affix } from 'antd';
 import NestedMenu from './NestedMenu';
-import useDevice from '../../../hooks/useDevice';
 import { MenuOutlined } from '@ant-design/icons';
+import { useAuth } from '@/providers/auth';
 
 const menuItems = [
   {
@@ -209,7 +209,7 @@ const menuItems = [
 ];
 
 const Navigation = () => {
-  const { isMobile } = useDevice();
+  const { isMobile } = useAuth();
 
   return (
     <Affix offsetTop={0} style={{ fontSize: '14px' }}>
