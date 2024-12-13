@@ -20,8 +20,11 @@ export default async function Page() {
         <div className="min-h-[51rem] w-full max-h-[51rem] d-flex">
           <HeroSectionEvent />
         </div>
-        <HeaderSection />
-        <EventListSection />
+        <div className="w-full p-4 flex-col flex-center">
+          <HeaderSection />
+          <EventListSection />
+        </div>
+
         <OrganizerSection />
         {/*<div className="min-h-[51rem] w-full max-h-[51rem] d-flex">
           <HeroSectionEvent />

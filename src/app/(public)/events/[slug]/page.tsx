@@ -6,6 +6,8 @@ import TitleHeroEvent from './TitleHeroEvent';
 import BodyEvent from './BodyEvent';
 import TitleEvent from './TitleEvent';
 import { getMetaSeo } from '@/utils/metaseo-utils';
+import NewsSection from '../../_components/NewsSection';
+import NewsSectionEvent from './NewsSectionEvent';
 
 export async function generateMetadata({ params: { slug = '' } }: { params: { slug: string } }) {
   if (!slug) {
@@ -66,7 +68,9 @@ export default async function Page({ params: { slug = 'home' } }) {
           </div>
         </div>
       </Layout>
-      {/* <Ne  wsSectionEvent title="Figure" /> */}
+      <div className='w-full'>
+        <NewsSectionEvent />
+      </div>
     </Flex>
   );
 

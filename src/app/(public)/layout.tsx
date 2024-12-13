@@ -17,7 +17,7 @@ export default async function LandingLayout({ children }: { children: React.Reac
           {children}
         </Col>
       </Row>
-      {/* <Footer /> */}
+      <Footer />
     </main>
   )
 }

@@ -49,9 +49,8 @@ const Footer = () => {
     },
   ];
   return (
-    <footer className='bg-white'>
+    <footer className='bg-white w-full'>
       <div className='container mx-auto'>
-        {/* Top Logos Section */}
         <div className='marquee mt-8 mb-8'>
           <div className='marquee-content'>
             {items.map((item, idx) => {
@@ -61,10 +60,10 @@ const Footer = () => {
         </div>
 
         {/* Main Footer Content */}
-        <div className='border-t border-gray-300 py-8'>
-          <div className='grid grid-cols-1 md:grid-cols-4 gap-8 border-b border-gray-300 py-8'>
+        <div className='border-t border-gray-300'>
+          <div className='grid grid-cols-1 md:grid-cols-4 gap-8 border-b border-gray-300 py-8 ml-6'>
             {/* Left Section */}
-            <div className='border-r border-gray-300'>
+            <div className='md:border-r md:border-gray-300'>
               <VietNamIcon className='h-16 mb-4' />
               <div className='flex flex-col gap-2'>
                 <div className='text-sm font-semibold'>
@@ -73,21 +72,21 @@ const Footer = () => {
                 </div>
                 <div className='text-sm'>
                   <p className='font-semibold'>Chịu trách nhiệm nội dung:</p>
-                  <p>Cục trưởng Phạm Anh Tuấn</p>
+                  <p className='finter-body-2 text-[#808080]'>Cục trưởng Phạm Anh Tuấn</p>
                 </div>
                 <div className='text-sm'>
                   <p className='font-semibold'>Trụ sở:</p>
                   <div className='text-sm mt-2 flex'>
                     <MapPinIcon className='h-6 w-6 mr-2' />
-                    <span>Tầng 9, Tòa nhà Cục Tần số vô tuyến điện, số 115 Trần Duy Hưng, Cầu Giấy, Hà Nội</span>
+                    <span className='finter-body-2 text-[#808080]'>Tầng 9, Tòa nhà Cục Tần số vô tuyến điện, số 115 Trần Duy Hưng, Cầu Giấy, Hà Nội</span>
                   </div>
                   <div className='text-sm mt-2 flex items-center'>
                     <PhoneIcon className='h-4 w-4 mr-2' />
-                    <span>(024) 3824 5630 - Fax: (024) 38250546</span>
+                    <span className='finter-body-2 text-[#808080]'>(024) 3824 5630 - Fax: (024) 38250546</span>
                   </div>
                   <div className='text-sm mt-2 flex items-center'>
                     <EnvelopeIcon className='h-4 w-4 mr-2' />
-                    <span>info@vietnam.vn</span>
+                    <span className='finter-body-2 text-[#808080]'>info@vietnam.vn</span>
                   </div>
                 </div>
               </div>

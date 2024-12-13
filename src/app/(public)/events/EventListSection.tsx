@@ -30,7 +30,7 @@ const EventListSection = () => {
 
   return (
     <Fragment>
-      <Row gutter={[16, 16]} style={{ padding: 15 }} className='max-w-[1186px]'>
+      <Row gutter={[16, 16]} style={{ margin: 0 }} className='max-w-[1186px]'>
         {events.map((event, index) => (
           <Col key={index} xs={24} sm={12} lg={8}>
             <Card
