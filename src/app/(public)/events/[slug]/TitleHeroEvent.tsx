@@ -53,11 +53,10 @@ export default function TitleHeroEvent({ detailEvent }: { detailEvent: IEventDet
             </div>
             {profile && profile.displayName && relation.followed ? (
                 <Button
-                    type='primary'
-                    className='custom-button'
+                    color="primary" variant="outlined"
                     disabled={statusRelationAuthor == 'init'}
                     loading={statusRelationAuthor == 'loading'}
-                    style={{ width: '100px' }}
+                    style={{ width: '120px' }}
                     onClick={() => {
                         dispatch(postRelationUnfollowByAuthorIdAsync({ id: detailEvent.author.userId })).then((action) => {
                             if (!postRelationUnfollowByAuthorIdAsync.fulfilled.match(action)) {

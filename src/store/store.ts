@@ -15,6 +15,7 @@ import eventAuthorSlice from '@/action/eventAuthorSlice';
 import postAuthorSlice from '@/action/postAuthorSlice';
 import categorySlice from '@/action/categorySlice';
 import postSlice from '@/action/postSlice';
+import eventDetailSlice from '@/action/eventDetailSlice';
 
 
 
@@ -30,6 +31,7 @@ export const store = configureStore({
     postAuthor: postAuthorSlice.reducer,
     category: categorySlice.reducer,
     posts: postSlice.reducer,
+    eventDetail: eventDetailSlice.reducer,
   }),
 });
 

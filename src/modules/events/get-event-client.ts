@@ -1,5 +1,5 @@
-import { GetListEventResponse } from "@/app/interfaces/api-response/api-response";
-import { getApiRequest } from "@/utils/make-api-request";
+import { GetListEventResponse, RelationResponse } from "@/app/interfaces/api-response/api-response";
+import { deleteApiRequest, getApiRequest, postApiRequest } from "@/utils/make-api-request";
 import { getLangClient } from "@/utils/vlang-client";
 
 
@@ -12,4 +12,13 @@ export const getEventsByDate = async (date: string, page: number, pageSize: numb
         return [];
     }
     return data.data.listEvent;
+};
+
+export const postFollowEvent = (eventId: string) => {
+    return postApiRequest<RelationResponse>(`/event/follow/${eventId}`);
+};
+
+
+export const postUnfollowEvent = (eventId: string) => {
+    return postApiRequest<RelationResponse>(`/event/unfollow/${eventId}`);
 };

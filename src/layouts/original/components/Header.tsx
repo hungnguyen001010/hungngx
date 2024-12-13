@@ -20,8 +20,7 @@ interface LanguageOption {
 
 const AuthenTitle = () => {
   const { profile } = useAuth();
-  console.log('profile', profile);
-  if (profile == null || profile.displayName == null) {
+  if (!profile || !profile.displayName) {
     return (
       <ButtonLink className='bg-[#1A2672]' href='/login'>
         Đăng nhập

@@ -8,9 +8,11 @@ import { IEventDetail } from '@/models/event';
 import { Tabs, TabsProps } from 'antd';
 import { CalendarOutlined } from '@ant-design/icons';
 import { LocationEvent } from '../../_components/client/LocationEvent';
+import { setEventDetails } from '@/action/eventDetailSlice';
 
 
 function DetailEventInfo({ event }: { event: IEventDetail }) {
+
     return (
         <div>
             <div>
@@ -83,10 +85,6 @@ export default function BodyEvent({ detailEvent }: { detailEvent: IEventDetail }
         if (statusUser == 'init' || statusUser == 'loading') {
             return;
         }
-        // if (profile) {
-        //     dispatch(fetchRelationAuthorEventAsync({ id: detailEvent.author.userId }));
-        // }
-
     }, [statusUser, profile, dispatch]);
     const itemTabs: TabsProps['items'] = [
         {

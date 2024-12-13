@@ -18,7 +18,7 @@ export interface IEvent {
 }
 
 export interface IEventDetail {
-  eventId: number;
+  eventId: string;
   title: string;
   slug: string;
   thumbUrl: string;
@@ -31,6 +31,8 @@ export interface IEventDetail {
   address: string;
   linkGoogleMap: string;
   content: string;
+  followerCount: number;
+  followed: boolean;
 }
 
 export interface ILayout {
