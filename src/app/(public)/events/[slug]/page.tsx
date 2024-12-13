@@ -69,7 +69,7 @@ export default async function Page({ params: { slug = 'home' } }) {
         </div>
       </Layout>
       <div className='w-full'>
-        <NewsSectionEvent />
+        <NewsSectionEvent author={detailEvent?.author} />
       </div>
     </Flex>
   );

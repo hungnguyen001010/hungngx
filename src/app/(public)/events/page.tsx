@@ -18,7 +18,7 @@ export default async function Page() {
     <div className='w-full'>
       <Flex vertical className='w-full items-center' justify="center">
         <div className="min-h-[51rem] w-full max-h-[51rem] d-flex">
-          <HeroSectionEvent />
+          <HeroSectionEvent type={0} />
         </div>
         <div className="w-full p-4 flex-col flex-center">
           <HeaderSection />
@@ -26,10 +26,10 @@ export default async function Page() {
         </div>
 
         <OrganizerSection />
-        {/*<div className="min-h-[51rem] w-full max-h-[51rem] d-flex">
-          <HeroSectionEvent />
+        <div className="min-h-[51rem] w-full max-h-[51rem] d-flex">
+          <HeroSectionEvent type={1} />
         </div>
-        <EventListSection /> */}
+        {/* <EventListSection /> */}
       </Flex>
     </div>
   );

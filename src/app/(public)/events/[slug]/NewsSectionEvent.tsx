@@ -1,11 +1,28 @@
 'use client'
+import { fetchPostsByAuthorIdAsync } from '@/action/postSlice';
 import EmptyData from '@/components/EmptyData';
-import { getPostByCategories, getPostByTags, getPostByUsers } from '@/modules/pages/get-post';
+import { IAuthor } from '@/models/author';
+import { RootState, useAppDispatch } from '@/store/store';
+import { getTimeStatus } from '@/utils/dayutils';
+import { Card, Col, Row } from 'antd';
 // import { SectionCard } from './client/SectionCard';
-import React from 'react';
+import React, { useEffect } from 'react';
+import { useSelector } from 'react-redux';
+import { PostAuthorSectionCard } from '../../_components/client/PostAuthorSectionCard';
 
-const NewsSectionEvent = ({ }) => {
-    const posts = [];
+const NewsSectionEvent = ({ author }: { author?: IAuthor }) => {
+    const dispatch = useAppDispatch();
+    useEffect(() => {
+        if (!author || !author?.userId) {
+            return;
+        }
+        dispatch(fetchPostsByAuthorIdAsync({ authorId: author?.userName, page: 0, pageSize: 8, more: false }));
+    }, [author, dispatch]);
+
+
+    const posts = useSelector((state: RootState) => state.posts.posts);
+
+
 
     if (!posts || posts.length == 0) {
         return (
@@ -23,7 +40,11 @@ const NewsSectionEvent = ({ }) => {
             <h2 className="text-2xl font-bold mb-4 text-[#142A6C]">
                 {"Bài viết liên quan"}
             </h2>
-
+            <div className={'grid grid-cols-1 md:grid-cols-4 gap-4'}>
+                {posts.map((post, idx) => {
+                    return (<PostAuthorSectionCard key={idx} post={post} />)
+                })}
+            </div>
         </section>
     );
 };

@@ -13,7 +13,7 @@ import { useEffect } from 'react';
 import { fetchHeroEventsByDateAsync, reSetHeroEvents } from '@/action/eventHeroSlice';
 import { useAuth } from '@/providers/auth';
 
-const HeroSectionEvent = () => {
+const HeroSectionEvent = ({ type }: { type: number }) => {
   const settings = {
     dots: false,
     infinite: true,
@@ -25,7 +25,7 @@ const HeroSectionEvent = () => {
   };
 
   const dispatch = useAppDispatch();
-  const eventHeros = useSelector((state: RootState) => state.eventHeros.events);
+  const eventHeroFulls = useSelector((state: RootState) => state.eventHeros.events);
   const { statusUser } = useAuth();
 
   useEffect(() => {
@@ -33,9 +33,13 @@ const HeroSectionEvent = () => {
       return;
     }
     dispatch(reSetHeroEvents());
-    dispatch(fetchHeroEventsByDateAsync({ date: '', page: 0, pageSize: 6 }));
+    dispatch(fetchHeroEventsByDateAsync({ date: '', page: 0, pageSize: 12 }));
   }, [statusUser, dispatch]);
 
+  const size = eventHeroFulls.length;
+  const limit = Math.min(size, 6);
+
+  const eventHeros = type == 0 ? eventHeroFulls.slice(0, limit) : eventHeroFulls.slice(size - limit, size);
 
   return (
     <section className="relative h-screen w-full max-h-[51rem]">
@@ -72,7 +76,7 @@ const HeroSectionEvent = () => {
                   <span className='sm-hidden text-[#D9D9D9]'>•</span>
                   <span className='font-inter-body-2 font sm-basis-full text-[#D1D5DB] flex gap-1'>
                     <UserIcon />
-                    <div>756 người quan tâm</div>
+                    <div>{eventHero.followerCount} người quan tâm</div>
                   </span>
                 </div>
               </div>

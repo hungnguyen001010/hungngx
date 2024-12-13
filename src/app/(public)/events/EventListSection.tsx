@@ -7,6 +7,7 @@ import { useEffect } from 'react';
 import { fetchEventsByDateAsync, reSetEvents } from '@/action/eventSlice';
 import { useSelector } from 'react-redux';
 import { formatDate, getTimeStatus } from '@/utils/dayutils';
+import TimeEvent from './TimeEvent';
 
 const EventListSection = () => {
 
@@ -61,7 +62,7 @@ const EventListSection = () => {
                     </div>
                     <h3 className="text-lg font-inter-body-1-strong text-gray-900 cursor-pointer cp-hover overflow-hidden" style={{ maxHeight: '48px' }} onClick={() => { window.open("/events/" + event.slug, '_self') }}>{event.title}</h3>
                     <div className="text-sm  font-inter-body-2-trong text-gray-900" style={{ display: 'flex', alignItems: 'center' }}>
-                      <div>{getTimeStatus(event.tsStart, event.tsEnd).msg}</div>
+                      <TimeEvent tsStart={event.tsStart} tsEnd={event.tsEnd} />
                     </div>
                     <div className="text-sm text-gray-500" style={{ display: 'flex', alignItems: 'center' }}>
                       <div>{'Thái Nguyên'}</div>
@@ -84,7 +85,7 @@ const EventListSection = () => {
                           fill="#6B7280"
                         />
                       </svg>
-                      <div>756 người quan tâm</div>
+                      <div>{event.followerCount} người quan tâm</div>
                     </div>
                   </>
                 }

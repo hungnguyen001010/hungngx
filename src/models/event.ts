@@ -15,6 +15,8 @@ export interface IEvent {
   location: string;
   linkGoogleMap: string;
   content: string;
+  followerCount: number;
+  followed: boolean;
 }
 
 export interface IEventDetail {

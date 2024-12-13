@@ -85,8 +85,6 @@ export default function TitleHeroEvent({ detailEvent }: { detailEvent: IEventDet
                             });
                             return;
                         }
-                        console.log('acctiom', detailEvent);
-
                         dispatch(postRelationFollowByAuthorIdAsync({ id: detailEvent.author.userId })).then((action) => {
                             if (!postRelationFollowByAuthorIdAsync.fulfilled.match(action)) {
                                 notification.error({
