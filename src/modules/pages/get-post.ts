@@ -14,7 +14,7 @@ export const getPostBySlug = async (slug: string) => {
 };
 
 export const getPostByCategory = async (cateogryId: string, limit: number = 10) => {
-    limit = limit > 20 ? limit : 20;
+    limit = limit < 20 ? limit : 20;
     const data = await getApiRequest<GetListPostResponse>(`/page/category/${cateogryId}?limit=${limit}`, { vLang: await getLang() });
 
     if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {
@@ -23,24 +23,39 @@ export const getPostByCategory = async (cateogryId: string, limit: number = 10) 
     return data.data.listNewsPage;
 };
 
-export const getPostByCategories = async (categories: string, limit: number = 10) => {
-    limit = limit > 6 ? limit : 7;
-    const data = await getApiRequest<ListPostResponse>(`/posts/?limit=${limit}&where[categories][in]=${categories}`, { vLang: await getLang() });
+export const getPostByCategories = async (categories: string[], limit: number = 10) => {
+    limit = limit < 20 ? limit : 20;
+    const ids = categories.map(value => `id=${value}`).join('&');
 
-    if (!data || !data.success || !data.data || !data.data.docs) {
+    const data = await getApiRequest<GetListPostResponse>(`/page/category/multi?${ids}&page=0&limit=${limit}`, { vLang: await getLang() });
+
+    if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {
         return [];
     }
-    return data.data.docs;
+    return data.data.listNewsPage;
 };
 
-export const getPostByTags = async (tags: string, limit: number = 10) => {
-    limit = limit > 6 ? limit : 7;
-    const data = await getApiRequest<ListPostResponse>(`/posts/?limit=${limit}&where[tags][in]=${tags}`, { vLang: await getLang() });
 
-    if (!data || !data.success || !data.data || !data.data.docs) {
+export const getPostByTag = async (tagId: string, limit: number = 10) => {
+    limit = limit < 20 ? limit : 20;
+    const data = await getApiRequest<GetListPostResponse>(`/page/tag/${tagId}?limit=${limit}`, { vLang: await getLang() });
+
+    if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {
         return [];
     }
-    return data.data.docs;
+    return data.data.listNewsPage;
+};
+
+export const getPostByTags = async (tags: string[], limit: number = 10) => {
+    limit = limit < 20 ? limit : 20;
+    const ids = tags.map(value => `id=${value}`).join('&');
+
+    const data = await getApiRequest<GetListPostResponse>(`/page/tag/multi?${ids}&page=0&limit=${limit}`, { vLang: await getLang() });
+
+    if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {
+        return [];
+    }
+    return data.data.listNewsPage;
 };
 
 export const getPostByUsers = async (users: string, limit: number = 10) => {

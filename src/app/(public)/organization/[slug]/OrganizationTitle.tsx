@@ -61,7 +61,7 @@ export default function OrganizationTitle({ author }: { author: IAuthor }) {
                   if (!postRelationUnfollowByAuthorIdAsync.fulfilled.match(action)) {
                     notification.error({
                       message: 'Error',
-                      description: `Theo dỗi thất bại. Vui lòng thử lại`,
+                      description: `Theo dõi thất bại. Vui lòng thử lại`,
                     });
                   }
                 })
@@ -88,7 +88,7 @@ export default function OrganizationTitle({ author }: { author: IAuthor }) {
                   if (!postRelationFollowByAuthorIdAsync.fulfilled.match(action)) {
                     notification.error({
                       message: 'Error',
-                      description: `Theo dỗi thất bại. Vui lòng thử lại`,
+                      description: `Theo dõi thất bại. Vui lòng thử lại`,
                     });
                   }
                 })

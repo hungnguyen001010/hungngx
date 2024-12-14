@@ -42,7 +42,7 @@ const NewsSectionEvent = ({ author }: { author?: IAuthor }) => {
             </h2>
             <div className={'grid grid-cols-1 md:grid-cols-4 gap-4'}>
                 {posts.map((post, idx) => {
-                    return (<PostAuthorSectionCard key={idx} post={post} />)
+                    return (<PostAuthorSectionCard key={idx} post={post} height={198} smHeight={122} />)
                 })}
             </div>
         </section>

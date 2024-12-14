@@ -88,7 +88,7 @@ export default function ClientCommopment({ author }: { author: IAuthor }) {
         </div>
       </div>
       <div className='w-full flex-center'>
-        <div className='w-full max-w-[760px]'>
+        <div className='w-full mx-6 max-w-[760px]'>
           <div className='w-full flex items-center'>
             <div className="flex flex-col w-full h-[100px]">
               <AuthorTitle author={author} relation={relation} />
@@ -99,22 +99,22 @@ export default function ClientCommopment({ author }: { author: IAuthor }) {
                 loading={statusRelationAuthor == 'loading'}
                 className='w-[176px]'
                 size='middle'
-                color="primary" variant="solid"
+                color="primary" variant="outlined"
                 onClick={() => {
                   dispatch(postRelationUnfollowByAuthorIdAsync({ id: userId })).then((action) => {
                     if (!postRelationUnfollowByAuthorIdAsync.fulfilled.match(action)) {
                       notification.error({
                         message: 'Error',
-                        description: `Theo dỗi thất bại. Vui lòng thử lại`,
+                        description: `Theo dõi thất bại. Vui lòng thử lại`,
                       });
                     }
                   })
                 }}
-              >Đang theo dỗi</Button>
+              >Đang theo dõi</Button>
               :
               <Button size='middle'
                 className='w-[176px]'
-                color="primary" variant="outlined"
+                color="primary" variant="solid"
                 disabled={statusRelationAuthor == 'init'}
                 loading={statusRelationAuthor == 'loading'}
                 onClick={() => {
@@ -129,19 +129,19 @@ export default function ClientCommopment({ author }: { author: IAuthor }) {
                     if (!postRelationFollowByAuthorIdAsync.fulfilled.match(action)) {
                       notification.error({
                         message: 'Error',
-                        description: `Theo dỗi thất bại. Vui lòng thử lại`,
+                        description: `Theo dõi thất bại. Vui lòng thử lại`,
                       });
                     }
                   })
                 }}
-              >Theo dỗi
+              >Theo dõi
               </Button>
             }
           </div>
           <div className='flex flex-col w-full'>
             <div className='w-full'>
               <p className='text-[#0B0C0D] font-inter-body-1-strong'>TẤT CẢ BÀI VIẾT LIÊN QUAN</p>
-              <hr className='background: #D6D6D6' />
+              <hr className='background: #D6D6D6 mb-6' />
               <section className="container mx-auto">
                 <ShowDetailPost />
               </section>

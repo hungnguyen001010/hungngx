@@ -62,7 +62,7 @@ export default function TitleHeroEvent({ detailEvent }: { detailEvent: IEventDet
                             if (!postRelationUnfollowByAuthorIdAsync.fulfilled.match(action)) {
                                 notification.error({
                                     message: 'Error',
-                                    description: `Theo dỗi thất bại. Vui lòng thử lại`,
+                                    description: `Theo dõi thất bại. Vui lòng thử lại`,
                                 });
                             }
                         })
@@ -89,7 +89,7 @@ export default function TitleHeroEvent({ detailEvent }: { detailEvent: IEventDet
                             if (!postRelationFollowByAuthorIdAsync.fulfilled.match(action)) {
                                 notification.error({
                                     message: 'Error',
-                                    description: `Theo dỗi thất bại. Vui lòng thử lại`,
+                                    description: `Theo dõi thất bại. Vui lòng thử lại`,
                                 });
                             }
                         })

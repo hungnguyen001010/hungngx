@@ -4,6 +4,7 @@ import { Col, Row } from 'antd'
 import Sidebar from '@/layouts/original/components/Sidebar'
 import Footer from '@/layouts/original/components/Footer'
 
+
 export default async function LandingLayout({ children }: { children: React.ReactNode }) {
   return (
     <main className="flex min-h-screen flex-col items-center">
