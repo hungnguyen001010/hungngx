@@ -2,6 +2,7 @@ import { IAuthor, IRelation } from "@/models/author";
 import { ICategory } from "@/models/category";
 import { IEvent, IEventDetail } from "@/models/event";
 import { IPost, IPostDetail } from "@/models/post";
+import { IWebSetting } from "@/models/websetting";
 
 export interface ApiResponse<T> {
     error: number;
@@ -18,6 +19,10 @@ export interface GetLoginInfoResponse {
 
 export interface GetUserInfoResponse {
     user: IAuthor;
+}
+
+export interface GetListAuthorResponse {
+    users: IAuthor[];
 }
 
 export type GetCategoryResponse = {
@@ -42,3 +47,8 @@ export interface GetEventResponse {
 export interface RelationResponse {
     relation: IRelation;
 }
+export interface GetSettingResponse {
+    setting: IWebSetting;
+}
+
+

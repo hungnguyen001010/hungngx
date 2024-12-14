@@ -2,16 +2,16 @@
 import { formatDate } from '@/lib/dayutils';
 import { IPost } from '@/models/post';
 
-export const PostAuthorSectionCard = ({ post }: { post: IPost }) => {
+export const PostAuthorSectionCard = ({ post, height = 198, smHeight = 222 }: { post: IPost, height: number, smHeight: number }) => {
     if (!post) {
         return <></>
     }
     return (
         <div className="rounded overflow-hidden mb-4">
             <img
-                src={post.thumbUrl || 'https://vrviet.vn/media/ttxvn-o-quan-chuong-resize-5240.jpg'}
+                src={post.thumbUrl || 'https://cdn.vietnam.vn/wp-content/uploads/2024/12/307174817-192089496555314-3083091698311674979-n-55633.jpg'}
                 alt={post.title}
-                className={`h-[198px] sm:h-[222px] w-full object-cover cursor-pointer rounded-md`}
+                className={`h-[${height}px] sm:h-[${smHeight}px] w-full object-cover cursor-pointer rounded-md`}
                 onClick={() => { window.open("/" + post.slug, '_self') }}
             />
             <div className="mt-5">

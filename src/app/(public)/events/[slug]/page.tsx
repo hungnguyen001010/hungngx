@@ -74,42 +74,4 @@ export default async function Page({ params: { slug = 'home' } }) {
     </Flex>
   );
 
-  // const interactions = await getInteractionsByEventId(event.id);
-
-  // console.log('interactions', interactions);
-
-  // const authorFollows = await getFollowByAuthor(author.id);
-
-  // const session = await getSession();
-  // const user = session?.user || null;
-  // if (!user) {
-  //   return notFound();
-  // }
-
-
-  // const user = null;
-  // const interactions = [];
-  // const authorFollows = [];
-
-  // return (
-  //   <div className='w-full'>
-  //     <MiniDrawer />
-  //     <div style={{ height: 515, width: 'auto' }}>
-  //       <img src={'https://vrviet.vn' + event.image.url} style={{ width: '100%', height: '100%', objectFit: 'cover' }} alt={event.image.url} />
-  //     </div>
-  //     <div className='w-full flex items-center justify-center'>
-  //       <EventTitle event={event} user={user} author={author} interactions={interactions} authorFollows={authorFollows} />
-  //     </div>
-  //     <div style={{ marginTop: '20px', marginBottom: '50px', marginLeft: 'min(15vw, 300px)', marginRight: 'min(20vw, 300px)', textAlign: 'left' }}>
-  //       {event.layout.content.map((content: { id: Key; }) => {
-  //         return <NewsSection key={content.id} blockLayout={content} tags={event.tags} categories={event.categories} users={event.authors} />;
-  //       })}
-  //     </div>
-  //     <div style={{ marginTop: '20px', marginBottom: '50px', paddingLeft: 'min(15vw, 300px)', paddingRight: 'min(20vw, 300px)', textAlign: 'left', background: '#142A6C' }}>
-  //       {event.layout.content.map((content: { id: Key; }) => {
-  //         return <NewsSection2 key={content.id} blockLayout={content} tags={event.tags} categories={event.categories} users={event.authors} />;
-  //       })}
-  //     </div>
-  //   </div>
-  // );
 }

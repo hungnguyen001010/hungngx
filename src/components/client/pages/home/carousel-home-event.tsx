@@ -120,7 +120,7 @@ export default function CarouselHomeEvent() {
   const items = [
     {
       name: '70 năm Ngày giải phóng Thủ đô: Đi tìm dấu tích 5 cửa ô lịch sử của Hà Nội',
-      url: 'https://vrviet.vn/media/ttxvn-o-quan-chuong-resize-5240.jpg',
+      url: 'https://cdn.vietnam.vn/wp-content/uploads/2024/12/307174817-192089496555314-3083091698311674979-n-55633.jpg',
     },
     {
       name: 'Người phụ nữ Mỹ với tình yêu bất tận dành cho nghệ thuật Việt Nam',

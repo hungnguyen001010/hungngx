@@ -10,6 +10,8 @@ import ThemeProvider from './ThemeProvider';
 import { AuthProvider } from '@/providers/auth';
 import { headers, cookies } from 'next/headers';
 import { LANG_COOKIE_NAME } from "@/common/constant";
+import { SettingsProvider } from '@/providers/setting';
+import { getWebsetting as getWebSettings } from '@/modules/globals/get-setting';
 
 
 const geistSans = localFont({
@@ -31,7 +33,7 @@ export const metadata: Metadata = {
   }
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
@@ -54,6 +56,8 @@ export default function RootLayout({
   const isMobile = checkIsMobile();
   const vLang = getLang();
 
+  const settings = await getWebSettings();
+
   return (
     <html lang={vLang != 'en' ? 'vi' : 'en'}>
       <head>
@@ -66,7 +70,9 @@ export default function RootLayout({
         <div></div>
         <ThemeProvider>
           <AuthProvider isMobile={isMobile} vLang={vLang}>
-            {children}
+            <SettingsProvider settings={settings}>
+              {children}
+            </SettingsProvider>
           </AuthProvider>
         </ThemeProvider>
       </body>

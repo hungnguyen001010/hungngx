@@ -14,7 +14,7 @@ export default async function Page({ params: { slug = 'home' } }) {
     <div
       style={{
         background:
-          "linear-gradient(rgb(255 255 255 / 30%), rgb(255 255 255 / 100%)), url(https://vrviet.vn/media/ttxvn-o-quan-chuong-resize-5240.jpg)",
+          "linear-gradient(rgb(255 255 255 / 30%), rgb(255 255 255 / 100%)), url(https://cdn.vietnam.vn/wp-content/uploads/2024/12/307174817-192089496555314-3083091698311674979-n-55633.jpg)",
         backgroundSize: "100% 900px",
         backgroundRepeat: "no-repeat",
         backgroundPosition: "top"

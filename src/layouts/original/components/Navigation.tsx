@@ -127,7 +127,7 @@ const menuItems = [
     enableDirectLink: true,
     link: {
       type: 'custom',
-      url: '/category/figure/',
+      url: '/figure/',
     },
     descriptionLinks: [],
     navItems: [],

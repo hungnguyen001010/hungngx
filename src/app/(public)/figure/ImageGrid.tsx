@@ -1,0 +1,128 @@
+'use client'
+import * as React from 'react';
+import { formatDate } from '@/lib/dayutils';
+import { IPost } from '@/models/post';
+import { IAuthor } from '@/models/author';
+
+interface AuthorProps {
+    imageUrl: string;
+    name: string;
+    role: string;
+    onClick?: () => void
+}
+
+export const Author: React.FC<AuthorProps> = ({ imageUrl, name, role, onClick }) => {
+    return (
+        <div className="flex gap-1.5 items-start px-6 w-full text-xs leading-none text-gray-600">
+            <img
+                onClick={() => onClick ? onClick() : null}
+                loading="lazy"
+                src={imageUrl}
+                alt={`Profile picture of ${name}`}
+                className="object-cover shrink-0 self-end -mt-6 w-12 aspect-square rounded-[50px] w-[64px] h-[64px] p-[8px]"
+                style={{
+                    background: 'white'
+                }}
+            />
+            <div className="grow shrink self-start mt-3 w-[171px]">
+                {name} ({role})
+            </div>
+        </div>
+    );
+};
+
+export const ImageGrid = ({ posts }: { posts: IPost[] }) => {
+    return (
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-5 w-full">
+            {posts.map((post, index) => (
+                <article key={index} className="flex flex-col bg-white rounded-lg cursor-pointer">
+                    <img
+                        src={post.thumbUrl || 'https://cdn.vietnam.vn/wp-content/uploads/2024/12/307174817-192089496555314-3083091698311674979-n-55633.jpg'}
+                        alt={post.title}
+                        className="object-cover flex-1 w-full rounded aspect-[1.68]"
+                        onClick={() => { window.open("/" + post.slug, '_self') }}
+                    />
+                    <div className="flex flex-col w-full h-[100px]">
+                        <Author
+                            imageUrl={post.author?.avatarUrl}
+                            name={post.author?.displayName}
+                            role={'Ca sĩ'}
+                            onClick={() => { window.open("/authors/" + post.author.userName, '_self') }}
+                        />
+                        <div className="flex flex-col w-full text-base font-semibold text-gray-900 h-[65px] cursor-pointer" onClick={() => { window.open("/" + post.slug, '_self') }}>
+                            <h2 className="overflow-hidden flex-1 shrink gap-2.5 self-stretch w-full">
+                                {post?.title}
+                            </h2>
+                        </div>
+                    </div>
+                </article>
+            ))}
+        </div>
+    );
+}
+
+export const ImageHero = ({ post }: { post: IPost }) => {
+    return (
+        <div className="flex flex-wrap gap-5 w-full h-[670px] max-md:max-w-full">
+            <article className="flex flex-col bg-white rounded-lg max-w-full">
+                <img
+                    src={post.thumbUrl || 'https://cdn.vietnam.vn/wp-content/uploads/2024/12/307174817-192089496555314-3083091698311674979-n-55633.jpg'}
+                    alt={post.title}
+                    className={`object-contain w-full rounded aspect-[1.78] h-[670px] max-md:max-w-full object-cover cursor-pointer`}
+                    onClick={() => { window.open("/" + post.slug, '_self') }}
+                />
+                <div className="flex-justify-end flex-col p-[24px] gap-2 h-[670px]" style={{
+                    position: 'absolute'
+
+                }}>
+                    <div className="flex flex-col text-base font-semibold text-gray-900">
+                        <h2 className="overflow-hidden flex-1 shrink gap-2.5 self-stretchfont-inter-28px text-white max-w-[564px] cp-hover"
+                            onClick={() => { window.open("/" + post.slug, '_self') }}
+                        >
+                            {post?.title}
+                        </h2>
+                    </div>
+                    <div className="flex text-sm text-gray-500" style={{ alignItems: 'center' }}>
+                        <img
+                            src={post.author.avatarUrl}
+                            style={{ width: '24px', height: '24px', marginRight: '20px', borderRadius: '200px' }}
+                            alt={post.author.displayName}
+                            className="h-[24px] w-[24px] object-cover cp-hover"
+                            onClick={() => { window.open("/authors/" + post.author.userName, '_self') }}
+                        />
+                        <div className="mr-3 cursor-pointer font-inter-body-caption cp-hover text-white" onClick={() => { window.open("/authors/" + post.author.userName, '_self') }}>
+                            {post.author.displayName}
+                        </div>
+                        <div className='font-inter-time text-white'>{formatDate(post.tsUpdated)}</div>
+                    </div>
+
+                </div>
+
+            </article>
+        </div>
+    );
+}
+
+
+export const CelebrityCard = ({ celebrity }: { celebrity: IAuthor }) => {
+    return (
+        <div className="flex flex-col flex-1 shrink basis-0">
+            <img
+                src={celebrity.avatarUrl}
+                alt={`${celebrity.displayName} - 'Ca sĩ'`}
+                className="object-contain self-center max-w-full aspect-square rounded-[68px] shadow-[0px_6px_23px_rgba(20,42,108,0.25)] w-[136px]"
+            />
+            <div className="mt-4 font-inter-body-1-strong text-gray-600">{`${celebrity.displayName} (Ca sĩ)`}</div>
+        </div>
+    );
+};
+
+export const CelebrityGrid = ({ celebrities }: { celebrities: IAuthor[] }) => {
+    return (
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-5 w-full mt-6">
+            {celebrities.map((celebrity, index) => (
+                <CelebrityCard key={index} celebrity={celebrity} />
+            ))}
+        </div>
+    );
+};
