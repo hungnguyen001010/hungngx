@@ -2,6 +2,27 @@ import { getTagBySlug } from '@/modules/tags/get-tag';
 import { notFound } from 'next/navigation'
 import TagInfo from './TagInfo';
 import { LayoutMain } from '../../layout';
+import { getMetaSeo } from '@/utils/metaseo-utils';
+
+
+export async function generateMetadata({ params: { slug = '' } }: { params: { slug: string } }) {
+  if (!slug) {
+    return getMetaSeo();
+  }
+  const tag = await getTagBySlug(slug);
+
+  if (!tag) {
+    return getMetaSeo();
+  }
+
+  const metaSeo = getMetaSeo({
+    title: tag.label, description: tag.description, image:tag.label
+  });
+
+  return {
+    ...metaSeo,
+  };
+}
 
 export default async function Page({ params: { slug = 'home' } }) {
 

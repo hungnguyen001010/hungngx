@@ -17,7 +17,7 @@ const TagSection = (props: ITagSectionProps) => {
                 fontSize: "12px",
             }}>Chủ đề: </span>
             {detailPost?.tags?.map((tag) => {
-                return (<a key={tag.tagId} href={`/tags/${tag.slug}`}
+                return (<a key={tag.tagId} href={`/tag/${tag.slug}`}
                     className="border border-gray-300 rounded-lg px-4 py-2 text-gray-900 finter-caption hover:bg-blue-200 shadow-sm transition-all">{tag.label}</a>)
             })}
         </div>

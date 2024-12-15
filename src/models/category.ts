@@ -5,4 +5,6 @@ export interface ICategory {
   parentCategoryId: number;
   orderId: number;
   referenceType: string;
+  thumbUrl: string;
+  description: string;
 }

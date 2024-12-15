@@ -2,6 +2,27 @@ import { getCategoryBySlug } from '@/modules/categories/get-category';
 import { notFound } from 'next/navigation'
 import CategoryInfo from './CategoryInfo';
 import { LayoutMain } from '../../layout';
+import { getMetaSeo } from '@/utils/metaseo-utils';
+
+
+export async function generateMetadata({ params: { slug = '' } }: { params: { slug: string } }) {
+  if (!slug) {
+    return getMetaSeo();
+  }
+  const category = await getCategoryBySlug(slug);
+
+  if (!category) {
+    return getMetaSeo();
+  }
+
+  const metaSeo = getMetaSeo({
+    title: category.label, description: category.description, image: category.label
+  });
+
+  return {
+    ...metaSeo,
+  };
+}
 
 export default async function Page({ params: { slug = 'home' } }) {
 

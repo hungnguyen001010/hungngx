@@ -8,6 +8,7 @@ import TagSection from './TagSection';
 import { formatDate } from '@/utils/dayutils';
 import { getMetaSeo } from '@/utils/metaseo-utils';
 import { LayoutMain } from '../layout';
+import AuthorPost from './AuthorPost';
 
 export async function generateMetadata({ params: { slug = '' } }: { params: { slug: string } }) {
   if (!slug) {
@@ -54,22 +55,7 @@ export default async function Page({ params: { slug = '' } }: { params: { slug: 
                   <div className="container mx-auto">
                     <h1 className="text-3xl text-gray-900 font-bold mb-4 font-merr-H1">{postDetail.title}</h1>
                     <h3 className="text-3xl text-gray-800 mb-4 font-merr-H3">{postDetail.title}</h3>
-                    <div className="text-lg my-4">
-                      <div className="text-sm text-gray-900 flex items-center">
-                        <img
-                          src={postDetail?.author?.avatarUrl}
-                          alt={postDetail?.author?.displayName}
-                          className="w-6 h-6 rounded-full mr-2"
-                          onClick={() => window.open(`/authors/${postDetail?.author.userId}`, '_self')}
-                        />
-                        <span className="flex items-center gap-2">
-                          <span className='finter-caption text-gray-900'>{postDetail?.author?.displayName}</span>
-                          <span className='finter-caption text-gray-500'>•</span>
-                          <span className='finter-caption text-gray-500'>{formatDate(postDetail?.tsUpdated)}</span>
-                        </span>
-                      </div>
-                    </div>
-
+                    <AuthorPost postDetail={postDetail} />
                   </div>
                 </AntdHeader>
                 <Content>

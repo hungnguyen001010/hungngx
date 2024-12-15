@@ -1,0 +1,30 @@
+'use client'
+
+import React from 'react';
+import { Button, Tooltip } from 'antd';
+import { IPostDetail } from '@/models/post';
+import { formatDate } from '@/lib/dayutils';
+
+
+const AuthorPost = ({ postDetail }: { postDetail: IPostDetail }) => {
+    return (
+        <div className="text-lg my-4">
+            <div className="text-sm text-gray-900 flex items-center">
+                <img
+                    src={postDetail?.author?.avatarUrl}
+                    alt={postDetail?.author?.displayName}
+                    className="w-6 h-6 rounded-full mr-2"
+                    onClick={() => window.open(`/authors/${postDetail?.author.userId}`, '_self')}
+                />
+                <span className="flex items-center gap-2">
+                    <span className='finter-caption text-gray-900'>{postDetail?.author?.displayName}</span>
+                    <span className='finter-caption text-gray-500'>•</span>
+                    <span className='finter-caption text-gray-500'>{formatDate(postDetail?.tsUpdated)}</span>
+                </span>
+            </div>
+        </div>
+
+    );
+};
+
+export default AuthorPost;
