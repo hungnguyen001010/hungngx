@@ -2,6 +2,9 @@ import NewsSectionHome from '@/layouts/original/components/NewsSectionHome';
 import { getPostByCategory, getPostByTag, getPostByTags } from '@/modules/pages/get-post';
 import React from 'react';
 import { LayoutMain } from './layout';
+import EventCalendar from './_components/EventCalendar';
+import CarouselEvent from '@/components/client/pages/home/carousel-event';
+import { getEvents } from '@/modules/events/get-event';
 export default async function Home() {
 
   const postsMongCo = await getPostByTags(['3c882a881beb40f79f074b8f70ed5be9',
@@ -22,13 +25,17 @@ export default async function Home() {
 
   const postsFigure = await getPostByCategory('1069f4b5ee864bb3bd7d2b462e405882', 6);
 
+  const events = await getEvents();
 
   return (
     <LayoutMain hero={true}>
-      <div className='w-full'>
-        <NewsSectionHome title="Tăng cường hợp tác song phương giữa Việt Nam với Mông Cổ, Ireland và Pháp" posts={postsMongCo} />
-        <NewsSectionHome title="Kỷ niệm 70 năm Ngày Giải phóng Thủ đô" posts={postsKyNiem} />
-        <NewsSectionHome title="Figure" posts={postsFigure} />
+      <div className='w-full flex-center'>
+        <div className='w-full session-width'>
+          <CarouselEvent events={events} />
+          <NewsSectionHome title="Tăng cường hợp tác song phương giữa Việt Nam với Mông Cổ, Ireland và Pháp" posts={postsMongCo} />
+          <NewsSectionHome title="Kỷ niệm 70 năm Ngày Giải phóng Thủ đô" posts={postsKyNiem} />
+          <NewsSectionHome title="Figure" posts={postsFigure} />
+        </div>
       </div>
     </LayoutMain>
   );

@@ -7,34 +7,36 @@ import ButtonPlayIcon from '../../common/button-play-icon';
 import { Modal } from 'antd';
 import { formatDate } from '@/lib/dayutils';
 import { useAuth } from '@/providers/auth';
+import { IEvent } from '@/models/event';
 
-const EventCalendarItem = ({ event }) => {
-  const { isMobile } = useAuth();
-
+const EventCalendarItem = ({ event }: { event: IEvent }) => {
   return (
     <a
       className="flex-shrink-0 bg-white overflow-hidden cursor-pointer group-event group-event-wight"
-      // onClick={() => { window.open("/" + event.slug, '_self') }}
-      // href={'/events/' + event.slug}
     >
       <img
-        src={"https://vrviet.vn" + event.image.url}
+        src={event.thumbUrl}
         alt={event.title}
-        className="object-cover img-event group-event-wight rounded-xl"
+        className="object-cover img-event group-event-wight rounded-xl cp-hover"
         onClick={() => { window.open("/events/" + event.slug, '_self') }}
       />
-      <div className="" onClick={() => { window.open("/organization/" + event.authors[0].id, '_self') }}>
-        <h3 className="font-inter-body text-multi-line group-event-wight text-event">{event.title}</h3>
-        <div className="text-sm text-gray-500 flex items-center gap-2">
+      <div className="">
+        <h3 className="font-inter-body text-multi-line group-event-wight text-event text-[#0B0C0D] cp-hover"
+          onClick={() => { window.open("/events/" + event.slug, '_self') }}
+        >{event.title}</h3>
+        <div className="text-sm text-gray-500 flex items-center gap-2 cp-hover">
           <img
-            src={"https://vrviet.vn" + event.authors[0].photo.url}
-            alt={event.authors[0].firstName}
+            src={event.author?.avatarUrl}
+            alt={event.author?.displayName}
             className="w-6 h-6 rounded-full"
+            onClick={() => { window.open("/organization/" + event.author?.userId, '_self') }}
           />
-          <div className={`flex items-center gap-event ${isMobile ? 'flex-direction: column' : ''} `}>
-            <span className='font-inter-body-caption cinfo sm-basis-full'>{event.authors[0].firstName}</span>
+          <div className={`flex items-center gap-event flex-col sm:flex-row`}>
+            <span className='font-inter-body-caption cinfo sm-basis-full cp-hover'
+              onClick={() => { window.open("/organization/" + event.author?.userId, '_self') }}
+            >{event.author?.displayName}</span>
             <span className='cicon sm-hidden'>•</span>
-            <span className='font-inter-body-caption font sm-basis-full'>{formatDate(event.publishedOn)}</span>
+            <span className='font-inter-body-caption font sm-basis-full'>{formatDate(event.tsUpdated)}</span>
           </div>
         </div>
       </div>
@@ -46,7 +48,7 @@ export default function CarouselEvent({ events }) {
   const { isMobile } = useAuth();
 
   return (
-    <section className="section-container container mx-auto">
+    <section className="container mx-auto p-4">
       <h2 className="font-merr-title color-title text-2xl font-bold mb-4">Event Calendar</h2>
       <div className="w-full">
         <Swiper

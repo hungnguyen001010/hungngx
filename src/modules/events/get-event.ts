@@ -17,7 +17,7 @@ export const getEventBySlug = async (slug: string) => {
 export const getEvents = async (date?: string) => {
     const lang = await getLang();
 
-    const data = await getApiRequest<GetListEventResponse>("/events", { vLang: lang });
+    const data = await getApiRequest<GetListEventResponse>("/event", { vLang: lang });
 
     if (!data || data.error != 0 || !data.data || !data.data || !data.data.listEvent) {
         return [];

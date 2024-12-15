@@ -28,9 +28,9 @@ export const makeApiRequest = async <T>(
   const { method = "GET", headers = {}, body, queryParams, next, vLang } = options;
 
   // Construct the full URL with query parameters
-  const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || "";
+  const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || "https://vrviet.vn";
   const langeApi = vLang && vLang != 'vi' ? vLang + "" : "";
-  const apiVersion = process.env.NEXT_PUBLIC_API_PREFIX_VERSION || "api/v1";
+  const apiVersion = process.env.NEXT_PUBLIC_API_PREFIX_VERSION || "api";
   const url = new URL(`${langeApi}${apiVersion}${endpoint}`, baseUrl);
 
   if (queryParams) {
@@ -41,7 +41,6 @@ export const makeApiRequest = async <T>(
 
   if (typeof window !== 'undefined') {
     const vnToken = localStorage.getItem('vietnam-token') || '';
-    console.log('vnToken', vnToken);
     if (vnToken) {
       headers['Authorization'] = 'Bearer ' + vnToken;
     }

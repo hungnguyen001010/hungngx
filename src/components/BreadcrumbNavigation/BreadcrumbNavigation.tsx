@@ -35,12 +35,12 @@ const BreadcrumbNavigation = (props: IBreadcrumbNavigationProps) => {
         <span className='font-inter-body-2 text-[#142A6C]'>Trang chủ</span>
       </Breadcrumb.Item>
       {props.categories?.length > 1 &&
-        <Breadcrumb.Item href={`/catrogry/${props.categories[1].slug}`}>
+        <Breadcrumb.Item href={`/category/${props.categories[1].slug}`}>
           <span className='font-inter-body-2 text-[#142A6C]'>{props.categories[1].label}</span>
         </Breadcrumb.Item>
       }
       {props.categories?.length > 0 &&
-        <Breadcrumb.Item href={`/catrogry/${props.categories[0].slug}`}>
+        <Breadcrumb.Item href={`/category/${props.categories[0].slug}`}>
           {' '}
           <span className='font-inter-body-2 text-[#142A6C]'>{props.categories[0].label}</span>
         </Breadcrumb.Item>
