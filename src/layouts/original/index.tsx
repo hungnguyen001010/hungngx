@@ -44,7 +44,7 @@ const OriginalLayout = ({
       <Navigation />
       {isShowHeroSection ? (
         <div className="min-h-[51rem] w-full max-h-[51rem] d-flex">
-          <HeroSection />
+          {/* <HeroSection /> */}
         </div>
       ) : null}
       <Row wrap={false}>
