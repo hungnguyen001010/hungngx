@@ -62,12 +62,15 @@ export const makeApiRequest = async <T>(
         detail: data.detail || data.message || "Something went wrong",
       };
       return {
+        error: -1,
         success: false,
+        message: problem.detail,
         ...problem,
       };
     }
 
     return {
+      error: 0,
       success: true,
       data,
       message: data.message || "Success",
@@ -79,7 +82,9 @@ export const makeApiRequest = async <T>(
       detail: (error as Error).message || "An unknown error occurred",
     };
     return {
+      error: -1,
       success: false,
+      message: problem.detail,
       ...problem,
     };
   }

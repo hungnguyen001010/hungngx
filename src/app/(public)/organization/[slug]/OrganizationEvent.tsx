@@ -72,7 +72,7 @@ const ShowDetailPost = () => {
     return (
         <div className={'grid grid-cols-1 md:grid-cols-3 gap-4'}>
             {posts.map((post, idx) => {
-                return (<PostAuthorSectionCard key={idx} post={post} />)
+                return (<PostAuthorSectionCard key={idx} post={post} height={198} smHeight={222} />)
             })}
         </div>
     )

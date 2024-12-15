@@ -4,7 +4,7 @@ import { useRef, useEffect } from 'react';
  * https://reactjs.org/docs/react-component.html#componentdidupdate
  */
 const useUpdateEffect = (
-  effect: AnyFunction,
+  effect: (...args: any[]) => any,
   deps: unknown[] | undefined = undefined,
 ): void => {
   const mounted = useRef<boolean>();

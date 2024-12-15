@@ -10,7 +10,7 @@ export interface ApiResponse<T> {
     success: boolean;
     data?: T;
     message: string;
-};
+}
 
 export interface GetLoginInfoResponse {
     user: IAuthor;
@@ -45,6 +45,7 @@ export interface GetPostDetailResponse {
 export interface GetListEventResponse {
     listEvent: IEvent[];
 }
+
 export interface GetEventResponse {
     event: IEventDetail;
 }
@@ -52,6 +53,7 @@ export interface GetEventResponse {
 export interface RelationResponse {
     relation: IRelation;
 }
+
 export interface GetSettingResponse {
     setting: IWebSetting;
 }

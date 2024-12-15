@@ -2,7 +2,6 @@ import { getCategoryBySlug } from "@/modules/categories/get-category";
 import { getPostByCategories } from "@/modules/pages/get-post";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import NewsSection from "../_components/NewsSection";
 import { SectionCard } from "../_components/client/SectionCard";
 import MiniDrawer from "../_components/MiniDrawer";
 import {

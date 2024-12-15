@@ -1,7 +1,9 @@
-import { IVideoCardProps } from '../../../components/VideoGallery/VideoCard';
-import VideoGallery, {
-  IVideoGalleryProps,
-} from '../../../components/VideoGallery/VideoGallery';
+// import { IVideoCardProps } from '../../../components/VideoGallery/VideoCard';
+// import VideoGallery, {
+//   IVideoGalleryProps,
+// } from '../../../components/VideoGallery/VideoGallery';
+
+import React from "react";
 
 const videos = [
   {
@@ -32,27 +34,28 @@ const videos = [
 ];
 
 const HomeVideoGallery = () => {
-  const featuredVideoCard = {
-    videos: [videos[0]],
-    colSpan: 24,
-    galleryStyle: '',
-    cardStyle: '',
-  } as IVideoCardProps;
+  // const featuredVideoCard = {
+  //   videos: [videos[0]],
+  //   colSpan: 24,
+  //   galleryStyle: '',
+  //   cardStyle: '',
+  // } as IVideoCardProps;
 
-  const bottomGalleryVideoCard = {
-    videos: videos.slice(1),
-    colSpan: 8,
-    galleryStyle: 'mt-5',
-    cardStyle: 'h-32',
-  } as IVideoCardProps;
+  // const bottomGalleryVideoCard = {
+  //   videos: videos.slice(1),
+  //   colSpan: 8,
+  //   galleryStyle: 'mt-5',
+  //   cardStyle: 'h-32',
+  // } as IVideoCardProps;
 
-  const videoGalleryProps = {
-    featuredVideoCard,
-    bottomGalleryVideoCard,
-    className: 'p-5',
-  } as IVideoGalleryProps;
+  // const videoGalleryProps = {
+  //   featuredVideoCard,
+  //   bottomGalleryVideoCard,
+  //   className: 'p-5',
+  // } as IVideoGalleryProps;
 
-  return <VideoGallery {...videoGalleryProps} />;
+  // return <VideoGallery {...videoGalleryProps} />;
+  return <React.Fragment></React.Fragment>
 };
 
 export default HomeVideoGallery;

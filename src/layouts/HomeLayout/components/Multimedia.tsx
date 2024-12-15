@@ -1,6 +1,6 @@
-import VideoCard, {
-  IVideoCardProps,
-} from '../../../components/VideoGallery/VideoCard';
+// import VideoCard, {
+//   IVideoCardProps,
+// } from '../../../components/VideoGallery/VideoCard';
 
 const videos = [
   {
@@ -13,17 +13,17 @@ const videos = [
 ];
 
 const Multimedia = () => {
-  const featuredVideoCard = {
-    videos: [videos[0]],
-    colSpan: 24,
-    galleryStyle: '',
-    cardStyle: '',
-  } as IVideoCardProps;
+  // const featuredVideoCard = {
+  //   videos: [videos[0]],
+  //   colSpan: 24,
+  //   galleryStyle: '',
+  //   cardStyle: '',
+  // } as IVideoCardProps;
 
   return (
     <div className="pt-5">
       <h2 className="text-2xl font-bold mb-4">Multimedia</h2>
-      <VideoCard {...featuredVideoCard} />
+      {/* <VideoCard {...featuredVideoCard} /> */}
     </div>
   );
 };

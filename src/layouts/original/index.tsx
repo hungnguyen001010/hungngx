@@ -6,7 +6,6 @@ import Footer from './components/Footer';
 import { Col, Flex, Row } from 'antd';
 import LoadingData from '../../components/LoadingData';
 import ErrorData from '../../components/ErrorData';
-import NotFoundData from '../../components/NotFoundData';
 import { useEffect } from 'react';
 import { RootState, useAppDispatch } from '../../store/store';
 import { useSelector } from 'react-redux';
@@ -37,10 +36,6 @@ const OriginalLayout = ({
 
   if (status === 'failed') {
     return <ErrorData />;
-  }
-
-  if (status === 'notfound') {
-    return <NotFoundData />;
   }
 
   return (

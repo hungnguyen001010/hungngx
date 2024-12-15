@@ -34,7 +34,7 @@ function DetailEvent({ events }) {
                 <div onClick={() => setActive("prev")} className={`shadow border p-[7px_13px] rounded-[15px] shadow-[0px_1px_2px_0px_#0000000D] cp-hover ${active == 'prev' ? 'event-org-active' : 'event-org'} `}>Sắp diễn ra ({eventsPrev.length})</div>
                 <div onClick={() => setActive("post")} className={`shadow border p-[7px_13px] rounded-[15px] shadow-[0px_1px_2px_0px_#0000000D] cp-hover ${active == 'post' ? 'event-org-active' : 'event-org'} `}>Đã diễn ra ({eventsPost.length})</div>
             </div>
-            <section className="container mx-auto">
+            {/* <section className="container mx-auto">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4" style={{
                     display: active == 'all' ? 'grid' : 'none'
                 }}>
@@ -63,7 +63,7 @@ function DetailEvent({ events }) {
                         return (<SectionCard3 key={idx} post={event} />)
                     })}
                 </div>
-            </section>
+            </section> */}
         </div>
     )
 }

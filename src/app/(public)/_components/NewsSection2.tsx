@@ -24,9 +24,9 @@ const NewsSection2 = async ({ blockLayout, tags = [], categories = [], users = [
     }
   } else if (blockLayout.populateBy == 'issame') {
     if (blockLayout.collectionBy == 'tag') {
-      posts = await getPostByTags(tags.map(e => e.id).join(","), blockLayout.limit);
+      // posts = await getPostByTags(tags.map(e => e.id).join(","), blockLayout.limit);
     } else if (blockLayout.collectionBy == 'category') {
-      posts = await getPostByCategories(categories.map(e => e.id).join(","), blockLayout.limit);
+      // posts = await getPostByCategories(categories.map(e => e.id).join(","), blockLayout.limit);
     } else if (blockLayout.collectionBy == 'user') {
       posts = await getPostByUsers(users.map(e => e.id).join(","), blockLayout.limit);
     }
