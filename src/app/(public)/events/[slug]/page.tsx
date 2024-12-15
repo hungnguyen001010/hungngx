@@ -7,6 +7,7 @@ import BodyEvent from './BodyEvent';
 import TitleEvent from './TitleEvent';
 import { getMetaSeo } from '@/utils/metaseo-utils';
 import NewsSectionEvent from './NewsSectionEvent';
+import { LayoutMain } from '../../layout';
 
 export async function generateMetadata({ params: { slug = '' } }: { params: { slug: string } }) {
   if (!slug) {
@@ -36,41 +37,43 @@ export default async function Page({ params: { slug = 'home' } }) {
   }
 
   return (
-    <Flex vertical className='w-full items-center' justify="center">
-      <div className='w-full'>
-        <div style={{ height: 515, width: 'auto' }}>
-          <img src={detailEvent.thumbUrl} style={{ width: '100%', height: '100%', objectFit: 'cover' }}></img>
-        </div>
-      </div>
-      <Layout className="bg-white">
-        <div className='w-full flex-center'>
-          <div className="container mx-auto px-4 w-full max-w-[792px]">
-            <AntdHeader className="bg-white mt-4 px-0 h-full">
-              <div className="container mx-auto">
-                <h1
-                  className='font-merr-title color-title'
-                  style={{
-                    marginTop: '20px',
-                    marginBottom: '20px',
-                    textAlign: 'left',
-                  }}
-                >
-                  {detailEvent.title}
-                </h1>
-                <TitleHeroEvent detailEvent={detailEvent} />
-                <TitleEvent detailEvent={detailEvent} />
-              </div>
-            </AntdHeader>
-            <Content>
-              <BodyEvent detailEvent={detailEvent} />
-            </Content>
+    <LayoutMain>
+      <Flex vertical className='w-full items-center' justify="center">
+        <div className='w-full'>
+          <div style={{ height: 515, width: 'auto' }}>
+            <img src={detailEvent.thumbUrl} style={{ width: '100%', height: '100%', objectFit: 'cover' }}></img>
           </div>
         </div>
-      </Layout>
-      <div className='w-full'>
-        <NewsSectionEvent author={detailEvent?.author} />
-      </div>
-    </Flex>
+        <Layout className="bg-white">
+          <div className='w-full flex-center'>
+            <div className="container mx-auto px-4 w-full max-w-[792px]">
+              <AntdHeader className="bg-white mt-4 px-0 h-full">
+                <div className="container mx-auto">
+                  <h1
+                    className='font-merr-title color-title'
+                    style={{
+                      marginTop: '20px',
+                      marginBottom: '20px',
+                      textAlign: 'left',
+                    }}
+                  >
+                    {detailEvent.title}
+                  </h1>
+                  <TitleHeroEvent detailEvent={detailEvent} />
+                  <TitleEvent detailEvent={detailEvent} />
+                </div>
+              </AntdHeader>
+              <Content>
+                <BodyEvent detailEvent={detailEvent} />
+              </Content>
+            </div>
+          </div>
+        </Layout>
+        <div className='w-full'>
+          <NewsSectionEvent author={detailEvent?.author} />
+        </div>
+      </Flex>
+    </LayoutMain>
   );
 
 }

@@ -1,6 +1,7 @@
 import NewsSectionHome from '@/layouts/original/components/NewsSectionHome';
 import { getPostByCategory, getPostByTag, getPostByTags } from '@/modules/pages/get-post';
 import React from 'react';
+import { LayoutMain } from './layout';
 export default async function Home() {
 
   const postsMongCo = await getPostByTags(['3c882a881beb40f79f074b8f70ed5be9',
@@ -23,10 +24,12 @@ export default async function Home() {
 
 
   return (
-    <div className='w-full'>
-      <NewsSectionHome title="Tăng cường hợp tác song phương giữa Việt Nam với Mông Cổ, Ireland và Pháp" posts={postsMongCo} />
-      <NewsSectionHome title="Kỷ niệm 70 năm Ngày Giải phóng Thủ đô" posts={postsKyNiem} />
-      <NewsSectionHome title="Figure" posts={postsFigure} />
-    </div>
+    <LayoutMain hero={true}>
+      <div className='w-full'>
+        <NewsSectionHome title="Tăng cường hợp tác song phương giữa Việt Nam với Mông Cổ, Ireland và Pháp" posts={postsMongCo} />
+        <NewsSectionHome title="Kỷ niệm 70 năm Ngày Giải phóng Thủ đô" posts={postsKyNiem} />
+        <NewsSectionHome title="Figure" posts={postsFigure} />
+      </div>
+    </LayoutMain>
   );
 }

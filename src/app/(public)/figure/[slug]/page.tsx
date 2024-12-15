@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getAuthorById } from "@/modules/authors/get-author";
 import ClientCommopment from "./client";
 import { getMetaSeo } from "@/utils/metaseo-utils";
+import { LayoutMain } from "../../layout";
 
 
 export async function generateMetadata({ params: { slug = '' } }: { params: { slug: string } }) {
@@ -37,6 +38,8 @@ export default async function Page({ params: { slug = '' } }: {
   }
 
   return (
-    <ClientCommopment author={author} />
+    <LayoutMain>
+      <ClientCommopment author={author} />
+    </LayoutMain>
   );
 }

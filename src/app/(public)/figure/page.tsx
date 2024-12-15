@@ -1,6 +1,7 @@
 import { getPostByCategory } from "@/modules/pages/get-post";
 import { notFound } from "next/navigation";
 import ClientCommopment from "./client";
+import { LayoutMain } from "../layout";
 
 export default async function Page({ }) {
 
@@ -18,6 +19,8 @@ export default async function Page({ }) {
   }
 
   return (
-    <ClientCommopment posts={posts} celebrities={celebrities} />
+    <LayoutMain>
+      <ClientCommopment posts={posts} celebrities={celebrities} />
+    </LayoutMain>
   );
 }

@@ -5,6 +5,7 @@ import HeroSectionEvent from "./HeroSectionEvent/HeroSectionEvent";
 import HeaderSection from "./HeaderSection";
 import EventListSection from "./EventListSection";
 import OrganizerSection from "./OrganizerSection";
+import { LayoutMain } from "../layout";
 
 
 export const metadata = {
@@ -15,22 +16,24 @@ export const metadata = {
 export default async function Page() {
 
   return (
-    <div className='w-full'>
-      <Flex vertical className='w-full items-center' justify="center">
-        <div className="min-h-[51rem] w-full max-h-[51rem] d-flex">
-          <HeroSectionEvent type={0} />
-        </div>
-        <div className="w-full p-4 flex-col flex-center">
-          <HeaderSection />
-          <EventListSection />
-        </div>
+    <LayoutMain>
+      <div className='w-full'>
+        <Flex vertical className='w-full items-center' justify="center">
+          <div className="min-h-[51rem] w-full max-h-[51rem] d-flex">
+            <HeroSectionEvent type={0} />
+          </div>
+          <div className="w-full p-4 flex-col flex-center">
+            <HeaderSection />
+            <EventListSection />
+          </div>
 
-        <OrganizerSection />
-        <div className="min-h-[51rem] w-full max-h-[51rem] d-flex">
-          <HeroSectionEvent type={1} />
-        </div>
-        {/* <EventListSection /> */}
-      </Flex>
-    </div>
+          <OrganizerSection />
+          <div className="min-h-[51rem] w-full max-h-[51rem] d-flex">
+            <HeroSectionEvent type={1} />
+          </div>
+          {/* <EventListSection /> */}
+        </Flex>
+      </div>
+    </LayoutMain>
   );
 }

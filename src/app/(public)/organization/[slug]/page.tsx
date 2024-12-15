@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getAuthorById } from "@/modules/authors/get-author";
 import OrganizationTitle from "./OrganizationTitle";
 import { getMetaSeo } from "@/utils/metaseo-utils";
+import { LayoutMain } from "../../layout";
 
 
 export async function generateMetadata({ params: { slug = '' } }: { params: { slug: string } }) {
@@ -37,9 +38,11 @@ export default async function Page({ params: { slug = '' } }: {
   }
 
   return (
-    <div className='w-full flex-center'>
-      <OrganizationTitle author={author} />
-      {/* <FooterSile /> */}
-    </div>
+    <LayoutMain>
+      <div className='w-full flex-center'>
+        <OrganizationTitle author={author} />
+        {/* <FooterSile /> */}
+      </div>
+    </LayoutMain >
   );
 }
