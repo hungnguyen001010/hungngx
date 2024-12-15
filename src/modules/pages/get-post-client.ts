@@ -24,3 +24,15 @@ export const getPostsByCategory = async (cateogryId: string, page: number, pageS
     }
     return data.data.listNewsPage;
 };
+
+export const getPostsByTag = async (tagId: string, page: number, pageSize: number) => {
+    const lang = await getLangClient();
+
+    const data = await getApiRequest<GetListPostResponse>(`/page/tag/${tagId}?page=${page}&limit=${pageSize}`, { vLang: lang });
+
+    if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {
+        return [];
+    }
+    return data.data.listNewsPage;
+};
+

@@ -1,12 +1,15 @@
-import { ListPostResponse } from "@/app/interfaces/api-response/api-success-response";
+import { GetTagResponse } from "@/app/interfaces/api-response/api-response";
 import { getApiRequest } from "@/utils/make-api-request";
 import { getLang } from "@/utils/vlang";
 
 export const getTagBySlug = async (slug: string) => {
-    const data = await getApiRequest<ListPostResponse>("/tags/?where[slug][equals]=" + slug, { vLang: await getLang() });
+    const lang = await getLang();
 
-    if (!data || !data.success || !data.data || !data.data.docs || data.data.docs.length == 0 || !data.data.docs[0] || !data.data.docs[0].id) {
+    const data = await getApiRequest<GetTagResponse>("/tag/" + slug, { vLang: lang });
+
+    if (!data || !data.success || !data.data || !data.data.tag || !data.data.tag.tagId) {
         return null;
     }
-    return data.data.docs[0];
+    return data.data.tag;
 };
+

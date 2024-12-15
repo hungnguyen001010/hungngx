@@ -2,6 +2,7 @@ import { IAuthor, IRelation } from "@/models/author";
 import { ICategory } from "@/models/category";
 import { IEvent, IEventDetail } from "@/models/event";
 import { IPost, IPostDetail } from "@/models/post";
+import { ITag } from "@/models/tag";
 import { IWebSetting } from "@/models/websetting";
 
 export interface ApiResponse<T> {
@@ -27,6 +28,10 @@ export interface GetListAuthorResponse {
 
 export type GetCategoryResponse = {
     category: ICategory;
+}
+
+export type GetTagResponse = {
+    tag: ITag;
 }
 
 export interface GetListPostResponse {

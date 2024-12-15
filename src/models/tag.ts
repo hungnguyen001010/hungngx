@@ -1,5 +1,5 @@
 export interface ITag {
-    tagId: number;
+    tagId: string;
     label: string;
     slug: string;
 }

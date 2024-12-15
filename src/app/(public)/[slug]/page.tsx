@@ -60,7 +60,7 @@ export default async function Page({ params: { slug = '' } }: { params: { slug: 
                           src={postDetail?.author?.avatarUrl}
                           alt={postDetail?.author?.displayName}
                           className="w-6 h-6 rounded-full mr-2"
-                        // onClick={() => handleAuthorClick(postDetail?.author?.userName)}
+                          onClick={() => window.open(`/authors/${postDetail?.author.userId}`, '_self')}
                         />
                         <span className="flex items-center gap-2">
                           <span className='finter-caption text-gray-900'>{postDetail?.author?.displayName}</span>

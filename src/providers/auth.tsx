@@ -64,7 +64,6 @@ export const AuthProvider: React.FC<{
         setLang,
       }}
     >
-      {(status == 'init' || status == 'loading') && <LoadingPage />}
       {children}
     </Context.Provider>
   );
