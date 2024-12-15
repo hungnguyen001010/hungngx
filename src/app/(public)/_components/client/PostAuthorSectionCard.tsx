@@ -28,8 +28,7 @@ export const PostAuthorSectionCard = ({ post, height = 198, smHeight = 222 }: { 
                         {post.author?.displayName}
                     </div>
                     <span className='cicon sm-hidden'>•</span>
-                    {/* <div className='min-w-[80px]'>{formatDate(post.tsUpdated)}</div> */}
-                    <div className='min-w-[80px]'>{"2024-01-01"}</div>
+                    <div className='min-w-[80px]'>{formatDate(post.tsUpdated)}</div>
                 </div>
             </div>
         </div>

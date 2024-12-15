@@ -24,18 +24,18 @@ const Sidebar = () => {
         <aside className="bg-white w-22 flex flex-col items-center py-4 shadow-lg border">
           <div className="space-y-[33rem] mt-4 max-h-[100vh]">
             <div className="first-group-icon flex flex-col items-center space-y-6">
-              <a href="#">
+              <a href="/">
                 <HomeIcon className="h-6 w-6 text-gray-400 hover:text-blue-400" />
               </a>
-              <a href="#">
+              <a href="/data">
                 <BookOpenIcon className="h-6 w-6 text-gray-400 hover:text-blue-400" />
               </a>
-              <a href="#">
+              <a href="/category/news/">
                 <NewspaperIcon className="h-6 w-6 text-gray-400 hover:text-blue-400" />
               </a>
             </div>
             <div className="second-group-icon flex flex-col items-center space-y-6">
-              <a href="#">
+              <a href="http://chat.vietnam.vn/chat">
                 <QuestionMarkCircleIcon className="h-6 w-6 text-gray-400 hover:text-blue-400" />
               </a>
               <a href="#">
@@ -43,7 +43,7 @@ const Sidebar = () => {
               </a>
               <div>
                 <p className="text-[#808080]">Powered by </p>
-                <p>Techcity</p>
+                <a href='https://techcity.cloud/'>Techcity</a>
               </div>
             </div>
           </div>

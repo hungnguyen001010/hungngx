@@ -4,15 +4,22 @@ import { Col, Row } from 'antd'
 import Sidebar from '@/layouts/original/components/Sidebar'
 import Footer from '@/layouts/original/components/Footer'
 import HeroSection from '@/layouts/original/components/HeroSection/HeroSection'
+import { getPostByCategories } from '@/modules/pages/get-post'
 
 
-export function LayoutMain({ children, hero = false }: { children?: React.ReactNode, hero?: boolean }) {
+export async function LayoutMain({ children, hero = false }: { children?: React.ReactNode, hero?: boolean }) {
+  let postHeros = null;
+  if (hero) {
+    postHeros = await getPostByCategories(['0599256757e84a2b9506a0d7367f24a2', 'a06d17f7097845f99f398a3072c3c1fd'], 6);
+  }
+
+
   return (
     <div className='w-full'>
       <Menu />
-      {hero ? (
+      {hero && postHeros ? (
         <div className="min-h-[51rem] w-full max-h-[51rem] d-flex">
-          <HeroSection />
+          <HeroSection posts={postHeros} />
         </div>
       ) : null}
       <Row wrap={false} className='w-full'>
