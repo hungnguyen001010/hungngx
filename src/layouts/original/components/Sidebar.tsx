@@ -1,6 +1,7 @@
 'use client';
 
 import { useAuth } from '@/providers/auth';
+import { DownOutlined, UpOutlined } from '@ant-design/icons';
 import {
   BookOpenIcon,
   NewspaperIcon,
@@ -9,9 +10,12 @@ import {
 } from '@heroicons/react/24/outline';
 import HomeIcon from '@heroicons/react/24/outline/HomeIcon';
 import { Affix, Col } from 'antd';
+import { useState } from 'react';
 
 const Sidebar = () => {
   const { isMobile } = useAuth();
+  const [isHovered, setIsHovered] = useState<boolean>(false);
+  const [isNews, setIsNews] = useState<boolean>(false);
 
 
   if (isMobile) {
@@ -19,37 +23,67 @@ const Sidebar = () => {
   }
 
   return (
-    <Col flex="none">
-      <Affix offsetTop={54} style={{ fontSize: '14px' }}>
-        <aside className="bg-white w-22 flex flex-col items-center py-4 shadow-lg border">
-          <div className="space-y-[33rem] mt-4 max-h-[100vh]">
-            <div className="first-group-icon flex flex-col items-center space-y-6">
-              <a href="/">
-                <HomeIcon className="h-6 w-6 text-gray-400 hover:text-blue-400" />
-              </a>
-              <a href="/data">
-                <BookOpenIcon className="h-6 w-6 text-gray-400 hover:text-blue-400" />
-              </a>
-              <a href="/category/news/">
-                <NewspaperIcon className="h-6 w-6 text-gray-400 hover:text-blue-400" />
-              </a>
-            </div>
-            <div className="second-group-icon flex flex-col items-center space-y-6">
-              <a href="http://chat.vietnam.vn/chat">
-                <QuestionMarkCircleIcon className="h-6 w-6 text-gray-400 hover:text-blue-400" />
-              </a>
-              <a href="#">
-                <PencilSquareIcon className="h-6 w-6 text-gray-400 hover:text-blue-400" />
-              </a>
-              <div>
-                <p className="text-[#808080]">Powered by </p>
-                <a href='https://techcity.cloud/'>Techcity</a>
+    <aside className="bg-white h-full flex" style={{
+      zIndex: 1
+    }}>
+      <div className='h-[100vh] w-20'></div>
+      <div className={`shadow-lg border absolute overflow-hidden bg-white py-6 space-y-[33rem] min-h-[100vh] transition-all duration-300 ${isHovered ? "w-64" : "w-20"} `}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
+      >
+        <div className="first-group-icon px-6 space-y-6 finter-left" >
+          <a href="/" className={`flex-items-center gap-2 ${isHovered ? 'w-[200px]' : ''}`}>
+            <HomeIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
+            <span className={`text-[#0B0C0D] hover:text-blue-400 ${isHovered ? "block" : "hidden"}`}>Trang chủ</span>
+          </a>
+          <a href="/data" className={`flex-items-center gap-2 ${isHovered ? 'w-[200px]' : ''}`}>
+            <BookOpenIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
+            <span className={`text-[#0B0C0D] hover:text-blue-400 ${isHovered ? "block" : "hidden"}`}>Data</span>
+          </a>
+          <div className={`cp-hover hover:text-blue-400 flex flex-col ${isHovered ? 'w-[200px]' : ''}`}>
+            <div className='flex-items-center w-full gap-2'>
+              <NewspaperIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" onClick={() => window.open('/category/news', '_self')} />
+              <div className={`justify-between ${isHovered ? "flex" : "hidden"} `}
+                style={{
+                  width: 'calc(100% - 32px)'
+                }}
+              >
+                <span className={`text-[#0B0C0D] hover:text-blue-400`}
+                  onClick={() => window.open('/category/news', '_self')}
+                >News</span>
+                {isNews ?
+                  <UpOutlined style={{ color: '#808080' }} onClick={() => setIsNews(false)} />
+                  :
+                  <DownOutlined style={{ color: '#808080' }} onClick={() => setIsNews(true)} />
+                }
               </div>
             </div>
           </div>
-        </aside>
-      </Affix>
-    </Col>
+          <div className={`flex flex-col justify-center w-[142px] gap-2 finter-news ml-6 text-[#4B4C4E] ${isNews && isHovered ? "flex" : "hidden"}`}>
+            <span>National Awards for External Information</span>
+            <span>Young parliamentarians</span>
+            <span>Grand Prix of Binh Dinh-Vietnam</span>
+          </div>
+        </div>
+        <div className="second-group-icon items-center space-y-6">
+          <a href="http://chat.vietnam.vn/chat" target='_blank' className={`px-6 flex-items-center gap-2 ${isHovered ? 'w-[200px]' : ''}`}>
+            <QuestionMarkCircleIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
+            <span className={`text-[#0B0C0D] hover:text-blue-400 ${isHovered ? "block" : "hidden"}`}>Trợ giúp</span>
+          </a>
+          <a href="http://chat.vietnam.vn/chat" className={`px-6 flex-items-center gap-2 ${isHovered ? 'w-[200px]' : ''}`}>
+            <PencilSquareIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
+            <span className={`text-[#0B0C0D] hover:text-blue-400 ${isHovered ? "block" : "hidden"}`}>Gửi ý kiến phản hồi</span>
+          </a>
+          <hr className={`mx-6 ${isHovered ? 'w-[200px]' : 'w-[24px]'} `} style={{
+            border: '1px solid #0000001A'
+          }} />
+          <div className={` ${isHovered ? 'px-6' : 'px-1 text-center'}`}>
+            <span className="text-[#808080] font-inter-by">Powered by </span>
+            <span className='finter-tech text-[#0B0C0D] cp-hover' onClick={() => window.open('https://techcity.cloud/', '_blank')}>Techcity</span>
+          </div>
+        </div>
+      </div>
+    </aside>
   );
 };
 

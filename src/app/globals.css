@@ -97,6 +97,34 @@ body {
   line-height: 28.8px;  
 }
 
+.finter-left {
+  font-family: Inter;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+.font-inter-by {
+  font-family: Inter;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.finter-news {
+  font-family: Inter;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+}
+
+.finter-tech {
+  font-family: Inter;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
 .font-inter-body {
   font-family: Inter;
   font-size: 16px;
