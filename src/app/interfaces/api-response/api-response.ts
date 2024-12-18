@@ -2,6 +2,7 @@ import { IAuthor, IRelation } from "@/models/author";
 import { ICategory } from "@/models/category";
 import { IEvent, IEventDetail } from "@/models/event";
 import { IPost, IPostDetail } from "@/models/post";
+import { IResource } from "@/models/resource";
 import { ITag } from "@/models/tag";
 import { IWebSetting } from "@/models/websetting";
 
@@ -58,4 +59,7 @@ export interface GetSettingResponse {
     setting: IWebSetting;
 }
 
+export type PostResourceResponse = {
+    resource: IResource;
+  }
 

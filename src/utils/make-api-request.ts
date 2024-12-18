@@ -1,15 +1,15 @@
-import { ApiResponse } from "../app/interfaces/api-response/api-response";
-import { ProblemDetails } from "../app/interfaces/api-response/prolem-details";
+import { ApiResponse } from '../app/interfaces/api-response/api-response';
+import { ProblemDetails } from '../app/interfaces/api-response/prolem-details';
 
 interface ApiRequestOptions {
-  method?: "GET" | "POST" | "PUT" | "DELETE" | "PATCH";
+  method?: 'GET' | 'POST' | 'PUT' | 'DELETE' | 'PATCH';
   headers?: HeadersInit;
   body?: BodyInit | null | undefined | unknown;
   queryParams?: Record<string, string>;
   pathParams?: Record<string, string>;
   timeout?: number;
   cache?: RequestCache;
-  next?: NextFetchRequestConfig | undefined
+  next?: NextFetchRequestConfig | undefined;
   signal?: AbortSignal;
   vLang?: string;
 }
@@ -21,16 +21,13 @@ interface ApiRequestOptions {
  * @param options - Optional configurations for the request
  * @returns A promise that resolves to the API response
  */
-export const makeApiRequest = async <T>(
-  endpoint: string,
-  options: ApiRequestOptions = {}
-): Promise<ApiResponse<T>> => {
-  const { method = "GET", headers = {}, body, queryParams, next, vLang } = options;
+export const makeApiRequest = async <T>(endpoint: string, options: ApiRequestOptions = {}): Promise<ApiResponse<T>> => {
+  const { method = 'GET', headers = {}, body, queryParams, next, vLang } = options;
 
   // Construct the full URL with query parameters
-  const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.vrviet.vn";
-  const langeApi = vLang && vLang != 'vi' ? vLang + "" : "";
-  const apiVersion = process.env.NEXT_PUBLIC_API_PREFIX_VERSION || "api";
+  const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://api.vrviet.vn';
+  const langeApi = vLang && vLang != 'vi' ? vLang + '' : '';
+  const apiVersion = process.env.NEXT_PUBLIC_API_PREFIX_VERSION || 'api';
   const url = new URL(`${langeApi}${apiVersion}${endpoint}`, baseUrl);
 
   if (queryParams) {
@@ -46,9 +43,12 @@ export const makeApiRequest = async <T>(
     }
   }
 
+  if (headers && !headers['Content-Type']) {
+    headers['Content-Type'] = 'application/json';
+  }
+
   // Set up headers
   const defaultHeaders: HeadersInit = {
-    "Content-Type": "application/json",
     ...headers,
   };
 
@@ -56,9 +56,9 @@ export const makeApiRequest = async <T>(
   const fetchOptions: RequestInit = {
     method,
     headers: defaultHeaders,
-    body: body ? JSON.stringify(body) : undefined,
+    body: body ? (body instanceof FormData ? body : JSON.stringify(body)) : undefined,
     cache: 'no-cache',
-    next: next
+    next: next,
   };
 
   try {
@@ -71,14 +71,14 @@ export const makeApiRequest = async <T>(
     // Handle error responses
     if (!response.ok || !data) {
       const problem: ProblemDetails = {
-        title: response.statusText || "An error occurred",
+        title: response.statusText || 'An error occurred',
         status: response.status,
-        detail: data.detail || data.message || "Something went wrong",
+        detail: data.detail || data.message || 'Something went wrong',
       };
       return {
         success: false,
         error: -1,
-        message: data.message || data.error || response.statusText || "Something went wrong"
+        message: data.message || data.error || response.statusText || 'Something went wrong',
       };
     }
 
@@ -86,40 +86,30 @@ export const makeApiRequest = async <T>(
       success: true,
       error: data.error,
       data: data.data,
-      message: data.message || "Success",
+      message: data.message || 'Success',
     };
   } catch (error) {
     const problem: ProblemDetails = {
-      title: "Internal Server Error",
+      title: 'Internal Server Error',
       status: 500,
-      detail: (error as Error).message || "An unknown error occurred",
+      detail: (error as Error).message || 'An unknown error occurred',
     };
     return {
       success: false,
       error: -1,
-      message: (error as Error).message || "Internal Server Error"
+      message: (error as Error).message || 'Internal Server Error',
     };
   }
 };
 
-export const getApiRequest = async <T>(
-  endpoint: string,
-  options: ApiRequestOptions = {}
-): Promise<ApiResponse<T>> => {
-  return makeApiRequest(endpoint, { ...options, method: "GET" });
-}
+export const getApiRequest = async <T>(endpoint: string, options: ApiRequestOptions = {}): Promise<ApiResponse<T>> => {
+  return makeApiRequest(endpoint, { ...options, method: 'GET' });
+};
 
+export const postApiRequest = async <T>(endpoint: string, options: ApiRequestOptions = {}): Promise<ApiResponse<T>> => {
+  return makeApiRequest(endpoint, { ...options, method: 'POST' });
+};
 
-export const postApiRequest = async <T>(
-  endpoint: string,
-  options: ApiRequestOptions = {}
-): Promise<ApiResponse<T>> => {
-  return makeApiRequest(endpoint, { ...options, method: "POST" });
-}
-
-export const deleteApiRequest = async <T>(
-  endpoint: string,
-  options: ApiRequestOptions = {}
-): Promise<ApiResponse<T>> => {
-  return makeApiRequest(endpoint, { ...options, method: "DELETE" });
-}
+export const deleteApiRequest = async <T>(endpoint: string, options: ApiRequestOptions = {}): Promise<ApiResponse<T>> => {
+  return makeApiRequest(endpoint, { ...options, method: 'DELETE' });
+};

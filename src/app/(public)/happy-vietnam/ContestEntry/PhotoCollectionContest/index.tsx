@@ -1,0 +1,116 @@
+'use client';
+
+import React from 'react';
+import { Form, Input, Button, Select, Row, Typography, Col, message } from 'antd';
+import { Content } from 'antd/es/layout/layout';
+import UploadPhotoCollection from './UploadPhotoCollection';
+
+const { TextArea } = Input;
+const { Option } = Select;
+const { Text, Title } = Typography;
+
+interface ContestEntryLayoutProps {
+	title: string;
+	imgLabel?: string;
+	locationLabel?: string;
+	children: React.ReactNode;
+}
+
+const PhotoCollectionContestForm = ({ }) => {
+	const [form] = Form.useForm();
+	const [resetPhotoCollection, setResetPhotoCollection] = React.useState(false);
+
+	const onFinish = (values: any) => {
+		console.log('Success:', values);
+		message.success('Dự thi thành công!');
+		form.resetFields();
+		setResetPhotoCollection(true);
+		setTimeout(() => setResetPhotoCollection(false), 0);
+	};
+
+	const onFinishFailed = (errorInfo: any) => {
+		console.log('Failed:', errorInfo);
+		message.error('Dự thi thất bại!');
+	};
+
+	return (
+		<Content className="p-4 w-[70%] m-auto">
+			<Title level={2} style={{ color: '#142A6C', textAlign: 'center' }}>Dự thi cuộc thi ảnh bộ Happy Vietnam 2024</Title>
+			<Form
+				form={form}
+				name="photo_contest"
+				layout="vertical"
+				initialValues={{
+					photoName: '',
+					introduction: '',
+					photoCollection: [],
+					unit: undefined,
+					location: undefined,
+				}}
+				onFinish={onFinish}
+				onFinishFailed={onFinishFailed}
+			>
+				<Form.Item
+					name="photoName"
+					label={'Tên bộ ảnh'}
+					rules={[{ required: true, message: 'Vui lòng nhập tên ảnh!' }]}
+				>
+					<Input />
+				</Form.Item>
+
+				<div className='flex flex-col'>
+					<Form.Item
+						name="introduction"
+						label="Lời giới thiệu"
+						rules={[{ required: true, message: 'Vui lòng nhập lời giới thiệu!' }]}
+					>
+						<TextArea rows={4} />
+					</Form.Item>
+
+					<Text className='text-[#6B7280] mt-[-10px] mb-6'>Viết vài lời giới thiệu về tác phẩm này</Text>
+				</div>
+
+
+				<UploadPhotoCollection resetPhotoCollection={resetPhotoCollection}></UploadPhotoCollection>
+
+				<Row gutter={[16, 16]} className='mb-4'>
+					<Col span={12}>
+						<Form.Item
+							name="unit"
+							label="Đơn vị"
+							rules={[{ required: true, message: 'Vui lòng chọn đơn vị!' }]}
+						>
+							<Select placeholder="Chọn đơn vị">
+								<Option value="individual">Cá nhân</Option>
+								<Option value="organization">Tổ chức</Option>
+							</Select>
+						</Form.Item>
+					</Col>
+
+					<Col span={12}>
+						<Form.Item
+							name="location"
+							label='Địa điểm chụp ảnh'
+							rules={[{ required: true, message: 'Vui lòng chọn địa điểm chụp!' }]}
+						>
+							<Select placeholder="Chọn">
+								<Option value="hanoi">Hà Nội</Option>
+								<Option value="hochiminh">TP. Hồ Chí Minh</Option>
+								<Option value="danang">Đà Nẵng</Option>
+								{/* Add more options as needed */}
+							</Select>
+						</Form.Item>
+					</Col>
+				</Row>
+
+				<Form.Item className="text-right">
+					<Button type="primary" htmlType="submit" className='text-white bg-primary'>
+						Gửi
+					</Button>
+				</Form.Item>
+			</Form>
+		</Content>
+	);
+};
+
+export default PhotoCollectionContestForm;
