@@ -3,11 +3,11 @@ import { Button, message, Upload } from 'antd';
 import UploadImageIcon from '@/components/Icons/UploadImageIcon';
 import { CloseCircleOutlined, DeleteOutlined } from '@ant-design/icons';
 import { postUploadResource } from '@/modules/hpvn/post-image-client';
+import { IResource } from '@/models/resource';
 
 const { Dragger } = Upload;
 
-const UploadPhoto = () => {
-	const [imageUrl, setImageUrl] = useState<string | null>(null);
+const UploadPhoto = ({ fileList = null, onChange = null }: { fileList?: IResource[], onChange?: any }) => {
 
 	const props = {
 		name: 'file',
@@ -17,10 +17,16 @@ const UploadPhoto = () => {
 		customRequest: async (options: any) => {
 			const { file, onSuccess, onError } = options;
 			try {
-				const response = await postUploadResource(file, 'image');
-				const imageUrl = response?.data.resource?.signedUrl; // Assuming the server returns the URL of the uploaded image
-				setImageUrl(imageUrl);
-				onSuccess(response, file);
+				const resource = await postUploadResource(file, 'image');
+				if (resource == null) {
+					onError("Upload failed");
+					message.error(`${file.name} file upload failed.`);
+					return;
+				}
+				if (onChange) {
+					onChange([resource]);
+				}
+				onSuccess(resource, file);
 				message.success(`${file.name} file uploaded successfully.`);
 			} catch (error) {
 				onError(error);
@@ -50,15 +56,15 @@ const UploadPhoto = () => {
 
 	const handleRemoveImage = (e: React.MouseEvent) => {
 		e.stopPropagation();
-		setImageUrl(null);
+		onChange(null);
 		message.success('Image removed successfully.');
 	};
 
 	return (
 		<div>
-			{imageUrl ? (
+			{fileList && fileList[0] ? (
 				<div style={{ position: 'relative' }}>
-					<img src={imageUrl} alt="Uploaded" style={{ width: '100%', height: 'auto' }} />
+					<img src={fileList[0]?.signedUrl} alt="Uploaded" style={{ width: '100%', height: 'auto' }} />
 					<CloseCircleOutlined
 						onClick={handleRemoveImage}
 						style={{

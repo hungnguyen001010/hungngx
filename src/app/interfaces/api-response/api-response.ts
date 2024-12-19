@@ -3,6 +3,7 @@ import { ICategory } from "@/models/category";
 import { IEvent, IEventDetail } from "@/models/event";
 import { IPost, IPostDetail } from "@/models/post";
 import { IResource } from "@/models/resource";
+import { ISubmission } from "@/models/submission";
 import { ITag } from "@/models/tag";
 import { IWebSetting } from "@/models/websetting";
 
@@ -61,5 +62,8 @@ export interface GetSettingResponse {
 
 export type PostResourceResponse = {
     resource: IResource;
-  }
+}
 
+export type PostSubmissionResponse = {
+    submission: ISubmission;
+}

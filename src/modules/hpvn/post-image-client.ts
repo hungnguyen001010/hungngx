@@ -8,15 +8,12 @@ export const postUploadResource = async (file: File, type: string) => {
   formData.append('file', file);
   formData.append('type', type);
 
-  const data = await postApiRequest<any>(`/happy/resource/happy-2024`, {
+  const data = await postApiRequest<PostResourceResponse>(`/happy/resource/happy-2024`, {
     body: formData,
-    headers: {
-      'Content-Type': 'multipart/form-data',
-    },
   });
 
   if (!data || data.error != 0 || !data.data || !data.data || !data.data.resource) {
-    return [];
+    return null;
   }
 
   return data.data.resource;

@@ -1,6 +1,6 @@
 'use client';
 
-import { Form } from 'antd';
+import { Form, Input } from 'antd';
 import ContestEntryLayout from '@/layouts/ContestEntry';
 import UploadVideo from './UploadVideo';
 
@@ -9,10 +9,17 @@ const VideoContestForm = () => {
 	return (
 		<ContestEntryLayout title={'Dự thi video Happy Vietnam 2024'} imgLabel='Tiêu đề video' locationLabel='Địa điểm của video'>
 			<Form.Item
-				name="video"
+				name="type"
+				initialValue="VIDEO"
+				hidden
+			>
+				<Input />
+			</Form.Item>
+			<Form.Item
+				name="resources"
 				label="Video dự thi"
 				valuePropName="fileList"
-				getValueFromEvent={(e) => (Array.isArray(e) ? e : e && e.fileList)}
+				required
 			>
 				<UploadVideo></UploadVideo>
 			</Form.Item>

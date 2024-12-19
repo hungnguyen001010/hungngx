@@ -23,9 +23,9 @@ const PhotoCollectionContestForm = ({ }) => {
 	const onFinish = (values: any) => {
 		console.log('Success:', values);
 		message.success('Dự thi thành công!');
-		form.resetFields();
-		setResetPhotoCollection(true);
-		setTimeout(() => setResetPhotoCollection(false), 0);
+		// form.resetFields();
+		// setResetPhotoCollection(true);
+		// setTimeout(() => setResetPhotoCollection(false), 0);
 	};
 
 	const onFinishFailed = (errorInfo: any) => {
@@ -41,7 +41,7 @@ const PhotoCollectionContestForm = ({ }) => {
 				name="photo_contest"
 				layout="vertical"
 				initialValues={{
-					photoName: '',
+					title: '',
 					introduction: '',
 					photoCollection: [],
 					unit: undefined,
@@ -51,7 +51,7 @@ const PhotoCollectionContestForm = ({ }) => {
 				onFinishFailed={onFinishFailed}
 			>
 				<Form.Item
-					name="photoName"
+					name="title"
 					label={'Tên bộ ảnh'}
 					rules={[{ required: true, message: 'Vui lòng nhập tên ảnh!' }]}
 				>

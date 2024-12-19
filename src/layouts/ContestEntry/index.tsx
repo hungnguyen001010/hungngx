@@ -1,6 +1,7 @@
 import React from 'react';
-import { Form, Input, Button, Upload, Select, Row, Typography, Col } from 'antd';
+import { Form, Input, Button, Upload, Select, Row, Typography, Col, message } from 'antd';
 import { Content } from 'antd/es/layout/layout';
+import { postContestEntryClient } from '@/modules/hpvn/post-contest-entry-client';
 
 const { TextArea } = Input;
 const { Option } = Select;
@@ -14,8 +15,39 @@ interface ContestEntryLayoutProps {
 
 
 const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel, locationLabel, children }) => {
-	const onFinish = (values: any) => {
-		console.log('Success:', values);
+	const [form] = Form.useForm();
+
+	const onFinish = async (values: any) => {
+		try {
+			console.log('values', values);
+			// Gửi dữ liệu lên server
+			const response = await postContestEntryClient(
+				{
+					title: values.title,
+					type: values.type,
+					content: values.introduction,
+					data: {
+						resourceIds: values.resources ? values.resources.map(e => e.resourceId) : null
+					},
+					location: values.location,
+					orgType: values.unit,
+				}
+			)
+
+			// Kiểm tra nếu phản hồi lỗi
+			if (!response) {
+				throw new Error('Có lỗi xảy ra!');
+			}
+
+			message.success('Gửi thành công!');
+			form.resetFields();
+
+		} catch (error) {
+			// Hiển thị thông báo lỗi
+			message.error(error.message || 'Có lỗi xảy ra trong quá trình gửi!');
+			console.error('Error:', error);
+		}
+
 	};
 
 	const onFinishFailed = (errorInfo: any) => {
@@ -28,6 +60,7 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
 			<Form
 				name="photo_contest"
 				layout="vertical"
+				form={form}
 				onFinish={onFinish}
 				onFinishFailed={onFinishFailed}
 			>
@@ -44,9 +77,9 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
 					name="introduction"
 					label="Lời giới thiệu"
 					rules={[{ required: true, message: 'Vui lòng nhập lời giới thiệu!' }]}
+					extra={<Typography.Text className="text-[#6B7280]">Viết vài lời giới thiệu về tác phẩm này</Typography.Text>}
 				>
 					<TextArea rows={4} />
-					<Typography.Text className='text-[#6B7280]'>Viết vài lời giới thiệu về tác phẩm này</Typography.Text>
 				</Form.Item>
 
 				<Row gutter={[16, 16]} className='mb-4'>

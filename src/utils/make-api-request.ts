@@ -30,6 +30,8 @@ export const makeApiRequest = async <T>(endpoint: string, options: ApiRequestOpt
   const apiVersion = process.env.NEXT_PUBLIC_API_PREFIX_VERSION || 'api';
   const url = new URL(`${langeApi}${apiVersion}${endpoint}`, baseUrl);
 
+  const isFormData = body && body instanceof FormData;
+
   if (queryParams) {
     Object.entries(queryParams).forEach(([key, value]) => {
       url.searchParams.append(key, value);
@@ -43,14 +45,15 @@ export const makeApiRequest = async <T>(endpoint: string, options: ApiRequestOpt
     }
   }
 
-  if (headers && !headers['Content-Type']) {
-    headers['Content-Type'] = 'application/json';
-  }
-
   // Set up headers
   const defaultHeaders: HeadersInit = {
     ...headers,
   };
+
+  if (!isFormData && !defaultHeaders['Content-Type']) {
+    defaultHeaders['Content-Type'] = 'application/json';
+  }
+
 
   // Set up fetch options
   const fetchOptions: RequestInit = {

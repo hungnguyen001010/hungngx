@@ -3,11 +3,11 @@ import { Upload, message } from 'antd';
 import VideoCameraIcon from '@/components/Icons/VideoCameraIcon';
 import { CloseCircleOutlined } from '@ant-design/icons';
 import { postUploadResource } from '@/modules/hpvn/post-image-client';
+import { IResource } from '@/models/resource';
 
 const { Dragger } = Upload;
 
-const UploadVideo: React.FC = () => {
-	const [videoUrl, setVideoUrl] = useState<string | null>(null);
+const UploadVideo = ({ fileList = null, onChange = null }: { fileList?: IResource[], onChange?: any }) => {
 	const [thumbnailUrl, setThumbnailUrl] = useState<string | null>(null); // State for the video thumbnail
 
 	const generateThumbnail = (videoFile: File): Promise<string> => {
@@ -46,12 +46,24 @@ const UploadVideo: React.FC = () => {
 		customRequest: async (options: any) => {
 			const { file, onSuccess, onError } = options;
 			try {
-				const response = await postUploadResource(file, 'video');
-				const videoUrl = response?.data.resource?.signedUrl; // Assuming the server returns the URL of the uploaded video
 				const thumbnailUrl = await generateThumbnail(file); // Generate thumbnail from video
-				setVideoUrl(videoUrl);
+				if (thumbnailUrl == null) {
+					message.error('You can only upload MP4 or MOV files!');
+					onError('You can only upload MP4 or MOV files!');
+					return;
+				}
+				const resource = await postUploadResource(file, 'video');
+				if (resource == null) {
+					message.error('You can only upload MP4 or MOV files!');
+					onError('You can only upload MP4 or MOV files!');
+					return;
+				}
 				setThumbnailUrl(thumbnailUrl);
-				onSuccess(response, file);
+				if (onChange) {
+					onChange([resource])
+				}
+				onSuccess([resource], file);
+
 				message.success(`${file.name} video uploaded successfully.`);
 			} catch (error) {
 				console.error('Upload failed:', error);
@@ -82,16 +94,18 @@ const UploadVideo: React.FC = () => {
 
 	const handleRemoveVideo = (e: React.MouseEvent) => {
 		e.stopPropagation();
-		setVideoUrl(null);
+		if (onChange) {
+			onChange(null);
+		}
 		setThumbnailUrl(null);
 		message.success('Video removed successfully.');
 	};
 
 	return (
 		<div>
-			{videoUrl ? (
+			{fileList && fileList[0] ? (
 				<div style={{ position: 'relative' }}>
-					<video src={videoUrl} controls poster={thumbnailUrl ?? ''} style={{ width: '100%', height: 'auto' }} />
+					<video src={fileList[0]?.signedUrl} controls poster={thumbnailUrl ?? ''} style={{ width: '100%', height: 'auto' }} />
 					<CloseCircleOutlined
 						onClick={handleRemoveVideo}
 						style={{
