@@ -11,6 +11,6 @@ export const PUBLIC_DOMAIN = process.env.PUBLIC_DOMAIN || "/";
 
 export const PUBLIC_DOMAIN_ID = process.env.PUBLIC_DOMAIN || "https://id.vrviet.vn";
 
-export const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.vrviet.vn";
+export const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "https://vrviet.vn";
 
 export const API_VERSION = process.env.NEXT_PUBLIC_API_PREFIX_VERSION || "api";

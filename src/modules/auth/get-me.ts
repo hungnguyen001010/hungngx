@@ -18,6 +18,9 @@ export const getMe = async (token: string) => {
 };
 
 export const fetchProfile = (token: string) => {
+  if(!token) {
+     return makeApiRequest<GetUserInfoResponse>("/user/me");
+  }
   return makeApiRequest<GetUserInfoResponse>("/user/me", {
     headers: {
       Authorization: `Bearer ${token}`,
