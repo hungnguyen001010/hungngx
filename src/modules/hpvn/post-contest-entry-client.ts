@@ -1,4 +1,4 @@
-import { GetListSubmissionResponse, PostSubmissionResponse } from "@/app/interfaces/api-response/api-response";
+import { GetListSubmissionResponse, PostSubmissionResponse, RelationResponse } from "@/app/interfaces/api-response/api-response";
 import { ISubmissionAdd, ISubmissionSearch } from "@/models/submission";
 import { getApiRequest, postApiRequest } from "@/utils/make-api-request";
 import { getLang } from "@/utils/vlang";
@@ -32,4 +32,16 @@ export const getSubmissions = async (search: ISubmissionSearch, page: number, pa
         return [];
     }
     return data.data.submission;
+};
+
+export const postVoteSubmissions = (submissionId: string) => {
+    return postApiRequest<RelationResponse>(`/happy/submission/vote/${submissionId}`);
+};
+
+export const postUnvoteSubmissions = (submissionId: string) => {
+    return postApiRequest<RelationResponse>(`/happy/submission/unvote/${submissionId}`);
+};
+
+export const postShareLinkSubmissions = (submissionId: string) => {
+    return postApiRequest<RelationResponse>(`/happy/submission/shareLink/${submissionId}`);
 };

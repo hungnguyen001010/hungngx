@@ -22,9 +22,9 @@ export interface ISubmission {
     author: IAuthor;
     content: string;
     voted: boolean;
-    voterCounter: number;
+    voteCounter: number;
     commentCounter: number;
-    shareCounter: number;
+    sharedCounter: number;
 }
 
 export interface ISubmissionAdd {

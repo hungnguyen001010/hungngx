@@ -1,19 +1,40 @@
 "use client";
 
 import React, { useState } from "react";
-import { Layout, Card, Row, Col, Avatar, Typography, Button } from "antd";
+import { Layout, Card, Row, Col, Avatar, Typography, Button, notification } from "antd";
 import { LikeOutlined, CommentOutlined, ShareAltOutlined } from "@ant-design/icons";
 import { ISubmission } from "@/models/submission";
 import { LOCATION_OPTIONS } from "@/common/options";
 import { formatDate } from "@/utils/dayutils";
 import { getS3URL, getLinkSubmissionDetail } from "@/utils/url-utils";
+import { useAppDispatch } from "@/store/store";
+import { postShareLinkSubmissionAsync, postVoteSubmissionAsync, setOpenLinkSubmission } from "@/action/happySlice";
+import { useAuth } from "@/providers/auth";
 
 const { Header, Content } = Layout;
 const { Title, Paragraph, Text, Link } = Typography;
 const { Meta } = Card;
 
 const PostPage = ({ submission, contentClassName }: { submission: ISubmission; contentClassName: string }) => {
-    const handleVoteClick = () => {};
+    const dispatch = useAppDispatch();
+    // const pageSize = useSelector((state: RootState) => state.happy.pageSize);
+    // const search = useSelector((state: RootState) => state.happy.search);
+    const { profile } = useAuth();
+
+    const handleVoteClick = (vote: boolean) => {
+        if (!profile || !profile.displayName) {
+            notification.error({
+                message: "Error",
+                description: `Vui lòng đăng nhập`,
+            });
+            return;
+        }
+        dispatch(postVoteSubmissionAsync({ id: submission.submissionId, vote: vote }));
+    };
+    const handleShareLinkClick = (linkDetail: string) => {
+        dispatch(postShareLinkSubmissionAsync({ id: submission.submissionId }));
+        dispatch(setOpenLinkSubmission({ open: true, link: linkDetail }));
+    };
 
     const linkDetail = getLinkSubmissionDetail(submission?.submissionId);
     return (
@@ -58,8 +79,13 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
                     <hr className="mt-4 mb-4"></hr>
                     <Row justify="space-between" gutter={16}>
                         <Col>
-                            <Button icon={<LikeOutlined style={{ color: submission?.voted ? "#142A6C" : "inherit" }} />} type="text" onClick={handleVoteClick}>
-                                {submission.voterCounter || 0} Vote
+                            <Button
+                                style={{ color: submission?.voted ? "#1D4ED8" : "inherit" }}
+                                icon={<LikeOutlined style={{ color: submission?.voted ? "#1D4ED8" : "inherit" }} />}
+                                type="text"
+                                onClick={() => handleVoteClick(!submission?.voted)}
+                            >
+                                {submission.voteCounter || 0} Vote
                             </Button>
                         </Col>
                         <Col>
@@ -68,8 +94,8 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
                             </Button>
                         </Col>
                         <Col>
-                            <Button icon={<ShareAltOutlined />} type="text">
-                                {submission.shareCounter || 0} Chia sẻ
+                            <Button icon={<ShareAltOutlined />} type="text" onClick={() => handleShareLinkClick(linkDetail)}>
+                                {submission.sharedCounter || 0} Chia sẻ
                             </Button>
                         </Col>
                     </Row>

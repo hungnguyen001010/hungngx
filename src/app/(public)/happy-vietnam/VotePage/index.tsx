@@ -15,6 +15,8 @@ import EmptyData from "@/components/EmptyData";
 import { ISubmission, ISubmissionSearch } from "@/models/submission";
 import { AsyncThunkAction, ThunkDispatch } from "@reduxjs/toolkit";
 import { UnknownAction } from "redux";
+import { useAuth } from "@/providers/auth";
+import ModelShareLink from "../ModelShareLink";
 
 const { Option } = Select;
 
@@ -84,10 +86,13 @@ const Vote = () => {
     const dispatch = useAppDispatch();
     const pageSize = useSelector((state: RootState) => state.happy.pageSize);
     const search = useSelector((state: RootState) => state.happy.search);
-
+    const { statusUser } = useAuth();
     useEffect(() => {
+        if (statusUser == "init" || statusUser == "loading") {
+            return;
+        }
         dispatch(fetchSubmissionsAsync({ search, page: 0, pageSize, more: false }));
-    }, [search, dispatch]);
+    }, [statusUser, search, dispatch]);
 
     const handleChange = value => {
         // Dữ liệu nhóm (có thể là 'sort' hoặc 'order')
@@ -180,26 +185,9 @@ const Vote = () => {
                 </Radio.Group>
             </div>
             <VoteSubmission />
+            <ModelShareLink />
         </div>
     );
 };
 
 export default Vote;
-function dispatch(
-    arg0: AsyncThunkAction<
-        ISubmission[],
-        { search: ISubmissionSearch; date: string; page: number; pageSize: number; more: boolean },
-        {
-            state?: unknown;
-            dispatch?: ThunkDispatch<unknown, unknown, UnknownAction>;
-            extra?: unknown;
-            rejectValue?: unknown;
-            serializedErrorType?: unknown;
-            pendingMeta?: unknown;
-            fulfilledMeta?: unknown;
-            rejectedMeta?: unknown;
-        }
-    >,
-) {
-    throw new Error("Function not implemented.");
-}
