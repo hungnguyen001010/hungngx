@@ -11,6 +11,7 @@ export interface IAuthor {
     displayName: string;
     slug: string;
     userName: string;
+    avatar?: string;
     avatarUrl: string;
 }
 

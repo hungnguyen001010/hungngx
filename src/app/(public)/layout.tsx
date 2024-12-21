@@ -5,6 +5,7 @@ import Sidebar from "@/layouts/original/components/Sidebar";
 import Footer from "@/layouts/original/components/Footer";
 import HeroSection from "@/layouts/original/components/HeroSection/HeroSection";
 import { getPostByCategories } from "@/modules/pages/get-post";
+import ContestEntryDetailPost from "./happy-vietnam/ContestEntryDetail/Post";
 
 export async function LayoutMain({ children, hero = false }: { children?: React.ReactNode; hero?: boolean }) {
     let postHeros = null;
@@ -26,6 +27,7 @@ export async function LayoutMain({ children, hero = false }: { children?: React.
                     {children}
                 </Col>
             </Row>
+            <ContestEntryDetailPost />
         </div>
     );
 }

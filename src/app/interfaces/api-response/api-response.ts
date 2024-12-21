@@ -1,5 +1,6 @@
 import { IAuthor, IRelation } from "@/models/author";
 import { ICategory } from "@/models/category";
+import { IComment } from "@/models/comment";
 import { IEvent, IEventDetail } from "@/models/event";
 import { IPost, IPostDetail } from "@/models/post";
 import { IResource } from "@/models/resource";
@@ -19,7 +20,6 @@ export interface GetLoginInfoResponse {
     token: string;
 }
 
-
 export interface GetUserInfoResponse {
     user: IAuthor;
 }
@@ -30,11 +30,11 @@ export interface GetListAuthorResponse {
 
 export type GetCategoryResponse = {
     category: ICategory;
-}
+};
 
 export type GetTagResponse = {
     tag: ITag;
-}
+};
 
 export interface GetListPostResponse {
     listNewsPage: IPost[];
@@ -62,13 +62,20 @@ export interface GetSettingResponse {
 
 export type PostResourceResponse = {
     resource: IResource;
-}
-
+};
 
 export type GetListSubmissionResponse = {
     submission: ISubmission[];
-}
+};
 
 export type PostSubmissionResponse = {
     submission: ISubmission;
-}
+};
+
+export type ListCommentResponse = {
+    comments: IComment[];
+};
+
+export type PostCommentResponse = {
+    comment: IComment;
+};

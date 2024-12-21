@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { Layout, Card, Row, Col, Avatar, Typography, Button, notification } from "antd";
-import { LikeOutlined, CommentOutlined, ShareAltOutlined } from "@ant-design/icons";
+import { Layout, Card, Row, Col, Avatar, Typography, Button, notification, message } from "antd";
+import { LikeOutlined, CommentOutlined, ShareAltOutlined, LinkOutlined } from "@ant-design/icons";
 import { ISubmission } from "@/models/submission";
 import { LOCATION_OPTIONS } from "@/common/options";
 import { formatDate } from "@/utils/dayutils";
@@ -10,6 +10,7 @@ import { getS3URL, getLinkSubmissionDetail } from "@/utils/url-utils";
 import { useAppDispatch } from "@/store/store";
 import { postShareLinkSubmissionAsync, postVoteSubmissionAsync, setOpenLinkSubmission, setPopupSubmission } from "@/action/happySlice";
 import { useAuth } from "@/providers/auth";
+import PostComment from "@/components/PostComment/PostComment";
 
 const { Header, Content } = Layout;
 const { Title, Paragraph, Text, Link } = Typography;
@@ -36,6 +37,10 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
         dispatch(setOpenLinkSubmission({ open: true, link: linkDetail }));
     };
 
+    const copyLink = (url: string) => {
+        navigator.clipboard.writeText(url);
+    };
+
     const linkDetail = getLinkSubmissionDetail(submission?.submissionId);
     return (
         <Content className={contentClassName ?? "p-4 w-[70%] m-auto"}>
@@ -51,7 +56,12 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
                         }
                     ></Meta>
                 </div>
-                <div className="relative">
+                <div
+                    className="relative"
+                    onClick={() => {
+                        dispatch(setPopupSubmission({ open: true, submission: submission }));
+                    }}
+                >
                     {submission.type == "VIDEO" ? (
                         <video src={getS3URL(submission.data.resourceIds?.[0])} className="w-full" controls />
                     ) : (
@@ -76,7 +86,10 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
                             Lời giới thiệu: <Text className="font-normal">{submission.content}</Text>
                         </Title>
                         <p>
-                            <Link href={linkDetail}>{linkDetail}</Link>
+                            <LinkOutlined onClick={() => copyLink(linkDetail)} style={{ color: "#1677ff" }} className="mr-2" />
+                            <Link href={linkDetail} target="_blank">
+                                {linkDetail}
+                            </Link>
                         </p>
                         <Button className="bg-[#EFF6FF]">{"#HappyVietnam2024"}</Button>
                     </div>
@@ -93,7 +106,13 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
                             </Button>
                         </Col>
                         <Col>
-                            <Button icon={<CommentOutlined onClick={() => setPopupSubmission({ open: true, submission: submission })} />} type="text">
+                            <Button
+                                onClick={() => {
+                                    dispatch(setPopupSubmission({ open: true, submission: submission }));
+                                }}
+                                icon={<CommentOutlined />}
+                                type="text"
+                            >
                                 {submission.commentCounter || 0} Bình luận
                             </Button>
                         </Col>

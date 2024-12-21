@@ -6,9 +6,11 @@ import PostPage from "../../LatestNews/PostPage";
 import { useEffect, useRef, useState } from "react";
 import { CloseOutlined, FullscreenOutlined, LeftOutlined, RightOutlined, ZoomInOutlined, ZoomOutOutlined } from "@ant-design/icons";
 import { useAuth } from "@/providers/auth";
-import { RootState } from "@/store/store";
+import { RootState, useAppDispatch } from "@/store/store";
 import { useSelector } from "react-redux";
-import { setPopupSubmission } from "@/action/happySlice";
+import { fetchCommentSubmissionAsync, setPopupSubmission } from "@/action/happySlice";
+import { getS3URL } from "@/utils/url-utils";
+import PostComment from "@/components/PostComment/PostComment";
 
 const ContestEntryDetailPost = () => {
     const [commentCount, setCommentCount] = useState(0);
@@ -16,7 +18,8 @@ const ContestEntryDetailPost = () => {
     const [isFullScreen, setIsFullScreen] = useState(false);
     const imageRef = useRef<HTMLDivElement>(null);
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
-    const { submission, open } = useSelector((state: RootState) => state.happy.submissionModel);
+    const { submission, open, comments } = useSelector((state: RootState) => state.happy.submissionModel);
+    const dispatch = useAppDispatch();
 
     const images = ["https://tinyurl.com/photocontestdetail", "https://tinyurl.com/hpvnimage", "https://tinyurl.com/photocontestdetail"];
 
@@ -24,8 +27,15 @@ const ContestEntryDetailPost = () => {
         setCommentCount(count);
     };
 
+    useEffect(() => {
+        if (!open || !submission || !submission.submissionId) {
+            return;
+        }
+        dispatch(fetchCommentSubmissionAsync({ id: submission.submissionId }));
+    }, [open, submission]);
+
     const postPagaProps = {
-        contentClassName: "p-4 w-[100%] m-auto",
+        contentClassName: "w-[100%] m-auto",
         commentCount: commentCount,
     };
 
@@ -61,34 +71,72 @@ const ContestEntryDetailPost = () => {
     };
 
     const handleClose = () => {
-        setPopupSubmission({ open: true, submission: null });
+        dispatch(setPopupSubmission({ open: false, submission: null }));
     };
+
     return (
-        <Modal title="" open={open} onClose={handleClose} width={"100wh"} footer={null}>
-            <Row gutter={24} style={{ height: "100vh" }}>
-                <Col span={15}>
-                    <div className={`relative ${zoom > 1 ? "-z-0" : ""}`} ref={imageRef} style={{ height: isFullScreen ? "100vh" : "100%" }}>
-                        <img
-                            src={images[currentImageIndex]}
-                            alt="Contest Entry"
-                            style={{ width: "100%", objectFit: "cover", transform: `scale(${zoom})`, height: isFullScreen ? "100vh" : "100%" }}
-                        />
-                        {/* Add close, zoom in, zoom out, and fullscreen buttons for contest entry detail post*/}
-                        <Button icon={<CloseOutlined />} className="absolute top-2 left-2 bg-white text-black" shape="circle" />
-                        <div className="absolute top-2 right-2 flex space-x-2">
-                            <Button icon={<ZoomInOutlined />} className="bg-white text-black" shape="circle" onClick={handleZoomIn} />
-                            <Button icon={<ZoomOutOutlined />} className="bg-white text-black" shape="circle" onClick={handleZoomOut} disabled={zoom <= 1} />
-                            <Button icon={<FullscreenOutlined />} className="bg-white text-black" shape="circle" onClick={handleFullscreen} />
+        <Modal
+            title=""
+            open={open}
+            onClose={handleClose}
+            onCancel={handleClose}
+            footer={null}
+            closeIcon={false}
+            className="w-screen h-screen top-0 p-0 m-0 modal-fullscreen"
+            styles={{
+                content: {
+                    backgroundColor: "black",
+                    width: "100vw",
+                    height: "100vh",
+                    padding: "0",
+                    margin: "0",
+                    borderRadius: "0",
+                },
+            }}
+        >
+            <div className="modal-content w-screen h-screen">
+                <Row gutter={24} className="w-full h-full">
+                    <Col span={15} className="px-0 overflow-hidden">
+                        <div className={`relative ${zoom > 1 ? "-z-0" : ""}`} ref={imageRef} style={{ height: isFullScreen ? "100vh" : "100%" }}>
+                            {submission?.type == "VIDEO" ? (
+                                <video
+                                    src={getS3URL(submission?.data?.resourceIds?.[currentImageIndex])}
+                                    style={{ width: "100%", objectFit: "cover", transform: `scale(${zoom})`, height: isFullScreen ? "100vh" : "100%" }}
+                                    controls
+                                />
+                            ) : (
+                                <img
+                                    alt={getS3URL(submission?.data?.resourceIds?.[currentImageIndex])}
+                                    src={getS3URL(submission?.data?.resourceIds?.[0])}
+                                    style={{ width: "100%", objectFit: "cover", transform: `scale(${zoom})`, height: isFullScreen ? "100vh" : "100%" }}
+                                />
+                            )}
+
+                            {/* Add close, zoom in, zoom out, and fullscreen buttons for contest entry detail post*/}
+                            <Button onClick={handleClose} icon={<CloseOutlined />} className="absolute top-2 left-2 bg-white text-black" shape="circle" />
+                            <div className="absolute top-2 right-2 flex space-x-2">
+                                <Button icon={<ZoomInOutlined />} className="bg-white text-black" shape="circle" onClick={handleZoomIn} />
+                                <Button icon={<ZoomOutOutlined />} className="bg-white text-black" shape="circle" onClick={handleZoomOut} disabled={zoom <= 1} />
+                                <Button icon={<FullscreenOutlined />} className="bg-white text-black" shape="circle" onClick={handleFullscreen} />
+                            </div>
+                            {submission?.type == "PHOTO_ALBUM" && (
+                                <Button icon={<LeftOutlined />} className="absolute top-1/2 left-2 transform -translate-y-1/2 bg-white text-black" shape="circle" onClick={handlePrevImage} />
+                            )}
+                            {submission?.type == "PHOTO_ALBUM" && (
+                                <Button
+                                    icon={<RightOutlined />}
+                                    className="absolute top-1/2 right-2 transform -translate-y-1/2 bg-white text-black"
+                                    shape="circle"
+                                    onClick={handleNextImage}
+                                />
+                            )}
                         </div>
-                        <Button icon={<LeftOutlined />} className="absolute top-1/2 left-2 transform -translate-y-1/2 bg-white text-black" shape="circle" onClick={handlePrevImage} />
-                        <Button icon={<RightOutlined />} className="absolute top-1/2 right-2 transform -translate-y-1/2 bg-white text-black" shape="circle" onClick={handleNextImage} />
-                    </div>
-                </Col>
-                <Col span={9} style={{ height: "100%", overflowY: "auto" }}>
-                    <PostPage {...postPagaProps}></PostPage>
-                    {/* <PostComment updateCommentCount={updateCommentCount}></PostComment> */}
-                </Col>
-            </Row>
+                    </Col>
+                    <Col span={9} style={{ height: "100%", overflowY: "auto" }} className="px-0 bg-white min-h-screen">
+                        <PostPage {...postPagaProps} submission={submission} comments={comments}></PostPage>
+                    </Col>
+                </Row>
+            </div>
         </Modal>
     );
 };

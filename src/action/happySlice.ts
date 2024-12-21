@@ -1,5 +1,7 @@
+import { IComment } from "@/models/comment";
 import { ISubmission, ISubmissionSearch } from "@/models/submission";
 import { IResponseState, IStatus } from "@/models/types";
+import { addCommentByPostId, getCommentByPostId, postLikeComments, postUnlikeComments } from "@/modules/comment/get-comment-client";
 import { getSubmissions, postShareLinkSubmissions, postUnvoteSubmissions, postVoteSubmissions } from "@/modules/hpvn/post-contest-entry-client";
 import { CodeSandboxCircleFilled } from "@ant-design/icons";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
@@ -17,6 +19,9 @@ interface SubmissionState {
     submissionModel: {
         open: boolean;
         submission?: ISubmission | null;
+        status: IStatus;
+        comments: IComment[];
+        likeIds: Record<string, boolean>;
     };
     shareModel: {
         open: boolean;
@@ -47,6 +52,9 @@ const initialState: SubmissionState = {
     submissionModel: {
         open: false,
         submission: null,
+        status: "init",
+        comments: [],
+        likeIds: {},
     },
 };
 
@@ -97,6 +105,53 @@ export const postShareLinkSubmissionAsync = createAsyncThunk<IResponseState<any>
     }
 });
 
+export const fetchCommentSubmissionAsync = createAsyncThunk<IResponseState<any>, { id: string }>("happy/fetchCommentSubmissionAsync", async ({ id }, thunkApi) => {
+    try {
+        const response = await getCommentByPostId(id);
+        return { status: "succeeded", data: response };
+    } catch (err: any) {
+        return thunkApi.rejectWithValue({ error: err.data, status: "failed" });
+    }
+});
+
+export const postCommentSubmissionAsync = createAsyncThunk<IResponseState<IComment>, { id: string; textComment: string; parentId: string }>(
+    "happy/postCommentSubmissionAsync",
+    async ({ id, textComment, parentId }, thunkApi) => {
+        try {
+            const response = await addCommentByPostId(id, textComment, parentId);
+            if (!response || !response.commentId) {
+                return thunkApi.rejectWithValue({ error: "Lỗi không xác định", status: "failed" });
+            }
+            return { status: "succeeded", data: response };
+        } catch (err: any) {
+            return thunkApi.rejectWithValue({ error: err.data, status: "failed" });
+        }
+    },
+);
+
+export const postLikeCommentSubmissionAsync = createAsyncThunk<IResponseState<any>, { id: string; parentId: string; like: boolean }>(
+    "happy/postLikeCommentSubmissionAsync",
+    async ({ id, parentId, like }, thunkApi) => {
+        try {
+            let response = null;
+            if (like) {
+                response = await postLikeComments(id);
+            } else {
+                response = await postUnlikeComments(id);
+            }
+            if (response.error == -9) {
+                return { status: "notfound", error: "Not found" };
+            }
+            if (response.error != 0) {
+                return thunkApi.rejectWithValue({ error: response.message, status: "failed" });
+            }
+            return { status: "succeeded", data: response.data?.relation };
+        } catch (err: any) {
+            return thunkApi.rejectWithValue({ error: err.data, status: "failed" });
+        }
+    },
+);
+
 const happySlice = createSlice({
     name: "happySlice",
     initialState,
@@ -113,6 +168,8 @@ const happySlice = createSlice({
         setPopupSubmission: (state, action) => {
             state.submissionModel.open = action.payload?.open;
             state.submissionModel.submission = action.payload?.submission;
+            state.submissionModel.comments = [];
+            state.submissionModel.likeIds = {};
         },
     },
     extraReducers: builder => {
@@ -172,10 +229,77 @@ const happySlice = createSlice({
                 if (shareIds && submission) {
                     submission.sharedCounter++;
                 }
+
+                if (state.submissionModel.submission?.submissionId == action.meta.arg.id) {
+                    state.submissionModel.submission.commentCounter++;
+                }
                 delete state.shareIds[action.meta.arg.id];
             })
             .addCase(postShareLinkSubmissionAsync.rejected, (state, action) => {
                 delete state.shareIds[action.meta.arg.id];
+            });
+        builder
+            .addCase(fetchCommentSubmissionAsync.pending, (state, action) => {
+                state.submissionModel.status = "loading";
+            })
+            .addCase(fetchCommentSubmissionAsync.fulfilled, (state, action) => {
+                state.submissionModel.comments = action.payload.data;
+                state.submissionModel.status = "succeeded";
+            })
+            .addCase(fetchCommentSubmissionAsync.rejected, (state, action) => {
+                state.submissionModel.comments = [];
+                state.submissionModel.status = "succeeded";
+            });
+
+        builder.addCase(postCommentSubmissionAsync.fulfilled, (state, action) => {
+            if (action.payload.data) {
+                if (action.meta.arg.parentId) {
+                    const sb = state.submissionModel.comments.find(e => e.commentId == action.meta.arg.parentId);
+                    if (sb) {
+                        sb.comments = [...sb.comments, action.payload.data];
+                    }
+                } else {
+                    state.submissionModel.comments = [...state.submissionModel.comments, action.payload.data];
+                }
+                let submission = state.submissions.find(sub => sub.submissionId == action.payload.data.postId);
+                if (submission) {
+                    submission.commentCounter++;
+                }
+                if (state.submissionModel.submission && state.submissionModel.submission.submissionId == action.payload.data.postId) {
+                    submission.commentCounter++;
+                }
+            }
+        });
+
+        builder
+            .addCase(postLikeCommentSubmissionAsync.pending, (state, action) => {
+                state.submissionModel.likeIds[action.meta.arg.id] = true;
+            })
+            .addCase(postLikeCommentSubmissionAsync.fulfilled, (state, action) => {
+                let submission = null;
+                if (action.meta.arg.parentId) {
+                    const sb = state.submissionModel.comments.find(sub => sub.commentId == action.meta.arg.parentId);
+                    if (sb) {
+                        submission = sb.comments.find(sub => sub.commentId == action.meta.arg.id);
+                    }
+                } else {
+                    submission = state.submissionModel.comments.find(sub => sub.commentId == action.meta.arg.id);
+                }
+                if (submission) {
+                    submission.liked = action.meta.arg.like;
+                    if (action.meta.arg.like) {
+                        submission.likeCount++;
+                    } else {
+                        submission.likeCount--;
+                    }
+                    if (submission.likeCount < 0) {
+                        submission.likeCount = 0;
+                    }
+                }
+                delete state.submissionModel.likeIds[action.meta.arg.id];
+            })
+            .addCase(postLikeCommentSubmissionAsync.rejected, (state, action) => {
+                delete state.submissionModel.likeIds[action.meta.arg.id];
             });
     },
 });
