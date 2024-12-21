@@ -1,43 +1,41 @@
-import Header from '@/layouts/original/components/Header'
-import Menu from '@/components/common/menu'
-import { Col, Row } from 'antd'
-import Sidebar from '@/layouts/original/components/Sidebar'
-import Footer from '@/layouts/original/components/Footer'
-import HeroSection from '@/layouts/original/components/HeroSection/HeroSection'
-import { getPostByCategories } from '@/modules/pages/get-post'
+import Header from "@/layouts/original/components/Header";
+import Menu from "@/components/common/menu";
+import { Col, Row } from "antd";
+import Sidebar from "@/layouts/original/components/Sidebar";
+import Footer from "@/layouts/original/components/Footer";
+import HeroSection from "@/layouts/original/components/HeroSection/HeroSection";
+import { getPostByCategories } from "@/modules/pages/get-post";
 
+export async function LayoutMain({ children, hero = false }: { children?: React.ReactNode; hero?: boolean }) {
+    let postHeros = null;
+    if (hero) {
+        postHeros = await getPostByCategories(["0599256757e84a2b9506a0d7367f24a2", "a06d17f7097845f99f398a3072c3c1fd"], 6);
+    }
 
-export async function LayoutMain({ children, hero = false }: { children?: React.ReactNode, hero?: boolean }) {
-  let postHeros = null;
-  if (hero) {
-    postHeros = await getPostByCategories(['0599256757e84a2b9506a0d7367f24a2', 'a06d17f7097845f99f398a3072c3c1fd'], 6);
-  }
-
-
-  return (
-    <div className='w-full'>
-      <Menu />
-      {hero && postHeros ? (
-        <div className="min-h-[51rem] w-full max-h-[51rem] d-flex">
-          <HeroSection posts={postHeros} />
+    return (
+        <div className="w-full">
+            <Menu />
+            {hero && postHeros ? (
+                <div className="min-h-[51rem] w-full max-h-[51rem] d-flex">
+                    <HeroSection posts={postHeros} />
+                </div>
+            ) : null}
+            <Row wrap={false} className="w-full">
+                <Sidebar />
+                <Col flex="auto" className="w-full">
+                    {children}
+                </Col>
+            </Row>
         </div>
-      ) : null}
-      <Row wrap={false} className='w-full'>
-        <Sidebar />
-        <Col flex="auto" className='w-full'>
-          {children}
-        </Col>
-      </Row>
-    </div>
-  )
+    );
 }
 
 export default async function LandingLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <main className="flex min-h-screen flex-col items-center">
-      <Header />
-      {children}
-      <Footer />
-    </main>
-  )
+    return (
+        <main className="flex min-h-screen flex-col items-center">
+            <Header />
+            {children}
+            <Footer />
+        </main>
+    );
 }

@@ -8,7 +8,7 @@ import { LOCATION_OPTIONS } from "@/common/options";
 import { formatDate } from "@/utils/dayutils";
 import { getS3URL, getLinkSubmissionDetail } from "@/utils/url-utils";
 import { useAppDispatch } from "@/store/store";
-import { postShareLinkSubmissionAsync, postVoteSubmissionAsync, setOpenLinkSubmission } from "@/action/happySlice";
+import { postShareLinkSubmissionAsync, postVoteSubmissionAsync, setOpenLinkSubmission, setPopupSubmission } from "@/action/happySlice";
 import { useAuth } from "@/providers/auth";
 
 const { Header, Content } = Layout;
@@ -53,7 +53,7 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
                 </div>
                 <div className="relative">
                     {submission.type == "VIDEO" ? (
-                        <video src={getS3URL(submission.data.resourceIds?.[0])} className="w-full" controls/>
+                        <video src={getS3URL(submission.data.resourceIds?.[0])} className="w-full" controls />
                     ) : (
                         <img alt={getS3URL(submission.data.resourceIds?.[0])} src={getS3URL(submission.data.resourceIds?.[0])} className="w-full" />
                     )}
@@ -93,7 +93,7 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
                             </Button>
                         </Col>
                         <Col>
-                            <Button icon={<CommentOutlined />} type="text">
+                            <Button icon={<CommentOutlined onClick={() => setPopupSubmission({ open: true, submission: submission })} />} type="text">
                                 {submission.commentCounter || 0} Bình luận
                             </Button>
                         </Col>

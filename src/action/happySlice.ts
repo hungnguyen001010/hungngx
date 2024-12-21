@@ -14,6 +14,10 @@ interface SubmissionState {
     voteIds: Record<string, boolean>;
     shareIds: Record<string, boolean>;
     search: ISubmissionSearch;
+    submissionModel: {
+        open: boolean;
+        submission?: ISubmission | null;
+    };
     shareModel: {
         open: boolean;
         link: string;
@@ -39,6 +43,10 @@ const initialState: SubmissionState = {
     shareModel: {
         open: false,
         link: "",
+    },
+    submissionModel: {
+        open: false,
+        submission: null,
     },
 };
 
@@ -101,6 +109,10 @@ const happySlice = createSlice({
         setOpenLinkSubmission: (state, action) => {
             state.shareModel.open = action.payload?.open;
             state.shareModel.link = action.payload?.link;
+        },
+        setPopupSubmission: (state, action) => {
+            state.submissionModel.open = action.payload?.open;
+            state.submissionModel.submission = action.payload?.submission;
         },
     },
     extraReducers: builder => {
@@ -168,5 +180,5 @@ const happySlice = createSlice({
     },
 });
 
-export const { reSetSubmissions, setOpenLinkSubmission } = happySlice.actions;
+export const { reSetSubmissions, setOpenLinkSubmission, setPopupSubmission } = happySlice.actions;
 export default happySlice;

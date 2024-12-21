@@ -17,7 +17,7 @@ export default async function Page({ params: { slug = '' } }: { params: any }) {
     <LayoutMain>
       <div className='w-full'>
         <HeaderHPVN />
-        <ContestEntryDetailPost/>
+        {/* <ContestEntryDetailPost/> */}
       </div>
     </LayoutMain>
   );
