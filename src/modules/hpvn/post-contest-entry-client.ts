@@ -1,12 +1,12 @@
-import { PostResourceResponse, PostSubmissionResponse } from '@/app/interfaces/api-response/api-response';
-import { ISubmissionAdd } from '@/models/submission';
-import { getApiRequest, postApiRequest } from '@/utils/make-api-request';
-import { getLang } from '@/utils/vlang';
+import { GetListSubmissionResponse, PostSubmissionResponse } from "@/app/interfaces/api-response/api-response";
+import { ISubmissionAdd, ISubmissionSearch } from "@/models/submission";
+import { getApiRequest, postApiRequest } from "@/utils/make-api-request";
+import { getLang } from "@/utils/vlang";
+import { getLangClient } from "@/utils/vlang-client";
 
 // Main function to handle the upload process
 export const postContestEntryClient = async (body: ISubmissionAdd) => {
-
-    const data = await postApiRequest<PostSubmissionResponse>(`/happy/resource/happy-2024`, {
+    const data = await postApiRequest<PostSubmissionResponse>(`/happy/happy-2024/submission`, {
         body: body,
     });
 
@@ -14,5 +14,22 @@ export const postContestEntryClient = async (body: ISubmissionAdd) => {
         return null;
     }
 
+    return data.data.submission;
+};
+
+export const getSubmissions = async (search: ISubmissionSearch, page: number, pageSize: number) => {
+    const lang = await getLangClient();
+
+    console.log("search", search);
+    const data = await getApiRequest<GetListSubmissionResponse>(
+        `/happy/happy-2024/submission/list?type=${search.type}&location=${search.location}&sort=${search.sort}&order=${search.order}&page=${page}&limit=${pageSize}`,
+        {
+            vLang: lang,
+        },
+    );
+
+    if (!data || data.error != 0 || !data.data || !data.data) {
+        return [];
+    }
     return data.data.submission;
 };

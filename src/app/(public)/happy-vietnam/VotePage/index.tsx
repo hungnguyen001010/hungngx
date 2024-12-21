@@ -1,98 +1,205 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { Input, Select, Button, Radio, SelectProps } from 'antd';
-import { SearchOutlined, FilterOutlined, CheckOutlined, ArrowUpOutlined } from '@ant-design/icons';
-import Title from 'antd/es/typography/Title';
-import PostPage from '../LatestNews/PostPage';
-import { BarsArrowDownIcon, BarsArrowUpIcon } from '@heroicons/react/24/outline';
+import React, { useEffect } from "react";
+import { Input, Select, Button, Radio, SelectProps } from "antd";
+import { SearchOutlined, FilterOutlined, CheckOutlined, ArrowUpOutlined } from "@ant-design/icons";
+import Title from "antd/es/typography/Title";
+import PostPage from "../LatestNews/PostPageNews";
+import { BarsArrowDownIcon, BarsArrowUpIcon } from "@heroicons/react/24/outline";
+import { RootState, useAppDispatch } from "@/store/store";
+import { useSelector } from "react-redux";
+import { fetchSubmissionsAsync, reSetSubmissions } from "@/action/happySlice";
+import LoadingData from "@/components/LoadingData";
+import { LOCATION_OPTIONS } from "@/common/options";
+import EmptyData from "@/components/EmptyData";
+import { ISubmission, ISubmissionSearch } from "@/models/submission";
+import { AsyncThunkAction, ThunkDispatch } from "@reduxjs/toolkit";
+import { UnknownAction } from "redux";
 
 const { Option } = Select;
-const locationOptions = [
-	{ value: 'allLocation', label: 'Tất cả', default: true },
-	{ value: 'location1', label: 'An Giang' },
-	{ value: 'location2', label: 'Bắc Kạn' },
-	{ value: 'location3', label: 'Tuyên Quang' },
-	{ value: 'location4', label: 'Thái Nguyên' },
-	{ value: 'location5', label: 'Bạc Liêu' },
-	{ value: 'location6', label: 'Bắc Ninh' },
-	{ value: 'location7', label: 'Bến Tre' },
-	{ value: 'location8', label: 'Gia Lai' },
-	{ value: 'location9', label: 'Quảng Trị' },
-];
 
 const filterGroupOptions = [
-	{
-		label: 'Lọc', options: [
-			{ label: 'Feature', value: 'feature', icon: '' },
-			{ label: 'Random', value: 'random', icon: '' },
-			{ label: 'Ngày', value: 'day', icon: '' },
-			{ label: 'Lượt xem', value: 'view', icon: '' },
-			{ label: 'Lượt vote', value: 'vote', icon: '' },
-			{ label: 'Title', value: 'title', icon: '' },
-		]
-	},
-	{
-		label: 'Sắp xếp', options: [
-			{ label: 'Tăng dần', value: 'asc', icon: <BarsArrowUpIcon style={{ width: '16px', display: 'inline' }} /> },
-			{ label: 'Giảm dần', value: 'desc', icon: <BarsArrowDownIcon style={{ width: '16px', display: 'inline' }} /> },
-		]
-	}
+    {
+        label: "Sắp xếp",
+        options: [
+            { label: "Feature", value: "feature", icon: "" },
+            { label: "Random", value: "random", icon: "" },
+            { label: "Ngày", value: "day", icon: "" },
+            { label: "Lượt xem", value: "view", icon: "" },
+            { label: "Lượt vote", value: "vote", icon: "" },
+            { label: "Title", value: "title", icon: "" },
+        ],
+    },
+    {
+        label: "Thứ tự",
+        options: [
+            { label: "Tăng dần", value: "asc", icon: <BarsArrowUpIcon style={{ width: "16px", display: "inline" }} /> },
+            { label: "Giảm dần", value: "desc", icon: <BarsArrowDownIcon style={{ width: "16px", display: "inline" }} /> },
+        ],
+    },
 ];
+const VoteSubmission = () => {
+    const dispatch = useAppDispatch();
+    const submissions = useSelector((state: RootState) => state.happy.submissions);
+    const page = useSelector((state: RootState) => state.happy.page);
+    const pageSize = useSelector((state: RootState) => state.happy.pageSize);
+    const more = useSelector((state: RootState) => state.happy.more);
+    const search = useSelector((state: RootState) => state.happy.search);
+    const status = useSelector((state: RootState) => state.happy.status);
+
+    const loading = status == "init" || status == "loading";
+
+    const handleFetchMoreItem = () => {
+        dispatch(fetchSubmissionsAsync({ search, page: page, pageSize, more: true }));
+    };
+
+    if (!loading && !submissions) {
+        return (
+            <div className="w-full h-[200px]">
+                <EmptyData text={"Không có bài dự thi nào"} />
+            </div>
+        );
+    }
+
+    return (
+        <React.Fragment>
+            {submissions.map((submission, idx) => {
+                return <PostPage key={submission.submissionId} contentClassName="p-4 w-[50%] m-auto" submission={submission}></PostPage>;
+            })}
+            {loading && (
+                <div className="w-full h-[200px]">
+                    <LoadingData />
+                </div>
+            )}
+            {!loading && more && (
+                <Button color="primary" variant="filled" className="px-4 py-2 rounded-md flex mx-auto justify-center mb-6" onClick={handleFetchMoreItem}>
+                    Xem thêm
+                </Button>
+            )}
+        </React.Fragment>
+    );
+};
 
 const Vote = () => {
-	return (
-		<div>
-			<div className='p-5 text-center m-auto w-[50%]'>
-				<Title level={4} style={{ color: "#142A6C" }}>Bình chọn ảnh dự thi Happy Vietnam 2024</Title>
-				<div className='flex justify-center items-center mb-5 h-10'>
-					<Select
-						defaultValue="Vị trí"
-						className='flex grid-rows-1 h-10'
-						dropdownStyle={{ minWidth: '200px' }}
-						menuItemSelectedIcon={<CheckOutlined />} // C
-					>
-						{locationOptions.map(option => (
-							<Option key={option.value} value={option.value}>{option.label}</Option>
-						))}
-					</Select>
-					<Input
-						placeholder="Tìm kiếm..."
-						className='flex grid-rows-8 h-10 mr-2'
-						suffix={<Button icon={<SearchOutlined className='text-white' />} className='bg-[#2563EB]' />} />
-					<Select
-						defaultValue="Sắp xếp"
-						className='flex grid-rows-1 h-10'
-						dropdownStyle={{ minWidth: '200px' }}
-						suffixIcon={null}
-						// prefix={<FilterOutlined />}
-						menuItemSelectedIcon={<CheckOutlined />}
-					>
-						{filterGroupOptions.map(group => (
-							<Select.OptGroup key={group.label} label={group.label}>
-								{group.options.map(option => (
-									<Option  key={option.value} value={option.value} className='flex items-center'>
-										{option.icon && <span className='mr-2'>{option.icon}</span>}
-										{option.label}
-									</Option>
-								))}
-							</Select.OptGroup>
-						))}
-					</Select>
-				</div>
-				<Radio.Group defaultValue="Ảnh" buttonStyle="solid">
-					<Radio.Button value="Ảnh">Ảnh</Radio.Button>
-					<Radio.Button value="Bộ Ảnh">Bộ Ảnh</Radio.Button>
-					<Radio.Button value="Video">Video</Radio.Button>
-				</Radio.Group>
+    const dispatch = useAppDispatch();
+    const pageSize = useSelector((state: RootState) => state.happy.pageSize);
+    const search = useSelector((state: RootState) => state.happy.search);
 
-			</div>
-			<PostPage contentClassName='p-4 w-[50%] m-auto'></PostPage>
-			<PostPage contentClassName='p-4 w-[50%] m-auto'></PostPage>
-			<PostPage contentClassName='p-4 w-[50%] m-auto'></PostPage>
-		</div>
+    useEffect(() => {
+        dispatch(fetchSubmissionsAsync({ search, page: 0, pageSize, more: false }));
+    }, [search, dispatch]);
 
-	);
+    const handleChange = value => {
+        // Dữ liệu nhóm (có thể là 'sort' hoặc 'order')
+        if (value.length < 3) {
+            return;
+        }
+        console.log("value", value);
+        if (value[2] == "asc" || value[2] == "desc") {
+            dispatch(reSetSubmissions({ ...search, order: value[2] }));
+        } else {
+            dispatch(reSetSubmissions({ ...search, sort: value[2] }));
+        }
+    };
+
+    return (
+        <div>
+            <div className="p-5 text-center m-auto w-[50%]">
+                <Title level={4} style={{ color: "#142A6C" }}>
+                    Bình chọn ảnh dự thi Happy Vietnam 2024
+                </Title>
+                <div className="flex justify-center items-center mb-5 h-10">
+                    <Select
+                        defaultValue=""
+                        className="flex grid-rows-1 h-10"
+                        dropdownStyle={{ minWidth: "200px" }}
+                        value={search.location}
+                        onChange={e => dispatch(reSetSubmissions({ ...search, location: e }))}
+                        labelRender={props => {
+                            const { label, value } = props;
+                            if (value) {
+                                return label;
+                            }
+                            return <span>Vị trí</span>;
+                        }}
+                        menuItemSelectedIcon={<CheckOutlined />} // C
+                    >
+                        {LOCATION_OPTIONS.map(option => (
+                            <Option key={option.value} value={option.value}>
+                                {option.label}
+                            </Option>
+                        ))}
+                    </Select>
+                    <Input placeholder="Tìm kiếm..." className="flex grid-rows-8 h-10 mr-2" suffix={<Button icon={<SearchOutlined className="text-white" />} className="bg-[#2563EB]" />} />
+                    <Select
+                        className="flex grid-rows-1 h-10"
+                        dropdownStyle={{ minWidth: "200px" }}
+                        suffixIcon={null}
+                        value={[search.sort, search.order]}
+                        onChange={handleChange}
+                        maxTagCount={0} // Chỉ hiển thị một nhãn
+                        tagRender={() => (
+                            <div
+                                className="flex-items-center w-[110px] h-[40px] mt-[-2px] finter-body-1"
+                                style={{
+                                    justifyContent: "space-evenly",
+                                }}
+                            >
+                                <FilterOutlined />
+                                <span>Sắp xếp</span>
+                            </div>
+                        )} // Ghi đè label thành "Sắp xếp"
+                        dropdownRender={menu => <>{menu}</>}
+                        allowClear={false}
+                        mode="multiple"
+                        showSearch={false}
+                        menuItemSelectedIcon={<CheckOutlined />}
+                    >
+                        {filterGroupOptions.map(group => (
+                            <Select.OptGroup key={group.label} label={group.label}>
+                                {group.options.map(option => (
+                                    <Option key={group.label + " - " + option.value} value={option.value} className="flex items-center">
+                                        {option.icon && <span className="mr-2">{option.icon}</span>}
+                                        {option.label}
+                                    </Option>
+                                ))}
+                            </Select.OptGroup>
+                        ))}
+                    </Select>
+                </div>
+                <Radio.Group value={search.type} buttonStyle="solid">
+                    <Radio.Button onChange={() => dispatch(reSetSubmissions({ ...search, type: "PHOTO" }))} value="PHOTO">
+                        Ảnh
+                    </Radio.Button>
+                    <Radio.Button onChange={() => dispatch(reSetSubmissions({ ...search, type: "PHOTO_ALBUM" }))} value="PHOTO_ALBUM">
+                        Bộ Ảnh
+                    </Radio.Button>
+                    <Radio.Button onChange={() => dispatch(reSetSubmissions({ ...search, type: "VIDEO" }))} value="VIDEO">
+                        Video
+                    </Radio.Button>
+                </Radio.Group>
+            </div>
+            <VoteSubmission />
+        </div>
+    );
 };
 
 export default Vote;
+function dispatch(
+    arg0: AsyncThunkAction<
+        ISubmission[],
+        { search: ISubmissionSearch; date: string; page: number; pageSize: number; more: boolean },
+        {
+            state?: unknown;
+            dispatch?: ThunkDispatch<unknown, unknown, UnknownAction>;
+            extra?: unknown;
+            rejectValue?: unknown;
+            serializedErrorType?: unknown;
+            pendingMeta?: unknown;
+            fulfilledMeta?: unknown;
+            rejectedMeta?: unknown;
+        }
+    >,
+) {
+    throw new Error("Function not implemented.");
+}

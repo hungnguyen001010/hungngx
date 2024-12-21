@@ -1,18 +1,18 @@
-import dayjs from 'dayjs';
-import relativeTime from 'dayjs/plugin/relativeTime';
-import 'dayjs/locale/vi';
+import dayjs from "dayjs";
+import relativeTime from "dayjs/plugin/relativeTime";
+import "dayjs/locale/vi";
 // Mở rộng plugin relativeTime cho dayjs
 dayjs.extend(relativeTime);
-dayjs.locale('vi');
+dayjs.locale("vi");
 
-export const formatDate = (dateString: string | number): string => {
+export const formatDate = (dateString: string | number, format: string = "YYYY-MM-DD"): string => {
     const date = dayjs(dateString);
     const now = dayjs();
-    const differenceInHours = now.diff(date, 'hour');
+    const differenceInHours = now.diff(date, "hour");
 
     // Nếu quá 24 giờ, hiển thị định dạng ngày
     if (differenceInHours > 24) {
-        return date.format('YYYY-MM-DD'); // Định dạng theo kiểu 2024-10-18
+        return date.format(format);
     }
 
     // Nếu dưới 24 giờ, hiển thị dạng thời gian tương đối
@@ -29,17 +29,17 @@ export const getTimeStatus = (tsStart: string | number, tsEnd: string | number) 
     } else if (now.isAfter(startDate) && now.isBefore(endDate)) {
         return { type: 1, msg: "Đang diễn ra" };
     } else {
-        const diffDays = now.diff(startDate, 'day');
+        const diffDays = now.diff(startDate, "day");
         if (diffDays === 0) {
-            return { type: 2, msg: `Hôm nay • ${startDate.format('HH:mm A')}` };
+            return { type: 2, msg: `Hôm nay • ${startDate.format("HH:mm A")}` };
         } else if (diffDays === 1) {
-            return { type: 3, msg: `Hôm mai • ${startDate.format('HH:mm A')}` };
+            return { type: 3, msg: `Hôm mai • ${startDate.format("HH:mm A")}` };
         } else if (diffDays >= 0 && diffDays <= 7) {
-            return { type: 4, msg: `${startDate.format('dddd')} • ${startDate.format('HH:mm A')}` };
+            return { type: 4, msg: `${startDate.format("dddd")} • ${startDate.format("HH:mm A")}` };
         } else {
-            return { type: 5, msg: startDate.format('DD/MM/YYYY') };
+            return { type: 5, msg: startDate.format("DD/MM/YYYY") };
         }
     }
-}
+};
 
 export default dayjs;

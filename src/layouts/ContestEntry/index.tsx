@@ -90,8 +90,8 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
 							rules={[{ required: true, message: 'Vui lòng chọn đơn vị!' }]}
 						>
 							<Select placeholder="Chọn đơn vị">
-								<Option value="individual">Cá nhân</Option>
-								<Option value="organization">Tổ chức</Option>
+								<Option value="INDIVIDUAL">Cá nhân</Option>
+								<Option value="ORGANIZATION">Tổ chức</Option>
 							</Select>
 						</Form.Item>
 					</Col>

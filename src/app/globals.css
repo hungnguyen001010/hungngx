@@ -125,6 +125,13 @@ body {
   line-height: 20px;
 }
 
+.finter-body-1 {
+  font-family: Inter;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 21px;
+}
+
 .font-inter-body {
   font-family: Inter;
   font-size: 16px;

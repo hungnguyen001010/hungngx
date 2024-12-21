@@ -4,6 +4,7 @@ import React from 'react';
 import { Form, Input, Button, Select, Row, Typography, Col, message } from 'antd';
 import { Content } from 'antd/es/layout/layout';
 import UploadPhotoCollection from './UploadPhotoCollection';
+import { postContestEntryClient } from '@/modules/hpvn/post-contest-entry-client';
 
 const { TextArea } = Input;
 const { Option } = Select;
@@ -20,9 +21,30 @@ const PhotoCollectionContestForm = ({ }) => {
 	const [form] = Form.useForm();
 	const [resetPhotoCollection, setResetPhotoCollection] = React.useState(false);
 
-	const onFinish = (values: any) => {
+	const onFinish = async (values: any) => {
 		console.log('Success:', values);
-		message.success('Dự thi thành công!');
+		const response = await postContestEntryClient(
+				{
+					title: values.title,
+					type: values.type,
+					content: values.introduction,
+					data: {
+						resourceIds: values.resources ? values.resources.map(e => e.resourceId) : null
+					},
+					location: values.location,
+					orgType: values.unit,
+				}
+			)
+
+			// Kiểm tra nếu phản hồi lỗi
+			if (!response) {
+				throw new Error('Có lỗi xảy ra!');
+			}
+
+			message.success('Dự thi thành công!');
+
+			form.resetFields();
+
 		// form.resetFields();
 		// setResetPhotoCollection(true);
 		// setTimeout(() => setResetPhotoCollection(false), 0);
@@ -50,6 +72,13 @@ const PhotoCollectionContestForm = ({ }) => {
 				onFinish={onFinish}
 				onFinishFailed={onFinishFailed}
 			>
+				<Form.Item
+					name="type"
+					initialValue="PHOTO_ALBUM"
+					hidden
+				>
+					<Input />
+				</Form.Item>
 				<Form.Item
 					name="title"
 					label={'Tên bộ ảnh'}
@@ -88,8 +117,8 @@ const PhotoCollectionContestForm = ({ }) => {
 							rules={[{ required: true, message: 'Vui lòng chọn đơn vị!' }]}
 						>
 							<Select placeholder="Chọn đơn vị">
-								<Option value="individual">Cá nhân</Option>
-								<Option value="organization">Tổ chức</Option>
+								<Option value="INDIVIDUAL">Cá nhân</Option>
+								<Option value="ORGANIZATION">Tổ chức</Option>
 							</Select>
 						</Form.Item>
 					</Col>

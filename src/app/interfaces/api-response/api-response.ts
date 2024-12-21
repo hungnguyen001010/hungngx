@@ -64,6 +64,11 @@ export type PostResourceResponse = {
     resource: IResource;
 }
 
+
+export type GetListSubmissionResponse = {
+    submission: ISubmission[];
+}
+
 export type PostSubmissionResponse = {
     submission: ISubmission;
 }

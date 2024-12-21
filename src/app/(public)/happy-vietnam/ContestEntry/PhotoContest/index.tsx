@@ -10,7 +10,7 @@ const PhotoContestForm = () => {
 		<ContestEntryLayout title={'Dự thi ảnh Happy Vietnam 2024'} imgLabel='Tên ảnh' locationLabel='Địa điểm chụp ảnh'>
 			<Form.Item
 				name="type"
-				initialValue="IMAGE"
+				initialValue="PHOTO"
 				hidden
 			>
 				<Input />

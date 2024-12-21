@@ -1,7 +1,14 @@
 import { IAuthor } from "./author";
 
+export interface ISubmissionSearch {
+    location: string;
+    type: string;
+    sort: string;
+    order: string;
+}
+
 export interface ISubmissionData {
-    resourceIds: string[]
+    resourceIds: string[];
 }
 
 export interface ISubmission {
@@ -11,8 +18,13 @@ export interface ISubmission {
     location: string;
     orgType: string;
     data: ISubmissionData;
+    tsPublished: number;
     author: IAuthor;
     content: string;
+    voted: boolean;
+    voterCounter: number;
+    commentCounter: number;
+    shareCounter: number;
 }
 
 export interface ISubmissionAdd {
