@@ -43,7 +43,7 @@ const PhotoCollectionContestForm = ({ }) => {
 				initialValues={{
 					title: '',
 					introduction: '',
-					photoCollection: [],
+					resources: [],
 					unit: undefined,
 					location: undefined,
 				}}
@@ -71,7 +71,14 @@ const PhotoCollectionContestForm = ({ }) => {
 				</div>
 
 
-				<UploadPhotoCollection resetPhotoCollection={resetPhotoCollection}></UploadPhotoCollection>
+				<Form.Item
+					name="resources"
+					label="Ảnh dự thi"
+					valuePropName="fileList"
+					required
+				>
+					<UploadPhotoCollection resetPhotoCollection={resetPhotoCollection}></UploadPhotoCollection>
+				</Form.Item>
 
 				<Row gutter={[16, 16]} className='mb-4'>
 					<Col span={12}>

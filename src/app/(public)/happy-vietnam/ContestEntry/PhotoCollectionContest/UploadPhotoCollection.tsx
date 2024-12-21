@@ -3,6 +3,7 @@ import { Upload, message, Button, Row, Col } from 'antd';
 import UploadImageIcon from '@/components/Icons/UploadImageIcon';
 import { CloseCircleOutlined } from '@ant-design/icons';
 import { postUploadResource } from '@/modules/hpvn/post-image-client';
+import { IResource } from '@/models/resource';
 
 const { Dragger } = Upload;
 
@@ -10,22 +11,26 @@ interface IUploadPhotoCollectionProps {
 	resetPhotoCollection: boolean;
 }
 
-const UploadPhotoCollection: React.FC<IUploadPhotoCollectionProps> = ({ resetPhotoCollection }) => {
-	const [imageUrls, setImageUrls] = useState<(string | null)[]>(Array(16).fill(null));
+const UploadPhotoCollection: React.FC<IUploadPhotoCollectionProps> = ({ fileList, resetPhotoCollection, onChange }: { fileList?: IResource[], resetPhotoCollection?: any, onChange?: any }) => {
 
 	useEffect(() => {
 		if (resetPhotoCollection) {
-			setImageUrls(Array(16).fill(null));
+			onChange(Array(16).fill(null));
 		}
 	}, [resetPhotoCollection]);
 
 	const handleUpload = async (file: File, index: number) => {
 		try {
-			const response = await postUploadResource(file, 'image');
-			const imageUrl = response?.data.resource?.signedUrl; // Assuming the server returns the URL of the uploaded image
-			const newImageUrls = [...imageUrls];
-			newImageUrls[index] = imageUrl;
-			setImageUrls(newImageUrls);
+			const resource = await postUploadResource(file, 'image');
+			if (!resource) {
+				message.error(`${file.name} file upload failed.`);
+				return;
+			}
+			const newfileList = [...fileList];
+			newfileList[index] = resource;
+			if (onChange) {
+				onChange(newfileList);
+			}
 			message.success(`${file.name} file uploaded successfully.`);
 		} catch (error) {
 			message.error(`${file.name} file upload failed.`);
@@ -33,17 +38,19 @@ const UploadPhotoCollection: React.FC<IUploadPhotoCollectionProps> = ({ resetPho
 	};
 
 	const handleRemoveImage = (index: number) => {
-		const newImageUrls = [...imageUrls];
-		newImageUrls[index] = null;
-		setImageUrls(newImageUrls);
+		const newfileList = [...fileList];
+		newfileList[index] = null;
+		if (onChange) {
+			onChange(newfileList);
+		}
 		message.success('Image removed successfully.');
 	};
 
 	const renderUploadItem = (label: string, index: number) => (
 		<Col span={4} key={index} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-			{imageUrls[index] ? (
+			{fileList[index] ? (
 				<div style={{ position: 'relative' }}>
-					<img src={imageUrls[index] as string} alt="Uploaded" style={{ width: '100%', height: 'auto' }} />
+					<img src={fileList[index]?.signedUrl} alt="Uploaded" style={{ width: '100%', height: 'auto' }} />
 					<CloseCircleOutlined
 						onClick={() => handleRemoveImage(index)}
 						style={{
