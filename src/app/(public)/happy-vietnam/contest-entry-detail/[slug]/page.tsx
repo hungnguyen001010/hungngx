@@ -1,9 +1,9 @@
 import { notFound } from 'next/navigation';
 import { getAuthorById } from '@/modules/authors/get-author';
 import { getMetaSeo } from '@/utils/metaseo-utils';
-import { LayoutMain } from '../../layout';
-import HeaderHPVN from '../header';
-import ContestEntryDetailPost from '../ContestEntryDetail/Post';
+import { LayoutMain } from '../../../layout';
+import HeaderHPVN from '../../header';
+import ContestEntryDetailPost from '../../ContestEntryDetail/Post';
 
 export async function generateMetadata({ params: { slug = '' } }: { params: { slug: string } }) {
   const metaSeo = getMetaSeo({});

@@ -52,7 +52,11 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
                     ></Meta>
                 </div>
                 <div className="relative">
-                    <img alt={getS3URL(submission.data.resourceIds?.[0])} src={getS3URL(submission.data.resourceIds?.[0])} className="w-full" />
+                    {submission.type == "VIDEO" ? (
+                        <video src={getS3URL(submission.data.resourceIds?.[0])} className="w-full" controls/>
+                    ) : (
+                        <img alt={getS3URL(submission.data.resourceIds?.[0])} src={getS3URL(submission.data.resourceIds?.[0])} className="w-full" />
+                    )}
                 </div>
                 <div className="p-4">
                     <div className="mt-4">

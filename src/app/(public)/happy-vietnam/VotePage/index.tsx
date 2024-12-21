@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Input, Select, Button, Radio, SelectProps } from "antd";
 import { SearchOutlined, FilterOutlined, CheckOutlined, ArrowUpOutlined } from "@ant-design/icons";
 import Title from "antd/es/typography/Title";
@@ -86,6 +86,7 @@ const Vote = () => {
     const dispatch = useAppDispatch();
     const pageSize = useSelector((state: RootState) => state.happy.pageSize);
     const search = useSelector((state: RootState) => state.happy.search);
+    const [text, setText] = useState<string>("");
     const { statusUser } = useAuth();
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {
@@ -93,6 +94,10 @@ const Vote = () => {
         }
         dispatch(fetchSubmissionsAsync({ search, page: 0, pageSize, more: false }));
     }, [statusUser, search, dispatch]);
+
+    const handleFindText = () => {
+        dispatch(reSetSubmissions({ ...search, text: text }));
+    };
 
     const handleChange = value => {
         // Dữ liệu nhóm (có thể là 'sort' hoặc 'order')
@@ -135,7 +140,14 @@ const Vote = () => {
                             </Option>
                         ))}
                     </Select>
-                    <Input placeholder="Tìm kiếm..." className="flex grid-rows-8 h-10 mr-2" suffix={<Button icon={<SearchOutlined className="text-white" />} className="bg-[#2563EB]" />} />
+                    <Input
+                        placeholder="Tìm kiếm..."
+                        value={text}
+                        onChange={e => setText(e.target.value)}
+                        className="flex grid-rows-8 h-10 mr-2"
+                        onPressEnter={handleFindText}
+                        suffix={<Button icon={<SearchOutlined className="text-white" onClick={handleFindText} />} className="bg-[#2563EB]" />}
+                    />
                     <Select
                         className="flex grid-rows-1 h-10"
                         dropdownStyle={{ minWidth: "200px" }}

@@ -34,6 +34,7 @@ const initialState: SubmissionState = {
         type: "PHOTO",
         sort: "day",
         order: "desc",
+        text: "",
     },
     shareModel: {
         open: false,

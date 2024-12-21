@@ -5,6 +5,7 @@ export interface ISubmissionSearch {
     type: string;
     sort: string;
     order: string;
+    text: string;
 }
 
 export interface ISubmissionData {
