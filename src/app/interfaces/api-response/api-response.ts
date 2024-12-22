@@ -68,6 +68,10 @@ export type GetListSubmissionResponse = {
     submission: ISubmission[];
 };
 
+export type GetSubmissionResponse = {
+    submission: ISubmission;
+};
+
 export type PostSubmissionResponse = {
     submission: ISubmission;
 };

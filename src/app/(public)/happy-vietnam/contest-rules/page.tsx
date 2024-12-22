@@ -1,8 +1,6 @@
-import { notFound } from 'next/navigation';
-import { getAuthorById } from '@/modules/authors/get-author';
+
 import { getMetaSeo } from '@/utils/metaseo-utils';
-import { LayoutMain } from '../../layout';
-import HeaderHPVN from '../header';
+import LayoutHappy from '../layout-happy';
 
 export async function generateMetadata({ params: { slug = '' } }: { params: { slug: string } }) {
   const metaSeo = getMetaSeo({});
@@ -13,10 +11,8 @@ export async function generateMetadata({ params: { slug = '' } }: { params: { sl
 
 export default async function Page({ params: { slug = '' } }: { params: any }) {
   return (
-    <LayoutMain>
-      <div className='w-full'>
-        <HeaderHPVN />
-      </div>
-    </LayoutMain>
+    <LayoutHappy>
+      <div></div>
+    </LayoutHappy>
   );
 }

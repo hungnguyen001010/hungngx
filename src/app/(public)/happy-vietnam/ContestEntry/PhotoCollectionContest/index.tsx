@@ -5,6 +5,7 @@ import { Form, Input, Button, Select, Row, Typography, Col, message } from 'antd
 import { Content } from 'antd/es/layout/layout';
 import UploadPhotoCollection from './UploadPhotoCollection';
 import { postContestEntryClient } from '@/modules/hpvn/post-contest-entry-client';
+import { LOCATION_OPTIONS, ORG_TYPE_OPTIONS } from '@/common/options';
 
 const { TextArea } = Input;
 const { Option } = Select;
@@ -24,26 +25,26 @@ const PhotoCollectionContestForm = ({ }) => {
 	const onFinish = async (values: any) => {
 		console.log('Success:', values);
 		const response = await postContestEntryClient(
-				{
-					title: values.title,
-					type: values.type,
-					content: values.introduction,
-					data: {
-						resourceIds: values.resources ? values.resources.map(e => e.resourceId) : null
-					},
-					location: values.location,
-					orgType: values.unit,
-				}
-			)
-
-			// Kiểm tra nếu phản hồi lỗi
-			if (!response) {
-				throw new Error('Có lỗi xảy ra!');
+			{
+				title: values.title,
+				type: values.type,
+				content: values.introduction,
+				data: {
+					resourceIds: values.resources ? values.resources.map(e => e.resourceId) : null
+				},
+				location: values.location,
+				orgType: values.unit,
 			}
+		)
 
-			message.success('Dự thi thành công!');
+		// Kiểm tra nếu phản hồi lỗi
+		if (!response) {
+			throw new Error('Có lỗi xảy ra!');
+		}
 
-			form.resetFields();
+		message.success('Dự thi thành công!');
+
+		form.resetFields();
 
 		// form.resetFields();
 		// setResetPhotoCollection(true);
@@ -117,8 +118,9 @@ const PhotoCollectionContestForm = ({ }) => {
 							rules={[{ required: true, message: 'Vui lòng chọn đơn vị!' }]}
 						>
 							<Select placeholder="Chọn đơn vị">
-								<Option value="INDIVIDUAL">Cá nhân</Option>
-								<Option value="ORGANIZATION">Tổ chức</Option>
+								{ORG_TYPE_OPTIONS.map((e) => {
+									return (<Option key={e.value} value={e.value}>{e.label}</Option>)
+								})}
 							</Select>
 						</Form.Item>
 					</Col>
@@ -130,10 +132,9 @@ const PhotoCollectionContestForm = ({ }) => {
 							rules={[{ required: true, message: 'Vui lòng chọn địa điểm chụp!' }]}
 						>
 							<Select placeholder="Chọn">
-								<Option value="hanoi">Hà Nội</Option>
-								<Option value="hochiminh">TP. Hồ Chí Minh</Option>
-								<Option value="danang">Đà Nẵng</Option>
-								{/* Add more options as needed */}
+								{LOCATION_OPTIONS.filter(e => e.value != "all").map((e) => {
+									return (<Option key={e.value} value={e.value}>{e.label}</Option>)
+								})}
 							</Select>
 						</Form.Item>
 					</Col>

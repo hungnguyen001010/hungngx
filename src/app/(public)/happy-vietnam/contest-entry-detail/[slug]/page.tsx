@@ -1,24 +1,42 @@
 import { notFound } from 'next/navigation';
-import { getAuthorById } from '@/modules/authors/get-author';
 import { getMetaSeo } from '@/utils/metaseo-utils';
-import { LayoutMain } from '../../../layout';
-import HeaderHPVN from '../../header';
-import ContestEntryDetailPost from '../../ContestEntryDetail/Post';
+import { getSubmissionBySlug } from '@/modules/hpvn/post-contest-entry-client';
+import LayoutHappy from '../../layout-happy';
+import ContestEntryDetail from './ContestEntryDetail';
 
 export async function generateMetadata({ params: { slug = '' } }: { params: { slug: string } }) {
-  const metaSeo = getMetaSeo({});
+  if (!slug) {
+    return getMetaSeo();
+  }
+  const submission = await getSubmissionBySlug(slug);
+
+  if (!submission) {
+    return getMetaSeo();
+  }
+  const metaSeo = getMetaSeo({
+    title: submission.title, description: submission.title
+  });
+
   return {
     ...metaSeo,
   };
 }
 
 export default async function Page({ params: { slug = '' } }: { params: any }) {
+
+  if (!slug) {
+    return notFound();
+  }
+
+  const submission = await getSubmissionBySlug(slug);
+
+  if (!submission) {
+    return notFound();
+  }
+
   return (
-    <LayoutMain>
-      <div className='w-full'>
-        <HeaderHPVN />
-        {/* <ContestEntryDetailPost/> */}
-      </div>
-    </LayoutMain>
+    <LayoutHappy menu={false}>
+      <ContestEntryDetail submissionServer={submission} />
+    </LayoutHappy>
   );
 }

@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react';
-import { Button, Tooltip } from 'antd';
+import { Button, message, Tooltip } from 'antd';
 import {
   ShareAltOutlined,
   LinkOutlined,
@@ -9,9 +9,18 @@ import {
   BookOutlined,
 } from '@ant-design/icons';
 import GoogleTextLogo from '@/components/Icons/GoogleTextLogo';
-import BookOutlinedIcon from './BookOutlinedIcon';
+import BookOutlinedIcon from '../[slug]/BookOutlinedIcon';
 
-const ActionBar = () => {
+const ActionBar = ({ comment = 0, link = "", onShared = undefined }: {
+  comment?: number,
+  link?: string,
+  onShared?: () => void
+
+}) => {
+  const copyLink = (url: string) => {
+    message.success("Copy thành công");
+    navigator.clipboard.writeText(url);
+  };
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-y-4 md:gap-y-0 items-center text-center md:text-left">
       {/* Follow Button */}
@@ -37,6 +46,7 @@ const ActionBar = () => {
             styles={{ icon: { width: '40px', height: '40px' } }}
             icon={<ShareAltOutlined style={{ fontSize: '18px', height: '40px' }} />}
             style={{ borderColor: '#d9d9d9' }}
+            onClick={() => onShared && onShared()}
           />
         </Tooltip>
 
@@ -44,6 +54,7 @@ const ActionBar = () => {
           <Button
             shape="circle"
             size='large'
+            onClick={() => copyLink(link)}
             styles={{ icon: { width: '40px', height: '40px' } }}
             icon={<LinkOutlined style={{ fontSize: '18px', height: '40px' }} />}
             style={{ borderColor: '#d9d9d9' }}
@@ -62,12 +73,12 @@ const ActionBar = () => {
 
         <Tooltip title="Comments">
           <Button
-            shape="circle"
             size='large'
-            styles={{ icon: { width: '40px', height: '40px' } }}
-            icon={<MessageOutlined style={{ fontSize: '18px', height: '40px' }} />}
-            style={{ borderColor: '#d9d9d9' }}
-          />
+            styles={{ icon: { width: '24px', height: '24px' } }}
+            icon={<MessageOutlined style={{ fontSize: '18px', height: '24px' }} />}
+            style={{ borderColor: '#d9d9d9', borderRadius: '20px' }}
+            className='px-[7px]'
+          >{comment}</Button>
         </Tooltip>
       </div>
     </div>

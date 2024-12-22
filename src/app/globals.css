@@ -549,3 +549,8 @@ body {
   align-items: center;
   height: 100%;
 }
+
+.happy-vote-content {
+  width: 100%;
+  max-width: 900px;
+}

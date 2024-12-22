@@ -14,12 +14,15 @@ export default function HeaderHPVN() {
   useEffect(() => {
     // Lấy pathname hiện tại để xác định menu nào active
     const currentPath = pathname;
+
     if (currentPath.startsWith('/happy-vietnam/contest-entry/photo-contest')) {
       setSelectedKey('3');
     } else if (currentPath.startsWith('/happy-vietnam/contest-rules')) {
       setSelectedKey('2');
     } else if (currentPath.startsWith('/happy-vietnam/vote')) {
       setSelectedKey('4');
+    } else if (currentPath.startsWith('/happy-vietnam/contest-entry-detail')) {
+      setSelectedKey('5');
     } else if (currentPath.startsWith('/happy')) {
       setSelectedKey('1');
     }

@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import Layout, { Content } from 'antd/es/layout/layout';
 import { Header as AntdHeader } from 'antd/lib/layout/layout';
 import BreadcrumbNavigation from '@/components/BreadcrumbNavigation/BreadcrumbNavigation';
-import ActionBar from './ActionBar';
+import ActionBar from '../_components/ActionBar';
 import TagSection from './TagSection';
 import { formatDate } from '@/utils/dayutils';
 import { getMetaSeo } from '@/utils/metaseo-utils';

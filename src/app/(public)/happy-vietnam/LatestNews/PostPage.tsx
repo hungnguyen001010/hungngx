@@ -18,35 +18,14 @@ const { Title, Paragraph, Text, Link } = Typography;
 const { Meta } = Card;
 interface IPostPage {
     contentClassName?: string;
-    commentCount?: number;
     submission?: ISubmission;
     comments?: IComment[];
 }
-
-const post = {
-    author: "Duong Giang",
-    date: "14/10/2024",
-    image: "https://tinyurl.com/thutuongvanhoa", // Replace with actual image URL
-    postContent: {
-        postCode: "593336",
-        contestEntry: "THỦ TƯỚNG LUXEMBOURG VỚI VĂN HÓA VÀ CON NGƯỜI HÀ NỘI",
-        location: "Hà Nội",
-        executer: "Cá nhân",
-        brief: "Trong chuyến thăm chính thức Việt Nam, Thủ tướng Đại công quốc Luxembourg Xavier Bettel đã đến thăm, tìm hiểu văn hóa, kiến trúc, mỹ thuật, điêu khắc và hội họa và thưởng thức ẩm thực của Hà Nội. Thủ tướng Đại công quốc Luxembourg Xavier Bettel rất hào hứng với một tác phẩm điêu khắc tại một phòng trưng bày trên phố Hàng Bông-Hà Nội.",
-        thumnailUrl: "https://tinyurl.com/happyvn-contest", // Replace with actual image URL
-        hasTag: "#HappyVietnam2024",
-    },
-    votes: 30,
-    comments: 12,
-    shares: 5,
-};
 
 const PostPage = (props: IPostPage) => {
     const dispatch = useAppDispatch();
     const submission = props.submission;
     const comments = props.comments;
-    const [liked, setLiked] = useState(false);
-    const commentCount = props.commentCount ?? 0;
     const { profile } = useAuth();
 
     const handleVoteClick = (vote: boolean) => {
@@ -167,7 +146,7 @@ const PostPage = (props: IPostPage) => {
                         </Col>
                     </Row>
                     <PostComment
-                        updateCommentCount={() => {}}
+                        showTop={false}
                         commentCount={submission?.commentCounter}
                         comments={comments || []}
                         addComment={addComment}

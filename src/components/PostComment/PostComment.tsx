@@ -22,15 +22,14 @@ interface ICommentNew {
 }
 
 interface IPostCommentProps {
-    updateCommentCount: (count: number) => void;
     addComment?: (text: string, parentId: string) => Promise<boolean>;
     likeComment?: (commentId: string, parentId: string, like: boolean) => Promise<boolean>;
-    isShowAddNewCommentOnTop?: boolean;
+    showTop?: boolean;
     commentCount?: number;
     comments: IComment[];
 }
 
-const PostComment: React.FC<IPostCommentProps> = ({ updateCommentCount, isShowAddNewCommentOnTop, commentCount, addComment, likeComment, comments = [] }) => {
+const PostComment: React.FC<IPostCommentProps> = ({ showTop, commentCount, addComment, likeComment, comments = [] }) => {
     const [replyContent, setReplyContent] = useState("");
     const [activeCommentId, setActiveCommentId] = useState<string | null>(null);
     const [newCommentContent, setNewCommentContent] = useState("");
@@ -142,7 +141,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ updateCommentCount, isShowAd
 
     return (
         <div>
-            {isShowAddNewCommentOnTop && (
+            {showTop && (
                 <>
                     <Typography.Title level={4}>Bình luận ({commentCount || 0})</Typography.Title>
                     <div className="relative flex flex-col mt-4">
@@ -261,7 +260,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ updateCommentCount, isShowAd
 					</div> */}
                 </TabPane>
             </Tabs>
-            {!isShowAddNewCommentOnTop && (
+            {!showTop && (
                 <>
                     <div className="relative flex items-center mt-4">
                         <TextArea rows={1} value={newCommentContent} onChange={e => setNewCommentContent(e.target.value)} placeholder="Write your comment..." />

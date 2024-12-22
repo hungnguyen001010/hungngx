@@ -66,7 +66,7 @@ const VoteSubmission = () => {
     return (
         <React.Fragment>
             {submissions.map((submission, idx) => {
-                return <PostPage key={submission.submissionId} contentClassName="p-4 w-[50%] m-auto" submission={submission}></PostPage>;
+                return <PostPage key={submission.submissionId} contentClassName="p-4 happy-vote-content m-auto" submission={submission}></PostPage>;
             })}
             {loading && (
                 <div className="w-full h-[200px]">
@@ -82,7 +82,7 @@ const VoteSubmission = () => {
     );
 };
 
-const Vote = () => {
+const ClientCommopment = () => {
     const dispatch = useAppDispatch();
     const pageSize = useSelector((state: RootState) => state.happy.pageSize);
     const search = useSelector((state: RootState) => state.happy.search);
@@ -114,7 +114,7 @@ const Vote = () => {
 
     return (
         <div>
-            <div className="p-5 text-center m-auto w-[50%]">
+            <div className="p-5 text-center m-auto happy-vote-content">
                 <Title level={4} style={{ color: "#142A6C" }}>
                     Bình chọn ảnh dự thi Happy Vietnam 2024
                 </Title>
@@ -197,9 +197,8 @@ const Vote = () => {
                 </Radio.Group>
             </div>
             <VoteSubmission />
-            <ModelShareLink />
         </div>
     );
 };
 
-export default Vote;
+export default ClientCommopment;

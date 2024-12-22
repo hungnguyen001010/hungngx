@@ -2,7 +2,7 @@ import { IComment } from "@/models/comment";
 import { ISubmission, ISubmissionSearch } from "@/models/submission";
 import { IResponseState, IStatus } from "@/models/types";
 import { addCommentByPostId, getCommentByPostId, postLikeComments, postUnlikeComments } from "@/modules/comment/get-comment-client";
-import { getSubmissions, postShareLinkSubmissions, postUnvoteSubmissions, postVoteSubmissions } from "@/modules/hpvn/post-contest-entry-client";
+import { getSubmissionBySlug, getSubmissions, postShareLinkSubmissions, postUnvoteSubmissions, postVoteSubmissions } from "@/modules/hpvn/post-contest-entry-client";
 import { CodeSandboxCircleFilled } from "@ant-design/icons";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
@@ -70,6 +70,17 @@ export const fetchSubmissionsAsync = createAsyncThunk<ISubmission[], { search: I
     },
 );
 
+export const fetchSubmissionBySlugAsync = createAsyncThunk<ISubmission, { slug: string }>(
+    "submissions/fetchSubmissionBySlugAsync",
+    async ({ slug }, thunkApi) => {
+        try {
+            const data = await getSubmissionBySlug(slug);
+            return data;
+        } catch (err: any) {
+            return thunkApi.rejectWithValue({ error: err.data });
+        }
+    },
+);
 export const postVoteSubmissionAsync = createAsyncThunk<IResponseState<any>, { id: string; vote: boolean }>("happy/postVoteSubmissionAsync", async ({ id, vote }, thunkApi) => {
     try {
         let response = null;
@@ -194,6 +205,21 @@ const happySlice = createSlice({
             });
 
         builder
+            .addCase(fetchSubmissionBySlugAsync.pending, state => {
+                state.status = "loading";
+            })
+            .addCase(fetchSubmissionBySlugAsync.fulfilled, (state, action) => {
+                state.submissionModel.open = false;
+                state.submissionModel.submission = action.payload;
+                state.submissionModel.comments = [];
+                state.submissionModel.likeIds = {};
+            })
+            .addCase(fetchSubmissionBySlugAsync.rejected, (state, action) => {
+                state.status = "failed";
+                state.error = action.error.message || null;
+            });
+
+        builder
             .addCase(postVoteSubmissionAsync.pending, (state, action) => {
                 // console.log('find', action.meta.arg.id, state.submissions[0], state.submissions, state.submissions.find(sub => sub.submissionId == action.meta.arg.id));
                 state.voteIds[action.meta.arg.id] = true;
@@ -266,7 +292,7 @@ const happySlice = createSlice({
                     submission.commentCounter++;
                 }
                 if (state.submissionModel.submission && state.submissionModel.submission.submissionId == action.payload.data.postId) {
-                    submission.commentCounter++;
+                    state.submissionModel.submission.commentCounter++;
                 }
             }
         });

@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { Layout, Card, Row, Col, Avatar, Typography, Button, notification, message } from "antd";
 import { LikeOutlined, CommentOutlined, ShareAltOutlined, LinkOutlined } from "@ant-design/icons";
 import { ISubmission } from "@/models/submission";
-import { LOCATION_OPTIONS } from "@/common/options";
+import { getLabelLocation, getLabelOriType, LOCATION_OPTIONS } from "@/common/options";
 import { formatDate } from "@/utils/dayutils";
 import { getS3URL, getLinkSubmissionDetail } from "@/utils/url-utils";
 import { useAppDispatch } from "@/store/store";
@@ -77,10 +77,10 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
                             Tác phẩm: <Text className="font-normal">{submission.title}</Text>
                         </Title>
                         <Title level={5}>
-                            Chụp tại: <Text className="font-normal">{LOCATION_OPTIONS.find(e => e.value == submission.location)?.label}</Text>
+                            Chụp tại: <Text className="font-normal">{getLabelLocation(submission.location)}</Text>
                         </Title>
                         <Title level={5}>
-                            Đơn vị: <Text className="font-normal">{submission.orgType}</Text>
+                            Đơn vị: <Text className="font-normal">{getLabelOriType(submission.orgType)}</Text>
                         </Title>
                         <Title level={5}>
                             Lời giới thiệu: <Text className="font-normal">{submission.content}</Text>
@@ -94,8 +94,8 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
                         <Button className="bg-[#EFF6FF]">{"#HappyVietnam2024"}</Button>
                     </div>
                     <hr className="mt-4 mb-4"></hr>
-                    <Row justify="space-between" gutter={16}>
-                        <Col>
+                    <Row className="grid grid-cols-3" gutter={16}>
+                        <Col className="flex-center">
                             <Button
                                 style={{ color: submission?.voted ? "#1D4ED8" : "inherit" }}
                                 icon={<LikeOutlined style={{ color: submission?.voted ? "#1D4ED8" : "inherit" }} />}
@@ -105,7 +105,7 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
                                 {submission.voteCounter || 0} Vote
                             </Button>
                         </Col>
-                        <Col>
+                        <Col className="flex-center">
                             <Button
                                 onClick={() => {
                                     dispatch(setPopupSubmission({ open: true, submission: submission }));
@@ -116,7 +116,7 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
                                 {submission.commentCounter || 0} Bình luận
                             </Button>
                         </Col>
-                        <Col>
+                        <Col className="flex-center">
                             <Button icon={<ShareAltOutlined />} type="text" onClick={() => handleShareLinkClick(linkDetail)}>
                                 {submission.sharedCounter || 0} Chia sẻ
                             </Button>

@@ -27,7 +27,7 @@ const Sidebar = () => {
       zIndex: 1
     }}>
       <div className='h-[100vh] w-20'></div>
-      <div className={`shadow-lg border absolute overflow-hidden bg-white py-6 space-y-[33rem] min-h-[100vh] transition-all duration-300 ${isHovered ? "w-64" : "w-20"} `}
+      <div className={`shadow-lg border absolute overflow-hidden bg-white py-6 space-y-[33rem] transition-all duration-300 ${isHovered ? "w-64" : "w-20"} `}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >

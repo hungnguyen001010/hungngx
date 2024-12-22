@@ -10,22 +10,14 @@ import { RootState, useAppDispatch } from "@/store/store";
 import { useSelector } from "react-redux";
 import { fetchCommentSubmissionAsync, setPopupSubmission } from "@/action/happySlice";
 import { getS3URL } from "@/utils/url-utils";
-import PostComment from "@/components/PostComment/PostComment";
 
 const ContestEntryDetailPost = () => {
-    const [commentCount, setCommentCount] = useState(0);
     const [zoom, setZoom] = useState(1);
     const [isFullScreen, setIsFullScreen] = useState(false);
     const imageRef = useRef<HTMLDivElement>(null);
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
     const { submission, open, comments } = useSelector((state: RootState) => state.happy.submissionModel);
     const dispatch = useAppDispatch();
-
-    const images = ["https://tinyurl.com/photocontestdetail", "https://tinyurl.com/hpvnimage", "https://tinyurl.com/photocontestdetail"];
-
-    const updateCommentCount = (count: number) => {
-        setCommentCount(count);
-    };
 
     useEffect(() => {
         if (!open || !submission || !submission.submissionId) {
@@ -35,8 +27,7 @@ const ContestEntryDetailPost = () => {
     }, [open, submission]);
 
     const postPagaProps = {
-        contentClassName: "w-[100%] m-auto",
-        commentCount: commentCount,
+        contentClassName: "w-[100%] m-auto"
     };
 
     const handleZoomIn = () => {
@@ -63,11 +54,11 @@ const ContestEntryDetailPost = () => {
     };
 
     const handlePrevImage = () => {
-        setCurrentImageIndex(prevIndex => (prevIndex > 0 ? prevIndex - 1 : images.length - 1));
+        setCurrentImageIndex(prevIndex => (prevIndex > 0 ? prevIndex - 1 : submission?.data?.resourceIds?.length - 1));
     };
 
     const handleNextImage = () => {
-        setCurrentImageIndex(prevIndex => (prevIndex < images.length - 1 ? prevIndex + 1 : 0));
+        setCurrentImageIndex(prevIndex => (prevIndex < submission?.data?.resourceIds?.length - 1 ? prevIndex + 1 : 0));
     };
 
     const handleClose = () => {
