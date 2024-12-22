@@ -1,0 +1,9 @@
+export interface IHpvnEvent {
+    eventId: string;
+    slug: string;
+    title: string;
+    name: string;
+    running: boolean;
+    tsStart: number;
+    tsEnd: number;
+}

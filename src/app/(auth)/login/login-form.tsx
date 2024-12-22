@@ -15,6 +15,7 @@ import { Button, notification } from 'antd';
 import { validateEmail } from '@/utils/common-utils';
 import { postLogin } from '@/modules/auth/post-login';
 import { TOKEN_COOKIE_NAME } from '@/common/constant';
+import { useSearchParams } from 'next/navigation';
 
 const LoginForm: React.FC = () => {
     const [show, setShow] = useState(false);
@@ -22,7 +23,7 @@ const LoginForm: React.FC = () => {
     const [password, setPassword] = useState<string>('Aa@123456');
     const [loading, setLoading] = useState<boolean>(false);
     const { isMobile } = useAuth();
-
+    const searchParams = useSearchParams();
     async function LoginUser() {
         setLoading(true);
 
@@ -39,7 +40,13 @@ const LoginForm: React.FC = () => {
                     description: `Please wait for page redirection`
                 })
                 localStorage.setItem(TOKEN_COOKIE_NAME, data.data?.token);
-                window.open("/", "_self");
+                const callback = searchParams.get('callback');
+                if (callback) {
+                    window.open(decodeURIComponent(callback), "_self");
+                } else {
+                    window.open("/", "_self");
+                }
+
             }
         }).catch((err) => {
             console.log('err', err);
@@ -97,9 +104,9 @@ const LoginForm: React.FC = () => {
                             <button
                                 className="bg-white hover:bg-gray-100 text-gray-700 border-[#F7F7F7] 
                           py-2 px-4 shadow-md rounded-lg focus:shadow-outline w-full flex flex-row items-center justify-center gap-3"
-                            onClick={()=> {
-                                window.open('https://api.vrviet.vn/login/google', '_self')
-                            }}
+                                onClick={() => {
+                                    window.open('https://api.vrviet.vn/login/google', '_self')
+                                }}
                             >
                                 <GoogleIcon className="h-5 w-5 text-white" />
                                 Đăng nhập bằng Google
@@ -259,9 +266,9 @@ const LoginForm: React.FC = () => {
                         <button
                             className="bg-white hover:bg-gray-100 text-gray-700 border-[#F7F7F7] 
                           py-2 px-4 shadow-md rounded-lg focus:shadow-outline w-full flex flex-row items-center justify-center gap-3"
-                        onClick={()=> {
-                            window.open('https://api.vrviet.vn/login/google', '_self')
-                        }}
+                            onClick={() => {
+                                window.open('https://api.vrviet.vn/login/google', '_self')
+                            }}
                         >
                             <GoogleIcon className="h-5 w-5 text-white" />
                             Đăng nhập bằng Google

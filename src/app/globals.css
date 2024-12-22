@@ -146,6 +146,13 @@ body {
   line-height: 19.36px;
 }
 
+.finter-6-mediun {
+  font-family: Inter;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
 .font-inter-menu {
   font-family: Inter;
   font-size: 14px;
@@ -576,4 +583,49 @@ body {
 .author-hpvn .ant-anchor-wrapper:not(.ant-anchor-wrapper-horizontal) .ant-anchor::before
 {
   border-inline-start: unset !important;
+}
+
+.menu-happy .ant-tabs-nav-wrap {
+  justify-content: end;
+}
+
+.custom-tabs .ant-tabs-nav {
+  justify-content: center; /* Căn giữa các tab */
+}
+
+.custom-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 30px;
+  border: 1px solid #D1D5DB;
+  color: #6B7280;
+  border-radius: 15px;
+  text-align: center;
+  cursor: pointer;
+  transition: all .3s;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.custom-tab .ant-tabs-tab {
+  margin-left: 16px;
+}
+
+.custom-tab:hover {
+  background-color: #f0f0f0; /* Màu nền khi hover */
+}
+
+.ant-tabs-tab-active .custom-tab {
+  color: #142A6C;
+  border: 1px solid #142A6C;
+}
+
+.menu-happy .ant-tabs-tab {
+  margin: 0 10px; /* Khoảng cách giữa các tab */
+}
+
+.menu-happy .ant-tabs-content-holder {
+  margin-top: 20px; /* Khoảng cách nội dung so với tabs */
 }

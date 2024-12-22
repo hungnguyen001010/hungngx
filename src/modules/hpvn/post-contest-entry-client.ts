@@ -51,6 +51,23 @@ export const getSubmissionBySlug = async (slug: string) => {
     return data.data.submission;
 };
 
+export const getHpvnDashboard = async (slug: string) => {
+    const lang = await getLangClient();
+
+    const data = await getApiRequest<GetSubmissionResponse>(
+        `/happy/${slug}/dashboard`,
+        {
+            vLang: lang,
+        },
+    );
+
+    if (!data || data.error != 0 || !data.data || !data.data) {
+        return null;
+    }
+
+    return data.data.submission;
+};
+
 
 export const postVoteSubmissions = (submissionId: string) => {
     return postApiRequest<RelationResponse>(`/happy/submission/vote/${submissionId}`);

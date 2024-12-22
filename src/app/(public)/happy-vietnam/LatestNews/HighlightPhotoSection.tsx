@@ -3,6 +3,12 @@
 import React from 'react';
 import { Layout, Menu, Row, Col, Card, Button, Typography } from 'antd';
 import { Link } from 'react-router-dom';
+import { IHpvnEvent } from '@/models/hpvn';
+import { getLinkHpvnEnry, getLinkHpvnVote, getS3URL } from '@/utils/url-utils';
+import { popupLoginSubmission } from '@/action/popupLoginSlice';
+import { useAppDispatch } from '@/store/store';
+import { useAuth } from '@/providers/auth';
+import { useRouter } from 'next/navigation'
 
 const { Header, Content } = Layout;
 const { Title } = Typography;
@@ -44,12 +50,37 @@ const images = [
 
 
 // Section: Ảnh nổi bật 2024
-const HighlightPhotosSection = () => {
+const HighlightPhotosSection = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
+  const dispatch = useAppDispatch();
+  const { profile } = useAuth();
+  const router = useRouter();
+
+  // dispatch(popupLoginSubmission({ open: false, link: "" }));
+  const handleVote = () => {
+    if (profile && profile.displayName) {
+      router.push('/happy-vietnam/vote')
+    } else {
+      const linkHappyVote = getLinkHpvnVote();
+      dispatch(popupLoginSubmission({ open: true, link: linkHappyVote }))
+    }
+
+  }
+
+  const handleJoin = () => {
+    if (profile && profile.displayName) {
+      router.push(`/happy-vietnam/contest-entry/photo-contest`)
+    } else {
+      const linkHappyVote = getLinkHpvnEnry("photo-contest");
+      dispatch(popupLoginSubmission({ open: true, link: linkHappyVote }))
+    }
+  }
+
+
   return (
     <Layout>
       <Content className="p-5">
         <Title level={2} style={{ color: '#142a6c ' }}>
-          Ảnh nổi bật 2024
+          Ảnh nổi bật {happyEvent.name}
         </Title>
         <Row gutter={[16, 16]}>
           <Col span={24}>
@@ -100,9 +131,15 @@ const HighlightPhotosSection = () => {
           </Col>
         </Row>
 
-        <div className="flex justify-center mt-4">
-          <Button type="primary">Tham gia thi ảnh</Button>
-        </div>
+        {happyEvent.running
+          &&
+          <div className="flex justify-center mt-4 gap-4">
+            <Button color="primary" variant="filled" onClick={handleVote}>
+              Bình chọn
+            </Button>
+            <Button type="primary" onClick={handleJoin}>Tham gia thi ảnh</Button>
+          </div>
+        }
       </Content>
     </Layout>
   );

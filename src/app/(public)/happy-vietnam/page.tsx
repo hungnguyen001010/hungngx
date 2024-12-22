@@ -1,6 +1,7 @@
 import { getMetaSeo } from '@/utils/metaseo-utils';
 import LatestNews from './LatestNews';
 import LayoutHappy from './layout-happy';
+import ClientCommopment from './client';
 
 export async function generateMetadata({ params: { slug = '' } }: { params: { slug: string } }) {
   const metaSeo = getMetaSeo({});
@@ -12,7 +13,7 @@ export async function generateMetadata({ params: { slug = '' } }: { params: { sl
 export default async function Page({ params: { slug = '' } }: { params: any }) {
   return (
     <LayoutHappy>
-      <LatestNews />
+      <ClientCommopment />
     </LayoutHappy>
   );
 }

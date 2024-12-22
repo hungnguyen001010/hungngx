@@ -83,3 +83,13 @@ export type ListCommentResponse = {
 export type PostCommentResponse = {
     comment: IComment;
 };
+
+export type GetHpvnDashboardResponse = {
+    posts: IPost[];
+    outstandPhotos: ISubmission[];
+    outstandVideos: ISubmission[];
+    outstandAlbums: ISubmission[];
+    submissionPhotos: ISubmission[];
+    submissionVideos: ISubmission[];
+    submissionAlbums: ISubmission[];
+};

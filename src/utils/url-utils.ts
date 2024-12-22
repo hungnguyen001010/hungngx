@@ -1,4 +1,4 @@
-import { S3_URL } from "@/common/constant";
+import { PUBLIC_DOMAIN_ID, S3_URL } from "@/common/constant";
 
 export function getS3URL(url?: string): string {
     if (!url) {
@@ -11,6 +11,22 @@ export function getS3URL(url?: string): string {
         return url.replace("happy/", S3_URL + "/happy/");
     }
     return url;
+}
+
+export function getLoginURL(callback: string = ''): string {
+    let url = `${PUBLIC_DOMAIN_ID}/login`;
+    if (callback) {
+        url = url + `?callback=${encodeURIComponent(callback)}`
+    }
+    return url;
+}
+
+export function getLinkHpvnVote(): string {
+    return `http://vrviet.vn/happy-vietnam/vote`;
+}
+
+export function getLinkHpvnEnry(type: string): string {
+    return `http://vrviet.vn/happy-vietnam/contest-entry/${type}`;
 }
 
 export function getLinkSubmissionDetail(submissionId?: string): string {

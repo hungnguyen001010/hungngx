@@ -17,12 +17,14 @@ import categorySlice from '@/action/categorySlice';
 import postSlice from '@/action/postSlice';
 import eventDetailSlice from '@/action/eventDetailSlice';
 import happySlice from '@/action/happySlice';
+import popupLoginSlice from '@/action/popupLoginSlice';
 
 export const store = configureStore({
     devTools: process.env.NODE_ENV === 'development',
     reducer: combineReducers({
         user: userSlice.reducer,
         relation: relationAuthorSlice.reducer,
+        popupLogin: popupLoginSlice.reducer,
         webSetting: webSettingSlice.reducer,
         events: eventSlice.reducer,
         eventHeros: eventHeroSlice.reducer,
