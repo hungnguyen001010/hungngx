@@ -56,6 +56,27 @@ const TagSection = ({ tag }: { tag: string }) => {
     );
 };
 
+function SubmissionResource({ type, resourceIds }: { type: string, resourceIds: string[] }) {
+
+    const link = getS3URL(resourceIds?.[0]);
+
+    if (type == "VIDEO") {
+        return (<video src={getS3URL(link)} className="w-full" controls />)
+    }
+    if (type == "PHOTO") {
+        return (<img alt={link} src={link} className="w-full" />)
+    }
+    if (type == "PHOTO_ALBUM") {
+        return resourceIds?.map((id) => {
+            const linkChild = getS3URL(id);
+            return (<img alt={linkChild} src={linkChild} className="w-full" />)
+        })
+    }
+    return (<React.Fragment></React.Fragment>)
+}
+
+
+
 const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmission }) => {
     const dispatch = useAppDispatch();
     const pageSize = useSelector((state: RootState) => state.happy.pageSize);
@@ -147,11 +168,7 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
                                             <div
                                                 className="relative"
                                             >
-                                                {submission.type == "VIDEO" ? (
-                                                    <video src={getS3URL(submission.data.resourceIds?.[0])} className="w-full" controls />
-                                                ) : (
-                                                    <img alt={getS3URL(submission.data.resourceIds?.[0])} src={getS3URL(submission.data.resourceIds?.[0])} className="w-full" />
-                                                )}
+                                                <SubmissionResource type={submission.type} resourceIds={submission.data.resourceIds} />
                                             </div>
                                         </div>
                                     </div>

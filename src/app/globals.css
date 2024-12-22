@@ -125,6 +125,13 @@ body {
   line-height: 20px;
 }
 
+.finter-h1 {
+  font-family: Inter;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 28.5px;
+}
+
 .finter-body-1 {
   font-family: Inter;
   font-size: 16px;
@@ -246,6 +253,13 @@ body {
   font-weight: 700;
   line-height: 35px;
   letter-spacing: 0.15000000596046448px;
+}
+
+.font-merr-hp {
+  font-family: Merriweather;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 35px;
 }
 
 .cursor-pointer {
@@ -553,4 +567,13 @@ body {
 .happy-vote-content {
   width: 100%;
   max-width: 900px;
+}
+
+.author-hpvn .ant-anchor-link-title {
+  color: #1D4ED8 !important;
+}
+
+.author-hpvn .ant-anchor-wrapper:not(.ant-anchor-wrapper-horizontal) .ant-anchor::before
+{
+  border-inline-start: unset !important;
 }
