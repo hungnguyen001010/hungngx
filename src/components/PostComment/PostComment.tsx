@@ -7,6 +7,7 @@ import TextArea from "antd/es/input/TextArea";
 import { PaperAirplaneIcon } from "@heroicons/react/24/outline";
 import { IComment } from "@/models/comment";
 import { formatDate } from "@/utils/dayutils";
+import { getS3URL } from "@/utils/url-utils";
 
 const { TabPane } = Tabs;
 
@@ -45,13 +46,12 @@ const PostComment: React.FC<IPostCommentProps> = ({ showTop, commentCount, addCo
     const handleLike = (comId: string, parentId: string, liked: boolean) => {
         likeComment(comId, parentId, liked);
     };
-
     const renderReplies = (replies: IComment[], parentComId: string) =>
         replies?.map(reply => (
             <Comment
                 key={reply.commentId}
                 author={<a>{reply.author?.displayName}</a>}
-                avatar={<Avatar src={reply.author?.avatar} alt={reply.author?.displayName} />}
+                avatar={<Avatar src={getS3URL(reply.author?.avatar || reply.author?.avatarUrl)} alt={reply.author?.displayName} />}
                 content={reply.textComment}
                 datetime={<Tooltip title={moment(reply.tsUpdated).format("YYYY-MM-DD HH:mm:ss")}>{formatDate(reply.tsUpdated)}</Tooltip>}
                 actions={[
@@ -148,7 +148,9 @@ const PostComment: React.FC<IPostCommentProps> = ({ showTop, commentCount, addCo
                         <TextArea rows={1} value={newCommentContent} onChange={e => setNewCommentContent(e.target.value)} placeholder="Write your comment..." />
                         <PaperAirplaneIcon
                             onClick={handleAddNewComment}
-                            className={`absolute right-2 top-1/2 -translate-y-1/2 h-6 w-6 ${newCommentContent ? "text-blue-500" : "text-gray-400"} cursor-pointer`}
+                            className={`absolute right-2 top-1/2 -translate-y-1/2 h-6 w-6 ${
+                                newCommentContent ? "text-blue-500" : "text-gray-400"
+                            } cursor-pointer`}
                         />
                     </div>
                 </>
@@ -164,7 +166,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ showTop, commentCount, addCo
                             <Comment
                                 key={comment.commentId}
                                 author={<a>{comment.author?.displayName}</a>}
-                                avatar={<Avatar src={comment.author?.avatar} alt={comment.author?.displayName} />}
+                                avatar={<Avatar src={getS3URL(comment.author?.avatar || comment.author?.avatarUrl)} alt={comment.author?.displayName} />}
                                 content={comment.textComment}
                                 datetime={
                                     <Tooltip title={moment(comment.tsUpdated).format("YYYY-MM-DD HH:mm:ss")}>
@@ -185,7 +187,12 @@ const PostComment: React.FC<IPostCommentProps> = ({ showTop, commentCount, addCo
                                 {renderReplies(comment.comments as IComment[], comment.commentId)}
                                 {activeCommentId === comment.commentId && (
                                     <div style={{ marginTop: 16 }}>
-                                        <TextArea rows={2} value={replyContent} onChange={e => setReplyContent(e.target.value)} placeholder="Chia sẻ ý kiến của bạn..." />
+                                        <TextArea
+                                            rows={2}
+                                            value={replyContent}
+                                            onChange={e => setReplyContent(e.target.value)}
+                                            placeholder="Chia sẻ ý kiến của bạn..."
+                                        />
                                         <Button type="primary" onClick={() => handleReplySubmit(comment.commentId)} style={{ marginTop: 8 }}>
                                             Reply
                                         </Button>
@@ -216,7 +223,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ showTop, commentCount, addCo
                             <Comment
                                 key={comment.commentId}
                                 author={<a>{comment.author?.displayName}</a>}
-                                avatar={<Avatar src={comment.author?.avatar} alt={comment.author?.displayName} />}
+                                avatar={<Avatar src={getS3URL(comment.author?.avatar || comment.author?.avatarUrl)} alt={comment.author?.displayName} />}
                                 content={comment.textComment}
                                 datetime={
                                     <Tooltip title={moment(comment.tsUpdated).format("YYYY-MM-DD HH:mm:ss")}>
@@ -237,7 +244,12 @@ const PostComment: React.FC<IPostCommentProps> = ({ showTop, commentCount, addCo
                                 {renderReplies(comment.comments, comment.commentId)}
                                 {activeCommentId === comment.commentId && (
                                     <div style={{ marginTop: 16 }}>
-                                        <TextArea rows={2} value={replyContent} onChange={e => setReplyContent(e.target.value)} placeholder="Write your reply..." />
+                                        <TextArea
+                                            rows={2}
+                                            value={replyContent}
+                                            onChange={e => setReplyContent(e.target.value)}
+                                            placeholder="Write your reply..."
+                                        />
                                         <Button type="primary" onClick={() => handleReplySubmit(comment.commentId)} style={{ marginTop: 8 }}>
                                             Reply
                                         </Button>
@@ -266,7 +278,9 @@ const PostComment: React.FC<IPostCommentProps> = ({ showTop, commentCount, addCo
                         <TextArea rows={1} value={newCommentContent} onChange={e => setNewCommentContent(e.target.value)} placeholder="Write your comment..." />
                         <PaperAirplaneIcon
                             onClick={handleAddNewComment}
-                            className={`absolute right-2 top-1/2 transform -translate-y-1/2 h-6 w-6 ${newCommentContent ? "text-blue-500" : "text-gray-400"} cursor-pointer`}
+                            className={`absolute right-2 top-1/2 transform -translate-y-1/2 h-6 w-6 ${
+                                newCommentContent ? "text-blue-500" : "text-gray-400"
+                            } cursor-pointer`}
                         />
                     </div>
                 </>

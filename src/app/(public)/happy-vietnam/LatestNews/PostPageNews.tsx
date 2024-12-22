@@ -6,11 +6,12 @@ import { LikeOutlined, CommentOutlined, ShareAltOutlined, LinkOutlined } from "@
 import { ISubmission } from "@/models/submission";
 import { getLabelLocation, getLabelOriType, LOCATION_OPTIONS } from "@/common/options";
 import { formatDate } from "@/utils/dayutils";
-import { getS3URL, getLinkSubmissionDetail } from "@/utils/url-utils";
+import { getS3URL, getLinkSubmissionDetail, getLinkHpvnVote } from "@/utils/url-utils";
 import { useAppDispatch } from "@/store/store";
 import { postShareLinkSubmissionAsync, postVoteSubmissionAsync, setOpenLinkSubmission, setPopupSubmission } from "@/action/happySlice";
 import { useAuth } from "@/providers/auth";
 import PostComment from "@/components/PostComment/PostComment";
+import { useRouter } from "next/navigation";
 
 const { Header, Content } = Layout;
 const { Title, Paragraph, Text, Link } = Typography;
@@ -20,17 +21,11 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
     const dispatch = useAppDispatch();
     // const pageSize = useSelector((state: RootState) => state.happy.pageSize);
     // const search = useSelector((state: RootState) => state.happy.search);
-    const { profile } = useAuth();
+    const { useActionPermisson } = useAuth();
+    const router = useRouter();
 
     const handleVoteClick = (vote: boolean) => {
-        if (!profile || !profile.displayName) {
-            notification.error({
-                message: "Error",
-                description: `Vui lòng đăng nhập`,
-            });
-            return;
-        }
-        dispatch(postVoteSubmissionAsync({ id: submission.submissionId, vote: vote }));
+        useActionPermisson("", () => postVoteSubmissionAsync({ id: submission.submissionId, vote: vote }));
     };
     const handleShareLinkClick = (linkDetail: string) => {
         dispatch(postShareLinkSubmissionAsync({ id: submission.submissionId }));
@@ -42,16 +37,18 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
     };
 
     const linkDetail = getLinkSubmissionDetail(submission?.submissionId);
+    const authorUrl = getS3URL(submission?.author?.avatarUrl);
+
     return (
         <Content className={contentClassName ?? "p-4 w-[70%] m-auto"}>
             <Card hoverable>
                 <div className="p-4">
                     <Meta
-                        avatar={<Avatar src={submission?.author?.avatarUrl} alt={submission?.author?.avatarUrl} className="h-[80%] w-12 rounded-full" />}
+                        avatar={<Avatar src={authorUrl} alt={authorUrl} className="h-14 w-14 rounded-full" />}
                         title={
                             <div>
                                 <Text className="font-bold">{submission?.author?.displayName}</Text>
-                                <p className="font-normal">{formatDate(submission?.tsPublished, "DD/MM/YYYY")}</p>
+                                <p className="font-normal text-[#808080]">{formatDate(submission?.tsPublished, "DD/MM/YYYY")}</p>
                             </div>
                         }
                     ></Meta>

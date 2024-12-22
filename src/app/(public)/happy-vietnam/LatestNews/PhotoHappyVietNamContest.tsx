@@ -1,41 +1,83 @@
-'use client';
+"use client";
 
 import { RightOutlined } from "@ant-design/icons";
-import { Button, Col, Row, Typography, } from "antd";
+import { Button, Col, Row, Typography } from "antd";
 import { Content } from "antd/es/layout/layout";
+import { fetchSubmissionsHomeAsync } from "@/action/happySlice";
+import EmptyData from "@/components/EmptyData";
+import LoadingData from "@/components/LoadingData";
+import { useAuth } from "@/providers/auth";
+import { RootState, useAppDispatch } from "@/store/store";
+import { getLinkHpvnEnry, getS3URL } from "@/utils/url-utils";
+import { useEffect } from "react";
+import { useSelector } from "react-redux";
+import PostPage from "./PostPageNews";
 
 const { Text } = Typography;
 
 // Section: Ảnh bộ Happy VietNam 2024
-const PhotoHappyVietNamContest = () => {
-	return (
-		<Content className="h-auto">
-			<Row gutter={[16, 16]} className=" bg-[#EFF6FF] h-full">
-				<Col span={8} className="m-auto h-full flex flex-col items-center space-y-3">
-					<Text className="text-xl">Bình chọn cuộc thi</Text>
-					<Text className="text-3xl text-primary">Ảnh Happy VietNam 2024</Text>
-					<Button type="primary" className="bg-primary">
-						Tham gia thi bộ ảnh
-						<RightOutlined className='w-5 h-5' />
-					</Button>
-				</Col>
-				<Col span={16} className="h-full w-full">
-					<Row className="w-full h-full" gutter={[16, 16]}>
-						<Col span={8}>
-							<img src="https://www.vietnam.vn/wp-content/uploads/2024/12/khai-mac-trien-lam-va-cong-bo-giai-thuong-cuoc-thi-anh-video-viet-nam-hanh-phuc-happy-vietnam-2024_675a4aa910283.jpg" className="h-full w-full object-cover"></img>
-						</Col>
-						<Col span={8}>
-							<img src="https://www.vietnam.vn/wp-content/uploads/2024/12/khai-mac-trien-lam-va-cong-bo-giai-thuong-cuoc-thi-anh-video-viet-nam-hanh-phuc-happy-vietnam-2024_675a4ad64373e.jpg" className="h-full w-full object-cover"></img>
-						</Col>
-						<Col span={8}>
-							<img src="https://www.vietnam.vn/wp-content/uploads/2024/12/khai-mac-trien-lam-va-cong-bo-giai-thuong-cuoc-thi-anh-video-viet-nam-hanh-phuc-happy-vietnam-2024_675a4ce0064c4.jpg" className="h-1/3 w-full object-cover"></img>
-							<img src="https://www.vietnam.vn/wp-content/uploads/2024/12/khai-mac-trien-lam-va-cong-bo-giai-thuong-cuoc-thi-anh-video-viet-nam-hanh-phuc-happy-vietnam-2024_675a4e6a52eb5.jpg" className="h-3/4 w-full object-cover pt-1"></img>
-						</Col>
-					</Row>
-				</Col>
-			</Row>
-		</Content>
-	);
+const PhotoHappyVietNamContest = ({ name }: { name: string }) => {
+    const dispatch = useAppDispatch();
+    const status = useSelector((state: RootState) => state.happy.home["PHOTO"])?.status;
+    const submissions = useSelector((state: RootState) => state.happy.home["PHOTO"])?.submissions;
+    const { statusUser, useRedirectPermisson } = useAuth();
+
+    useEffect(() => {
+        if (statusUser == "init" || statusUser == "loading") {
+            return;
+        }
+        dispatch(fetchSubmissionsHomeAsync({ type: "PHOTO", pageSize: 6 }));
+    }, [statusUser, dispatch]);
+
+    const loading = !status || status == "init" || status == "loading";
+
+    if (!loading && !submissions) {
+        return <div className="w-full h-[200px]"></div>;
+    }
+    const handleJoin = () => {
+        const linkHappyVote = getLinkHpvnEnry("photo-contest");
+        useRedirectPermisson(linkHappyVote, "/happy-vietnam/contest-entry/photo-contest");
+    };
+
+    if (loading) {
+        return (
+            <div className="w-full h-[200px]">
+                <LoadingData />
+            </div>
+        );
+    }
+
+    return (
+        <Content className="h-auto">
+            <Row gutter={[16, 16]} className=" bg-[#EFF6FF] h-full  mx-0">
+                <Col span={8} className="m-auto h-full flex flex-col items-center space-y-3">
+                    <Text className="text-xl">Bình chọn cuộc thi</Text>
+                    <Text className="text-3xl text-primary">Ảnh Happy VietNam {name}</Text>
+                    <Button type="primary" className="bg-primary" onClick={() => handleJoin()}>
+                        Tham gia thi bộ ảnh
+                        <RightOutlined className="w-5 h-5" />
+                    </Button>
+                </Col>
+                <Col span={16} className="h-full w-full">
+                    <Row className="w-full h-full" gutter={[16, 16]}>
+                        <Col span={8} className="max-h-[600px]">
+                            <img src={getS3URL(submissions?.[0].data?.resourceIds?.[0])} alt="" className="h-full w-full object-cover"></img>
+                        </Col>
+                        <Col span={8}>
+                            <img src={getS3URL(submissions?.[1].data?.resourceIds?.[0])} alt="" className="h-full w-full object-cover"></img>
+                        </Col>
+                        <Col span={8}>
+                            <img src={getS3URL(submissions?.[2].data?.resourceIds?.[0])} alt="" className="max-h-2/5 h-[200px] w-full object-cover"></img>
+                            <img src={getS3URL(submissions?.[3].data?.resourceIds?.[0])} alt="" className="max-h-3/5 h-[400px] w-full object-cover pt-1"></img>
+                        </Col>
+                    </Row>
+                </Col>
+            </Row>
+            {submissions?.slice(4)?.map(submission => {
+                return <PostPage key={submission.submissionId} contentClassName="p-4 happy-vote-content m-auto" submission={submission}></PostPage>;
+            })}
+        </Content>
+    );
 };
 
-export default PhotoHappyVietNamContest;	
+export default PhotoHappyVietNamContest;

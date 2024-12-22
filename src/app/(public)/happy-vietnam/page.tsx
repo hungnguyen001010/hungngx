@@ -1,19 +1,48 @@
-import { getMetaSeo } from '@/utils/metaseo-utils';
-import LatestNews from './LatestNews';
-import LayoutHappy from './layout-happy';
-import ClientCommopment from './client';
+import { getMetaSeo } from "@/utils/metaseo-utils";
+import LatestNews from "./LatestNews";
+import LayoutHappy from "./layout-happy";
+import ClientCommopment from "./client";
+import { IHpvnEvent } from "@/models/hpvn";
+import { getHpvnOutstands } from "@/modules/hpvn/get-hpvn";
 
-export async function generateMetadata({ params: { slug = '' } }: { params: { slug: string } }) {
-  const metaSeo = getMetaSeo({});
-  return {
-    ...metaSeo,
-  };
+export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
+    const metaSeo = getMetaSeo({});
+    return {
+        ...metaSeo,
+    };
 }
 
-export default async function Page({ params: { slug = '' } }: { params: any }) {
-  return (
-    <LayoutHappy>
-      <ClientCommopment />
-    </LayoutHappy>
-  );
+export default async function Page({ params: { slug = "" } }: { params: any }) {
+    const hpvn2024: IHpvnEvent = {
+        eventId: "123",
+        slug: "happy-2024",
+        title: "Happy 2024",
+        name: "2024",
+        running: true,
+        tsEnd: 1760630400000,
+        tsStart: 1729036800000,
+        categoryId: "fcbbedfc6b7146058f749460407d72d0",
+        outstands: [],
+    };
+    const hpvn2023: IHpvnEvent = {
+        eventId: "456",
+        slug: "happy-2023",
+        title: "Happy 2023",
+        name: "2023",
+        running: false,
+        tsEnd: 1729036800000,
+        tsStart: 1697328000000,
+        categoryId: "fcbbedfc6b7146058f749460407d72d0",
+        outstands: [],
+    };
+    const outstands = await getHpvnOutstands("happy-2024", "PHOTO");
+    hpvn2024.outstands = outstands;
+    hpvn2023.outstands = outstands;
+    const hpvnEvents = [hpvn2024, hpvn2023];
+
+    return (
+        <LayoutHappy>
+            <ClientCommopment hpvnEvents={hpvnEvents} />
+        </LayoutHappy>
+    );
 }

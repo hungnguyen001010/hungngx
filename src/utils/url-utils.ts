@@ -10,13 +10,16 @@ export function getS3URL(url?: string): string {
     if (url.startsWith("happy/")) {
         return url.replace("happy/", S3_URL + "/happy/");
     }
-    return url;
+    if (url.startsWith("http")) {
+        return url;
+    }
+    return S3_URL + "" + url;
 }
 
-export function getLoginURL(callback: string = ''): string {
+export function getLoginURL(callback: string = ""): string {
     let url = `${PUBLIC_DOMAIN_ID}/login`;
     if (callback) {
-        url = url + `?callback=${encodeURIComponent(callback)}`
+        url = url + `?callback=${encodeURIComponent(callback)}`;
     }
     return url;
 }

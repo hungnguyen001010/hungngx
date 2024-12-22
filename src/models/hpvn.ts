@@ -1,3 +1,5 @@
+import { ISubmission } from "./submission";
+
 export interface IHpvnEvent {
     eventId: string;
     slug: string;
@@ -6,4 +8,6 @@ export interface IHpvnEvent {
     running: boolean;
     tsStart: number;
     tsEnd: number;
+    categoryId: string;
+    outstands: ISubmission[];
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { User } from "@/app/interfaces/types";
 import { AuthContext } from "./types";
 import { isMobile as isMobileDetect } from "react-device-detect";
@@ -9,64 +9,98 @@ import { fetchProfileAsync } from "@/action/userSlice";
 import { useSelector } from "react-redux";
 import LoadingData from "@/components/LoadingData";
 import LoadingPage from "@/components/LoadingPage";
+import { useRouter } from "next/navigation";
+import { popupLoginSubmission } from "@/action/popupLoginSlice";
 
 const Context = createContext({} as AuthContext);
 
 export const AuthProvider: React.FC<{
-  children: React.ReactNode;
-  isMobile: boolean;
-  vLang: string
+    children: React.ReactNode;
+    isMobile: boolean;
+    vLang: string;
 }> = ({ children, isMobile, vLang }) => {
-  const [mobile, setMobile] = useState<boolean>(isMobileDetect || isMobile);
-  const [lang, setLang] = useState<string>(vLang || 'vi');
-  const dispatch = useAppDispatch();
+    const [mobile, setMobile] = useState<boolean>(isMobileDetect || isMobile);
+    const [lang, setLang] = useState<string>(vLang || "vi");
+    const dispatch = useAppDispatch();
+    const router = useRouter();
 
-  function handleWindowSizeChange() {
-    if (typeof window === "undefined") {
-      return;
-    }
-    setMobile(window.innerWidth <= 768);
-  }
-  useEffect(() => {
-    window.addEventListener("resize", handleWindowSizeChange);
-    return () => {
-      if (typeof window === "undefined") {
-        return;
-      }
-      window.removeEventListener("resize", handleWindowSizeChange);
-    };
-  }, []);
-
-
-  useEffect(() => {
-    const vnToken = localStorage.getItem('vietnam-token') || '';
-    dispatch(fetchProfileAsync({ token: vnToken + "" })).then((action) => {
-
-      if (fetchProfileAsync.fulfilled.match(action)) {
-        if (action.payload.status == 'notfound') {
-          localStorage.removeItem('vietnam-token');
+    function handleWindowSizeChange() {
+        if (typeof window === "undefined") {
+            return;
         }
-      }
-    });
-  }, [dispatch]);
+        setMobile(window.innerWidth <= 768);
+    }
+    useEffect(() => {
+        window.addEventListener("resize", handleWindowSizeChange);
+        return () => {
+            if (typeof window === "undefined") {
+                return;
+            }
+            window.removeEventListener("resize", handleWindowSizeChange);
+        };
+    }, []);
 
-  const profile = useSelector((state: RootState) => state.user.profile);
-  const status = useSelector((state: RootState) => state.user.status);
+    useEffect(() => {
+        const vnToken = localStorage.getItem("vietnam-token") || "";
+        dispatch(fetchProfileAsync({ token: vnToken + "" })).then(action => {
+            if (fetchProfileAsync.fulfilled.match(action)) {
+                if (action.payload.status == "notfound") {
+                    localStorage.removeItem("vietnam-token");
+                }
+            }
+        });
+    }, [dispatch]);
 
+    const profile = useSelector((state: RootState) => state.user.profile);
+    const status = useSelector((state: RootState) => state.user.status);
+    const useRedirectPermisson = useCallback(
+        (url: string, internalUrl?: string) => {
+            if (!url) {
+                url = window?.location?.href || "/";
+            }
+            if (!profile || !profile.displayName) {
+                dispatch(popupLoginSubmission({ open: true, link: url }));
+            } else {
+                if (internalUrl) {
+                    router.push(internalUrl);
+                } else {
+                    window.open(url, "_self");
+                }
+            }
+        },
+        [profile],
+    );
+    const useActionPermisson = useCallback(
+        (url: string, callback?: () => any) => {
+            if (!url) {
+                url = window?.location?.href || "/";
+            }
+            if (!profile || !profile.displayName) {
+                dispatch(popupLoginSubmission({ open: true, link: url }));
+            } else {
+                if (callback) {
+                    dispatch(callback());
+                }
+            }
+        },
+        [profile],
+    );
 
-  return (
-    <Context.Provider
-      value={{
-        profile: profile,
-        statusUser: status,
-        isMobile: mobile,
-        lang: lang,
-        setLang,
-      }}
-    >
-      {children}
-    </Context.Provider>
-  );
+    return (
+        <Context.Provider
+            value={{
+                profile: profile,
+                statusUser: status,
+                isMobile: mobile,
+                lang: lang,
+                setLang,
+                useRedirectPermisson: useRedirectPermisson,
+                useActionPermisson: useActionPermisson,
+            }}
+        >
+            {children}
+        </Context.Provider>
+    );
 };
 
 type UseAuth<T = User> = () => AuthContext; // eslint-disable-line no-unused-vars

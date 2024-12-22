@@ -10,6 +10,7 @@ export interface IPost {
   author: IAuthor;
   tsPublished: string;
   tsUpdated: number;
+  description: string;
 }
 
 export interface IPostDetail {
@@ -22,6 +23,7 @@ export interface IPostDetail {
   author: IAuthor;
   created_at: string;
   tsUpdated: number;
+  description: string;
 }
 
 export interface ILayout {

@@ -5,13 +5,13 @@ import "dayjs/locale/vi";
 dayjs.extend(relativeTime);
 dayjs.locale("vi");
 
-export const formatDate = (dateString: string | number, format: string = "YYYY-MM-DD"): string => {
+export const formatDate = (dateString: string | number, format: string = "YYYY-MM-DD", forceDay: boolean = false): string => {
     const date = dayjs(dateString);
     const now = dayjs();
     const differenceInHours = now.diff(date, "hour");
 
     // Nếu quá 24 giờ, hiển thị định dạng ngày
-    if (differenceInHours > 24) {
+    if (forceDay || differenceInHours > 24) {
         return date.format(format);
     }
 

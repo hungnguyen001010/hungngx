@@ -1,6 +1,6 @@
-import type { User } from '@/app/interfaces/types';
-import { IAuthor } from '@/models/author';
-import { IStatus } from '@/models/types';
+import type { User } from "@/app/interfaces/types";
+import { IAuthor } from "@/models/author";
+import { IStatus } from "@/models/types";
 
 // eslint-disable-next-line no-unused-vars
 export type ResetPassword = (args: { password: string; passwordConfirm: string; token: string }) => Promise<User>;
@@ -14,14 +14,16 @@ export type Login = (args: { email: string; password: string }) => Promise<User>
 export type Logout = () => Promise<void>;
 
 export interface AuthContext {
-  profile?: IAuthor | null;
-  statusUser?: IStatus | null;
-  isMobile: boolean;
-  lang: string;
-  setLang: (lang: string | null) => void;
-  // logout: Logout
-  // login: Login
-  // create: Create
-  // resetPassword: ResetPassword
-  // forgotPassword: ForgotPassword
+    profile?: IAuthor | null;
+    statusUser?: IStatus | null;
+    isMobile: boolean;
+    lang: string;
+    setLang: (lang: string | null) => void;
+    useRedirectPermisson: (url: string, internUrl?: string) => void;
+    useActionPermisson: (url: string, callback?: () => any) => void;
+    // logout: Logout
+    // login: Login
+    // create: Create
+    // resetPassword: ResetPassword
+    // forgotPassword: ForgotPassword
 }

@@ -2,12 +2,32 @@ import { IComment } from "@/models/comment";
 import { ISubmission, ISubmissionSearch } from "@/models/submission";
 import { IResponseState, IStatus } from "@/models/types";
 import { addCommentByPostId, getCommentByPostId, postLikeComments, postUnlikeComments } from "@/modules/comment/get-comment-client";
-import { getSubmissionBySlug, getSubmissions, postShareLinkSubmissions, postUnvoteSubmissions, postVoteSubmissions } from "@/modules/hpvn/post-contest-entry-client";
+import {
+    getSubmissionBySlug,
+    getSubmissions,
+    postShareLinkSubmissions,
+    postUnvoteSubmissions,
+    postVoteSubmissions,
+} from "@/modules/hpvn/post-contest-entry-client";
 import { CodeSandboxCircleFilled } from "@ant-design/icons";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
 interface SubmissionState {
     submissions: ISubmission[];
+    home: {
+        PHOTO: {
+            status?: IStatus;
+            submissions: ISubmission[];
+        };
+        VIDEO: {
+            status?: IStatus;
+            submissions: ISubmission[];
+        };
+        PHOTO_ALBUM: {
+            status?: IStatus;
+            submissions: ISubmission[];
+        };
+    };
     status?: IStatus;
     error?: string | null;
     page: number;
@@ -38,6 +58,20 @@ const initialState: SubmissionState = {
     more: true,
     voteIds: {},
     shareIds: {},
+    home: {
+        PHOTO: {
+            status: "init",
+            submissions: [],
+        },
+        VIDEO: {
+            status: "init",
+            submissions: [],
+        },
+        PHOTO_ALBUM: {
+            status: "init",
+            submissions: [],
+        },
+    },
     search: {
         location: "",
         type: "PHOTO",
@@ -70,6 +104,25 @@ export const fetchSubmissionsAsync = createAsyncThunk<ISubmission[], { search: I
     },
 );
 
+export const fetchSubmissionsHomeAsync = createAsyncThunk<ISubmission[], { type: string; pageSize: number }>(
+    "submissions/fetchSubmissionsHomeAsync",
+    async ({ type, pageSize }, thunkApi) => {
+        try {
+            const search: ISubmissionSearch = {
+                type: type,
+                location: "",
+                sort: "day",
+                order: "desc",
+                text: "",
+            };
+            const data = await getSubmissions(search, 0, pageSize);
+            return data;
+        } catch (err: any) {
+            return thunkApi.rejectWithValue({ error: err.data });
+        }
+    },
+);
+
 export const fetchSubmissionBySlugAsync = createAsyncThunk<ISubmission, { slug: string }>(
     "submissions/fetchSubmissionBySlugAsync",
     async ({ slug }, thunkApi) => {
@@ -81,49 +134,58 @@ export const fetchSubmissionBySlugAsync = createAsyncThunk<ISubmission, { slug: 
         }
     },
 );
-export const postVoteSubmissionAsync = createAsyncThunk<IResponseState<any>, { id: string; vote: boolean }>("happy/postVoteSubmissionAsync", async ({ id, vote }, thunkApi) => {
-    try {
-        let response = null;
-        if (vote) {
-            response = await postVoteSubmissions(id);
-        } else {
-            response = await postUnvoteSubmissions(id);
+export const postVoteSubmissionAsync = createAsyncThunk<IResponseState<any>, { id: string; vote: boolean }>(
+    "happy/postVoteSubmissionAsync",
+    async ({ id, vote }, thunkApi) => {
+        try {
+            let response = null;
+            if (vote) {
+                response = await postVoteSubmissions(id);
+            } else {
+                response = await postUnvoteSubmissions(id);
+            }
+            if (response.error == -9) {
+                return { status: "notfound", error: "Not found" };
+            }
+            if (response.error != 0) {
+                return thunkApi.rejectWithValue({ error: response.message, status: "failed" });
+            }
+            return { status: "succeeded", data: response.data?.relation };
+        } catch (err: any) {
+            return thunkApi.rejectWithValue({ error: err.data, status: "failed" });
         }
-        if (response.error == -9) {
-            return { status: "notfound", error: "Not found" };
-        }
-        if (response.error != 0) {
-            return thunkApi.rejectWithValue({ error: response.message, status: "failed" });
-        }
-        return { status: "succeeded", data: response.data?.relation };
-    } catch (err: any) {
-        return thunkApi.rejectWithValue({ error: err.data, status: "failed" });
-    }
-});
+    },
+);
 
-export const postShareLinkSubmissionAsync = createAsyncThunk<IResponseState<any>, { id: string }>("happy/postShareLinkSubmissionAsync", async ({ id }, thunkApi) => {
-    try {
-        const response = await postShareLinkSubmissions(id);
-        if (response.error == -9) {
-            return { status: "notfound", error: "Not found" };
+export const postShareLinkSubmissionAsync = createAsyncThunk<IResponseState<any>, { id: string }>(
+    "happy/postShareLinkSubmissionAsync",
+    async ({ id }, thunkApi) => {
+        try {
+            const response = await postShareLinkSubmissions(id);
+            if (response.error == -9) {
+                return { status: "notfound", error: "Not found" };
+            }
+            if (response.error != 0) {
+                return thunkApi.rejectWithValue({ error: response.message, status: "failed" });
+            }
+            return { status: "succeeded", data: response.data?.relation };
+        } catch (err: any) {
+            return thunkApi.rejectWithValue({ error: err.data, status: "failed" });
         }
-        if (response.error != 0) {
-            return thunkApi.rejectWithValue({ error: response.message, status: "failed" });
-        }
-        return { status: "succeeded", data: response.data?.relation };
-    } catch (err: any) {
-        return thunkApi.rejectWithValue({ error: err.data, status: "failed" });
-    }
-});
+    },
+);
 
-export const fetchCommentSubmissionAsync = createAsyncThunk<IResponseState<any>, { id: string }>("happy/fetchCommentSubmissionAsync", async ({ id }, thunkApi) => {
-    try {
-        const response = await getCommentByPostId(id);
-        return { status: "succeeded", data: response };
-    } catch (err: any) {
-        return thunkApi.rejectWithValue({ error: err.data, status: "failed" });
-    }
-});
+export const fetchCommentSubmissionAsync = createAsyncThunk<IResponseState<any>, { id: string }>(
+    "happy/fetchCommentSubmissionAsync",
+    async ({ id }, thunkApi) => {
+        try {
+            const response = await getCommentByPostId(id);
+            return { status: "succeeded", data: response };
+        } catch (err: any) {
+            return thunkApi.rejectWithValue({ error: err.data, status: "failed" });
+        }
+    },
+);
 
 export const postCommentSubmissionAsync = createAsyncThunk<IResponseState<IComment>, { id: string; textComment: string; parentId: string }>(
     "happy/postCommentSubmissionAsync",
@@ -184,6 +246,18 @@ const happySlice = createSlice({
         },
     },
     extraReducers: builder => {
+        builder
+            .addCase(fetchSubmissionsHomeAsync.pending, (state, action) => {
+                state.home[action.meta.arg.type].status = "loading";
+            })
+            .addCase(fetchSubmissionsHomeAsync.fulfilled, (state, action) => {
+                state.home[action.meta.arg.type].status = "succeeded";
+                state.home[action.meta.arg.type].submissions = action.payload;
+            })
+            .addCase(fetchSubmissionsHomeAsync.rejected, (state, action) => {
+                state.home[action.meta.arg.type].status = "failed";
+            });
+
         builder
             .addCase(fetchSubmissionsAsync.pending, state => {
                 state.status = "loading";

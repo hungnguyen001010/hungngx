@@ -8,7 +8,13 @@ import { formatDate } from "@/utils/dayutils";
 import { getLinkSubmissionDetail, getS3URL } from "@/utils/url-utils";
 import { LOCATION_OPTIONS } from "@/common/options";
 import { useAuth } from "@/providers/auth";
-import { postCommentSubmissionAsync, postLikeCommentSubmissionAsync, postShareLinkSubmissionAsync, postVoteSubmissionAsync, setOpenLinkSubmission } from "@/action/happySlice";
+import {
+    postCommentSubmissionAsync,
+    postLikeCommentSubmissionAsync,
+    postShareLinkSubmissionAsync,
+    postVoteSubmissionAsync,
+    setOpenLinkSubmission,
+} from "@/action/happySlice";
 import { useAppDispatch } from "@/store/store";
 import PostComment from "@/components/PostComment/PostComment";
 import { IComment } from "@/models/comment";
@@ -76,6 +82,7 @@ const PostPage = (props: IPostPage) => {
     if (!submission) {
         return <Content className={props.contentClassName ?? "p-4 w-[70%] m-auto"}></Content>;
     }
+    const authorUrl = getS3URL(submission?.author?.avatarUrl);
 
     return (
         <Content className={props.contentClassName ?? "p-4 w-[70%] m-auto"}>
@@ -88,7 +95,7 @@ const PostPage = (props: IPostPage) => {
             >
                 <div className="pb-4">
                     <Meta
-                        avatar={<Avatar src={submission?.author?.avatarUrl} alt={submission?.author?.avatarUrl} className="h-[80%] w-12 rounded-full" />}
+                        avatar={<Avatar src={authorUrl} alt={authorUrl} className="h-14 w-14 rounded-full" />}
                         title={
                             <div>
                                 <Text className="font-bold">{submission?.author?.displayName}</Text>
