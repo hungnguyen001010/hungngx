@@ -28,8 +28,8 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
     const [replyContent, setReplyContent] = useState("");
     const [activeCommentId, setActiveCommentId] = useState<string | null>(null);
     const [newCommentContent, setNewCommentContent] = useState("");
-    const [sortedByLikes, setSortedByLikes] = useState<IComment[]>([]);
-    const [sortedByDate, setSortedByDate] = useState<IComment[]>([]);
+    // const [sortedByLikes, setSortedByLikes] = useState<IComment[]>([]);
+    // const [sortedByDate, setSortedByDate] = useState<IComment[]>([]);
     const [commenting, setCommenting] = useState<boolean>(false);
 
     const dispatch = useAppDispatch();
@@ -49,10 +49,6 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
     }, [postId, statusUser, dispatch]);
 
     console.log('comments', postId, comments, statusUser )
-    useEffect(() => {
-        setSortedByLikes([...comments].sort((a, b) => b.likeCount - a.likeCount));
-        setSortedByDate([...comments].sort((a, b) => moment(b.tsUpdated).toDate().getTime() - moment(a.tsUpdated).toDate().getTime()));
-    }, [postId, comments]);
 
     const addComment = (comment: string, parentId: string): Promise<boolean> => {
         return new Promise(resolve => {
@@ -130,11 +126,11 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
     };
 
     const handleTabChange = (key: string) => {
-        if (key === "1") {
-            setSortedByLikes([...comments].sort((a, b) => b.likeCount - a.likeCount));
-        } else if (key === "2") {
-            setSortedByDate([...comments].sort((a, b) => new Date(b.tsUpdated).getTime() - new Date(a.tsUpdated).getTime()));
-        }
+        // if (key === "1") {
+        //     setSortedByLikes([...comments].sort((a, b) => b.likeCount - a.likeCount));
+        // } else if (key === "2") {
+        //     setSortedByDate([...comments].sort((a, b) => new Date(b.tsUpdated).getTime() - new Date(a.tsUpdated).getTime()));
+        // }
     };
 
     return (
@@ -159,7 +155,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
                     <List
                         className="comment-list"
                         itemLayout="horizontal"
-                        dataSource={sortedByLikes}
+                        dataSource={[...comments].sort((a, b) => b.likeCount - a.likeCount)}
                         renderItem={comment => (
                             <Comment
                                 key={comment.commentId}
@@ -219,7 +215,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
                     <List
                         className="comment-list"
                         itemLayout="horizontal"
-                        dataSource={sortedByDate}
+                        dataSource={[...comments].sort((a, b) => moment(b.tsUpdated).toDate().getTime() - moment(a.tsUpdated).toDate().getTime())}
                         renderItem={comment => (
                             <Comment
                                 key={comment.commentId}
