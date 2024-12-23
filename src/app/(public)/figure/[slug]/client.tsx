@@ -11,13 +11,14 @@ import { Author } from '../ImageGrid';
 import EmptyData from '@/components/EmptyData';
 import { PostAuthorSectionCard } from '../../_components/client/PostAuthorSectionCard';
 import { Button, notification } from 'antd';
+import { getS3URL } from '@/utils/url-utils';
 
 export const AuthorTitle = ({ author, relation }: { author: IAuthor, relation: IRelation }) => {
   return (
     <div className="flex gap-1.5 items-start w-full text-xs leading-none text-[#0B0C0D]">
       <img
         loading="lazy"
-        src={author.avatarUrl}
+        src={getS3URL(author.avatarUrl)}
         alt={`Profile picture of ${author.displayName}`}
         className="object-cover shrink-0 self-end -mt-6 w-12 aspect-square rounded-[50px] w-[96px] h-[96px] p-[8px]"
         style={{
