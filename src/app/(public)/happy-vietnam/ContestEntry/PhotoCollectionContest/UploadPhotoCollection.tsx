@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useEffect, useState } from "react";
 import { Upload, message, Button, Row, Col } from "antd";
 import UploadImageIcon from "@/components/Icons/UploadImageIcon";

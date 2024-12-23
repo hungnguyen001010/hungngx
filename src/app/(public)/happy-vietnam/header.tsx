@@ -30,7 +30,7 @@ export default function HeaderHPVN() {
 
   return (
     <Layout.Header className='bg-white flex items-center justify-center mb-5'>
-      <Menu theme='light' mode='horizontal' className='bg-white' defaultActiveFirst={true} selectedKeys={[selectedKey]} >
+      <Menu theme='light' mode='horizontal' className='bg-white min-w-[370px]' defaultActiveFirst={true} selectedKeys={[selectedKey]} >
         <Menu.Item key='1'>
           <LinkHref href='/happy-vietnam' title='Tin mới' />
         </Menu.Item>

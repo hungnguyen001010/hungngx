@@ -25,7 +25,7 @@ const TagInfo = ({ tag }: { tag: ITag }) => {
     };
 
     useEffect(() => {
-        dispatch(fetchPostsByTagIdAsync({ tagId: tag.tagId, page: 0, pageSize, more: false }));
+        dispatch(fetchPostsByTagIdAsync({ tagId: tag.tagId, page: 0, pageSize: 6, more: false }));
     }, [tag, dispatch]);
 
     return (

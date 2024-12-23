@@ -25,3 +25,5 @@ COPY --chown=node:node src src
 RUN npm run build
 
 ENTRYPOINT ["npm", "start"]
+
+# ENTRYPOINT ["npm", "run", "dev"]

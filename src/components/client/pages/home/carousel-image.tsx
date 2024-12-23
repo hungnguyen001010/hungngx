@@ -9,7 +9,7 @@ function Item({ item }) {
 
   return (
     <div style={{ height: isMobile ? '656px' : '960px', position: 'relative' }}>
-      <img src={item.url} width={'100%'} height={isMobile ? '656px' : '960px'} style={{ height: isMobile ? '656px' : '960px' }} />
+      <img src={item.url} alt={item.url} width={'100%'} height={isMobile ? '656px' : '960px'} style={{ height: isMobile ? '656px' : '960px' }} />
       <div className='w-full h-full flex-justify-center items-end' style={{
         position: 'absolute',
         top: 0,

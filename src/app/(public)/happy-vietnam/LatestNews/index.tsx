@@ -23,7 +23,7 @@ const LatestNews = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
             <HappyVietNamNews happyEvent={happyEvent}></HappyVietNamNews>
             <PhotoCollectionHappyVNContest name={happyEvent.name}></PhotoCollectionHappyVNContest>
             <PhotoHappyVietNamContest name={happyEvent.name}></PhotoHappyVietNamContest>
-            <VideoHappyVietNamContest></VideoHappyVietNamContest>
+            <VideoHappyVietNamContest name={happyEvent.name}></VideoHappyVietNamContest>
         </>
     );
 };

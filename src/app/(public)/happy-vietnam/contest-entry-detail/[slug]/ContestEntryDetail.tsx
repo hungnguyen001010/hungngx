@@ -69,7 +69,7 @@ function SubmissionResource({ type, resourceIds }: { type: string, resourceIds: 
     if (type == "PHOTO_ALBUM") {
         return resourceIds?.map((id) => {
             const linkChild = getS3URL(id);
-            return (<img alt={linkChild} src={linkChild} className="w-full" />)
+            return (<img key={id} alt={linkChild} src={linkChild} className="w-full" />)
         })
     }
     return (<React.Fragment></React.Fragment>)

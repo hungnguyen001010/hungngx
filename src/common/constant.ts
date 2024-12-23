@@ -15,4 +15,4 @@ export const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "https://vrviet.
 
 export const API_VERSION = process.env.NEXT_PUBLIC_API_PREFIX_VERSION || "api";
 
-export const S3_URL = process.env.S3_URL || "http://103.168.58.210:9010/vietnam";
+export const S3_URL = process.env.S3_URL || "https://vrviet.vn/vietnam";

@@ -1,3 +1,5 @@
+'use client';
+
 import { useRef, useEffect } from 'react';
 /**
  * Simulate componentDidUpdate() method of Class Component

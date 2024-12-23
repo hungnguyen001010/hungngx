@@ -23,8 +23,11 @@ const ContestEntryDetailPost = () => {
         if (!open || !submission || !submission.submissionId) {
             return;
         }
+        setCurrentImageIndex(0);
+        setIsFullScreen(false);
+        setZoom(1)
         dispatch(fetchCommentSubmissionAsync({ id: submission.submissionId }));
-    }, [open, submission]);
+    }, [open, submission, setIsFullScreen, setCurrentImageIndex, setZoom]);
 
     const postPagaProps = {
         contentClassName: "w-[100%] m-auto"
@@ -88,7 +91,7 @@ const ContestEntryDetailPost = () => {
             <div className="modal-content w-screen h-screen">
                 <Row gutter={24} className="w-full h-full">
                     <Col span={15} className="px-0 overflow-hidden">
-                        <div className={`relative ${zoom > 1 ? "-z-0" : ""}`} ref={imageRef} style={{ height: isFullScreen ? "100vh" : "100%" }}>
+                        <div className={`max-h-screen relative ${zoom > 1 ? "-z-0" : ""}`} ref={imageRef} style={{ height: isFullScreen ? "100vh" : "100%" }}>
                             {submission?.type == "VIDEO" ? (
                                 <video
                                     src={getS3URL(submission?.data?.resourceIds?.[currentImageIndex])}
@@ -98,7 +101,7 @@ const ContestEntryDetailPost = () => {
                             ) : (
                                 <img
                                     alt={getS3URL(submission?.data?.resourceIds?.[currentImageIndex])}
-                                    src={getS3URL(submission?.data?.resourceIds?.[0])}
+                                    src={getS3URL(submission?.data?.resourceIds?.[currentImageIndex])}
                                     style={{ width: "100%", objectFit: "cover", transform: `scale(${zoom})`, height: isFullScreen ? "100vh" : "100%" }}
                                 />
                             )}

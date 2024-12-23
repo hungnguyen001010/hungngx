@@ -299,8 +299,8 @@ const happySlice = createSlice({
                 state.voteIds[action.meta.arg.id] = true;
             })
             .addCase(postVoteSubmissionAsync.fulfilled, (state, action) => {
-                let voteIds = state.voteIds[action.meta.arg.id];
-                let submission = state.submissions.find(sub => sub.submissionId == action.meta.arg.id);
+                const voteIds = state.voteIds[action.meta.arg.id];
+                const submission = state.submissions.find(sub => sub.submissionId == action.meta.arg.id);
                 if (voteIds && submission) {
                     submission.voted = action.meta.arg.vote;
                     if (action.meta.arg.vote) {
@@ -324,8 +324,8 @@ const happySlice = createSlice({
                 state.shareIds[action.meta.arg.id] = true;
             })
             .addCase(postShareLinkSubmissionAsync.fulfilled, (state, action) => {
-                let shareIds = state.shareIds[action.meta.arg.id];
-                let submission = state.submissions.find(sub => sub.submissionId == action.meta.arg.id);
+                const shareIds = state.shareIds[action.meta.arg.id];
+                const submission = state.submissions.find(sub => sub.submissionId == action.meta.arg.id);
                 if (shareIds && submission) {
                     submission.sharedCounter++;
                 }
@@ -361,7 +361,7 @@ const happySlice = createSlice({
                 } else {
                     state.submissionModel.comments = [...state.submissionModel.comments, action.payload.data];
                 }
-                let submission = state.submissions.find(sub => sub.submissionId == action.payload.data.postId);
+                const submission = state.submissions.find(sub => sub.submissionId == action.payload.data.postId);
                 if (submission) {
                     submission.commentCounter++;
                 }

@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useEffect, useState } from "react";
 import { List, Avatar, Tooltip, Tabs, Button, Typography } from "antd";
 import { LikeOutlined, SendOutlined } from "@ant-design/icons";
@@ -55,8 +57,8 @@ const PostComment: React.FC<IPostCommentProps> = ({ showTop, commentCount, addCo
                 content={reply.textComment}
                 datetime={<Tooltip title={moment(reply.tsUpdated).format("YYYY-MM-DD HH:mm:ss")}>{formatDate(reply.tsUpdated)}</Tooltip>}
                 actions={[
-                    <span>Thích </span>,
-                    <span className="dot"> • </span>,
+                    <span key={"1"}>Thích </span>,
+                    <span key={"2"} className="dot"> • </span>,
                     <span key="like" onClick={() => handleLike(reply.commentId, parentComId, reply.liked ? false : true)}>
                         <LikeOutlined style={{ color: reply.liked ? "#142A6C" : "inherit", cursor: "pointer" }} /> {reply.likeCount}
                     </span>,
@@ -174,8 +176,8 @@ const PostComment: React.FC<IPostCommentProps> = ({ showTop, commentCount, addCo
                                     </Tooltip>
                                 }
                                 actions={[
-                                    <span>Thích </span>,
-                                    <span className="dot"> • </span>,
+                                    <span key={"1"}>Thích </span>,
+                                    <span key={"2"} className="dot"> • </span>,
                                     <span key="like" onClick={() => handleLike(comment.commentId, "", comment.liked ? false : true)}>
                                         <LikeOutlined style={{ color: comment.liked ? "#142A6C" : "inherit", cursor: "pointer" }} /> {comment.likeCount}
                                     </span>,
@@ -231,8 +233,8 @@ const PostComment: React.FC<IPostCommentProps> = ({ showTop, commentCount, addCo
                                     </Tooltip>
                                 }
                                 actions={[
-                                    <span>Thích </span>,
-                                    <span className="dot"> • </span>,
+                                    <span key={"1"}>Thích </span>,
+                                    <span key={"2"} className="dot"> • </span>,
                                     <span key="like" onClick={() => handleLike(comment.commentId, "", comment.liked ? false : true)}>
                                         <LikeOutlined style={{ color: comment.liked ? "#142A6C" : "inherit", cursor: "pointer" }} /> {comment.likeCount}
                                     </span>,
