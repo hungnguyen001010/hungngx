@@ -3,6 +3,7 @@ import * as React from 'react';
 import { CelebrityCardProps, CelebrityGridProps, ImageGridProps } from '@/app/interfaces/types/ipage';
 import { formatDate } from '@/lib/dayutils';
 import { IPost } from '@/models/post';
+import { getS3URL } from '@/utils/url-utils';
 
 interface AuthorProps {
     imageUrl: string;
@@ -83,7 +84,7 @@ export const ImageHero = ({ post }: { post: IPost }) => {
                     </div>
                     <div className="flex text-sm text-gray-500" style={{ alignItems: 'center' }}>
                         <img
-                            src={post.author.avatarUrl}
+                            src={getS3URL(post.author.avatarUrl)}
                             style={{ width: '24px', height: '24px', marginRight: '20px', borderRadius: '200px' }}
                             alt={post.author.displayName}
                             className="h-[24px] w-[24px] object-cover cp-hover"

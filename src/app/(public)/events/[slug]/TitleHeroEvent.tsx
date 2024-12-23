@@ -10,6 +10,7 @@ import { RootState, useAppDispatch } from '@/store/store';
 import { IEventDetail } from '@/models/event';
 import { IRelation } from '@/models/author';
 import { fetchRelationAuthorEventAsync, postRelationFollowByAuthorIdAsync, postRelationUnfollowByAuthorIdAsync } from '@/action/relationAuthorSlice';
+import { getS3URL } from '@/utils/url-utils';
 
 export default function TitleHeroEvent({ detailEvent }: { detailEvent: IEventDetail }) {
     const { profile, statusUser } = useAuth();
@@ -32,7 +33,7 @@ export default function TitleHeroEvent({ detailEvent }: { detailEvent: IEventDet
         <div className='mb-6 flex justify-between items-center'>
             <div className='flex items-center'>
                 <img
-                    src={detailEvent.author.avatarUrl}
+                    src={getS3URL(detailEvent.author.avatarUrl)}
                     style={{ width: '32px', height: '32px', marginRight: '4px', borderRadius: '200px' }}
                     alt={detailEvent.author.displayName}
                     className={`h-[32px] w-[32px] object-cover cp-hover`}

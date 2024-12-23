@@ -11,6 +11,7 @@ import OrganizationEvent from './OrganizationEvent';
 import { fetchEventsByAuthorAsync } from '@/action/eventAuthorSlice';
 import { fetchPostsByAuthorAsync } from '@/action/postAuthorSlice';
 import { IAuthor } from '@/models/author';
+import { getS3URL } from '@/utils/url-utils';
 
 export default function OrganizationTitle({ author }: { author: IAuthor }) {
   const dispatch = useAppDispatch();
@@ -46,7 +47,7 @@ export default function OrganizationTitle({ author }: { author: IAuthor }) {
           padding: '24px 16px 24px 16px',
         }}
       >
-        <img src={author.avatarUrl} alt={author.displayName} className='rounded-full w-[120px] h-[120px]' style={{ border: '1px solid #EBEBEB' }} />
+        <img src={getS3URL(author.avatarUrl)} alt={author.displayName} className='rounded-full w-[120px] h-[120px]' style={{ border: '1px solid #EBEBEB' }} />
         <h1 className='font-inter-h1-strong text-[#0B0C0D]'>{author.displayName}</h1>
         <div className='w-full flex justify-between'>
           {profile && is_theodoi ? (

@@ -3,6 +3,7 @@ import * as React from 'react';
 import { formatDate } from '@/lib/dayutils';
 import { IPost } from '@/models/post';
 import { IAuthor } from '@/models/author';
+import { getS3URL } from '@/utils/url-utils';
 
 interface AuthorProps {
     imageUrl: string;
@@ -44,7 +45,7 @@ export const ImageGrid = ({ posts }: { posts: IPost[] }) => {
                     />
                     <div className="flex flex-col w-full h-[100px]">
                         <Author
-                            imageUrl={post.author?.avatarUrl}
+                            imageUrl={getS3URL(post.author?.avatarUrl)}
                             name={post.author?.displayName}
                             role={'Ca sĩ'}
                             onClick={() => { window.open("/authors/" + post.author.userName, '_self') }}
@@ -84,7 +85,7 @@ export const ImageHero = ({ post }: { post: IPost }) => {
                     </div>
                     <div className="flex text-sm text-gray-500" style={{ alignItems: 'center' }}>
                         <img
-                            src={post.author.avatarUrl}
+                            src={getS3URL(post.author.avatarUrl)}
                             style={{ width: '24px', height: '24px', marginRight: '20px', borderRadius: '200px' }}
                             alt={post.author.displayName}
                             className="h-[24px] w-[24px] object-cover cp-hover"
@@ -108,7 +109,7 @@ export const CelebrityCard = ({ celebrity }: { celebrity: IAuthor }) => {
     return (
         <div className="flex flex-col flex-1 shrink basis-0">
             <img
-                src={celebrity.avatarUrl}
+                src={getS3URL(celebrity.avatarUrl)}
                 alt={`${celebrity.displayName} - 'Ca sĩ'`}
                 className="object-contain self-center max-w-full aspect-square rounded-[68px] shadow-[0px_6px_23px_rgba(20,42,108,0.25)] w-[136px]"
             />

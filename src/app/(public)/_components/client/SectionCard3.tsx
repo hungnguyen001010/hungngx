@@ -1,6 +1,7 @@
 'use client'
 import { formatDate } from '@/lib/dayutils';
 import { IEvent } from '@/models/event';
+import { getS3URL } from '@/utils/url-utils';
 import { useEffect, useState } from 'react';
 
 export const SectionCard3 = ({ event }: { event: IEvent }) => {
@@ -20,7 +21,7 @@ export const SectionCard3 = ({ event }: { event: IEvent }) => {
                 <div className="flex flex-col gap-1">
                     <div className="text-sm text-gray-500" style={{ display: 'flex', alignItems: 'center' }}>
                         <img
-                            src={event.author?.avatarUrl}
+                            src={getS3URL(event.author?.avatarUrl)}
                             style={{ width: '24px', height: '24px', marginRight: '4px', borderRadius: '200px' }}
                             alt={event.author?.displayName}
                             className={`h-[24px] w-[24px] object-cover cp-hover`}

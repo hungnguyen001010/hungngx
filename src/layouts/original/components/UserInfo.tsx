@@ -6,6 +6,7 @@ import { DownOutlined, LogoutOutlined } from '@ant-design/icons';
 import { postLogout } from '@/modules/auth/post-logout';
 import AvatarDefault from './AvatarDefault';
 import { IAuthor } from '@/models/author';
+import { getS3URL } from '@/utils/url-utils';
 
 export function UserInfo({ profile }: { profile: IAuthor }) {
   const handleMenuClick = async (e) => {
@@ -39,7 +40,7 @@ export function UserInfo({ profile }: { profile: IAuthor }) {
             height: 24,
             borderRadius: '22.73px'
           }}
-          src={profile.avatarUrl}
+          src={getS3URL(profile.avatarUrl)}
           alt="Avatar"
         /> : <AvatarDefault name={profile?.displayName} size={'24px'} />}
         <DownOutlined />

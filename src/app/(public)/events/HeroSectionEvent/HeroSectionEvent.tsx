@@ -12,6 +12,7 @@ import TimeEvent from '../TimeEvent';
 import { useEffect } from 'react';
 import { fetchHeroEventsByDateAsync, reSetHeroEvents } from '@/action/eventHeroSlice';
 import { useAuth } from '@/providers/auth';
+import { getS3URL } from '@/utils/url-utils';
 
 const HeroSectionEvent = ({ type }: { type: number }) => {
   const settings = {
@@ -47,8 +48,8 @@ const HeroSectionEvent = ({ type }: { type: number }) => {
         {eventHeros.map((eventHero, index) => (
           <div key={index} className="relative">
             <img
-              src={eventHero.thumbUrl}
-              alt={eventHero.author.displayName}
+              src={getS3URL(eventHero.thumbUrl)}
+              alt={eventHero.thumbUrl}
               className="w-full h-[51rem] object-cover"
             />
             <div className="absolute bottom-0 left-0 right-0 bg-opacity-50 text-white text-center py-4">
@@ -67,7 +68,7 @@ const HeroSectionEvent = ({ type }: { type: number }) => {
               </div>
               <div className="text-sm text-gray-500 flex-center mb-4 gap-2">
                 <img
-                  src={"https://vrviet.vn/media/download.png"}
+                  src={getS3URL(eventHero.author?.avatarUrl)}
                   alt={""}
                   className="w-6 h-6 rounded-full"
                 />
