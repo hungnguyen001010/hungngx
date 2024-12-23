@@ -8,8 +8,9 @@ import { CloseOutlined, FullscreenOutlined, LeftOutlined, RightOutlined, ZoomInO
 import { useAuth } from "@/providers/auth";
 import { RootState, useAppDispatch } from "@/store/store";
 import { useSelector } from "react-redux";
-import { fetchCommentSubmissionAsync, setPopupSubmission } from "@/action/happySlice";
+import { setPopupSubmission } from "@/action/happySlice";
 import { getS3URL } from "@/utils/url-utils";
+import { fetchCommentSubmissionAsync } from "@/action/commentSlice";
 
 const ContestEntryDetailPost = () => {
     const [zoom, setZoom] = useState(1);
@@ -25,12 +26,12 @@ const ContestEntryDetailPost = () => {
         }
         setCurrentImageIndex(0);
         setIsFullScreen(false);
-        setZoom(1)
-        dispatch(fetchCommentSubmissionAsync({ id: submission.submissionId }));
-    }, [open, submission, setIsFullScreen, setCurrentImageIndex, setZoom]);
+        setZoom(1);
+        dispatch(fetchCommentSubmissionAsync({ id: submission.submissionId, type: "SUBMISSION" }));
+    }, [open, submission?.submissionId, setIsFullScreen, setCurrentImageIndex, setZoom]);
 
     const postPagaProps = {
-        contentClassName: "w-[100%] m-auto"
+        contentClassName: "w-[100%] m-auto",
     };
 
     const handleZoomIn = () => {
@@ -110,11 +111,22 @@ const ContestEntryDetailPost = () => {
                             <Button onClick={handleClose} icon={<CloseOutlined />} className="absolute top-2 left-2 bg-white text-black" shape="circle" />
                             <div className="absolute top-2 right-2 flex space-x-2">
                                 <Button icon={<ZoomInOutlined />} className="bg-white text-black" shape="circle" onClick={handleZoomIn} />
-                                <Button icon={<ZoomOutOutlined />} className="bg-white text-black" shape="circle" onClick={handleZoomOut} disabled={zoom <= 1} />
+                                <Button
+                                    icon={<ZoomOutOutlined />}
+                                    className="bg-white text-black"
+                                    shape="circle"
+                                    onClick={handleZoomOut}
+                                    disabled={zoom <= 1}
+                                />
                                 <Button icon={<FullscreenOutlined />} className="bg-white text-black" shape="circle" onClick={handleFullscreen} />
                             </div>
                             {submission?.type == "PHOTO_ALBUM" && (
-                                <Button icon={<LeftOutlined />} className="absolute top-1/2 left-2 transform -translate-y-1/2 bg-white text-black" shape="circle" onClick={handlePrevImage} />
+                                <Button
+                                    icon={<LeftOutlined />}
+                                    className="absolute top-1/2 left-2 transform -translate-y-1/2 bg-white text-black"
+                                    shape="circle"
+                                    onClick={handlePrevImage}
+                                />
                             )}
                             {submission?.type == "PHOTO_ALBUM" && (
                                 <Button

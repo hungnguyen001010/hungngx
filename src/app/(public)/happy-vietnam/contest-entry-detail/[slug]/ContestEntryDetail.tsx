@@ -10,14 +10,7 @@ import { useSelector } from "react-redux";
 import { formatDate } from "@/utils/dayutils";
 import { getLabelLocation, getLabelOriType } from "@/common/options";
 import ActionBar from "@/app/(public)/_components/ActionBar";
-import {
-    fetchCommentSubmissionAsync,
-    fetchSubmissionBySlugAsync,
-    postCommentSubmissionAsync,
-    postLikeCommentSubmissionAsync,
-    postShareLinkSubmissionAsync,
-    setPopupSubmission,
-} from "@/action/happySlice";
+import { fetchSubmissionBySlugAsync, postShareLinkSubmissionAsync } from "@/action/happySlice";
 import { popupShareLink } from "@/action/popupModalSlice";
 import { getLinkSubmissionDetail, getS3URL } from "@/utils/url-utils";
 import { Button, Typography } from "antd";
@@ -90,50 +83,20 @@ function SubmissionResource({ type, resourceIds }: { type: string; resourceIds: 
 
 const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmission }) => {
     const dispatch = useAppDispatch();
+    const records = useSelector((state: RootState) => state.comment.records);
     const submission = useSelector((state: RootState) => state.happy.submissionModel.submission) || submissionServer;
-    const comments = useSelector((state: RootState) => state.happy.submissionModel.comments);
+    const commentCount = records[submissionServer?.submissionId]?.commentCounter || 0;
     const { statusUser } = useAuth();
-    // useEffect(() => {
-    //     if (statusUser == "init" || statusUser == "loading") {
-    //         return;
-    //     }
-    //     dispatch(fetchSubmissionsAsync({ search, page: 0, pageSize, more: false }));
-    // }, [statusUser, search, dispatch]);
 
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {
             return;
         }
         dispatch(fetchSubmissionBySlugAsync({ slug: submission.submissionId }));
-        dispatch(fetchCommentSubmissionAsync({ id: submission.submissionId }));
     }, [statusUser, dispatch]);
 
     const handleShareLinkClick = (linkDetail: string) => {
         dispatch(postShareLinkSubmissionAsync({ id: submission.submissionId }));
-    };
-
-    const addComment = (comment: string, parentId: string): Promise<boolean> => {
-        return new Promise((resolve, reject) => {
-            dispatch(postCommentSubmissionAsync({ id: submission?.submissionId, textComment: comment, parentId: parentId })).then(action => {
-                if (postCommentSubmissionAsync.fulfilled.match(action)) {
-                    resolve(true);
-                } else {
-                    resolve(false);
-                }
-            });
-        });
-    };
-
-    const likeComment = (commentId: string, parentId: string, like: boolean): Promise<boolean> => {
-        return new Promise((resolve, reject) => {
-            dispatch(postLikeCommentSubmissionAsync({ id: commentId, parentId: parentId, like: like })).then(action => {
-                if (postLikeCommentSubmissionAsync.fulfilled.match(action)) {
-                    resolve(true);
-                } else {
-                    resolve(false);
-                }
-            });
-        });
     };
 
     const linkDetail = getLinkSubmissionDetail(submission?.submissionId);
@@ -159,7 +122,10 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
                                 <div className="flex flex-col gap-4">
                                     <hr className="" />
                                     <ActionBar
-                                        comment={submission.commentCounter}
+                                        fetchData={true}
+                                        postId={submission?.submissionId}
+                                        type="SUBMISSION"
+                                        comment={commentCount}
                                         link={linkDetail}
                                         onShared={() => {
                                             handleShareLinkClick(linkDetail);
@@ -183,7 +149,9 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
                                     </div>
                                     <hr className="" />
                                     <ActionBar
-                                        comment={submission.commentCounter}
+                                        postId={submission?.submissionId}
+                                        type="SUBMISSION"
+                                        comment={commentCount}
                                         link={linkDetail}
                                         onShared={() => {
                                             handleShareLinkClick(linkDetail);
@@ -191,12 +159,10 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
                                     ></ActionBar>
                                     <TagSection tag={"#HappyVietnam2024"} />
                                     <PostComment
-                                        commentId={"comment-post"}
+                                        postId={submission?.submissionId}
+                                        type={"SUBMISSION"}
+                                        commentName={"comment-post"}
                                         showTop={true}
-                                        commentCount={submission?.commentCounter}
-                                        comments={comments || []}
-                                        addComment={addComment}
-                                        likeComment={likeComment}
                                     ></PostComment>
                                 </div>
                             </Content>

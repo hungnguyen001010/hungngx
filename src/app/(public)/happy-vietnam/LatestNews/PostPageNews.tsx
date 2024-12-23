@@ -9,9 +9,7 @@ import { formatDate } from "@/utils/dayutils";
 import { getS3URL, getLinkSubmissionDetail, getLinkHpvnVote } from "@/utils/url-utils";
 import { useAppDispatch } from "@/store/store";
 import { postShareLinkSubmissionAsync, postVoteSubmissionAsync, setPopupSubmission } from "@/action/happySlice";
-import { popupShareLink } from "@/action/popupModalSlice";
 import { useAuth } from "@/providers/auth";
-import PostComment from "@/components/PostComment/PostComment";
 import { useRouter } from "next/navigation";
 
 const { Header, Content } = Layout;
@@ -22,7 +20,7 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
     const dispatch = useAppDispatch();
     // const pageSize = useSelector((state: RootState) => state.happy.pageSize);
     // const search = useSelector((state: RootState) => state.happy.search);
-    const { useActionPermisson } = useAuth();
+    const { useActionPermisson, usePopupShareLink } = useAuth();
     const router = useRouter();
 
     const handleVoteClick = (vote: boolean) => {
@@ -30,7 +28,7 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
     };
     const handleShareLinkClick = (linkDetail: string) => {
         dispatch(postShareLinkSubmissionAsync({ id: submission.submissionId }));
-        dispatch(popupShareLink({ open: true, link: linkDetail }));
+        usePopupShareLink(linkDetail);
     };
 
     const copyLink = (url: string) => {

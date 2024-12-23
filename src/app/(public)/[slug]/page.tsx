@@ -54,7 +54,7 @@ export default async function Page({ params: { slug = '' } }: { params: { slug: 
                 <AntdHeader className="bg-white mt-4 pl-0 h-full">
                   <div className="container mx-auto">
                     <h1 className="text-3xl text-gray-900 font-bold mb-4 font-merr-H1">{postDetail.title}</h1>
-                    <h3 className="text-3xl text-gray-800 mb-4 font-merr-H3">{postDetail.title}</h3>
+                    {postDetail.description ? <h3 className="text-3xl text-gray-800 mb-4 font-merr-H3">{postDetail.description}</h3> :<></>}
                     <AuthorPost postDetail={postDetail} />
                   </div>
                 </AntdHeader>

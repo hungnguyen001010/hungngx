@@ -126,6 +126,7 @@ export const fetchSubmissionBySlugAsync = createAsyncThunk<ISubmission, { slug: 
         }
     },
 );
+
 export const postVoteSubmissionAsync = createAsyncThunk<IResponseState<any>, { id: string; vote: boolean }>(
     "happy/postVoteSubmissionAsync",
     async ({ id, vote }, thunkApi) => {
@@ -154,56 +155,6 @@ export const postShareLinkSubmissionAsync = createAsyncThunk<IResponseState<any>
     async ({ id }, thunkApi) => {
         try {
             const response = await postShareLinkSubmissions(id);
-            if (response.error == -9) {
-                return { status: "notfound", error: "Not found" };
-            }
-            if (response.error != 0) {
-                return thunkApi.rejectWithValue({ error: response.message, status: "failed" });
-            }
-            return { status: "succeeded", data: response.data?.relation };
-        } catch (err: any) {
-            return thunkApi.rejectWithValue({ error: err.data, status: "failed" });
-        }
-    },
-);
-
-export const fetchCommentSubmissionAsync = createAsyncThunk<IResponseState<any>, { id: string }>(
-    "happy/fetchCommentSubmissionAsync",
-    async ({ id }, thunkApi) => {
-        try {
-            const response = await getCommentByPostId(id);
-            return { status: "succeeded", data: response };
-        } catch (err: any) {
-            return thunkApi.rejectWithValue({ error: err.data, status: "failed" });
-        }
-    },
-);
-
-export const postCommentSubmissionAsync = createAsyncThunk<IResponseState<IComment>, { id: string; textComment: string; parentId: string }>(
-    "happy/postCommentSubmissionAsync",
-    async ({ id, textComment, parentId }, thunkApi) => {
-        try {
-            const response = await addCommentByPostId(id, textComment, parentId);
-            if (!response || !response.commentId) {
-                return thunkApi.rejectWithValue({ error: "Lỗi không xác định", status: "failed" });
-            }
-            return { status: "succeeded", data: response };
-        } catch (err: any) {
-            return thunkApi.rejectWithValue({ error: err.data, status: "failed" });
-        }
-    },
-);
-
-export const postLikeCommentSubmissionAsync = createAsyncThunk<IResponseState<any>, { id: string; parentId: string; like: boolean }>(
-    "happy/postLikeCommentSubmissionAsync",
-    async ({ id, parentId, like }, thunkApi) => {
-        try {
-            let response = null;
-            if (like) {
-                response = await postLikeComments(id);
-            } else {
-                response = await postUnlikeComments(id);
-            }
             if (response.error == -9) {
                 return { status: "notfound", error: "Not found" };
             }
@@ -288,7 +239,8 @@ const happySlice = createSlice({
             })
             .addCase(postVoteSubmissionAsync.fulfilled, (state, action) => {
                 const voteIds = state.voteIds[action.meta.arg.id];
-                const submission = state.submissions.find(sub => sub.submissionId == action.meta.arg.id);
+                let submission = state.submissions.find(sub => sub.submissionId == action.meta.arg.id);
+                console.log("submission", state.submissions.length, submission);
                 if (voteIds && submission) {
                     submission.voted = action.meta.arg.vote;
                     if (action.meta.arg.vote) {
@@ -298,6 +250,53 @@ const happySlice = createSlice({
                     }
                     if (submission.voteCounter < 0) {
                         submission.voteCounter = 0;
+                    }
+                }
+                submission = state.home.PHOTO?.submissions.find(sub => sub.submissionId == action.meta.arg.id);
+                if (voteIds && submission) {
+                    submission.voted = action.meta.arg.vote;
+                    if (action.meta.arg.vote) {
+                        submission.voteCounter++;
+                    } else {
+                        submission.voteCounter--;
+                    }
+                    if (submission.voteCounter < 0) {
+                        submission.voteCounter = 0;
+                    }
+                }
+                submission = state.home.VIDEO?.submissions.find(sub => sub.submissionId == action.meta.arg.id);
+                if (voteIds && submission) {
+                    submission.voted = action.meta.arg.vote;
+                    if (action.meta.arg.vote) {
+                        submission.voteCounter++;
+                    } else {
+                        submission.voteCounter--;
+                    }
+                    if (submission.voteCounter < 0) {
+                        submission.voteCounter = 0;
+                    }
+                }
+                submission = state.home.PHOTO_ALBUM?.submissions.find(sub => sub.submissionId == action.meta.arg.id);
+                if (voteIds && submission) {
+                    submission.voted = action.meta.arg.vote;
+                    if (action.meta.arg.vote) {
+                        submission.voteCounter++;
+                    } else {
+                        submission.voteCounter--;
+                    }
+                    if (submission.voteCounter < 0) {
+                        submission.voteCounter = 0;
+                    }
+                }
+                if (voteIds && state.submissionModel.submission?.submissionId == action.meta.arg.id) {
+                    state.submissionModel.submission.voted = action.meta.arg.vote;
+                    if (action.meta.arg.vote) {
+                        state.submissionModel.submission.voteCounter++;
+                    } else {
+                        state.submissionModel.submission.voteCounter--;
+                    }
+                    if (state.submissionModel.submission.voteCounter < 0) {
+                        state.submissionModel.submission.voteCounter = 0;
                     }
                 }
                 delete state.voteIds[action.meta.arg.id];
@@ -319,75 +318,12 @@ const happySlice = createSlice({
                 }
 
                 if (state.submissionModel.submission?.submissionId == action.meta.arg.id) {
-                    state.submissionModel.submission.commentCounter++;
+                    state.submissionModel.submission.sharedCounter++;
                 }
                 delete state.shareIds[action.meta.arg.id];
             })
             .addCase(postShareLinkSubmissionAsync.rejected, (state, action) => {
                 delete state.shareIds[action.meta.arg.id];
-            });
-        builder
-            .addCase(fetchCommentSubmissionAsync.pending, (state, action) => {
-                state.submissionModel.status = "loading";
-            })
-            .addCase(fetchCommentSubmissionAsync.fulfilled, (state, action) => {
-                state.submissionModel.comments = action.payload.data;
-                state.submissionModel.status = "succeeded";
-            })
-            .addCase(fetchCommentSubmissionAsync.rejected, (state, action) => {
-                state.submissionModel.comments = [];
-                state.submissionModel.status = "succeeded";
-            });
-
-        builder.addCase(postCommentSubmissionAsync.fulfilled, (state, action) => {
-            if (action.payload.data) {
-                if (action.meta.arg.parentId) {
-                    const sb = state.submissionModel.comments.find(e => e.commentId == action.meta.arg.parentId);
-                    if (sb) {
-                        sb.comments = [...sb.comments, action.payload.data];
-                    }
-                } else {
-                    state.submissionModel.comments = [...state.submissionModel.comments, action.payload.data];
-                }
-                const submission = state.submissions.find(sub => sub.submissionId == action.payload.data.postId);
-                if (submission) {
-                    submission.commentCounter++;
-                }
-                if (state.submissionModel.submission && state.submissionModel.submission.submissionId == action.payload.data.postId) {
-                    state.submissionModel.submission.commentCounter++;
-                }
-            }
-        });
-
-        builder
-            .addCase(postLikeCommentSubmissionAsync.pending, (state, action) => {
-                state.submissionModel.likeIds[action.meta.arg.id] = true;
-            })
-            .addCase(postLikeCommentSubmissionAsync.fulfilled, (state, action) => {
-                let submission = null;
-                if (action.meta.arg.parentId) {
-                    const sb = state.submissionModel.comments.find(sub => sub.commentId == action.meta.arg.parentId);
-                    if (sb) {
-                        submission = sb.comments.find(sub => sub.commentId == action.meta.arg.id);
-                    }
-                } else {
-                    submission = state.submissionModel.comments.find(sub => sub.commentId == action.meta.arg.id);
-                }
-                if (submission) {
-                    submission.liked = action.meta.arg.like;
-                    if (action.meta.arg.like) {
-                        submission.likeCount++;
-                    } else {
-                        submission.likeCount--;
-                    }
-                    if (submission.likeCount < 0) {
-                        submission.likeCount = 0;
-                    }
-                }
-                delete state.submissionModel.likeIds[action.meta.arg.id];
-            })
-            .addCase(postLikeCommentSubmissionAsync.rejected, (state, action) => {
-                delete state.submissionModel.likeIds[action.meta.arg.id];
             });
     },
 });

@@ -1,19 +1,20 @@
 import { ListCommentResponse, PostCommentResponse, RelationResponse } from "@/app/interfaces/api-response/api-response";
 import { getApiRequest, postApiRequest } from "@/utils/make-api-request";
 
-export const getCommentByPostId = async (postId: string) => {
-    const data = await getApiRequest<ListCommentResponse>(`/comment/list?postId=${postId}`);
+export const getCommentByPostId = async (postId: string, type: string) => {
+    const data = await getApiRequest<ListCommentResponse>(`/comment/list?postId=${postId}&type=${type}`);
 
-    if (!data || !data.success || !data.data || !data.data.comments) {
-        return [];
+    if (!data || !data.success || !data.data) {
+        return null;
     }
-    return data.data.comments;
+    return data.data;
 };
 
-export const addCommentByPostId = async (postId: string, textComment: string, parentId: string) => {
+export const addCommentByPostId = async (postId: string, type: string, textComment: string, parentId: string) => {
     const data = await postApiRequest<PostCommentResponse>(`/comment/add`, {
         body: {
             postId,
+            type,
             textComment,
             parentId,
         },

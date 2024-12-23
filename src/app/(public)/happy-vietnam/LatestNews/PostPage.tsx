@@ -8,11 +8,11 @@ import { formatDate } from "@/utils/dayutils";
 import { getLinkSubmissionDetail, getS3URL } from "@/utils/url-utils";
 import { LOCATION_OPTIONS } from "@/common/options";
 import { useAuth } from "@/providers/auth";
-import { postCommentSubmissionAsync, postLikeCommentSubmissionAsync, postShareLinkSubmissionAsync, postVoteSubmissionAsync } from "@/action/happySlice";
-import { useAppDispatch } from "@/store/store";
+import { postShareLinkSubmissionAsync, postVoteSubmissionAsync } from "@/action/happySlice";
+import { RootState, useAppDispatch } from "@/store/store";
 import PostComment from "@/components/PostComment/PostComment";
 import { IComment } from "@/models/comment";
-import { popupShareLink } from "@/action/popupModalSlice";
+import { useSelector } from "react-redux";
 
 const { Header, Content } = Layout;
 const { Title, Paragraph, Text, Link } = Typography;
@@ -27,7 +27,9 @@ const PostPage = (props: IPostPage) => {
     const dispatch = useAppDispatch();
     const submission = props.submission;
     const comments = props.comments;
-    const { profile } = useAuth();
+    const { profile, usePopupShareLink } = useAuth();
+    const records = useSelector((state: RootState) => state.comment.records);
+    const commentCount = records[submission?.submissionId]?.commentCounter || 0;
 
     const handleVoteClick = (vote: boolean) => {
         if (!profile || !profile.displayName) {
@@ -41,37 +43,13 @@ const PostPage = (props: IPostPage) => {
     };
     const handleShareLinkClick = (linkDetail: string) => {
         dispatch(postShareLinkSubmissionAsync({ id: submission?.submissionId }));
-        dispatch(popupShareLink({ open: true, link: linkDetail }));
+        usePopupShareLink(linkDetail);
     };
     const linkDetail = getLinkSubmissionDetail(submission?.submissionId);
 
     const copyLink = (url: string) => {
         message.success("Copy thành công");
         navigator.clipboard.writeText(url);
-    };
-
-    const addComment = (comment: string, parentId: string): Promise<boolean> => {
-        return new Promise((resolve, reject) => {
-            dispatch(postCommentSubmissionAsync({ id: submission?.submissionId, textComment: comment, parentId: parentId })).then(action => {
-                if (postCommentSubmissionAsync.fulfilled.match(action)) {
-                    resolve(true);
-                } else {
-                    resolve(false);
-                }
-            });
-        });
-    };
-
-    const likeComment = (commentId: string, parentId: string, like: boolean): Promise<boolean> => {
-        return new Promise((resolve, reject) => {
-            dispatch(postLikeCommentSubmissionAsync({ id: commentId, parentId: parentId, like: like })).then(action => {
-                if (postLikeCommentSubmissionAsync.fulfilled.match(action)) {
-                    resolve(true);
-                } else {
-                    resolve(false);
-                }
-            });
-        });
     };
 
     if (!submission) {
@@ -138,7 +116,7 @@ const PostPage = (props: IPostPage) => {
                         </Col>
                         <Col>
                             <Button icon={<CommentOutlined />} type="text">
-                                {submission.commentCounter} Bình luận
+                                {commentCount} Bình luận
                             </Button>
                         </Col>
                         <Col>
@@ -147,13 +125,7 @@ const PostPage = (props: IPostPage) => {
                             </Button>
                         </Col>
                     </Row>
-                    <PostComment
-                        showTop={false}
-                        commentCount={submission?.commentCounter}
-                        comments={comments || []}
-                        addComment={addComment}
-                        likeComment={likeComment}
-                    ></PostComment>
+                    <PostComment showTop={false} postId={submission?.submissionId} type={"SUBMISSION"}></PostComment>
                 </div>
             </Card>
         </Content>

@@ -1,4 +1,5 @@
 import { IAuthor, IRelation } from "@/models/author";
+import { IBookmark } from "@/models/bookmark";
 import { ICategory } from "@/models/category";
 import { IComment } from "@/models/comment";
 import { IEvent, IEventDetail } from "@/models/event";
@@ -78,6 +79,7 @@ export type PostSubmissionResponse = {
 
 export type ListCommentResponse = {
     comments: IComment[];
+    totalComment: number;
 };
 
 export type PostCommentResponse = {
@@ -86,4 +88,13 @@ export type PostCommentResponse = {
 
 export type GetHpvnOutstandResponse = {
     outstands: ISubmission[];
+};
+
+export type PostBookmarkResponse = {
+    bookmarkEvent: IBookmark;
+};
+
+export type GetBookmarkResponse = {
+    bookmarkEvent: IBookmark;
+    bookmarked: boolean;
 };

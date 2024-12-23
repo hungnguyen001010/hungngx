@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import React, { useEffect, useState } from "react";
 import { List, Avatar, Tooltip, Tabs, Button, Typography } from "antd";
@@ -10,30 +10,21 @@ import { PaperAirplaneIcon } from "@heroicons/react/24/outline";
 import { IComment } from "@/models/comment";
 import { formatDate } from "@/utils/dayutils";
 import { getS3URL } from "@/utils/url-utils";
+import { useSelector } from "react-redux";
+import { RootState, useAppDispatch } from "@/store/store";
+import { useAuth } from "@/providers/auth";
+import { fetchCommentSubmissionAsync, postCommentSubmissionAsync, postLikeCommentSubmissionAsync } from "@/action/commentSlice";
 
 const { TabPane } = Tabs;
 
-interface ICommentNew {
-    comId: string;
-    author: string;
-    avatar: string;
-    content: string;
-    datetime: any;
-    likes: number;
-    liked: boolean;
-    replies?: ICommentNew[];
-}
-
 interface IPostCommentProps {
-    addComment?: (text: string, parentId: string) => Promise<boolean>;
-    likeComment?: (commentId: string, parentId: string, like: boolean) => Promise<boolean>;
-    commentId?: string;
+    postId?: string;
+    commentName?: string;
+    type?: string;
     showTop?: boolean;
-    commentCount?: number;
-    comments: IComment[];
 }
 
-const PostComment: React.FC<IPostCommentProps> = ({ commentId="", showTop, commentCount, addComment, likeComment, comments = [] }) => {
+const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", commentName = "", showTop }) => {
     const [replyContent, setReplyContent] = useState("");
     const [activeCommentId, setActiveCommentId] = useState<string | null>(null);
     const [newCommentContent, setNewCommentContent] = useState("");
@@ -41,14 +32,44 @@ const PostComment: React.FC<IPostCommentProps> = ({ commentId="", showTop, comme
     const [sortedByDate, setSortedByDate] = useState<IComment[]>([]);
     const [commenting, setCommenting] = useState<boolean>(false);
 
+    const dispatch = useAppDispatch();
+
+    const records = useSelector((state: RootState) => state.comment.records);
+    const { statusUser } = useAuth();
+
+    const comments = records[postId]?.comments || [];
+    const commentCount = records[postId]?.commentCounter || 0;
+
+    useEffect(() => {
+        if (statusUser == "init" || statusUser == "loading") {
+            return;
+        }
+        dispatch(fetchCommentSubmissionAsync({ id: postId, type: type }));
+        console.log('vaod ya nua comments', postId, comments, statusUser )
+    }, [postId, statusUser, dispatch]);
+
+    console.log('comments', postId, comments, statusUser )
     useEffect(() => {
         setSortedByLikes([...comments].sort((a, b) => b.likeCount - a.likeCount));
         setSortedByDate([...comments].sort((a, b) => moment(b.tsUpdated).toDate().getTime() - moment(a.tsUpdated).toDate().getTime()));
-    }, [comments]);
+    }, [postId, comments]);
+
+    const addComment = (comment: string, parentId: string): Promise<boolean> => {
+        return new Promise(resolve => {
+            dispatch(postCommentSubmissionAsync({ id: postId, type: type, textComment: comment, parentId: parentId })).then(action => {
+                if (postCommentSubmissionAsync.fulfilled.match(action)) {
+                    resolve(true);
+                } else {
+                    resolve(false);
+                }
+            });
+        });
+    };
 
     const handleLike = (comId: string, parentId: string, liked: boolean) => {
-        likeComment(comId, parentId, liked);
+        dispatch(postLikeCommentSubmissionAsync({ id: postId, type: type, commentId: comId, parentId: parentId, like: liked }));
     };
+
     const renderReplies = (replies: IComment[], parentComId: string) =>
         replies?.map(reply => (
             <Comment
@@ -59,7 +80,10 @@ const PostComment: React.FC<IPostCommentProps> = ({ commentId="", showTop, comme
                 datetime={<Tooltip title={moment(reply.tsUpdated).format("YYYY-MM-DD HH:mm:ss")}>{formatDate(reply.tsUpdated)}</Tooltip>}
                 actions={[
                     <span key={"1"}>Thích </span>,
-                    <span key={"2"} className="dot"> • </span>,
+                    <span key={"2"} className="dot">
+                        {" "}
+                        •{" "}
+                    </span>,
                     <span key="like" onClick={() => handleLike(reply.commentId, parentComId, reply.liked ? false : true)}>
                         <LikeOutlined style={{ color: reply.liked ? "#142A6C" : "inherit", cursor: "pointer" }} /> {reply.likeCount}
                     </span>,
@@ -89,31 +113,6 @@ const PostComment: React.FC<IPostCommentProps> = ({ commentId="", showTop, comme
                     setCommenting(false);
                 });
         }
-        // if (replyContent.trim()) {
-        //     setComments(prevComments =>
-        //         prevComments.map(comment =>
-        //             comment.commentId === parentComId
-        //                 ? {
-        //                       ...comment,
-        //                       replies: [
-        //                           ...comment.replies!,
-        //                           {
-        //                               comId: `${parentComId}-${comment.replies!.length + 1}`,
-        //                               author: "Current User",
-        //                               avatar: "https://ui-avatars.com/api/name=CurrentUser&background=random",
-        //                               content: replyContent,
-        //                               datetime: moment().fromNow(),
-        //                               likes: 0,
-        //                               liked: false,
-        //                           },
-        //                       ],
-        //                   }
-        //                 : comment,
-        //         ),
-        //     );
-        //     setReplyContent("");
-        //     setActiveCommentId(null);
-        // }
     };
 
     const handleAddNewComment = () => {
@@ -124,7 +123,6 @@ const PostComment: React.FC<IPostCommentProps> = ({ commentId="", showTop, comme
             setCommenting(true);
             addComment(newCommentContent, "")
                 .then(data => {
-                    console.log("newCommentContent data", data);
                     setNewCommentContent("");
                 })
                 .finally(() => setCommenting(false));
@@ -139,11 +137,8 @@ const PostComment: React.FC<IPostCommentProps> = ({ commentId="", showTop, comme
         }
     };
 
-    //const sortedByLikes = [...comments].sort((a, b) => b.likes - a.likes);
-    //const sortedByDate = [...comments].sort((a, b) => moment(b.datetime).toDate().getTime() - moment(a.datetime).toDate().getTime());
-
     return (
-        <div id={commentId}>
+        <div id={commentName}>
             {showTop && (
                 <>
                     <Typography.Title level={4}>Bình luận ({commentCount || 0})</Typography.Title>
@@ -178,7 +173,10 @@ const PostComment: React.FC<IPostCommentProps> = ({ commentId="", showTop, comme
                                 }
                                 actions={[
                                     <span key={"1"}>Thích </span>,
-                                    <span key={"2"} className="dot"> • </span>,
+                                    <span key={"2"} className="dot">
+                                        {" "}
+                                        •{" "}
+                                    </span>,
                                     <span key="like" onClick={() => handleLike(comment.commentId, "", comment.liked ? false : true)}>
                                         <LikeOutlined style={{ color: comment.liked ? "#142A6C" : "inherit", cursor: "pointer" }} /> {comment.likeCount}
                                     </span>,
@@ -235,7 +233,10 @@ const PostComment: React.FC<IPostCommentProps> = ({ commentId="", showTop, comme
                                 }
                                 actions={[
                                     <span key={"1"}>Thích </span>,
-                                    <span key={"2"} className="dot"> • </span>,
+                                    <span key={"2"} className="dot">
+                                        {" "}
+                                        •{" "}
+                                    </span>,
                                     <span key="like" onClick={() => handleLike(comment.commentId, "", comment.liked ? false : true)}>
                                         <LikeOutlined style={{ color: comment.liked ? "#142A6C" : "inherit", cursor: "pointer" }} /> {comment.likeCount}
                                     </span>,

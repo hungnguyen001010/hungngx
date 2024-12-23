@@ -3,7 +3,7 @@ import { ICategory } from './category';
 import { ITag } from './tag';
 
 export interface IPost {
-  id: number;
+  id: string;
   title: string;
   slug: string;
   thumbUrl: string;
@@ -14,7 +14,7 @@ export interface IPost {
 }
 
 export interface IPostDetail {
-  id: number;
+  id: string;
   title: string;
   categories: ICategory[];
   tags: ITag[];

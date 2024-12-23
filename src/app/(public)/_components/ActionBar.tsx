@@ -1,14 +1,47 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import { Button, message, Tooltip } from "antd";
 import { ShareAltOutlined, LinkOutlined, MessageOutlined, BookOutlined } from "@ant-design/icons";
 import GoogleTextLogo from "@/components/Icons/GoogleTextLogo";
 import BookOutlinedIcon from "../[slug]/BookOutlinedIcon";
 import { useAuth } from "@/providers/auth";
+import { RootState, useAppDispatch } from "@/store/store";
+import { useSelector } from "react-redux";
+import { fetchBookmarkAsync, postAddBookmarkAsync, postDeleteBookmarkAsync } from "@/action/bookmarkSlice";
+import { BookmarkIcon } from "@heroicons/react/24/outline";
+import { BookmarkIcon as BookmarkIconSolid } from "@heroicons/react/24/solid";
 
-const ActionBar = ({ comment = 0, link = "", onShared = undefined }: { comment?: number; link?: string; onShared?: () => void }) => {
+const ActionBar = ({
+    comment = 0,
+    link = "",
+    onShared = undefined,
+    postId = "",
+    type = "POST",
+    fetchData = false,
+}: {
+    postId?: string;
+    fetchData?: boolean;
+    comment?: number;
+    type?: string;
+    link?: string;
+    onShared?: () => void;
+}) => {
     const { usePopupShareLink } = useAuth();
+
+    const dispatch = useAppDispatch();
+
+    const records = useSelector((state: RootState) => state.bookmark.records);
+    const { statusUser } = useAuth();
+
+    const bookmark = records[postId]?.bookmark;
+
+    useEffect(() => {
+        if (!fetchData || statusUser == "init" || statusUser == "loading") {
+            return;
+        }
+        dispatch(fetchBookmarkAsync({ id: postId, type: type }));
+    }, [postId, statusUser, dispatch]);
 
     const handleShareLink = () => {
         usePopupShareLink(link);
@@ -28,6 +61,14 @@ const ActionBar = ({ comment = 0, link = "", onShared = undefined }: { comment?:
         }
         const element = window?.document?.getElementById("comment-post");
         element?.scrollIntoView({ behavior: "smooth" });
+    };
+
+    const handleBookmark = () => {
+        if (bookmark) {
+            dispatch(postDeleteBookmarkAsync({ id: postId, type }));
+        } else {
+            dispatch(postAddBookmarkAsync({ id: postId, type }));
+        }
     };
 
     return (
@@ -56,7 +97,7 @@ const ActionBar = ({ comment = 0, link = "", onShared = undefined }: { comment?:
                         shape="circle"
                         size="large"
                         styles={{ icon: { width: "40px", height: "40px", display: "flex", justifyContent: "center", alignItems: "center" } }}
-                        icon={<ShareAltOutlined style={{ fontSize: "18px", height: "40px" }} />}
+                        icon={<ShareAltOutlined style={{ fontSize: "19px", height: "40px" }} />}
                         style={{ borderColor: "#d9d9d9" }}
                         onClick={handleShareLink}
                     />
@@ -68,7 +109,7 @@ const ActionBar = ({ comment = 0, link = "", onShared = undefined }: { comment?:
                         size="large"
                         onClick={handleCopyLink}
                         styles={{ icon: { width: "40px", height: "40px", display: "flex", justifyContent: "center", alignItems: "center" } }}
-                        icon={<LinkOutlined style={{ fontSize: "18px", height: "40px" }} />}
+                        icon={<LinkOutlined style={{ fontSize: "21px", height: "40px" }} />}
                         style={{ borderColor: "#d9d9d9" }}
                     />
                 </Tooltip>
@@ -78,8 +119,9 @@ const ActionBar = ({ comment = 0, link = "", onShared = undefined }: { comment?:
                         shape="circle"
                         size="large"
                         styles={{ icon: { width: "40px", height: "40px", display: "flex", justifyContent: "center", alignItems: "center" } }}
-                        icon={<BookOutlinedIcon />}
+                        icon={bookmark ? <BookmarkIconSolid style={{ width: "24px", color: "#4096ff" }} /> : <BookmarkIcon style={{ width: "24px" }} />}
                         style={{ borderColor: "#d9d9d9" }}
+                        onClick={handleBookmark}
                     />
                 </Tooltip>
 
