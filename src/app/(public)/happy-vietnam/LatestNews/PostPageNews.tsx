@@ -8,7 +8,8 @@ import { getLabelLocation, getLabelOriType, LOCATION_OPTIONS } from "@/common/op
 import { formatDate } from "@/utils/dayutils";
 import { getS3URL, getLinkSubmissionDetail, getLinkHpvnVote } from "@/utils/url-utils";
 import { useAppDispatch } from "@/store/store";
-import { postShareLinkSubmissionAsync, postVoteSubmissionAsync, setOpenLinkSubmission, setPopupSubmission } from "@/action/happySlice";
+import { postShareLinkSubmissionAsync, postVoteSubmissionAsync, setPopupSubmission } from "@/action/happySlice";
+import { popupShareLink } from "@/action/popupModalSlice";
 import { useAuth } from "@/providers/auth";
 import PostComment from "@/components/PostComment/PostComment";
 import { useRouter } from "next/navigation";
@@ -29,7 +30,7 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
     };
     const handleShareLinkClick = (linkDetail: string) => {
         dispatch(postShareLinkSubmissionAsync({ id: submission.submissionId }));
-        dispatch(setOpenLinkSubmission({ open: true, link: linkDetail }));
+        dispatch(popupShareLink({ open: true, link: linkDetail }));
     };
 
     const copyLink = (url: string) => {

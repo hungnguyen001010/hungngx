@@ -3,12 +3,12 @@ import { notFound } from 'next/navigation'
 import Layout, { Content } from 'antd/es/layout/layout';
 import { Header as AntdHeader } from 'antd/lib/layout/layout';
 import BreadcrumbNavigation from '@/components/BreadcrumbNavigation/BreadcrumbNavigation';
-import ActionBar from '../_components/ActionBar';
 import TagSection from './TagSection';
 import { formatDate } from '@/utils/dayutils';
 import { getMetaSeo } from '@/utils/metaseo-utils';
 import { LayoutMain } from '../layout';
 import AuthorPost from './AuthorPost';
+import ContentPost from './ContentPost';
 
 export async function generateMetadata({ params: { slug = '' } }: { params: { slug: string } }) {
   if (!slug) {
@@ -59,21 +59,7 @@ export default async function Page({ params: { slug = '' } }: { params: { slug: 
                   </div>
                 </AntdHeader>
                 <Content>
-                  <div className='flex flex-col gap-4'>
-                    <hr className="" />
-                    <ActionBar></ActionBar>
-                    <div className="container">
-                      <div
-                        className="text-content"
-                        dangerouslySetInnerHTML={{ __html: postDetail.layout.content.replace(/\[ad_\d+\]/g, "") }}
-                      >
-                      </div>
-                    </div>
-                    <hr className="" />
-                    <ActionBar></ActionBar>
-                    <TagSection detailPost={postDetail} />
-                    {/* <CommentSection></CommentSection> */}
-                  </div>
+                  <ContentPost postDetail={postDetail} />
                 </Content>
               </div>
             </div>

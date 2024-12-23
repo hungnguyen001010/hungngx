@@ -43,10 +43,6 @@ interface SubmissionState {
         comments: IComment[];
         likeIds: Record<string, boolean>;
     };
-    shareModel: {
-        open: boolean;
-        link: string;
-    };
 }
 
 const initialState: SubmissionState = {
@@ -78,10 +74,6 @@ const initialState: SubmissionState = {
         sort: "day",
         order: "desc",
         text: "",
-    },
-    shareModel: {
-        open: false,
-        link: "",
     },
     submissionModel: {
         open: false,
@@ -233,10 +225,6 @@ const happySlice = createSlice({
             state.submissions = [];
             state.page = 0;
             state.search = { ...action.payload };
-        },
-        setOpenLinkSubmission: (state, action) => {
-            state.shareModel.open = action.payload?.open;
-            state.shareModel.link = action.payload?.link;
         },
         setPopupSubmission: (state, action) => {
             state.submissionModel.open = action.payload?.open;
@@ -404,5 +392,5 @@ const happySlice = createSlice({
     },
 });
 
-export const { reSetSubmissions, setOpenLinkSubmission, setPopupSubmission } = happySlice.actions;
+export const { reSetSubmissions, setPopupSubmission } = happySlice.actions;
 export default happySlice;

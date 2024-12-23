@@ -16,7 +16,7 @@ import { ISubmission, ISubmissionSearch } from "@/models/submission";
 import { AsyncThunkAction, ThunkDispatch } from "@reduxjs/toolkit";
 import { UnknownAction } from "redux";
 import { useAuth } from "@/providers/auth";
-import ModelShareLink from "../ModelShareLink";
+import ModelShareLink from "../../_components/ModelShareLink";
 
 const { Option } = Select;
 

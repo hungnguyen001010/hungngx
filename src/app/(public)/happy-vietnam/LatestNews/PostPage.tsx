@@ -8,16 +8,11 @@ import { formatDate } from "@/utils/dayutils";
 import { getLinkSubmissionDetail, getS3URL } from "@/utils/url-utils";
 import { LOCATION_OPTIONS } from "@/common/options";
 import { useAuth } from "@/providers/auth";
-import {
-    postCommentSubmissionAsync,
-    postLikeCommentSubmissionAsync,
-    postShareLinkSubmissionAsync,
-    postVoteSubmissionAsync,
-    setOpenLinkSubmission,
-} from "@/action/happySlice";
+import { postCommentSubmissionAsync, postLikeCommentSubmissionAsync, postShareLinkSubmissionAsync, postVoteSubmissionAsync } from "@/action/happySlice";
 import { useAppDispatch } from "@/store/store";
 import PostComment from "@/components/PostComment/PostComment";
 import { IComment } from "@/models/comment";
+import { popupShareLink } from "@/action/popupModalSlice";
 
 const { Header, Content } = Layout;
 const { Title, Paragraph, Text, Link } = Typography;
@@ -46,7 +41,7 @@ const PostPage = (props: IPostPage) => {
     };
     const handleShareLinkClick = (linkDetail: string) => {
         dispatch(postShareLinkSubmissionAsync({ id: submission?.submissionId }));
-        dispatch(setOpenLinkSubmission({ open: true, link: linkDetail }));
+        dispatch(popupShareLink({ open: true, link: linkDetail }));
     };
     const linkDetail = getLinkSubmissionDetail(submission?.submissionId);
 

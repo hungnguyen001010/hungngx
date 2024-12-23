@@ -27,12 +27,13 @@ interface ICommentNew {
 interface IPostCommentProps {
     addComment?: (text: string, parentId: string) => Promise<boolean>;
     likeComment?: (commentId: string, parentId: string, like: boolean) => Promise<boolean>;
+    commentId?: string;
     showTop?: boolean;
     commentCount?: number;
     comments: IComment[];
 }
 
-const PostComment: React.FC<IPostCommentProps> = ({ showTop, commentCount, addComment, likeComment, comments = [] }) => {
+const PostComment: React.FC<IPostCommentProps> = ({ commentId="", showTop, commentCount, addComment, likeComment, comments = [] }) => {
     const [replyContent, setReplyContent] = useState("");
     const [activeCommentId, setActiveCommentId] = useState<string | null>(null);
     const [newCommentContent, setNewCommentContent] = useState("");
@@ -142,7 +143,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ showTop, commentCount, addCo
     //const sortedByDate = [...comments].sort((a, b) => moment(b.datetime).toDate().getTime() - moment(a.datetime).toDate().getTime());
 
     return (
-        <div>
+        <div id={commentId}>
             {showTop && (
                 <>
                     <Typography.Title level={4}>Bình luận ({commentCount || 0})</Typography.Title>

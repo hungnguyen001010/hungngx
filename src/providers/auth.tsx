@@ -7,10 +7,8 @@ import { isMobile as isMobileDetect } from "react-device-detect";
 import { RootState, useAppDispatch } from "@/store/store";
 import { fetchProfileAsync } from "@/action/userSlice";
 import { useSelector } from "react-redux";
-import LoadingData from "@/components/LoadingData";
-import LoadingPage from "@/components/LoadingPage";
 import { useRouter } from "next/navigation";
-import { popupLoginSubmission } from "@/action/popupLoginSlice";
+import { popupLoginSubmission, popupShareLink } from "@/action/popupModalSlice";
 
 const Context = createContext({} as AuthContext);
 
@@ -86,6 +84,13 @@ export const AuthProvider: React.FC<{
         [profile],
     );
 
+    const usePopupShareLink = useCallback((url: string) => {
+        if (!url) {
+            return;
+        }
+        dispatch(popupShareLink({ open: true, link: url }));
+    }, []);
+
     return (
         <Context.Provider
             value={{
@@ -96,6 +101,7 @@ export const AuthProvider: React.FC<{
                 setLang,
                 useRedirectPermisson: useRedirectPermisson,
                 useActionPermisson: useActionPermisson,
+                usePopupShareLink: usePopupShareLink,
             }}
         >
             {children}

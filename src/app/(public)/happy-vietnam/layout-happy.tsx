@@ -1,6 +1,6 @@
 import { LayoutMain } from "../layout";
 import HeaderHPVN from "./header";
-import ModelShareLink from "./ModelShareLink";
+import ModelShareLink from "../_components/ModelShareLink";
 
 export default function LayoutHappy({ children, menu = true }) {
     return (
@@ -8,7 +8,6 @@ export default function LayoutHappy({ children, menu = true }) {
             <div className='w-full'>
                 {menu && <HeaderHPVN />}
                 {children}
-                <ModelShareLink />
             </div>
         </LayoutMain>
     )

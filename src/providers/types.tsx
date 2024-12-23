@@ -21,6 +21,7 @@ export interface AuthContext {
     setLang: (lang: string | null) => void;
     useRedirectPermisson: (url: string, internUrl?: string) => void;
     useActionPermisson: (url: string, callback?: () => any) => void;
+    usePopupShareLink: (url: string) => void;
     // logout: Logout
     // login: Login
     // create: Create

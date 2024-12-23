@@ -4,7 +4,7 @@ import { Modal, Button, Input, Space, message } from "antd";
 import { FacebookFilled, TwitterOutlined, WhatsAppOutlined, LinkedinOutlined, MailOutlined, PrinterOutlined, LinkOutlined, PaperClipOutlined } from "@ant-design/icons";
 import { useSelector } from "react-redux";
 import { RootState, useAppDispatch } from "@/store/store";
-import { setOpenLinkSubmission } from "@/action/happySlice";
+import { popupShareLink } from "@/action/popupModalSlice";
 
 function objectToGetParams(object: { [key: string]: string | number | undefined | null }) {
     const params = Object.entries(object)
@@ -17,13 +17,10 @@ function objectToGetParams(object: { [key: string]: string | number | undefined 
 export default function ModelShareLink() {
     const dispatch = useAppDispatch();
 
-    const shareModel = useSelector((state: RootState) => state.happy.shareModel);
-    const handleOk = () => {
-        dispatch(setOpenLinkSubmission({ open: false, link: "" }));
-    };
+    const shareLinkModal = useSelector((state: RootState) => state.popupModal.shareLinkModal);
 
     const handleCancel = () => {
-        dispatch(setOpenLinkSubmission({ open: false, link: "" }));
+        dispatch(popupShareLink({ open: false, link: "" }));
     };
 
     const facebookLink = (url: string, { quotes, hashtag }: { quotes?: string; hashtag?: string }) => {
@@ -32,6 +29,7 @@ export default function ModelShareLink() {
         const popupHeight = 400;
         const left = (window.innerWidth - popupWidth) / 2;
         const top = (window.innerHeight - popupHeight) / 2;
+        console.log('url', url , facebookUrl)
         window.open(facebookUrl, "Share on Facebook", `width=${popupWidth},height=${popupHeight},top=${top},left=${left},scrollbars=no,toolbar=no,menubar=no,location=no,resizable=no`);
     };
 
@@ -40,8 +38,12 @@ export default function ModelShareLink() {
         navigator.clipboard.writeText(url);
     };
 
+    if (!shareLinkModal.open) {
+        return <></>;
+    }
+
     return (
-        <Modal title="Chia sẻ" open={shareModel.open} onClose={handleCancel} onOk={handleOk} onCancel={handleCancel} width={"544px"} footer={null}>
+        <Modal title="Chia sẻ" open={shareLinkModal.open} onClose={handleCancel} onCancel={handleCancel} width={"544px"} footer={null}>
             <Space
                 style={{
                     display: "flex",
@@ -53,7 +55,7 @@ export default function ModelShareLink() {
             >
                 <Button
                     shape="circle"
-                    onClick={() => facebookLink(shareModel.link, { quotes: "Đây là nội dung cần share \n\n với nôi dung vhinh1", hashtag: "#HappyVietnam2024" })}
+                    onClick={() => facebookLink(shareLinkModal.link, { quotes: "Đây là nội dung cần share \n\n với nôi dung vhinh1", hashtag: "#HappyVietnam2024" })}
                     icon={<FacebookFilled width={"48px"} style={{ color: "#1877F2" }} />}
                 />
                 <Button shape="circle" icon={<TwitterOutlined width={"48px"} style={{ color: "#1DA1F2" }} />} />
@@ -64,8 +66,8 @@ export default function ModelShareLink() {
                 <Button shape="circle" icon={<PrinterOutlined width={"48px"} style={{ color: "#333333" }} />} />
             </Space>
             <Input.Group compact>
-                <Input value={shareModel.link} readOnly style={{ width: "calc(100% - 110px)", marginLeft: "12px" }} />
-                <Button type="primary" onClick={() => copyLink(shareModel.link)}>
+                <Input value={shareLinkModal.link} readOnly style={{ width: "calc(100% - 110px)", marginLeft: "12px" }} />
+                <Button type="primary" onClick={() => copyLink(shareLinkModal.link)}>
                     Sao chép
                 </Button>
             </Input.Group>

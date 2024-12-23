@@ -24,6 +24,7 @@ export interface IPostDetail {
   created_at: string;
   tsUpdated: number;
   description: string;
+  commentCounter: number;
 }
 
 export interface ILayout {

@@ -1,4 +1,4 @@
-import { PUBLIC_DOMAIN_ID, S3_URL } from "@/common/constant";
+import { PUBLIC_DOMAIN, PUBLIC_DOMAIN_ID, S3_URL } from "@/common/constant";
 
 export function getS3URL(url?: string): string {
     if (!url) {
@@ -22,6 +22,10 @@ export function getLoginURL(callback: string = ""): string {
         url = url + `?callback=${encodeURIComponent(callback)}`;
     }
     return url;
+}
+
+export function getLinkPost(slug: string): string {
+    return `${PUBLIC_DOMAIN}/${slug}`;
 }
 
 export function getLinkHpvnVote(): string {

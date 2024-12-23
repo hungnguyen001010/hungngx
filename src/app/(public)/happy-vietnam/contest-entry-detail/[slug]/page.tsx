@@ -3,6 +3,7 @@ import { getMetaSeo } from '@/utils/metaseo-utils';
 import { getSubmissionBySlug } from '@/modules/hpvn/post-contest-entry-client';
 import LayoutHappy from '../../layout-happy';
 import ContestEntryDetail from './ContestEntryDetail';
+import { getS3URL } from '@/utils/url-utils';
 
 export async function generateMetadata({ params: { slug = '' } }: { params: { slug: string } }) {
   if (!slug) {
@@ -14,7 +15,9 @@ export async function generateMetadata({ params: { slug = '' } }: { params: { sl
     return getMetaSeo();
   }
   const metaSeo = getMetaSeo({
-    title: submission.title, description: submission.title
+    title: submission.title, 
+    description: submission.title,
+    image: getS3URL(submission?.data?.resourceIds?.[0])
   });
 
   return {
