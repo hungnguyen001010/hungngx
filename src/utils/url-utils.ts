@@ -28,6 +28,10 @@ export function getLinkPost(slug: string): string {
     return `https://vrviet.vn/${slug}`;
 }
 
+export function getLinkEvents(slug: string): string {
+    return `https://vrviet.vn/events/${slug}`;
+}
+
 export function getLinkHpvnVote(): string {
     return `https://vrviet.vn/happy-vietnam/vote`;
 }

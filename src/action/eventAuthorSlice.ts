@@ -1,86 +1,89 @@
-import { IEvent, IEventDetail } from '@/models/event';
-import { IStatus } from '@/models/types';
-import { getEventsByDate } from '@/modules/events/get-event-client';
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import { IEvent, IEventDetail } from "@/models/event";
+import { IStatus } from "@/models/types";
+import { getEventsByDate } from "@/modules/events/get-event-client";
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
 interface EventState {
-	events: IEvent[];
-	status?: IStatus;
-	error?: string | null;
-	statusMore?: IStatus;
-	errorMore?: string | null;
-	page: number;
-	pageSize: number;
+    events: IEvent[];
+    status?: IStatus;
+    error?: string | null;
+    statusMore?: IStatus;
+    errorMore?: string | null;
+    page: number;
+    pageSize: number;
 }
 
 const initialState: EventState = {
-	events: [] as IEvent[],
-	status: 'init',
-	statusMore: 'init',
-	errorMore: null,
-	error: null,
-	page: 0,
-	pageSize: 6,
+    events: [] as IEvent[],
+    status: "init",
+    statusMore: "init",
+    errorMore: null,
+    error: null,
+    page: 0,
+    pageSize: 6,
 };
 
-export const fetchEventsByAuthorAsync = createAsyncThunk<IEvent[], { authorId: string, page: number, pageSize: number }>(
-	'events/fetchEventsByAuthorAsync',
-	async ({ authorId, page, pageSize }, thunkApi) => {
-		try {
-			const data = await getEventsByDate(authorId, page, pageSize);
-			return data;
-		} catch (err: any) {
-			return thunkApi.rejectWithValue({ error: err.data });
-		}
-	},
+export const fetchEventsByAuthorAsync = createAsyncThunk<IEvent[], { authorId: string; page: number; pageSize: number }>(
+    "events/fetchEventsByAuthorAsync",
+    async ({ authorId, page, pageSize }, thunkApi) => {
+        try {
+            const data = await getEventsByDate(0, authorId, page, pageSize);
+            return data;
+        } catch (err: any) {
+            return thunkApi.rejectWithValue({ error: err.data });
+        }
+    },
 );
 
-
-export const fetchMoreEventsByAuthorAsync = createAsyncThunk<IEvent[], { authorId: string, page: number, pageSize: number }>(
-	'events/fetchMoreEventsByAuthorAsync',
-	async ({ authorId, page, pageSize }, thunkApi) => {
-		try {
-			const data = await getEventsByDate(authorId, page, pageSize);
-			return data;
-		} catch (err: any) {
-			return thunkApi.rejectWithValue({ error: err.data });
-		}
-	},
+export const fetchMoreEventsByAuthorAsync = createAsyncThunk<IEvent[], { authorId: string; page: number; pageSize: number }>(
+    "events/fetchMoreEventsByAuthorAsync",
+    async ({ authorId, page, pageSize }, thunkApi) => {
+        try {
+            const data = await getEventsByDate(0, authorId, page, pageSize);
+            return data;
+        } catch (err: any) {
+            return thunkApi.rejectWithValue({ error: err.data });
+        }
+    },
 );
 
 const eventAuthorSlice = createSlice({
-	name: 'eventAuthorSlice',
-	initialState,
-	reducers: {
-		reSetEvents: (state) => {
-			state.events = [];
-			state.page = 0;
-		}
-	},
-	extraReducers: (builder) => {
-		builder
-			.addCase(fetchEventsByAuthorAsync.pending, (state) => {
-				state.status = 'loading';
-			}).addCase(fetchEventsByAuthorAsync.fulfilled, (state, action) => {
-				state.status = 'succeeded';
-				state.events = action.payload;
-				state.page = 0;
-			}).addCase(fetchEventsByAuthorAsync.rejected, (state, action) => {
-				state.status = 'failed';
-				state.error = action.error.message || null;
-			});
-		builder
-			.addCase(fetchMoreEventsByAuthorAsync.pending, (state) => {
-				state.statusMore = 'loading';
-			}).addCase(fetchMoreEventsByAuthorAsync.fulfilled, (state, action) => {
-				state.statusMore = 'succeeded';
-				state.events = [...state.events, ...action.payload];
-				state.page += 1;
-			}).addCase(fetchMoreEventsByAuthorAsync.rejected, (state, action) => {
-				state.statusMore = 'failed';
-				state.errorMore = action.error.message || null;
-			});
-	},
+    name: "eventAuthorSlice",
+    initialState,
+    reducers: {
+        reSetEvents: state => {
+            state.events = [];
+            state.page = 0;
+        },
+    },
+    extraReducers: builder => {
+        builder
+            .addCase(fetchEventsByAuthorAsync.pending, state => {
+                state.status = "loading";
+            })
+            .addCase(fetchEventsByAuthorAsync.fulfilled, (state, action) => {
+                state.status = "succeeded";
+                state.events = action.payload;
+                state.page = 0;
+            })
+            .addCase(fetchEventsByAuthorAsync.rejected, (state, action) => {
+                state.status = "failed";
+                state.error = action.error.message || null;
+            });
+        builder
+            .addCase(fetchMoreEventsByAuthorAsync.pending, state => {
+                state.statusMore = "loading";
+            })
+            .addCase(fetchMoreEventsByAuthorAsync.fulfilled, (state, action) => {
+                state.statusMore = "succeeded";
+                state.events = [...state.events, ...action.payload];
+                state.page += 1;
+            })
+            .addCase(fetchMoreEventsByAuthorAsync.rejected, (state, action) => {
+                state.statusMore = "failed";
+                state.errorMore = action.error.message || null;
+            });
+    },
 });
 
 export const { reSetEvents } = eventAuthorSlice.actions;

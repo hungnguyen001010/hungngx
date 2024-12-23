@@ -1,84 +1,114 @@
-import { IEvent, IEventDetail } from '@/models/event';
-import { IStatus } from '@/models/types';
-import { getEventsByDate } from '@/modules/events/get-event-client';
-import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import { IEvent, IEventDetail } from "@/models/event";
+import { IStatus } from "@/models/types";
+import { getEventsByDate } from "@/modules/events/get-event-client";
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
 interface EventState {
-	events: IEvent[];
-	status?: IStatus;
-	statusMore?: IStatus;
-	error?: string | null;
-	errorMore?: string | null;
-	page: number;
-	pageSize: number;
+    events: IEvent[];
+    eventTops: IEvent[];
+    statusTop?: IStatus;
+    status?: IStatus;
+    statusMore?: IStatus;
+    error?: string | null;
+    errorMore?: string | null;
+    page: number;
+    pageSize: number;
 }
 
 const initialState: EventState = {
-	events: [] as IEvent[],
-	status: 'init',
-	error: null,
-	page: 0,
-	pageSize: 6,
+    events: [] as IEvent[],
+    eventTops: [],
+    status: "init",
+    statusTop: "init",
+    error: null,
+    page: 0,
+    pageSize: 6,
 };
 
-export const fetchEventsByDateAsync = createAsyncThunk<IEvent[], { date: string, page: number, pageSize: number }>(
-	'events/fetchEventsByDateAsync',
-	async ({ date, page, pageSize }, thunkApi) => {
-		try {
-			const data = await getEventsByDate(date, page, pageSize);
-			return data;
-		} catch (err: any) {
-			return thunkApi.rejectWithValue({ error: err.data });
-		}
-	},
+export const fetchEventsByDateAsync = createAsyncThunk<IEvent[], { date: number; page: number; pageSize: number }>(
+    "events/fetchEventsByDateAsync",
+    async ({ date, page, pageSize }, thunkApi) => {
+        try {
+            const data = await getEventsByDate(date, "0", page, pageSize);
+            return data;
+        } catch (err: any) {
+            return thunkApi.rejectWithValue({ error: err.data });
+        }
+    },
+);
+export const fetchEventTopsAsync = createAsyncThunk<IEvent[], { date: number; page: number; pageSize: number }>(
+    "events/fetchEventTopsAsync",
+    async ({ date, page, pageSize }, thunkApi) => {
+        try {
+            const data = await getEventsByDate(date, "0", page, pageSize);
+            return data;
+        } catch (err: any) {
+            return thunkApi.rejectWithValue({ error: err.data });
+        }
+    },
 );
 
-
-export const fetchMoreEventsByDateAsync = createAsyncThunk<IEvent[], { date: string, page: number, pageSize: number }>(
-	'events/fetchMoreEventsByDateAsync',
-	async ({ date, page, pageSize }, thunkApi) => {
-		try {
-			const data = await getEventsByDate(date, page, pageSize);
-			return data;
-		} catch (err: any) {
-			return thunkApi.rejectWithValue({ error: err.data });
-		}
-	},
+export const fetchMoreEventsByDateAsync = createAsyncThunk<IEvent[], { date: number; page: number; pageSize: number }>(
+    "events/fetchMoreEventsByDateAsync",
+    async ({ date, page, pageSize }, thunkApi) => {
+        try {
+            const data = await getEventsByDate(date, "0", page, pageSize);
+            return data;
+        } catch (err: any) {
+            return thunkApi.rejectWithValue({ error: err.data });
+        }
+    },
 );
 
 const eventSlice = createSlice({
-	name: 'events',
-	initialState,
-	reducers: {
-		reSetEvents: (state) => {
-			state.events = [];
-			state.page = 0;
-		}
-	},
-	extraReducers: (builder) => {
-		builder
-			.addCase(fetchEventsByDateAsync.pending, (state) => {
-				state.status = 'loading';
-			}).addCase(fetchEventsByDateAsync.fulfilled, (state, action) => {
-				state.status = 'succeeded';
-				state.events = action.payload;
-				state.page = 0;
-			}).addCase(fetchEventsByDateAsync.rejected, (state, action) => {
-				state.status = 'failed';
-				state.error = action.error.message || null;
-			});
-		builder
-			.addCase(fetchMoreEventsByDateAsync.pending, (state) => {
-				state.statusMore = 'loading';
-			}).addCase(fetchMoreEventsByDateAsync.fulfilled, (state, action) => {
-				state.statusMore = 'succeeded';
-				state.events = [...state.events, ...action.payload];
-				state.page += 1;
-			}).addCase(fetchMoreEventsByDateAsync.rejected, (state, action) => {
-				state.statusMore = 'failed';
-				state.errorMore = action.error.message || null;
-			});
-	},
+    name: "events",
+    initialState,
+    reducers: {
+        reSetEvents: state => {
+            state.events = [];
+            state.page = 0;
+        },
+    },
+    extraReducers: builder => {
+        builder
+            .addCase(fetchEventsByDateAsync.pending, state => {
+                state.status = "loading";
+            })
+            .addCase(fetchEventsByDateAsync.fulfilled, (state, action) => {
+                state.status = "succeeded";
+                state.events = action.payload;
+                state.page = 0;
+            })
+            .addCase(fetchEventsByDateAsync.rejected, (state, action) => {
+                state.status = "failed";
+                state.error = action.error.message || null;
+            });
+        builder
+            .addCase(fetchMoreEventsByDateAsync.pending, state => {
+                state.statusMore = "loading";
+            })
+            .addCase(fetchMoreEventsByDateAsync.fulfilled, (state, action) => {
+                state.statusMore = "succeeded";
+                state.events = [...state.events, ...action.payload];
+                state.page += 1;
+            })
+            .addCase(fetchMoreEventsByDateAsync.rejected, (state, action) => {
+                state.statusMore = "failed";
+                state.errorMore = action.error.message || null;
+            });
+
+        builder
+            .addCase(fetchEventTopsAsync.pending, state => {
+                state.statusTop = "loading";
+            })
+            .addCase(fetchEventTopsAsync.fulfilled, (state, action) => {
+                state.statusTop = "succeeded";
+                state.eventTops = action.payload;
+            })
+            .addCase(fetchEventTopsAsync.rejected, (state, action) => {
+                state.statusTop = "failed";
+            });
+    },
 });
 
 export const { reSetEvents } = eventSlice.actions;

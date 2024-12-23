@@ -32,7 +32,7 @@ export function UserInfo({ profile }: { profile: IAuthor }) {
   return (
     <Dropdown overlay={menu} trigger={['click']}>
       <Space>
-        {profile && profile.avatarUrl ? <img
+        {profile && profile.avatar ? <img
           width={24}
           height={24}
           style={{
@@ -40,7 +40,7 @@ export function UserInfo({ profile }: { profile: IAuthor }) {
             height: 24,
             borderRadius: '22.73px'
           }}
-          src={getS3URL(profile.avatarUrl)}
+          src={getS3URL(profile.avatar)}
           alt="Avatar"
         /> : <AvatarDefault name={profile?.displayName} size={'24px'} />}
         <DownOutlined />

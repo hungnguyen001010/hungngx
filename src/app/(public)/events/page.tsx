@@ -6,6 +6,7 @@ import HeaderSection from "./HeaderSection";
 import EventListSection from "./EventListSection";
 import OrganizerSection from "./OrganizerSection";
 import { LayoutMain } from "../layout";
+import EventTopSection from "./EventTopSection";
 
 
 export const metadata = {
@@ -31,7 +32,7 @@ export default async function Page() {
           <div className="min-h-[51rem] w-full max-h-[51rem] d-flex">
             <HeroSectionEvent type={1} />
           </div>
-          {/* <EventListSection /> */}
+          <EventTopSection />
         </Flex>
       </div>
     </LayoutMain>
