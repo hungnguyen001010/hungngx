@@ -1,79 +1,83 @@
-import { notFound } from 'next/navigation';
-import { getEventBySlug } from '@/modules/events/get-event';
-import { Button, Flex, Layout, Tabs, TabsProps } from 'antd';
-import { Header as AntdHeader, Content } from 'antd/lib/layout/layout'; // Alias import for antd Header
-import TitleHeroEvent from './TitleHeroEvent';
-import BodyEvent from './BodyEvent';
-import TitleEvent from './TitleEvent';
-import { getMetaSeo } from '@/utils/metaseo-utils';
-import NewsSectionEvent from './NewsSectionEvent';
-import { LayoutMain } from '../../layout';
+import { notFound } from "next/navigation";
+import { getEventBySlug } from "@/modules/events/get-event";
+import { Button, Flex, Layout, Tabs, TabsProps } from "antd";
+import { Header as AntdHeader, Content } from "antd/lib/layout/layout"; // Alias import for antd Header
+import TitleHeroEvent from "./TitleHeroEvent";
+import BodyEvent from "./BodyEvent";
+import TitleEvent from "./TitleEvent";
+import { getMetaSeo } from "@/utils/metaseo-utils";
+import NewsSectionEvent from "./NewsSectionEvent";
+import { LayoutMain } from "../../layout";
+import NewsSection2 from "../../_components/NewsSection2";
+import EventRecomendSection from "./EventRecomendSection";
 
-export async function generateMetadata({ params: { slug = '' } }: { params: { slug: string } }) {
-  if (!slug) {
-    return getMetaSeo();
-  }
-  const detailEvent = await getEventBySlug(slug);
+export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
+    if (!slug) {
+        return getMetaSeo();
+    }
+    const detailEvent = await getEventBySlug(slug);
 
-  if (!detailEvent) {
-    return getMetaSeo();
-  }
+    if (!detailEvent) {
+        return getMetaSeo();
+    }
 
-  const metaSeo = getMetaSeo({
-    ...detailEvent,
-    image: detailEvent.thumbUrl
-  });
+    const metaSeo = getMetaSeo({
+        ...detailEvent,
+        image: detailEvent.thumbUrl,
+    });
 
-  return {
-    ...metaSeo,
-  };
+    return {
+        ...metaSeo,
+    };
 }
 
-export default async function Page({ params: { slug = 'home' } }) {
-  const detailEvent = await getEventBySlug(slug);
+export default async function Page({ params: { slug = "home" } }) {
+    const detailEvent = await getEventBySlug(slug);
 
-  if (!detailEvent || !detailEvent.content) {
-    return notFound();
-  }
+    if (!detailEvent || !detailEvent.content) {
+        return notFound();
+    }
 
-  return (
-    <LayoutMain>
-      <Flex vertical className='w-full items-center' justify="center">
-        <div className='w-full'>
-          <div style={{ height: 515, width: 'auto' }}>
-            <img src={detailEvent.thumbUrl} style={{ width: '100%', height: '100%', objectFit: 'cover' }}></img>
-          </div>
-        </div>
-        <Layout className="bg-white">
-          <div className='w-full flex-center'>
-            <div className="container mx-auto px-4 w-full max-w-[792px]">
-              <AntdHeader className="bg-white mt-4 px-0 h-full">
-                <div className="container mx-auto">
-                  <h1
-                    className='font-merr-title color-title'
-                    style={{
-                      marginTop: '20px',
-                      marginBottom: '20px',
-                      textAlign: 'left',
-                    }}
-                  >
-                    {detailEvent.title}
-                  </h1>
-                  <TitleHeroEvent detailEvent={detailEvent} />
-                  <TitleEvent detailEvent={detailEvent} />
+    return (
+        <LayoutMain>
+            <Flex vertical className="w-full items-center" justify="center">
+                <div className="w-full">
+                    <div style={{ height: 515, width: "auto" }}>
+                        <img src={detailEvent.thumbUrl} style={{ width: "100%", height: "100%", objectFit: "cover" }}></img>
+                    </div>
                 </div>
-              </AntdHeader>
-              <Content>
-                <BodyEvent detailEvent={detailEvent} />
-              </Content>
-            </div>
-          </div>
-        </Layout>
-        <div className='w-full'>
-          <NewsSectionEvent author={detailEvent?.author} />
-        </div>
-      </Flex>
-    </LayoutMain>
-  );
-
+                <Layout className="bg-white">
+                    <div className="w-full flex-center">
+                        <div className="container mx-auto px-4 w-full max-w-[792px]">
+                            <AntdHeader className="bg-white mt-4 px-0 h-full">
+                                <div className="container mx-auto">
+                                    <h1
+                                        className="font-merr-title color-title"
+                                        style={{
+                                            marginTop: "20px",
+                                            marginBottom: "20px",
+                                            textAlign: "left",
+                                        }}
+                                    >
+                                        {detailEvent.title}
+                                    </h1>
+                                    <TitleHeroEvent detailEvent={detailEvent} />
+                                    <TitleEvent detailEvent={detailEvent} />
+                                </div>
+                            </AntdHeader>
+                            <Content>
+                                <BodyEvent detailEvent={detailEvent} />
+                            </Content>
+                        </div>
+                    </div>
+                </Layout>
+                <div className="w-full">
+                    <NewsSectionEvent author={detailEvent?.author} />
+                </div>
+                <div className="w-full  bg-[#142A6C]">
+                    <EventRecomendSection author={detailEvent?.author} />
+                </div>
+            </Flex>
+        </LayoutMain>
+    );
 }

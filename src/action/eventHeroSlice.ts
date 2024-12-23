@@ -22,7 +22,7 @@ export const fetchHeroEventsByDateAsync = createAsyncThunk<IEvent[], { date: num
     "events/fetchHeroEventsByDateAsync",
     async ({ date, page, pageSize }, thunkApi) => {
         try {
-            const data = await getEventsByDate(date, "0", page, pageSize);
+            const data = await getEventsByDate(date, 0, page, pageSize);
             return data;
         } catch (err: any) {
             return thunkApi.rejectWithValue({ error: err.data });

@@ -25,6 +25,10 @@ export interface GetUserInfoResponse {
     user: IAuthor;
 }
 
+export interface GetAuthorResponse {
+    author: IAuthor;
+}
+
 export interface GetListAuthorResponse {
     users: IAuthor[];
 }

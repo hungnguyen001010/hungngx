@@ -86,10 +86,10 @@ const NewsSection2 = async ({ blockLayout, tags = [], categories = [], users = [
           idxNext = idxNext + 3;
           return (
             <div key={idx} className="grid grid-cols-1 md:grid-cols-4 gap-4">
-              <SectionCard2 post={posts[idxNext - 4]} height={58} />
-              <SectionCard2 post={posts[idxNext - 3]} height={58} />
-              <SectionCard2 post={posts[idxNext - 2]} height={58} />
-              <SectionCard2 post={posts[idxNext - 1]} height={58} />
+              <SectionCard2 event={posts[idxNext - 4]} height={58} />
+              <SectionCard2 event={posts[idxNext - 3]} height={58} />
+              <SectionCard2 event={posts[idxNext - 2]} height={58} />
+              <SectionCard2 event={posts[idxNext - 1]} height={58} />
             </div>
           )
         }

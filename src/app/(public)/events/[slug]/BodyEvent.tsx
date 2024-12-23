@@ -1,76 +1,76 @@
-'use client';
+"use client";
 
-import React, { useEffect, useState } from 'react';
-import { useAuth } from '@/providers/auth';
-import { useSelector } from 'react-redux';
-import { RootState, useAppDispatch } from '@/store/store';
-import { IEventDetail } from '@/models/event';
-import { Tabs, TabsProps } from 'antd';
-import { CalendarOutlined } from '@ant-design/icons';
-import { LocationEvent } from '../../_components/client/LocationEvent';
-import { setEventDetails } from '@/action/eventDetailSlice';
-
+import React, { useEffect, useState } from "react";
+import { useAuth } from "@/providers/auth";
+import { useSelector } from "react-redux";
+import { RootState, useAppDispatch } from "@/store/store";
+import { IEventDetail } from "@/models/event";
+import { Tabs, TabsProps } from "antd";
+import { CalendarOutlined } from "@ant-design/icons";
+import { LocationEvent } from "../../_components/client/LocationEvent";
+import { setEventDetails } from "@/action/eventDetailSlice";
+import { formatDate } from "@/utils/dayutils";
+import _ from "lodash";
+import PostComment from "@/components/PostComment/PostComment";
 
 function DetailEventInfo({ event }: { event: IEventDetail }) {
-
     return (
         <div>
             <div>
                 <div
                     style={{
-                        fontFamily: 'Merriweather',
+                        fontFamily: "Merriweather",
                         fontSize: 15,
                         fontWeight: 700,
-                        lineHeight: '23px',
-                        letterSpacing: '0.5px',
+                        lineHeight: "23px",
+                        letterSpacing: "0.5px",
                     }}
                 >
                     Thời gian diễn ra
                 </div>
                 <div
-                    className='flex mt-2'
+                    className="flex mt-2"
                     style={{
-                        color: '#4B4C4E',
-                        fontFamily: 'Inter',
+                        color: "#4B4C4E",
+                        fontFamily: "Inter",
                         fontSize: 16,
                         fontWeight: 400,
-                        lineHeight: '21px',
-                        textAlign: 'left',
+                        lineHeight: "21px",
+                        textAlign: "left",
                     }}
                 >
                     <CalendarOutlined />
-                    <div className='ml-2'>Thứ Tư, ngày 28 tháng 08, 2023 vào lúc 18:00</div>
+                    <div className="ml-2">
+                        {_.capitalize(formatDate(event.tsStart || event.tsEnd, "dddd, [ngày] DD [tháng] MM, YYYY [vào lúc] HH:mm", true))}
+                    </div>
                 </div>
             </div>
             <LocationEvent event={event} />
             <div>
                 <div
-                    className='mt-6'
+                    className="mt-6"
                     style={{
-                        fontFamily: 'Merriweather',
+                        fontFamily: "Merriweather",
                         fontSize: 15,
                         fontWeight: 700,
-                        lineHeight: '23px',
-                        letterSpacing: '0.5px',
+                        lineHeight: "23px",
+                        letterSpacing: "0.5px",
                     }}
                 >
                     Nội dung sự kiên
                 </div>
                 <div
-                    className='mt-2'
+                    className="mt-2"
                     style={{
-                        fontFamily: 'Merriweather',
+                        fontFamily: "Merriweather",
                         fontSize: 15,
                         fontWeight: 300,
-                        lineHeight: '23px',
-                        letterSpacing: '0.5px',
-                        textAlign: 'left',
+                        lineHeight: "23px",
+                        letterSpacing: "0.5px",
+                        textAlign: "left",
                     }}
                 >
-                    <div
-                        className='ql-editor'
-                        dangerouslySetInnerHTML={{ __html: event?.content }}
-                    />
+                    <div className="ql-editor" dangerouslySetInnerHTML={{ __html: event?.content }} />
                 </div>
             </div>
         </div>
@@ -82,26 +82,26 @@ export default function BodyEvent({ detailEvent }: { detailEvent: IEventDetail }
     const dispatch = useAppDispatch();
 
     useEffect(() => {
-        if (statusUser == 'init' || statusUser == 'loading') {
+        if (statusUser == "init" || statusUser == "loading") {
             return;
         }
     }, [statusUser, profile, dispatch]);
-    const itemTabs: TabsProps['items'] = [
+    const itemTabs: TabsProps["items"] = [
         {
-            key: '1',
-            label: 'Giới thiệu',
+            key: "1",
+            label: "Giới thiệu",
             children: <DetailEventInfo event={detailEvent} />,
         },
         {
-            key: '2',
-            label: 'Thảo luận',
-            children: 'this is comments',
+            key: "2",
+            label: "Thảo luận",
+            children: <PostComment postId={detailEvent?.eventId} type="EVENT" commentName="comment-post" showTop={true} />,
         },
     ];
     return (
-        <div className='flex flex-col gap-4'>
+        <div className="flex flex-col gap-4">
             <div className="container">
-                <Tabs defaultActiveKey='1' items={itemTabs} size='large' />
+                <Tabs defaultActiveKey="1" items={itemTabs} size="large" />
             </div>
         </div>
     );

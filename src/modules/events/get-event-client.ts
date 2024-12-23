@@ -2,7 +2,7 @@ import { GetListEventResponse, RelationResponse } from "@/app/interfaces/api-res
 import { deleteApiRequest, getApiRequest, postApiRequest } from "@/utils/make-api-request";
 import { getLangClient } from "@/utils/vlang-client";
 
-export const getEventsByDate = async (date: number, authorId: string, page: number, pageSize: number) => {
+export const getEventsByDate = async (date: number, authorId: number, page: number, pageSize: number) => {
     const lang = await getLangClient();
 
     const data = await getApiRequest<GetListEventResponse>(`/event?inTs=${date}&authorId=${authorId}&page=${page}&limit=${pageSize}`, { vLang: lang });

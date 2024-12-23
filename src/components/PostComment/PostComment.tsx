@@ -45,10 +45,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
             return;
         }
         dispatch(fetchCommentSubmissionAsync({ id: postId, type: type }));
-        console.log('vaod ya nua comments', postId, comments, statusUser )
     }, [postId, statusUser, dispatch]);
-
-    console.log('comments', postId, comments, statusUser )
 
     const addComment = (comment: string, parentId: string): Promise<boolean> => {
         return new Promise(resolve => {
@@ -75,12 +72,18 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
                 content={reply.textComment}
                 datetime={<Tooltip title={moment(reply.tsUpdated).format("YYYY-MM-DD HH:mm:ss")}>{formatDate(reply.tsUpdated)}</Tooltip>}
                 actions={[
-                    <span key={"1"}>Thích </span>,
+                    <span
+                        key={"1"}
+                        style={{ color: reply.liked ? "#142A6C" : "inherit", cursor: "pointer" }}
+                        onClick={() => handleLike(reply.commentId, parentComId, reply.liked ? false : true)}
+                    >
+                        Thích{" "}
+                    </span>,
                     <span key={"2"} className="dot">
                         {" "}
                         •{" "}
                     </span>,
-                    <span key="like" onClick={() => handleLike(reply.commentId, parentComId, reply.liked ? false : true)}>
+                    <span key="like">
                         <LikeOutlined style={{ color: reply.liked ? "#142A6C" : "inherit", cursor: "pointer" }} /> {reply.likeCount}
                     </span>,
                     // <span key="reply" onClick={() => handleReply(parentComId)}>
@@ -91,7 +94,12 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
         ));
 
     const handleReply = (comId: string) => {
-        setActiveCommentId(comId);
+        if (activeCommentId == comId) {
+            setReplyContent("");
+            setActiveCommentId(null);
+        } else {
+            setActiveCommentId(comId);
+        }
     };
 
     const handleReplySubmit = (parentComId: string) => {
@@ -168,12 +176,18 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
                                     </Tooltip>
                                 }
                                 actions={[
-                                    <span key={"1"}>Thích </span>,
+                                    <span
+                                        key={"1"}
+                                        style={{ color: comment.liked ? "#142A6C" : "inherit", cursor: "pointer" }}
+                                        onClick={() => handleLike(comment.commentId, "", comment.liked ? false : true)}
+                                    >
+                                        Thích{" "}
+                                    </span>,
                                     <span key={"2"} className="dot">
                                         {" "}
                                         •{" "}
                                     </span>,
-                                    <span key="like" onClick={() => handleLike(comment.commentId, "", comment.liked ? false : true)}>
+                                    <span key="like">
                                         <LikeOutlined style={{ color: comment.liked ? "#142A6C" : "inherit", cursor: "pointer" }} /> {comment.likeCount}
                                     </span>,
                                     <span key="reply" onClick={() => handleReply(comment.commentId)}>
@@ -228,12 +242,18 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
                                     </Tooltip>
                                 }
                                 actions={[
-                                    <span key={"1"}>Thích </span>,
+                                    <span
+                                        key={"1"}
+                                        style={{ color: comment.liked ? "#142A6C" : "inherit", cursor: "pointer" }}
+                                        onClick={() => handleLike(comment.commentId, "", comment.liked ? false : true)}
+                                    >
+                                        Thích{" "}
+                                    </span>,
                                     <span key={"2"} className="dot">
                                         {" "}
                                         •{" "}
                                     </span>,
-                                    <span key="like" onClick={() => handleLike(comment.commentId, "", comment.liked ? false : true)}>
+                                    <span key="like">
                                         <LikeOutlined style={{ color: comment.liked ? "#142A6C" : "inherit", cursor: "pointer" }} /> {comment.likeCount}
                                     </span>,
                                     <span key="reply" onClick={() => handleReply(comment.commentId)}>

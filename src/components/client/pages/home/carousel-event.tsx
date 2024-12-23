@@ -36,14 +36,14 @@ const EventCalendarItem = ({ event }: { event: IEvent }) => {
                         alt={event.author?.displayName}
                         className="w-6 h-6 rounded-full"
                         onClick={() => {
-                            window.open("/organization/" + event.author?.userId, "_self");
+                            window.open("/organization/" + event.author?.userName, "_self");
                         }}
                     />
                     <div className={`flex items-center gap-event flex-col sm:flex-row`}>
                         <span
                             className="font-inter-body-caption cinfo sm-basis-full cp-hover"
                             onClick={() => {
-                                window.open("/organization/" + event.author?.userId, "_self");
+                                window.open("/organization/" + event.author?.userName, "_self");
                             }}
                         >
                             {event.author?.displayName}

@@ -25,9 +25,9 @@ export const SectionCard3 = ({ event }: { event: IEvent }) => {
                             style={{ width: '24px', height: '24px', marginRight: '4px', borderRadius: '200px' }}
                             alt={event.author?.displayName}
                             className={`h-[24px] w-[24px] object-cover cp-hover`}
-                            onClick={() => { window.open("/organization/" + event.author?.userId, '_self') }}
+                            onClick={() => { window.open("/organization/" + event.author?.userName, '_self') }}
                         />
-                        <div className="mr-3 font-inter-body-2 cursor-pointer cp-hover text-[#6B7280]" onClick={() => { window.open("/organization/" + event.author?.userId, '_self') }}>
+                        <div className="mr-3 font-inter-body-2 cursor-pointer cp-hover text-[#6B7280]" onClick={() => { window.open("/organization/" + event.author?.userName, '_self') }}>
                             {event.author?.displayName}
                         </div>
                     </div>

@@ -23,7 +23,7 @@ const initialState: EventState = {
     pageSize: 6,
 };
 
-export const fetchEventsByAuthorAsync = createAsyncThunk<IEvent[], { authorId: string; page: number; pageSize: number }>(
+export const fetchEventsByAuthorAsync = createAsyncThunk<IEvent[], { authorId: number; page: number; pageSize: number }>(
     "events/fetchEventsByAuthorAsync",
     async ({ authorId, page, pageSize }, thunkApi) => {
         try {
@@ -35,7 +35,7 @@ export const fetchEventsByAuthorAsync = createAsyncThunk<IEvent[], { authorId: s
     },
 );
 
-export const fetchMoreEventsByAuthorAsync = createAsyncThunk<IEvent[], { authorId: string; page: number; pageSize: number }>(
+export const fetchMoreEventsByAuthorAsync = createAsyncThunk<IEvent[], { authorId: number; page: number; pageSize: number }>(
     "events/fetchMoreEventsByAuthorAsync",
     async ({ authorId, page, pageSize }, thunkApi) => {
         try {

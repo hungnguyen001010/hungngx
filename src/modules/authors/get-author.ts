@@ -1,3 +1,4 @@
+import { GetAuthorResponse } from "@/app/interfaces/api-response/api-response";
 import { ListEventResponse, ListUserResponse } from "@/app/interfaces/api-response/api-success-response";
 import { UserInfoType } from "@/app/interfaces/types";
 import { getApiRequest } from "@/utils/make-api-request";
@@ -12,6 +13,17 @@ export const getAuthorById = async (id: string) => {
         return null;
     }
     return data.data[id];
+};
+
+export const getAuthorByUsername = async (username: string) => {
+    const lang = await getLang();
+
+    const data = await getApiRequest<GetAuthorResponse>(`/user/author/${username}`, { vLang: lang });
+
+    if (!data || !data.success || !data.data) {
+        return null;
+    }
+    return data.data.author;
 };
 
 export const getAuthorBySlug = async (slug: string) => {
