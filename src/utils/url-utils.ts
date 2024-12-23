@@ -25,20 +25,20 @@ export function getLoginURL(callback: string = ""): string {
 }
 
 export function getLinkPost(slug: string): string {
-    return `${PUBLIC_DOMAIN}/${slug}`;
+    return `https://vrviet.vn/${slug}`;
 }
 
 export function getLinkHpvnVote(): string {
-    return `http://vrviet.vn/happy-vietnam/vote`;
+    return `https://vrviet.vn/happy-vietnam/vote`;
 }
 
 export function getLinkHpvnEnry(type: string): string {
-    return `http://vrviet.vn/happy-vietnam/contest-entry/${type}`;
+    return `https://vrviet.vn/happy-vietnam/contest-entry/${type}`;
 }
 
 export function getLinkSubmissionDetail(submissionId?: string): string {
     if (!submissionId) {
         return "";
     }
-    return `http://vrviet.vn/happy-vietnam/contest-entry-detail/${submissionId}`;
+    return `https://vrviet.vn/happy-vietnam/contest-entry-detail/${submissionId}`;
 }

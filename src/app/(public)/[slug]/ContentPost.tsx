@@ -53,6 +53,7 @@ const ContentPost = ({ postDetail }: { postDetail: IPostDetail }) => {
             <TagSection detailPost={postDetail} />
             <PostComment
                 showTop={false}
+                commentId={"comment-post"}
                 commentCount={postDetail?.commentCounter || 0}
                 comments={comments || []}
                 addComment={addComment}
