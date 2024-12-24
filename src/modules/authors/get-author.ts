@@ -1,4 +1,4 @@
-import { GetAuthorResponse } from "@/app/interfaces/api-response/api-response";
+import { GetAuthorResponse, GetListTopOrganizationResponse } from "@/app/interfaces/api-response/api-response";
 import { ListEventResponse, ListUserResponse } from "@/app/interfaces/api-response/api-success-response";
 import { UserInfoType } from "@/app/interfaces/types";
 import { getApiRequest } from "@/utils/make-api-request";
@@ -35,4 +35,15 @@ export const getAuthorBySlug = async (slug: string) => {
         return null;
     }
     return data.data.docs[0];
+};
+
+export const getTopOrganization = async () => {
+    const lang = await getLang();
+
+    const data = await getApiRequest<GetListTopOrganizationResponse>(`/user/top-organization`, { vLang: lang });
+
+    if (!data || data.error != 0 || !data.data || !data.data || !data.data.topOrganization) {
+        return [];
+    }
+    return data.data.topOrganization;
 };

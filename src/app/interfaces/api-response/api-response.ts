@@ -33,6 +33,11 @@ export interface GetListAuthorResponse {
     users: IAuthor[];
 }
 
+export interface GetListTopOrganizationResponse {
+    topOrganization: IAuthor[];
+}
+
+
 export type GetCategoryResponse = {
     category: ICategory;
 };

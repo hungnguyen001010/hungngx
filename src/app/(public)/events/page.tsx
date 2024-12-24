@@ -7,6 +7,7 @@ import EventListSection from "./EventListSection";
 import OrganizerSection from "./OrganizerSection";
 import { LayoutMain } from "../layout";
 import EventTopSection from "./EventTopSection";
+import { getTopOrganization } from "@/modules/authors/get-author";
 
 
 export const metadata = {
@@ -15,6 +16,8 @@ export const metadata = {
 };
 
 export default async function Page() {
+
+  const topOrganization = await getTopOrganization();
 
   return (
     <LayoutMain>
@@ -28,8 +31,8 @@ export default async function Page() {
             <EventListSection />
           </div>
 
-          <OrganizerSection />
-          <div className="min-h-[51rem] w-full max-h-[51rem] d-flex">
+          <OrganizerSection topOrganization={topOrganization} />
+          <div className="min-h-[51rem] w-full max-h-[51rem] d-flex mt-10">
             <HeroSectionEvent type={1} />
           </div>
           <EventTopSection />
