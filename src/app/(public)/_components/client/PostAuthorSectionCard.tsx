@@ -3,7 +3,7 @@ import { formatDate } from "@/lib/dayutils";
 import { IPost } from "@/models/post";
 import { getS3URL } from "@/utils/url-utils";
 
-export const PostAuthorSectionCard = ({ post, height = 198, smHeight = 222 }: { post: IPost; height: number; smHeight: number }) => {
+export const PostAuthorSectionCard = ({ post, type = 0 }: { post: IPost; type?: number }) => {
     if (!post) {
         return <></>;
     }
@@ -12,7 +12,10 @@ export const PostAuthorSectionCard = ({ post, height = 198, smHeight = 222 }: { 
             <img
                 src={post.thumbUrl}
                 alt={post.title}
-                className={`h-[${height}px] sm:h-[${smHeight}px] w-full object-cover cursor-pointer rounded-md`}
+                className={` w-full object-cover cursor-pointer rounded-md ${type == 0 ? 'h-[198px] sm:h-[222px]' : 'h-[135px] sm:h-[135px]'} `}
+                style={{
+                    height: ''
+                }}
                 onClick={() => {
                     window.open("/" + post.slug, "_self");
                 }}

@@ -24,6 +24,17 @@ export function getLoginURL(callback: string = ""): string {
     return url;
 }
 
+export function getHomeVietnam(): string {
+    if (window.location.origin.startsWith("http://103.")) {
+        return origin + "/";
+    }
+    return `https://vrviet.vn/`;
+}
+
+export function getLinkLoginGoogle(): string {
+    return `https://api.vrviet.vn/login/google`;
+}
+
 export function getLinkPost(slug: string): string {
     return `https://vrviet.vn/${slug}`;
 }

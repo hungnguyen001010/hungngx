@@ -62,7 +62,11 @@ const Header = () => {
     router.push('/login');
   };
 
-  if (isMobile && (pathname.startsWith('/login') || pathname.startsWith('/signin') || pathname.startsWith('/signup'))) {
+  if (isMobile && (pathname.startsWith('/login')
+    || pathname.startsWith('/otp-password')
+    || pathname.startsWith('/otp-password')
+    || pathname.startsWith('/signin')
+    || pathname.startsWith('/signup'))) {
     return <></>
   }
 

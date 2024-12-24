@@ -15,6 +15,7 @@ import { Button, notification } from 'antd';
 import { validateEmail } from '@/utils/common-utils';
 import { postLogin, postRegister } from '@/modules/auth/post-login';
 import { TOKEN_COOKIE_NAME } from '@/common/constant';
+import { getHomeVietnam, getLinkLoginGoogle } from '@/utils/url-utils';
 
 const SigninForm: React.FC = () => {
     const [show, setShow] = useState(false);
@@ -51,6 +52,15 @@ const SigninForm: React.FC = () => {
             setLoading(false);
         }).finally(() => {
         });
+    }
+
+    const handleCancle = () => {
+        setLoading(true);
+        window.open(getHomeVietnam(), "_self");
+    }
+
+    const handleLoginGoogle = () => {
+        window.open(getLinkLoginGoogle(), '_self')
     }
 
     const handleRegister = () => {
@@ -92,11 +102,11 @@ const SigninForm: React.FC = () => {
                     }}
                 >
                 </div>
-                <div className="relative px-8 py-14 flex items-center justify-center h-[840px] gap-4">
+                <div className="relative px-8 py-14 flex items-center justify-center h-[840px] gap-4 w-full">
                     <div className="w-full max-w-md h-full flex flex-col justify-center bg-white">
                         <div className="flex flex-col items-center mt-4 px-8  gap-[12px]">
                             <div className="flex items-center">
-                                <VietNamIcon className="h-10 w-40" />
+                                <img src="https://vrviet.vn/vietnam/resource/IMAGE/2024/12/24/f25541706a394d788576c9e0e3cca9c3" alt="vietnam-icon" className="h-12 w-30" />
                             </div>
                             <div className="text-center text-[#142A6C] font-bold text-2xl">
                                 <p className='mb-0 leading-35'>Đăng ký</p>
@@ -105,6 +115,7 @@ const SigninForm: React.FC = () => {
                             <button
                                 className="bg-white hover:bg-gray-100 text-gray-700 border-[#F7F7F7] 
                           py-2 px-4 shadow-md rounded-lg focus:shadow-outline w-full flex flex-row items-center justify-center gap-3"
+                                onClick={handleLoginGoogle}
                             >
                                 <GoogleIcon className="h-5 w-5 text-white" />
                                 Đăng ký bằng Google
@@ -196,29 +207,29 @@ const SigninForm: React.FC = () => {
                                 </div>
                             </div>
 
-                            <div className="flex items-center w-full flex-justify-between">
+                            <div className="flex items-center w-full flex-justify-between gap-6">
                                 <Button
                                     type="primary"
                                     variant="solid"
                                     size="large"
                                     loading={loading}
                                     onClick={handleRegister}
-                                    className="w-[45%] bg-primary hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+                                    className="w-full bg-primary hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
                                 >Đăng ký</Button>
                                 <Button
                                     color="primary"
                                     variant="filled"
                                     size="large"
                                     loading={loading}
-                                    onClick={handleRegister}
-                                    className="w-[45%] text-[#142A6C]"
+                                    onClick={handleCancle}
+                                    className="w-full text-[#142A6C]"
                                 >Hủy</Button>
                             </div>
                             <div className="mt-4 text-center">
                                 <p className="text-sm text-gray-700">
                                     Chưa có tài khoản?{' '}
                                     <a
-                                        href="/register"
+                                        href="/signup"
                                         className="text-primary hover:text-blue-700 font-bold"
                                     >
                                         Đăng kí
@@ -255,7 +266,7 @@ const SigninForm: React.FC = () => {
     return (
         <div className="flex h-screen" style={{ minHeight: 900 }}>
             <div
-                className="w-3/4 bg-cover bg-center"
+                className="w-full bg-cover bg-center"
                 style={{
                     backgroundImage:
                         "url('https://www.vietnam.vn/wp-content/uploads/2024/10/ndo_br_f525c5123a388366da29-2410-1920x1282.jpeg')",
@@ -263,11 +274,11 @@ const SigninForm: React.FC = () => {
             >
                 {/* Image on the left side */}
             </div>
-            <div className="w-1/4 flex items-center justify-center h-full">
+            <div className="min-w-[460px] flex items-center justify-center h-full px-8">
                 <div className="w-full max-w-md h-full flex flex-col justify-center pt-14">
-                    <div className="flex flex-col items-center space-y-4 mb-6 px-8">
+                    <div className="flex flex-col items-center space-y-4 mb-6">
                         <div className="flex items-center">
-                            <VietNamIcon className="h-10 w-40" />
+                            <img src="https://vrviet.vn/vietnam/resource/IMAGE/2024/12/24/f25541706a394d788576c9e0e3cca9c3" alt="vietnam-icon" className="h-12 w-30" />
                         </div>
                         <div className="text-center text-[#142A6C] font-bold text-2xl">
                             <p className='mb-0 leading-35'>Đăng ký</p>
@@ -276,6 +287,7 @@ const SigninForm: React.FC = () => {
                         <button
                             className="bg-white hover:bg-gray-100 text-gray-700 border-[#F7F7F7] 
                           py-2 px-4 shadow-md rounded-lg focus:shadow-outline w-full flex flex-row items-center justify-center gap-3"
+                            onClick={handleLoginGoogle}
                         >
                             <GoogleIcon className="h-5 w-5 text-white" />
                             Đăng ký bằng Google
@@ -288,12 +300,12 @@ const SigninForm: React.FC = () => {
                             Đăng ký bằng Apple
                         </button>
                     </div>
-                    <div className="relative flex py-5 items-center px-8">
+                    <div className="relative flex py-5 items-center">
                         <div className="flex-grow border-t border-gray-400"></div>
                         <span className="flex-shrink mx-4 text-gray-500">hoặc</span>
                         <div className="flex-grow border-t border-gray-400"></div>
                     </div>
-                    <form className="bg-white shadow-md rounded px-8 pt-6 pb-8 flex-grow">
+                    <form className="bg-white rounded pt-6 flex-grow">
                         <div className="mb-4">
                             <label
                                 className="block text-gray-700 text-sm font-bold mb-2"
@@ -366,22 +378,22 @@ const SigninForm: React.FC = () => {
                                 )}
                             </div>
                         </div>
-                        <div className="flex items-center w-full flex-justify-between">
+                        <div className="flex items-center w-full flex-justify-between gap-6">
                             <Button
                                 type="primary"
                                 variant="solid"
                                 size="large"
                                 loading={loading}
                                 onClick={handleRegister}
-                                className="w-[45%] bg-primary hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
+                                className="w-full bg-primary hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
                             >Đăng ký</Button>
                             <Button
                                 color="primary"
                                 variant="filled"
                                 size="large"
                                 loading={loading}
-                                onClick={handleRegister}
-                                className="w-[45%] text-[#142A6C]"
+                                onClick={handleCancle}
+                                className="w-full text-[#142A6C]"
                             >Hủy</Button>
                         </div>
                         <div className="mt-4 flex items-center">

@@ -16,6 +16,7 @@ import { validateEmail } from '@/utils/common-utils';
 import { postLogin } from '@/modules/auth/post-login';
 import { TOKEN_COOKIE_NAME } from '@/common/constant';
 import { useSearchParams } from 'next/navigation';
+import { getHomeVietnam, getLinkLoginGoogle } from '@/utils/url-utils';
 
 const LoginForm: React.FC = () => {
     const [show, setShow] = useState(false);
@@ -44,7 +45,7 @@ const LoginForm: React.FC = () => {
                 if (callback) {
                     window.open(decodeURIComponent(callback), "_self");
                 } else {
-                    window.open("/", "_self");
+                    window.open(getHomeVietnam(), "_self");
                 }
 
             }
@@ -80,6 +81,10 @@ const LoginForm: React.FC = () => {
         LoginUser()
     }
 
+    const handleLoginGoogle = () => {
+        window.open(getLinkLoginGoogle(), '_self')
+    }
+
     if (isMobile) {
         return (
             <div className="flex h-screen" style={{ minHeight: 900 }}>
@@ -91,11 +96,11 @@ const LoginForm: React.FC = () => {
                     }}
                 >
                 </div>
-                <div className="relative px-8 py-14 flex items-center justify-center h-[840px] gap-4">
+                <div className="relative px-8 py-14 flex items-center justify-center h-[840px] gap-4 w-full">
                     <div className="w-full max-w-md h-full flex flex-col justify-center bg-white">
                         <div className="flex flex-col items-center mt-4 px-8  gap-[12px]">
                             <div className="flex items-center">
-                                <VietNamIcon className="h-10 w-40" />
+                                <img src="https://vrviet.vn/vietnam/resource/IMAGE/2024/12/24/f25541706a394d788576c9e0e3cca9c3" alt="vietnam-icon" className="h-12 w-30" />
                             </div>
                             <div className="text-center text-[#142A6C] font-bold text-2xl">
                                 <p className='mb-0 leading-35'>Đăng nhập</p>
@@ -104,9 +109,7 @@ const LoginForm: React.FC = () => {
                             <button
                                 className="bg-white hover:bg-gray-100 text-gray-700 border-[#F7F7F7] 
                           py-2 px-4 shadow-md rounded-lg focus:shadow-outline w-full flex flex-row items-center justify-center gap-3"
-                                onClick={() => {
-                                    window.open('https://api.vrviet.vn/login/google', '_self')
-                                }}
+                                onClick={handleLoginGoogle}
                             >
                                 <GoogleIcon className="h-5 w-5 text-white" />
                                 Đăng nhập bằng Google
@@ -208,7 +211,7 @@ const LoginForm: React.FC = () => {
                                 <p className="text-sm text-gray-700">
                                     Chưa có tài khoản?{' '}
                                     <a
-                                        href="/register"
+                                        href="/signup"
                                         className="text-primary hover:text-blue-700 font-bold"
                                     >
                                         Đăng kí
@@ -245,7 +248,7 @@ const LoginForm: React.FC = () => {
     return (
         <div className="flex h-screen" style={{ minHeight: 900 }}>
             <div
-                className="w-3/4 bg-cover bg-center"
+                className="w-full bg-cover bg-center"
                 style={{
                     backgroundImage:
                         "url('https://www.vietnam.vn/wp-content/uploads/2024/10/ndo_br_f525c5123a388366da29-2410-1920x1282.jpeg')",
@@ -253,11 +256,11 @@ const LoginForm: React.FC = () => {
             >
                 {/* Image on the left side */}
             </div>
-            <div className="w-1/4 flex items-center justify-center h-full">
+            <div className="min-w-[460px] flex items-center justify-center h-full px-8">
                 <div className="w-full max-w-md h-full flex flex-col justify-center pt-14">
-                    <div className="flex flex-col items-center space-y-4 mb-6 px-8">
+                    <div className="flex flex-col items-center space-y-4 mb-6">
                         <div className="flex items-center">
-                            <VietNamIcon className="h-10 w-40" />
+                            <img src="https://vrviet.vn/vietnam/resource/IMAGE/2024/12/24/f25541706a394d788576c9e0e3cca9c3" alt="vietnam-icon" className="h-12 w-30" />
                         </div>
                         <div className="text-center text-[#142A6C] font-bold text-2xl">
                             <p className='mb-0 leading-35'>Đăng nhập</p>
@@ -266,9 +269,7 @@ const LoginForm: React.FC = () => {
                         <button
                             className="bg-white hover:bg-gray-100 text-gray-700 border-[#F7F7F7] 
                           py-2 px-4 shadow-md rounded-lg focus:shadow-outline w-full flex flex-row items-center justify-center gap-3"
-                            onClick={() => {
-                                window.open('https://api.vrviet.vn/login/google', '_self')
-                            }}
+                            onClick={handleLoginGoogle}
                         >
                             <GoogleIcon className="h-5 w-5 text-white" />
                             Đăng nhập bằng Google
@@ -281,12 +282,12 @@ const LoginForm: React.FC = () => {
                             Đăng nhập bằng Apple
                         </button>
                     </div>
-                    <div className="relative flex py-5 items-center px-8">
+                    <div className="relative flex py-5 items-center">
                         <div className="flex-grow border-t border-gray-400"></div>
                         <span className="flex-shrink mx-4 text-gray-500">hoặc</span>
                         <div className="flex-grow border-t border-gray-400"></div>
                     </div>
-                    <form className="bg-white shadow-md rounded px-8 pt-6 pb-8 flex-grow">
+                    <form className="bg-white rounded pt-6 pb-8 flex-grow">
                         <div className="mb-4">
                             <label
                                 className="block text-gray-700 text-sm font-bold mb-2"
@@ -370,7 +371,7 @@ const LoginForm: React.FC = () => {
                             <p className="text-sm text-gray-700">
                                 Chưa có tài khoản?{' '}
                                 <a
-                                    href="/register"
+                                    href="/signup"
                                     className="text-primary hover:text-blue-700 font-bold"
                                 >
                                     Đăng kí
