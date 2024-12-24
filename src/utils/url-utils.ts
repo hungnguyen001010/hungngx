@@ -30,6 +30,12 @@ export function getHomeVietnam(): string {
     }
     return `https://vrviet.vn/`;
 }
+export function getLinkProfileVietnam(): string {
+    if (window.location.origin.startsWith("http://103.")) {
+        return origin + "/profile";
+    }
+    return `https://vrviet.vn/profile`;
+}
 
 export function getLinkLoginGoogle(): string {
     return `https://api.vrviet.vn/login/google`;

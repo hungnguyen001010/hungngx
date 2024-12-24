@@ -1,0 +1,67 @@
+'use client';
+
+import React from 'react';
+import { List, Card, Typography, Avatar } from 'antd';
+import { BookmarkIcon, ShareIcon } from '@heroicons/react/24/outline';
+import ListCardNews from '@/components/ListCardNews';
+
+const { Meta } = Card;
+const { Text } = Typography;
+
+const newsData = [
+	{
+		title: 'Tập huấn du lịch cộng đồng tại xã Tức Tranh, huyện Phú Lương',
+		author: 'Báo nhân dân',
+		authorLogo: 'https://tinyurl.com/baonhandanlogonew',
+		timestamp: '2 giờ trước',
+		thumbnail: 'https://tinyurl.com/taphuandulich', // Replace with actual image URL
+	},
+	{
+		title: 'Điểm du lịch sinh thái xóm Đồng Khuân - Những trải nghiệm khác biệt',
+		author: 'Báo nhân dân',
+		authorLogo: 'https://tinyurl.com/baonhandanlogonew',
+		timestamp: '2 giờ trước',
+		thumbnail: 'https://tinyurl.com/taphuandulich', // Replace with actual image URL
+	},
+	{
+		title: 'Tọa đàm "Nghiên cứu xây dựng sản phẩm du lịch vùng đồng bào dân tộc thiểu số và miền Trung"',
+		author: 'Báo nhân dân',
+		authorLogo: 'https://tinyurl.com/baonhandanlogonew',
+		timestamp: '2 giờ trước',
+		thumbnail: 'https://tinyurl.com/taphuandulich', // Replace with actual image URL
+	},
+	{
+		title: 'Khảo sát tiềm năng du lịch vùng đồng bào dân tộc thiểu số và miền núi trên địa bàn tỉnh Thái Nguyên',
+		author: 'Báo nhân dân',
+		authorLogo: 'https://tinyurl.com/baonhandanlogonew',
+		timestamp: '2 giờ trước',
+		thumbnail: 'https://tinyurl.com/taphuandulich', // Replace with actual image URL
+	},
+	{
+		title: 'Nâng cao chất lượng dịch vụ, phát triển sản phẩm du lịch sinh thái, văn hóa cộng đồng trên địa bàn huyện ...',
+		author: 'Báo nhân dân',
+		authorLogo: 'https://tinyurl.com/baonhandanlogonew',
+		timestamp: '2 giờ trước',
+		thumbnail: 'https://tinyurl.com/taphuandulich', // Replace with actual image URL
+	},
+	{
+		title: 'Huyện Định Hóa tổ chức công bố Quyết định công nhận Điểm du lịch cộng đồng xóm Khuôn Tát',
+		author: 'Báo nhân dân',
+		timestamp: '2 giờ trước',
+		thumbnail: 'https://tinyurl.com/taphuandulich', // Replace with actual image URL
+	},
+];
+
+const BookMarkNews = () => {
+	const listCardNewsProps = {
+		newsData: newsData,
+		listTitle: 'Tin đã lưu',
+		isBookmark: true
+	}
+	return (
+		<ListCardNews {...listCardNewsProps} />
+
+	);
+};
+
+export default BookMarkNews;
