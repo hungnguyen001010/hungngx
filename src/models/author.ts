@@ -13,5 +13,6 @@ export interface IAuthor {
     userName: string;
     avatar?: string;
     avatarUrl: string;
+    job?: string;
 }
 

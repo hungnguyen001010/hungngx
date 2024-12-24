@@ -1,4 +1,4 @@
-import { GetAuthorResponse, GetListTopOrganizationResponse } from "@/app/interfaces/api-response/api-response";
+import { GetAuthorResponse, GetListTopFigureResponse, GetListTopOrganizationResponse } from "@/app/interfaces/api-response/api-response";
 import { ListEventResponse, ListUserResponse } from "@/app/interfaces/api-response/api-success-response";
 import { UserInfoType } from "@/app/interfaces/types";
 import { getApiRequest } from "@/utils/make-api-request";
@@ -47,3 +47,15 @@ export const getTopOrganization = async () => {
     }
     return data.data.topOrganization;
 };
+
+export const getTopFigure = async () => {
+    const lang = await getLang();
+
+    const data = await getApiRequest<GetListTopFigureResponse>(`/user/top-figure`, { vLang: lang });
+
+    if (!data || data.error != 0 || !data.data || !data.data || !data.data.topFigure) {
+        return [];
+    }
+    return data.data.topFigure;
+};
+

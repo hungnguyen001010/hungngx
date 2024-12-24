@@ -1,9 +1,11 @@
 'use client'
 import * as React from 'react';
-import { formatDate } from '@/lib/dayutils';
 import { IPost } from '@/models/post';
 import { IAuthor } from '@/models/author';
 import { getS3URL } from '@/utils/url-utils';
+import { getLabelJob } from '@/common/options';
+import { formatDate } from '@/utils/dayutils';
+import TimeText from '@/components/TimeText';
 
 interface AuthorProps {
     imageUrl: string;
@@ -33,6 +35,7 @@ export const Author: React.FC<AuthorProps> = ({ imageUrl, name, role, onClick })
 };
 
 export const ImageGrid = ({ posts }: { posts: IPost[] }) => {
+
     return (
         <div className="grid grid-cols-1 md:grid-cols-4 gap-5 w-full">
             {posts.map((post, index) => (
@@ -45,10 +48,10 @@ export const ImageGrid = ({ posts }: { posts: IPost[] }) => {
                     />
                     <div className="flex flex-col w-full h-[100px]">
                         <Author
-                            imageUrl={getS3URL(post.author?.avatarUrl)}
-                            name={post.author?.displayName}
-                            role={'Ca sĩ'}
-                            onClick={() => { window.open("/authors/" + post.author.userName, '_self') }}
+                            imageUrl={getS3URL(post.figure?.avatarUrl)}
+                            name={post.figure?.displayName}
+                            role={getLabelJob(post.figure?.job)}
+                            onClick={() => { window.open("/figure/" + post.figure?.userName, '_self') }}
                         />
                         <div className="flex flex-col w-full text-base font-semibold text-gray-900 h-[65px] cursor-pointer" onClick={() => { window.open("/" + post.slug, '_self') }}>
                             <h2 className="overflow-hidden flex-1 shrink gap-2.5 self-stretch w-full">
@@ -85,16 +88,16 @@ export const ImageHero = ({ post }: { post: IPost }) => {
                     </div>
                     <div className="flex text-sm text-gray-500" style={{ alignItems: 'center' }}>
                         <img
-                            src={getS3URL(post.author.avatarUrl)}
+                            src={getS3URL(post.author?.avatarUrl)}
                             style={{ width: '24px', height: '24px', marginRight: '20px', borderRadius: '200px' }}
-                            alt={post.author.displayName}
+                            alt={post.author?.displayName}
                             className="h-[24px] w-[24px] object-cover cp-hover"
-                            onClick={() => { window.open("/authors/" + post.author.userName, '_self') }}
+                            onClick={() => { window.open("/authors/" + post.author?.userName, '_self') }}
                         />
-                        <div className="mr-3 cursor-pointer font-inter-body-caption cp-hover text-white" onClick={() => { window.open("/authors/" + post.author.userName, '_self') }}>
-                            {post.author.displayName}
+                        <div className="mr-3 cursor-pointer font-inter-body-caption cp-hover text-white" onClick={() => { window.open("/authors/" + post.author?.userName, '_self') }}>
+                            {post.author?.displayName}
                         </div>
-                        <div className='font-inter-time text-white'>{formatDate(post.tsUpdated)}</div>
+                        <TimeText className='font-inter-time text-white' time={post.tsUpdated} />
                     </div>
 
                 </div>
@@ -109,11 +112,11 @@ export const CelebrityCard = ({ celebrity }: { celebrity: IAuthor }) => {
     return (
         <div className="flex flex-col flex-1 shrink basis-0">
             <img
-                src={getS3URL(celebrity.avatarUrl)}
-                alt={`${celebrity.displayName} - 'Ca sĩ'`}
-                className="object-contain self-center max-w-full aspect-square rounded-[68px] shadow-[0px_6px_23px_rgba(20,42,108,0.25)] w-[136px]"
+                src={getS3URL(celebrity?.avatarUrl)}
+                alt={`${celebrity?.displayName}`}
+                className="object-cover self-center max-w-full aspect-square rounded-[68px] shadow-[0px_6px_23px_rgba(20,42,108,0.25)] w-[136px]"
             />
-            <div className="mt-4 font-inter-body-1-strong text-gray-600">{`${celebrity.displayName} (Ca sĩ)`}</div>
+            <div className="mt-4 font-inter-body-1-strong text-gray-600">{`${celebrity?.displayName} (${getLabelJob(celebrity?.job)})`}</div>
         </div>
     );
 };

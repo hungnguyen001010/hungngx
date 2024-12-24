@@ -23,6 +23,16 @@ export const getPostByCategory = async (cateogryId: string, limit: number = 10) 
     return data.data.listNewsPage;
 };
 
+export const getPostTopFigure = async (page: number, pageSize: number) => {
+    const data = await getApiRequest<GetListPostResponse>(`/page/figure?page=${page}&limit=${pageSize}`, { vLang: await getLang() });
+
+    if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {
+        return [];
+    }
+    return data.data.listNewsPage;
+};
+
+
 export const getPostByCategories = async (categories: string[], limit: number = 10) => {
     limit = limit < 20 ? limit : 20;
     const ids = categories.map(value => `id=${value}`).join('&');

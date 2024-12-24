@@ -1,8 +1,9 @@
 import { notFound } from "next/navigation";
-import { getAuthorById } from "@/modules/authors/get-author";
+import { getAuthorById, getAuthorByUsername } from "@/modules/authors/get-author";
 import ClientCommopment from "./client";
 import { getMetaSeo } from "@/utils/metaseo-utils";
 import { LayoutMain } from "../../layout";
+import { getS3URL } from "@/utils/url-utils";
 
 
 export async function generateMetadata({ params: { slug = '' } }: { params: { slug: string } }) {
@@ -10,13 +11,17 @@ export async function generateMetadata({ params: { slug = '' } }: { params: { sl
     return getMetaSeo();
   }
 
-  const author = await getAuthorById(slug);
+  const author = await getAuthorByUsername(slug);
 
   if (!author) {
     return getMetaSeo();
   }
 
-  const metaSeo = getMetaSeo(author);
+  const metaSeo = getMetaSeo({
+    title: author?.displayName,
+    description: author?.displayName,
+    image: getS3URL(author?.avatarUrl || author?.avatar)
+  });
 
   return {
     ...metaSeo,
@@ -31,7 +36,7 @@ export default async function Page({ params: { slug = '' } }: {
     return notFound();
   }
 
-  const author = await getAuthorById(slug);
+  const author = await getAuthorByUsername(slug);
 
   if (!author) {
     return notFound();

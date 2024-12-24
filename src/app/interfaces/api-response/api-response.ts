@@ -37,6 +37,9 @@ export interface GetListTopOrganizationResponse {
     topOrganization: IAuthor[];
 }
 
+export interface GetListTopFigureResponse {
+    topFigure: IAuthor[];
+}
 
 export type GetCategoryResponse = {
     category: ICategory;

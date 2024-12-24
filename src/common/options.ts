@@ -17,10 +17,18 @@ export const ORG_TYPE_OPTIONS = [
     { value: "ORGANIZATION", label: "Tổ chức" },
 ];
 
+export const JOB_OPTIONS = [
+    { value: "singer", label: "Ca sĩ" },
+    { value: "nghesi", label: "Nghệ sĩ" },
+    { value: "cauthu", label: "Cầu thủ" },
+]
 
 export function getLabelLocation(val: string, def: string = "") {
     return LOCATION_OPTIONS.find(e => e.value == val)?.label || def;
 }
 export function getLabelOriType(val: string, def: string = "") {
     return ORG_TYPE_OPTIONS.find(e => e.value == val)?.label || def;
+}
+export function getLabelJob(val: string, def: string = "") {
+    return JOB_OPTIONS.find(e => e.value == val)?.label || def;
 }

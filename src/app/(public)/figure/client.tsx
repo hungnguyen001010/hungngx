@@ -5,11 +5,11 @@ import React from "react";
 import { CelebrityGrid, ImageGrid, ImageHero } from "./ImageGrid";
 import { IAuthor } from "@/models/author";
 
-export default function ClientCommopment({ posts, celebrities }: { posts: IPost[], celebrities: IAuthor[] | any[] }) {
+export default function ClientCommopment({ posts, celebrities }: { posts: IPost[], celebrities: IAuthor[] }) {
 
-    const limit = Math.min(8, posts.length || 0);
-    const postFirst = posts.slice(0, limit);
-    const postEnd = posts.slice(limit, posts.length || 0);
+    const limit = Math.min(8, (posts.length || 0) > 0 ? posts.length - 1 : 0);
+    const postFirst = posts.slice(1, limit + 1);
+    const postEnd = posts.slice(limit + 1, posts.length || 0);
 
     return (
         <div className='w-full section-full'>

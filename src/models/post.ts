@@ -8,6 +8,7 @@ export interface IPost {
   slug: string;
   thumbUrl: string;
   author: IAuthor;
+  figure: IAuthor;
   tsPublished: string;
   tsUpdated: number;
   description: string;
