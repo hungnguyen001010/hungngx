@@ -19,11 +19,16 @@ export const postRegister = (email: string, password: string) => {
     });
 };
 
-export const postResetPassword = (id: string, password: string, otp: string) => {
-    return postApiRequest<GetLoginInfoResponse>("/user/reset-password", {
+export const postSendMail = (email: string) => {
+    return postApiRequest<GetLoginInfoResponse>("/user/send-otp?email=" + email);
+};
+
+
+export const postChangePassword = (email: string, password: string, otp: string) => {
+    return postApiRequest<GetLoginInfoResponse>("/user/change-password", {
         body: {
-            id: id,
-            password: password,
+            email: email,
+            newPassword: password,
             otp: otp
         }
     });
