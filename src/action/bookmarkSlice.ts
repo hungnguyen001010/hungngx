@@ -5,7 +5,7 @@ import { IResponseState, IStatus } from "@/models/types";
 import { IBookmark } from "@/models/bookmark";
 import { addBookmarkByPostId, deleteBookmarkByPostId, getBookmarkByPostId } from "@/modules/bookmark/get-bookmark-client";
 import { IPost } from "@/models/post";
-import { getPostByBookmark } from "@/modules/pages/get-post-client";
+import { getPostByBookmark, getPostByWatcher } from "@/modules/pages/get-post-client";
 
 interface IBookmarkState {
     bookmark: boolean;
@@ -20,6 +20,8 @@ interface MapBookmarkState {
     posts: IPost[];
     page: number;
     postStatus?: IStatus;
+    postWatchers: IPost[];
+    postWatcherStatus?: IStatus;
 }
 
 const initialState: MapBookmarkState = {
@@ -29,13 +31,15 @@ const initialState: MapBookmarkState = {
     posts: [],
     page: 0,
     postStatus: "init",
+    postWatchers: [],
+    postWatcherStatus: "init",
 };
 
 export const fetchPostByBookmarkAsync = createAsyncThunk<IResponseState<IPost[]>, { type: string }>(
     "bookmark/fetchPostByBookmarkAsync",
     async ({ type }, thunkApi) => {
         try {
-            const response = await getPostByBookmark(type, 0, 3);
+            const response = await getPostByBookmark(type, 0, 16);
             // if (response == null) {
             //     return thunkApi.rejectWithValue({ error: "Error", status: "failed" });
             // }
@@ -45,6 +49,22 @@ export const fetchPostByBookmarkAsync = createAsyncThunk<IResponseState<IPost[]>
         }
     },
 );
+
+export const fetchPostByWatchedkAsync = createAsyncThunk<IResponseState<IPost[]>, { type: string }>(
+    "bookmark/fetchPostByWatchedkAsync",
+    async ({ type }, thunkApi) => {
+        try {
+            const response = await getPostByWatcher(type, 0, 16);
+            // if (response == null) {
+            //     return thunkApi.rejectWithValue({ error: "Error", status: "failed" });
+            // }
+            return { status: "succeeded", data: response };
+        } catch (err: any) {
+            return thunkApi.rejectWithValue({ error: err.data, status: "failed" });
+        }
+    },
+);
+
 
 export const fetchBookmarkAsync = createAsyncThunk<IResponseState<boolean>, { id: string; type: string }>(
     "bookmark/fetchBookmarkAsync",
@@ -112,6 +132,19 @@ const bookmarkSlice = createSlice({
             .addCase(fetchPostByBookmarkAsync.rejected, (state, action) => {
                 state.postStatus = "failed";
             });
+
+        builder
+            .addCase(fetchPostByWatchedkAsync.pending, (state, action) => {
+                state.postWatcherStatus = "loading";
+            })
+            .addCase(fetchPostByWatchedkAsync.fulfilled, (state, action) => {
+                state.postWatcherStatus = "succeeded";
+                state.postWatchers = action.payload.data;
+            })
+            .addCase(fetchPostByWatchedkAsync.rejected, (state, action) => {
+                state.postWatcherStatus = "failed";
+            });
+
         builder
             .addCase(fetchBookmarkAsync.pending, (state, action) => {
                 state.records[action.meta.arg.id] = {
@@ -136,18 +169,34 @@ const bookmarkSlice = createSlice({
             });
         builder.addCase(postAddBookmarkAsync.fulfilled, (state, action) => {
             // state.bookmark = true;
-            console.log("state.records[action.meta.arg.id]", state.records[action.meta.arg.id]);
             if (state.records[action.meta.arg.id]) {
                 state.records[action.meta.arg.id].bookmark = true;
-                console.log("state.records[action.meta.arg.id]", state.records[action.meta.arg.id].bookmark);
             }
+            const post = state.posts?.find(p => p.id == action.meta.arg.id);
+            if (post) {
+                post.bookmark = true;
+            }
+
+            const postWatchers = state.postWatchers?.find(p => p.id == action.meta.arg.id);
+            if (postWatchers) {
+                postWatchers.bookmark = true;
+            }
+
         });
         builder.addCase(postDeleteBookmarkAsync.fulfilled, (state, action) => {
-            console.log("state.records[action.meta.arg.id] asd ", state.records[action.meta.arg.id]);
             if (state.records[action.meta.arg.id]) {
                 state.records[action.meta.arg.id].bookmark = false;
-                console.log("state.records[action.meta.arg.id] fa", state.records[action.meta.arg.id].bookmark);
             }
+            const post = state.posts?.find(p => p.id == action.meta.arg.id);
+            if (post) {
+                post.bookmark = false;
+            }
+
+            const postWatchers = state.postWatchers?.find(p => p.id == action.meta.arg.id);
+            if (postWatchers) {
+                postWatchers.bookmark = false;
+            }
+
         });
     },
 });

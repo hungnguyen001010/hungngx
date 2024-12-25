@@ -25,6 +25,14 @@ export const getPostsByCategory = async (cateogryId: string, page: number, pageS
     return data.data.listNewsPage;
 };
 
+export const getPostByWatcher = async (type: string, page: number, pageSize: number) => {
+    const data = await getApiRequest<GetListPostResponse>(`/page/me/views?type=${type}&page=${page}&limit=${pageSize}`);
+    if (!data || !data.success || !data.data) {
+        return [];
+    }
+    return data.data.listNewsPage;
+};
+
 export const getPostByBookmark = async (type: string, page: number, pageSize: number) => {
     const data = await getApiRequest<GetListPostResponse>(`/page/me/bookmarks?type=${type}&page=${page}&limit=${pageSize}`);
     if (!data || !data.success || !data.data) {

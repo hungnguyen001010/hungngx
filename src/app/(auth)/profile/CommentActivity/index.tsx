@@ -40,7 +40,13 @@ const CommentActivity = () => {
                 {comments
                     // .sort((a, b) => b?.tsUpdated - a?.tsUpdated)
                     .map((comment, index) => (
-                        <div key={index} className="flex flex-col w-[80%] gap-1 mb-6">
+                        <div
+                            key={index}
+                            className="flex flex-col w-[80%] gap-1 mb-6 pb-6"
+                            style={{
+                                borderBlockEnd: "1px solid rgba(5, 5, 5, 0.06)",
+                            }}
+                        >
                             <Tooltip title={getFullDate(comment.tsUpdated)}>
                                 <Typography.Text className="text-gray-400">{formatDate(comment.tsUpdated)}</Typography.Text>
                             </Tooltip>

@@ -12,6 +12,7 @@ export interface IPost {
   tsPublished: string;
   tsUpdated: number;
   description: string;
+  bookmark: boolean;
 }
 
 export interface IPostDetail {
