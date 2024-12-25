@@ -43,16 +43,19 @@ const ListItem = ({ event, type }: { event: IEvent; type: string }) => {
                         />
                     }
                     title={
-                        <div className={`mb-4 cp-hover max-h-[60px] whitespace-normal`} onClick={() => window.open("/event/" + event.slug, "_self")}>
-                            {event.title}
+                        <div className="w-full">
+                            <div className={`mb-2 cp-hover max-h-[80px] whitespace-normal`} onClick={() => window.open("/event/" + event.slug, "_self")}>
+                                {event.title}
+                            </div>
+                            <div className={`finter-body-2 mb-4 text-[#6B7280]`}>{event.location}</div>
                         </div>
                     }
                     description={
                         <div className="flex items-center justify-between">
                             <div className="flex flex-row gap-2">
-                                <img src={getS3URL(event.author?.avatarUrl)} className="w-6 h-6" />
+                                <img src={getS3URL(event.author?.avatarUrl)} className="w-6 h-6 rounded-[200px]" />
                                 <Text>
-                                    {event.author?.displayName} • {formatDate(event.tsUpdated)}
+                                    {event.author?.displayName} • {formatDate(event.tsStart)}
                                 </Text>
                             </div>
                             <div className="flex flex-row gap-2">

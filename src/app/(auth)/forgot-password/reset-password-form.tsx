@@ -103,6 +103,10 @@ const ResetPasswordForm = ({ idOtp }: { idOtp: string }) => {
                         <div className="w-full flex-center mt-8">
                             <p className="finter-body-2 text-[#0B0C0D]">Nhập Email để lấy lại Mật khẩu</p>
                         </div>
+                        <div className={`w-full flex-items-center h-[72px] gap-3 ${error ? "bg-[#FEF2F2]" : "bg-[#ECFDF5]"}`}>
+                            <CheckCircleFilled style={{ color: error ? "#F87171" : "#34D399" }} className="ml-4" />
+                            <p className={`finter-left mb-0 max-w-[288px] ${error ? "text-red-700" : "text-[#047857]"}`}>{msg}</p>
+                        </div>
                         <form className="bg-white shadow-md rounded px-8 pt-6 pb-8 flex-grow">
                             <div className="mb-6">
                                 <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="password">

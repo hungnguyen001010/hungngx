@@ -1,51 +1,57 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import { Avatar, Dropdown, Menu, Space } from 'antd';
-import { DownOutlined, LogoutOutlined } from '@ant-design/icons';
-import { postLogout } from '@/modules/auth/post-logout';
-import AvatarDefault from './AvatarDefault';
-import { IAuthor } from '@/models/author';
-import { getS3URL } from '@/utils/url-utils';
+import React, { useState } from "react";
+import { Avatar, Dropdown, Menu, Space } from "antd";
+import { DownOutlined, LogoutOutlined } from "@ant-design/icons";
+import { postLogout } from "@/modules/auth/post-logout";
+import AvatarDefault from "./AvatarDefault";
+import { IAuthor } from "@/models/author";
+import { getS3URL } from "@/utils/url-utils";
+import { TOKEN_COOKIE_NAME } from "@/common/constant";
 
 export function UserInfo({ profile }: { profile: IAuthor }) {
-  const handleMenuClick = async (e) => {
-    if (e.key == 2) {
-      await postLogout();
-      window.open('/', '_self');
-    } else if (e.key == 1) {
-      window.open('/profile', '_self');
-    }
-  };
+    const handleMenuClick = async e => {
+        if (e.key == 2) {
+            localStorage.removeItem(TOKEN_COOKIE_NAME);
+            await postLogout();
+            window.open("/", "_self");
+        } else if (e.key == 1) {
+            window.open("/profile", "_self");
+        }
+    };
 
-  const menu = (
-    <Menu onClick={handleMenuClick}>
-      <Menu.Item key="1">
-        Thông tin chung
-      </Menu.Item>
-      <Menu.Item key="2">
-        <div><span style={{ marginRight: '10px' }}>Thoát</span><LogoutOutlined /></div>
-      </Menu.Item>
-    </Menu>
-  );
+    const menu = (
+        <Menu onClick={handleMenuClick}>
+            <Menu.Item key="1">Thông tin chung</Menu.Item>
+            <Menu.Item key="2">
+                <div>
+                    <span style={{ marginRight: "10px" }}>Thoát</span>
+                    <LogoutOutlined />
+                </div>
+            </Menu.Item>
+        </Menu>
+    );
 
-  return (
-    <Dropdown overlay={menu} trigger={['click']}>
-      <Space>
-        {profile && profile.avatar ? <img
-          width={24}
-          height={24}
-          style={{
-            width: 24,
-            height: 24,
-            borderRadius: '22.73px'
-          }}
-          src={getS3URL(profile.avatar)}
-          alt="Avatar"
-        /> : <AvatarDefault name={profile?.displayName} size={'24px'} />}
-        <DownOutlined />
-      </Space>
-    </Dropdown>
-  );
+    return (
+        <Dropdown overlay={menu} trigger={["click"]}>
+            <Space>
+                {profile && profile.avatar ? (
+                    <img
+                        width={24}
+                        height={24}
+                        style={{
+                            width: 24,
+                            height: 24,
+                            borderRadius: "22.73px",
+                        }}
+                        src={getS3URL(profile.avatar)}
+                        alt="Avatar"
+                    />
+                ) : (
+                    <AvatarDefault name={profile?.displayName} size={"24px"} />
+                )}
+                <DownOutlined />
+            </Space>
+        </Dropdown>
+    );
 }
-

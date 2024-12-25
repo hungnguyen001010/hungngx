@@ -6,6 +6,8 @@ import { UserOutlined, CommentOutlined, EyeOutlined, SaveOutlined, FormOutlined,
 import { Link } from "react-router-dom";
 import LinkHref from "@/components/LinkHref";
 import { usePathname, useRouter } from "next/navigation";
+import { postLogout } from "@/modules/auth/post-logout";
+import { TOKEN_COOKIE_NAME } from "@/common/constant";
 
 const { Sider } = Layout;
 
@@ -18,6 +20,13 @@ const LeftNavBar = () => {
         // Lấy pathname hiện tại để xác định menu nào active
         setSelectedKey(pathname);
     }, [pathname]);
+
+    const handleLogout = async (e) => {
+
+        localStorage.removeItem(TOKEN_COOKIE_NAME);
+        await postLogout();
+        window.open("/", "_self");
+    };
 
     return (
         <Sider width={200} className="site-layout-background">
@@ -44,7 +53,7 @@ const LeftNavBar = () => {
                     </Menu.Item>
                 </Menu.SubMenu>
                 <Menu.Item key="8" icon={<LogoutOutlined />}>
-                    Đăng xuất
+                    <a onClick={handleLogout}>{"Đăng xuất"}</a>
                 </Menu.Item>
             </Menu>
         </Sider>
