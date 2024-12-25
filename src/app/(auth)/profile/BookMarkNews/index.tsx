@@ -1,9 +1,14 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { List, Card, Typography, Avatar } from 'antd';
 import { BookmarkIcon, ShareIcon } from '@heroicons/react/24/outline';
 import ListCardNews from '@/components/ListCardNews';
+import { RootState, useAppDispatch } from '@/store/store';
+import { useSelector } from 'react-redux';
+import { fetchPostByBookmarkAsync } from '@/action/bookmarkSlice';
+import { useAuth } from '@/providers/auth';
+import ListCard from '@/components/ListCard';
 
 const { Meta } = Card;
 const { Text } = Typography;
@@ -53,13 +58,30 @@ const newsData = [
 ];
 
 const BookMarkNews = () => {
+
+	const dispatch = useAppDispatch();
+	const posts = useSelector((state: RootState) => state.bookmark.posts);
+	const status = useSelector((state: RootState) => state.bookmark.postStatus);
+
+
+
+	const { statusUser, profile } = useAuth();
+
+	useEffect(() => {
+		if (statusUser == 'init' || statusUser == 'loading') {
+			return;
+		}
+		dispatch(fetchPostByBookmarkAsync({ type: 'POST' }));
+
+	}, [statusUser, dispatch]);
+
 	const listCardNewsProps = {
 		newsData: newsData,
 		listTitle: 'Tin đã lưu',
 		isBookmark: true
 	}
 	return (
-		<ListCardNews {...listCardNewsProps} />
+		<ListCard posts={posts} listTitle={'Tin đã lưu'} />
 
 	);
 };

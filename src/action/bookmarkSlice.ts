@@ -4,6 +4,8 @@ import { IRelation } from "@/models/author";
 import { IResponseState, IStatus } from "@/models/types";
 import { IBookmark } from "@/models/bookmark";
 import { addBookmarkByPostId, deleteBookmarkByPostId, getBookmarkByPostId } from "@/modules/bookmark/get-bookmark-client";
+import { IPost } from "@/models/post";
+import { getPostByBookmark } from "@/modules/pages/get-post-client";
 
 interface IBookmarkState {
     bookmark: boolean;
@@ -15,13 +17,34 @@ interface MapBookmarkState {
     records: Record<string, IBookmarkState>;
     status?: IStatus;
     error?: string | null;
+    posts: IPost[];
+    page: number;
+    postStatus?: IStatus;
 }
 
 const initialState: MapBookmarkState = {
     status: "init",
     error: "",
     records: {},
+    posts: [],
+    page: 0,
+    postStatus: "init",
 };
+
+export const fetchPostByBookmarkAsync = createAsyncThunk<IResponseState<IPost[]>, { type: string }>(
+    "bookmark/fetchPostByBookmarkAsync",
+    async ({ type }, thunkApi) => {
+        try {
+            const response = await getPostByBookmark(type, 0, 3);
+            // if (response == null) {
+            //     return thunkApi.rejectWithValue({ error: "Error", status: "failed" });
+            // }
+            return { status: "succeeded", data: response };
+        } catch (err: any) {
+            return thunkApi.rejectWithValue({ error: err.data, status: "failed" });
+        }
+    },
+);
 
 export const fetchBookmarkAsync = createAsyncThunk<IResponseState<boolean>, { id: string; type: string }>(
     "bookmark/fetchBookmarkAsync",
@@ -78,6 +101,17 @@ const bookmarkSlice = createSlice({
         },
     },
     extraReducers: builder => {
+        builder
+            .addCase(fetchPostByBookmarkAsync.pending, (state, action) => {
+                state.postStatus = "loading";
+            })
+            .addCase(fetchPostByBookmarkAsync.fulfilled, (state, action) => {
+                state.postStatus = "succeeded";
+                state.posts = action.payload.data;
+            })
+            .addCase(fetchPostByBookmarkAsync.rejected, (state, action) => {
+                state.postStatus = "failed";
+            });
         builder
             .addCase(fetchBookmarkAsync.pending, (state, action) => {
                 state.records[action.meta.arg.id] = {

@@ -1,6 +1,8 @@
 'use client';
 
+import ModelLogin from "@/components/client/ModelLogin";
 import LeftNavBar from "./LeftNavBar";
+import ModelShareLink from "@/components/client/ModelShareLink";
 
 export default function LayoutProfile({ children }) {
     return (
@@ -13,6 +15,8 @@ export default function LayoutProfile({ children }) {
                     {children}
                 </div>
             </div>
+            <ModelLogin />
+            <ModelShareLink />
         </div>
     );
 }

@@ -1,6 +1,6 @@
 import { LayoutMain } from "../layout";
 import HeaderHPVN from "./header";
-import ModelShareLink from "../_components/ModelShareLink";
+import ModelShareLink from "../../../components/client/ModelShareLink";
 
 export default function LayoutHappy({ children, menu = true }) {
     return (

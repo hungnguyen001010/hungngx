@@ -9,17 +9,26 @@ import EditableInput from '@/components/EditableInput/EditableInput';
 import UserIcon from '@/components/Icons/UserIcon';
 import UsersIcon from '@/components/Icons/UsersIcon';
 import { MapPinIcon, TrashIcon } from '@heroicons/react/24/outline';
+import { useAuth } from '@/providers/auth';
+import LoadingData from '@/components/LoadingData';
+import { getS3URL } from '@/utils/url-utils';
 
 const { Title } = Typography;
 
 const ProfileInfo = () => {
+
+	const { profile, statusUser } = useAuth();
+	if (statusUser == 'init' || statusUser == 'loading') {
+		return <LoadingData className='h-[400px]' />
+	}
+
 	return (
 		<div style={{ padding: '20px' }}>
 			<Space direction="vertical" size="large" style={{ width: '100%' }}>
 				<div className='flex flex-row items-center justify-between' >
 					<div className='flex flex-row items-center'>
-						<Avatar size={64} icon={<UserOutlined />} />
-						<Title level={4} className='ml-2'>Nguyen Van A</Title>
+						<Avatar size={64} icon={<UserOutlined />} src={getS3URL(profile?.avatar || profile?.avatarUrl)} />
+						<Title level={4} className='ml-2'>{profile?.displayName}</Title>
 					</div>
 					<Button type="default" className='flex'>Chỉnh sửa</Button>
 				</div>
@@ -32,7 +41,7 @@ const ProfileInfo = () => {
 							</div>
 							<div className='flex-col'>
 								<Typography.Text className='text-gray-700 font-semibold'>Email</Typography.Text>
-								<p>nguyenvana@gmail.com</p>
+								<p>{profile?.userName}</p>
 							</div>
 						</div>
 						<Button type='default' className='bg-green-100 text-green-800 rounded-full font-semibold'>Đã xác minh</Button>
@@ -43,7 +52,7 @@ const ProfileInfo = () => {
 								className="flex font-bold hover:bg-gray-100 hover:cursor-pointer w-full border-2 border-[#F7F7F7] rounded-md p-2 items-center justify-between shadow-md focus:outline-none focus:shadow-outline mb-2">
 								<div className='flex flex-row gap-2'>
 									<GoogleIcon className="h-5 w-5" />
-									Nguyễn Văn A
+									{profile?.userName}
 								</div>
 								<Button type="default" className='bg-none border-none'>Ngắt kết nối</Button>
 							</div>
@@ -61,7 +70,7 @@ const ProfileInfo = () => {
 
 					{/* Personal Information */}
 					<Title level={5} style={{ color: '#142A6C' }}>Thông tin cá nhân</Title>
-					<EditableInput label="Họ và tên" value="Nguyen Van A" icon={<UserIcon />} />
+					<EditableInput label="Họ và tên" value={profile?.displayName} icon={<UserIcon />} />
 					<hr />
 					<Form.Item label="Ngày sinh">
 						<DatePicker />
