@@ -8,7 +8,7 @@ import { ITag } from "@/models/tag";
 import { RootState, useAppDispatch } from "@/store/store";
 import { useSelector } from "react-redux";
 import { fetchPostsByTagIdAsync } from "@/action/postSlice";
-import { PostAuthorSectionCard } from "../../_components/client/PostAuthorSectionCard";
+import { PostAuthorSectionCard } from "@/components/PostAuthorSectionCard";
 import { Button } from "antd";
 
 const TagInfo = ({ tag }: { tag: ITag }) => {

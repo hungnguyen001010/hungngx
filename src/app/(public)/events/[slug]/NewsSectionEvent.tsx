@@ -1,6 +1,7 @@
 'use client'
 import { fetchPostsByAuthorIdAsync } from '@/action/postSlice';
 import EmptyData from '@/components/EmptyData';
+import { PostAuthorSectionCard } from '@/components/PostAuthorSectionCard';
 import { IAuthor } from '@/models/author';
 import { RootState, useAppDispatch } from '@/store/store';
 import { getTimeStatus } from '@/utils/dayutils';
@@ -8,7 +9,6 @@ import { Card, Col, Row } from 'antd';
 // import { SectionCard } from './client/SectionCard';
 import React, { useEffect } from 'react';
 import { useSelector } from 'react-redux';
-import { PostAuthorSectionCard } from '../../_components/client/PostAuthorSectionCard';
 
 const NewsSectionEvent = ({ author }: { author?: IAuthor }) => {
     const dispatch = useAppDispatch();

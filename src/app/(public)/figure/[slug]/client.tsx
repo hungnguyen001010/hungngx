@@ -9,9 +9,9 @@ import { fetchPostsByAuthorAsync } from '@/action/postAuthorSlice';
 import { IAuthor, IRelation } from '@/models/author';
 import { Author } from '../ImageGrid';
 import EmptyData from '@/components/EmptyData';
-import { PostAuthorSectionCard } from '../../_components/client/PostAuthorSectionCard';
 import { Button, notification } from 'antd';
 import { getS3URL } from '@/utils/url-utils';
+import { PostAuthorSectionCard } from '@/components/PostAuthorSectionCard';
 
 export const AuthorTitle = ({ author, relation }: { author: IAuthor, relation: IRelation }) => {
   return (

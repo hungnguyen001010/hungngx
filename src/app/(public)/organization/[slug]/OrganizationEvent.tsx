@@ -8,7 +8,7 @@ import { IEvent } from "@/models/event";
 import { IPost } from "@/models/post";
 import { useSelector } from "react-redux";
 import { RootState } from "@/store/store";
-import { PostAuthorSectionCard } from "../../_components/client/PostAuthorSectionCard";
+import { PostAuthorSectionCard } from "@/components/PostAuthorSectionCard";
 
 function ItemEmpty(props) {
     return (

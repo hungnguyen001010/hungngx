@@ -1,5 +1,5 @@
 'use client';
-import { PostAuthorSectionCard } from '@/app/(public)/_components/client/PostAuthorSectionCard';
+import { PostAuthorSectionCard } from '@/components/PostAuthorSectionCard';
 import { IPost } from '@/models/post';
 
 

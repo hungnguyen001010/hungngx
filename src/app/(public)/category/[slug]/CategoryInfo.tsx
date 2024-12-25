@@ -8,8 +8,8 @@ import { ICategory } from '@/models/category';
 import { RootState, useAppDispatch } from '@/store/store';
 import { useSelector } from 'react-redux';
 import { fetchPostsByCategoryIdAsync } from '@/action/postSlice';
-import { PostAuthorSectionCard } from '../../_components/client/PostAuthorSectionCard';
 import { Button } from 'antd';
+import { PostAuthorSectionCard } from '@/components/PostAuthorSectionCard';
 
 
 

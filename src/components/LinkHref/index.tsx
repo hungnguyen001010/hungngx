@@ -1,16 +1,18 @@
+"use client";
 
-'use client';
-
-import { useRouter } from 'next/navigation'
-function LinkHref({ href, title }: { href: string, title: string }) {
-    const router = useRouter()
-    const handleClick = (e) => {
-        e.preventDefault()
-        router.push(href)
-    }
+import { useRouter } from "next/navigation";
+function LinkHref({ href, title, children }: { href: string; title?: string; children: React.ReactNode }) {
+    const router = useRouter();
+    const handleClick = e => {
+        e.preventDefault();
+        router.push(href);
+    };
     return (
-        <a onClick={handleClick}>{title}</a>
-    )
+        <a onClick={handleClick}>
+            {title}
+            {children}
+        </a>
+    );
 }
 
 export default LinkHref;
