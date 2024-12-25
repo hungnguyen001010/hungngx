@@ -1,4 +1,4 @@
-import { IEventDetail } from "@/models/event";
+import { IEvent, IEventDetail } from "@/models/event";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { IRelation } from "@/models/author";
 import { IResponseState, IStatus } from "@/models/types";
@@ -6,6 +6,7 @@ import { IBookmark } from "@/models/bookmark";
 import { addBookmarkByPostId, deleteBookmarkByPostId, getBookmarkByPostId } from "@/modules/bookmark/get-bookmark-client";
 import { IPost } from "@/models/post";
 import { getPostByBookmark, getPostByWatcher } from "@/modules/pages/get-post-client";
+import { getEventsByBookmark, getEventsByDate } from "@/modules/events/get-event-client";
 
 interface IBookmarkState {
     bookmark: boolean;
@@ -22,6 +23,8 @@ interface MapBookmarkState {
     postStatus?: IStatus;
     postWatchers: IPost[];
     postWatcherStatus?: IStatus;
+    events: IEvent[];
+    eventStatus?: IStatus;
 }
 
 const initialState: MapBookmarkState = {
@@ -30,11 +33,28 @@ const initialState: MapBookmarkState = {
     records: {},
     posts: [],
     page: 0,
+    events: [],
+    eventStatus: 'init',
     postStatus: "init",
     postWatchers: [],
     postWatcherStatus: "init",
 };
 
+
+export const fetchEventsByBookmarkAsync = createAsyncThunk<IResponseState<IEvent[]>, { type: string }>(
+    "bookmark/fetchEventsByBookmarkAsync",
+    async ({ type }, thunkApi) => {
+        try {
+            const response = await getEventsByDate(0, 0, 0, 16);
+            // if (response == null) {
+            //     return thunkApi.rejectWithValue({ error: "Error", status: "failed" });
+            // }
+            return { status: "succeeded", data: response };
+        } catch (err: any) {
+            return thunkApi.rejectWithValue({ error: err.data, status: "failed" });
+        }
+    },
+);
 export const fetchPostByBookmarkAsync = createAsyncThunk<IResponseState<IPost[]>, { type: string }>(
     "bookmark/fetchPostByBookmarkAsync",
     async ({ type }, thunkApi) => {
@@ -122,6 +142,18 @@ const bookmarkSlice = createSlice({
     },
     extraReducers: builder => {
         builder
+            .addCase(fetchEventsByBookmarkAsync.pending, (state, action) => {
+                state.eventStatus = "loading";
+            })
+            .addCase(fetchEventsByBookmarkAsync.fulfilled, (state, action) => {
+                state.eventStatus = "succeeded";
+                state.events = action.payload.data;
+            })
+            .addCase(fetchEventsByBookmarkAsync.rejected, (state, action) => {
+                state.eventStatus = "failed";
+            });
+
+        builder
             .addCase(fetchPostByBookmarkAsync.pending, (state, action) => {
                 state.postStatus = "loading";
             })
@@ -181,6 +213,10 @@ const bookmarkSlice = createSlice({
             if (postWatchers) {
                 postWatchers.bookmark = true;
             }
+            const events = state.events?.find(p => p.eventId == action.meta.arg.id);
+            if (events) {
+                events.followed = true;
+            }
 
         });
         builder.addCase(postDeleteBookmarkAsync.fulfilled, (state, action) => {
@@ -195,6 +231,11 @@ const bookmarkSlice = createSlice({
             const postWatchers = state.postWatchers?.find(p => p.id == action.meta.arg.id);
             if (postWatchers) {
                 postWatchers.bookmark = false;
+            }
+
+            const events = state.events?.find(p => p.eventId == action.meta.arg.id);
+            if (events) {
+                events.followed = false;
             }
 
         });

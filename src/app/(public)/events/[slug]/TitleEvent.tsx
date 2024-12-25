@@ -8,7 +8,7 @@ import { IEventDetail } from "@/models/event";
 import { Button, notification } from "antd";
 import { StarOutlined } from "@ant-design/icons";
 import ButtonShare from "../../_components/client/ButtonShare";
-import { postFollowEventAsync, postUnfollowEventAsync, setEventDetails } from "@/action/eventDetailSlice";
+import { getFollowEventAsync, postFollowEventAsync, postUnfollowEventAsync, setEventDetails } from "@/action/eventDetailSlice";
 
 const StatisticItem = ({ count, label }) => (
     <div className="self-stretch my-auto" role="status" aria-live="polite">
@@ -19,39 +19,30 @@ const StatisticItem = ({ count, label }) => (
 export default function BodyEvent({ detailEvent }: { detailEvent: IEventDetail }) {
     const { profile, statusUser, useActionPermisson } = useAuth();
     const dispatch = useAppDispatch();
-    const eventDetailState = useSelector((state: RootState) => state.eventDetail);
+    const eventDetail = useSelector((state: RootState) => state.eventDetail.eventDetail) || detailEvent;
+    const status = useSelector((state: RootState) => state.eventDetail.status);
+    const statusMore = useSelector((state: RootState) => state.eventDetail.statusMore);
 
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {
             return;
         }
-        dispatch(setEventDetails(detailEvent));
-    }, [statusUser, profile, dispatch]);
+        dispatch(getFollowEventAsync({ slug: detailEvent.slug }));
+    }, [statusUser, detailEvent?.slug, profile, dispatch]);
 
-    useEffect(() => {
-        if (!eventDetailState.errorMore) {
-            return;
-        }
-        notification.error({
-            message: "Error",
-            description: eventDetailState.errorMore,
-            duration: 3000,
-        });
-    }, [eventDetailState.errorMore]);
-
-    const is_follow = eventDetailState.eventDetail?.followed;
+    const is_follow = eventDetail?.followed;
 
     return (
         <div className="flex flex-wrap gap-4 items-center self-stretch p-4 bg-gray-50 rounded-lg max-w-[760px]">
             <div className="flex flex-1 shrink gap-3 items-center self-stretch my-auto text-sm font-semibold leading-none text-gray-500 basis-0 min-w-[240px]">
-                <StatisticItem count={eventDetailState.eventDetail.followerCount} label={"người quan tâm"} />
+                <StatisticItem count={eventDetail.followerCount} label={"người quan tâm"} />
                 <span className="text-gray-500">•</span>
                 <StatisticItem count={0} label={"người tham gia"} />
             </div>
             <div className="flex gap-2 items-start self-stretch my-auto min-w-[240px]">
                 <div className={`flex flex-col text-sm font-medium leading-none text-gray-500 min-h-[42px] w-[122px]`}>
                     <Button
-                        disabled={eventDetailState.status == "init" || eventDetailState.statusMore == "loading"}
+                        disabled={status == "init" || statusMore == "loading"}
                         shape="round"
                         className="flex overflow-hidden flex-1 gap-2 justify-center items-center py-2.5 px-4 bg-white border border-gray-100"
                         icon={<div className={`flex shrink-0 self-stretch my-auto bg-white rounded-3xl border border-gray-300 w-5 h-5`} />}
@@ -69,7 +60,7 @@ export default function BodyEvent({ detailEvent }: { detailEvent: IEventDetail }
                 <div className={`flex flex-col text-sm font-medium leading-none text-gray-500 min-h-[42px] w-[125px]`}>
                     {profile && profile.displayName && is_follow ? (
                         <Button
-                            disabled={eventDetailState.status == "init" || eventDetailState.statusMore == "loading"}
+                            disabled={status == "init" || statusMore == "loading"}
                             shape="round"
                             color="primary"
                             variant="outlined"
@@ -88,7 +79,7 @@ export default function BodyEvent({ detailEvent }: { detailEvent: IEventDetail }
                         </Button>
                     ) : (
                         <Button
-                            disabled={eventDetailState.status == "init" || eventDetailState.statusMore == "loading"}
+                            disabled={status == "init" || statusMore == "loading"}
                             shape="round"
                             className="flex overflow-hidden flex-1 gap-2 justify-center items-center py-2.5 px-4 bg-white border border-gray-100"
                             icon={

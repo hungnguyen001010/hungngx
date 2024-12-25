@@ -3,7 +3,7 @@ import { ICategory } from './category';
 import { ITag } from './tag';
 
 export interface IEvent {
-  id: number;
+  eventId: string;
   title: string;
   slug: string;
   thumbUrl: string;

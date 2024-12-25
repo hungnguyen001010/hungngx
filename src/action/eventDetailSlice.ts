@@ -1,6 +1,6 @@
 import { IEventDetail } from '@/models/event';
 import { IResponseState, IStatus } from '@/models/types';
-import { postFollowEvent, postUnfollowEvent } from '@/modules/events/get-event-client';
+import { getEventBySlug, postFollowEvent, postUnfollowEvent } from '@/modules/events/get-event-client';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 
 interface EventDetailState {
@@ -34,6 +34,25 @@ const initialState: EventDetailState = {
 	statusMore: 'init',
 	errorMore: null,
 };
+
+export const getFollowEventAsync = createAsyncThunk<IResponseState<IEventDetail>, { slug: string }>(
+	'event/getFollowEventAsync',
+	async ({ slug }, thunkApi) => {
+		try {
+			const response = await getEventBySlug(slug);
+			console.log('response', response);
+			if (response.error == -9) {
+				return { status: 'notfound', error: 'Not found' }
+			}
+			if (response.error != 0) {
+				return thunkApi.rejectWithValue({ error: response.message, status: 'failed' });
+			}
+			return { status: 'succeeded', data: response.data?.event };
+		} catch (err: any) {
+			return thunkApi.rejectWithValue({ error: err.data, status: 'failed' });
+		}
+	},
+);
 
 export const postFollowEventAsync = createAsyncThunk<IResponseState<any>, { id: string }>(
 	'event/postFollowEventAsync',
@@ -91,6 +110,17 @@ const eventDetailSlice = createSlice({
 		}
 	},
 	extraReducers: (builder) => {
+		builder
+			.addCase(getFollowEventAsync.pending, (state) => {
+				state.status = 'loading';
+			}).addCase(getFollowEventAsync.fulfilled, (state, action) => {
+				state.status = 'succeeded';
+				state.eventDetail = action.payload.data;
+			}).addCase(getFollowEventAsync.rejected, (state, action) => {
+				state.status = 'failed';
+				state.error = action.error.message || null;
+			});
+
 		builder
 			.addCase(postFollowEventAsync.pending, (state) => {
 				state.statusMore = 'loading';

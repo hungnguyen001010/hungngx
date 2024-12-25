@@ -54,6 +54,18 @@ const menuItems = [
         navItems: [],
         id: "6705417ec8fec34af8bea314",
     },
+    {
+        label: "Sự kiện đã gửi",
+        enableDirectLink: true,
+        enableDropdown: false,
+        link: {
+            type: "custom",
+            url: "/profile/bookmark-events",
+        },
+        descriptionLinks: [],
+        navItems: [],
+        id: "67053f0fc8fec34af8bea30d",
+    },
 ];
 
 const NavigationProfile = () => {
