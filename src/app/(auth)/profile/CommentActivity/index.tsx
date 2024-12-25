@@ -42,7 +42,7 @@ const CommentActivity = () => {
                     .map((comment, index) => (
                         <div
                             key={index}
-                            className="flex flex-col w-[80%] gap-1 mb-6 pb-6"
+                            className="flex flex-col gap-1 mb-6 pb-6 max-w-[1000px] w-full"
                             style={{
                                 borderBlockEnd: "1px solid rgba(5, 5, 5, 0.06)",
                             }}

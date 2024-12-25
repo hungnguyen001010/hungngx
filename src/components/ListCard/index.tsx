@@ -15,6 +15,7 @@ const { Meta } = Card;
 const { Text } = Typography;
 
 const ListItem = ({ post, type }: { post: IPost; type: string }) => {
+    const { isMobile } = useAuth();
     const dispatch = useAppDispatch();
 
     const { usePopupShareLink } = useAuth();
@@ -29,17 +30,17 @@ const ListItem = ({ post, type }: { post: IPost; type: string }) => {
         <List.Item>
             <Card style={{ width: "100%", border: "none" }}>
                 <Meta
-                    className="listcard"
+                    className={`listcard ${isMobile ? "flex-col" : "flex-row"}`}
                     avatar={
                         <Avatar
                             src={getS3URL(post.thumbUrl)}
                             shape="square"
-                            className="w-[192px] h-[108px] object-cover cp-hover"
+                            className={`object-cover cp-hover ${isMobile ? "w-full h-auto" : "w-[192px] h-[108px]"}`}
                             onClick={() => window.open("/" + post.slug, "_self")}
                         />
                     }
                     title={
-                        <div className="mb-4 cp-hover" onClick={() => window.open("/" + post.slug, "_self")}>
+                        <div className={`mb-4 cp-hover max-h-[60px] whitespace-normal`} onClick={() => window.open("/" + post.slug, "_self")}>
                             {post.title}
                         </div>
                     }
@@ -78,8 +79,10 @@ interface IListCardNewsProps {
 }
 
 const ListCard: React.FC<IListCardNewsProps> = ({ posts, listTitle, isBookmark, type, loading, onLoadMore, more }) => {
+    const { isMobile } = useAuth();
+
     return (
-        <div className="flex flex-col w-[80%] ml-6">
+        <div className={`flex max-w-[1000px] w-full flex-col`}>
             <h1 className="text-primary text-lg font-bold ml-6">{listTitle}</h1>
             <List
                 itemLayout="horizontal"
