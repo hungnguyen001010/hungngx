@@ -8,7 +8,7 @@ export default function LayoutProfile({ children }) {
     return (
         <div className='w-full' >
             <div className="flex mt-5">
-                <div className="flex-[0_0_25%]">
+                <div className="w-[256px]">
                     <LeftNavBar />
                 </div>
                 <div className="flex-1">

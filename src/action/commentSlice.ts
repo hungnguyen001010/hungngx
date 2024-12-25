@@ -4,7 +4,7 @@ import { IRelation } from "@/models/author";
 import { IResponseState, IStatus } from "@/models/types";
 import { fetchRelationInfoByAuthorId, postRelationFollowByAuthorId, postRelationUnfollowByAuthorId } from "@/modules/auth/relation-author";
 import { IComment } from "@/models/comment";
-import { addCommentByPostId, getCommentByPostId, postLikeComments, postUnlikeComments } from "@/modules/comment/get-comment-client";
+import { addCommentByPostId, getCommentByMe, getCommentByPostId, postLikeComments, postUnlikeComments } from "@/modules/comment/get-comment-client";
 import { ListCommentResponse } from "@/app/interfaces/api-response/api-response";
 
 interface IPostCommentState {
@@ -18,13 +18,31 @@ interface MapCommentState {
     records: Record<string, IPostCommentState>;
     status?: IStatus;
     error?: string | null;
+    comments: IComment[];
 }
 
 const initialState: MapCommentState = {
     status: "init",
+    comments: [],
     error: "",
     records: {},
 };
+
+export const fetchCommentByMeAsync = createAsyncThunk<IResponseState<ListCommentResponse>, {}>(
+    "comment/fetchCommentByMeAsync",
+    async ({ }, thunkApi) => {
+        try {
+            const response = await getCommentByMe(0, 40);
+            if (response == null) {
+                return thunkApi.rejectWithValue({ error: "Error", status: "failed" });
+            }
+            return { status: "succeeded", data: response };
+        } catch (err: any) {
+            return thunkApi.rejectWithValue({ error: err.data, status: "failed" });
+        }
+    },
+);
+
 
 export const fetchCommentSubmissionAsync = createAsyncThunk<IResponseState<ListCommentResponse>, { id: string; type: string }>(
     "comment/fetchCommentSubmissionAsync",
@@ -89,6 +107,17 @@ const commentSlice = createSlice({
         },
     },
     extraReducers: builder => {
+        builder
+            .addCase(fetchCommentByMeAsync.pending, (state, action) => {
+                state.status = 'loading';
+            })
+            .addCase(fetchCommentByMeAsync.fulfilled, (state, action) => {
+                state.status = 'succeeded';
+                state.comments = action.payload.data?.listComment;
+            })
+            .addCase(fetchCommentByMeAsync.rejected, (state, action) => {
+                state.status = 'failed';
+            });
         builder
             .addCase(fetchCommentSubmissionAsync.pending, (state, action) => {
                 state.records[action.meta.arg.id] = {

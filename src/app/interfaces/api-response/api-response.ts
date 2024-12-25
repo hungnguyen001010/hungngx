@@ -91,6 +91,7 @@ export type PostSubmissionResponse = {
 
 export type ListCommentResponse = {
     comments: IComment[];
+    listComment: IComment[];
     totalComment: number;
 };
 

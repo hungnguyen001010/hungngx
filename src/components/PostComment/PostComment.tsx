@@ -8,7 +8,7 @@ import { Comment } from "@ant-design/compatible";
 import TextArea from "antd/es/input/TextArea";
 import { PaperAirplaneIcon } from "@heroicons/react/24/outline";
 import { IComment } from "@/models/comment";
-import { formatDate } from "@/utils/dayutils";
+import { formatDate, getFullDate } from "@/utils/dayutils";
 import { getS3URL } from "@/utils/url-utils";
 import { useSelector } from "react-redux";
 import { RootState, useAppDispatch } from "@/store/store";
@@ -70,7 +70,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
                 author={<a>{reply.author?.displayName}</a>}
                 avatar={<Avatar src={getS3URL(reply.author?.avatar || reply.author?.avatarUrl)} alt={reply.author?.displayName} />}
                 content={reply.textComment}
-                datetime={<Tooltip title={moment(reply.tsUpdated).format("YYYY-MM-DD HH:mm:ss")}>{formatDate(reply.tsUpdated)}</Tooltip>}
+                datetime={<Tooltip title={getFullDate(reply.tsUpdated)}>{formatDate(reply.tsUpdated)}</Tooltip>}
                 actions={[
                     <span
                         key={"1"}
@@ -171,7 +171,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
                                 avatar={<Avatar src={getS3URL(comment.author?.avatar || comment.author?.avatarUrl)} alt={comment.author?.displayName} />}
                                 content={comment.textComment}
                                 datetime={
-                                    <Tooltip title={moment(comment.tsUpdated).format("YYYY-MM-DD HH:mm:ss")}>
+                                    <Tooltip title={getFullDate(comment.tsUpdated)}>
                                         <span>{formatDate(comment.tsUpdated)}</span>
                                     </Tooltip>
                                 }
@@ -237,7 +237,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
                                 avatar={<Avatar src={getS3URL(comment.author?.avatar || comment.author?.avatarUrl)} alt={comment.author?.displayName} />}
                                 content={comment.textComment}
                                 datetime={
-                                    <Tooltip title={moment(comment.tsUpdated).format("YYYY-MM-DD HH:mm:ss")}>
+                                    <Tooltip title={getFullDate(comment.tsUpdated)}>
                                         <span>{formatDate(comment.tsUpdated)}</span>
                                     </Tooltip>
                                 }

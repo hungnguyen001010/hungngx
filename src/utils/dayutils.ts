@@ -5,6 +5,11 @@ import "dayjs/locale/vi";
 dayjs.extend(relativeTime);
 dayjs.locale("vi");
 
+export const getFullDate = (dateString: string | number): string => {
+    const date = dayjs(dateString);
+    return date.format('YYYY-MM-DD HH:mm:ss');
+};
+
 export const formatDate = (dateString: string | number, format: string = "YYYY-MM-DD", forceDay: boolean = false): string => {
     const date = dayjs(dateString);
     const now = dayjs();
