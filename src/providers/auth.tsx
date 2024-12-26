@@ -66,7 +66,7 @@ export const AuthProvider: React.FC<{
                 }
             }
         },
-        [profile],
+        [profile, dispatch],
     );
     const useActionPermisson = useCallback(
         (url: string, callback?: () => any) => {
@@ -81,7 +81,7 @@ export const AuthProvider: React.FC<{
                 }
             }
         },
-        [profile],
+        [profile, dispatch],
     );
 
     const usePopupShareLink = useCallback((url: string) => {
@@ -89,7 +89,7 @@ export const AuthProvider: React.FC<{
             return;
         }
         dispatch(popupShareLink({ open: true, link: url }));
-    }, []);
+    }, [dispatch]);
 
     return (
         <Context.Provider

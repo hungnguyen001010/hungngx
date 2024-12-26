@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-function LinkHref({ href, title, children }: { href: string; title?: string; children: React.ReactNode }) {
+function LinkHref({ href, title, children }: { href: string; title?: string; children?: React.ReactNode }) {
     const router = useRouter();
     const handleClick = e => {
         e.preventDefault();
