@@ -11,11 +11,13 @@ import TimeEvent from "./TimeEvent";
 import { getS3URL } from "@/utils/url-utils";
 import EmptyData from "@/components/EmptyData";
 import LoadingData from "@/components/LoadingData";
+import { useAuth } from "@/providers/auth";
 
 const EventListSection = () => {
     const dispatch = useAppDispatch();
     const events = useSelector((state: RootState) => state.events.events);
     const status = useSelector((state: RootState) => state.events.status);
+    const { t } = useAuth();
 
     useEffect(() => {
         dispatch(reSetEvents());
@@ -23,7 +25,7 @@ const EventListSection = () => {
     }, []);
 
     if (status === "loading" || status === "init") {
-        return <LoadingData className={'min-h-[400px]'}/>;
+        return <LoadingData className={"min-h-[400px]"} />;
     }
 
     if (status === "failed") {
@@ -88,7 +90,7 @@ const EventListSection = () => {
                                                 <TimeEvent tsStart={event.tsStart} tsEnd={event.tsEnd} />
                                             </div>
                                             <div className="text-sm text-gray-500" style={{ display: "flex", alignItems: "center" }}>
-                                                <div>{"Thái Nguyên"}</div>
+                                                <div>{event.location}</div>
                                             </div>
                                         </div>
                                         <div className="text-sm text-gray-500 mt-3" style={{ display: "flex", alignItems: "center" }}>
@@ -102,7 +104,9 @@ const EventListSection = () => {
                                                     fill="#6B7280"
                                                 />
                                             </svg>
-                                            <div>{event.followerCount} người quan tâm</div>
+                                            <div className="lowercase">
+                                                {event.followerCount} {t("layout.event.follower")}
+                                            </div>
                                         </div>
                                     </>
                                 }

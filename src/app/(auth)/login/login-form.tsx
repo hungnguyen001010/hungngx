@@ -18,7 +18,7 @@ const LoginForm: React.FC = () => {
     const [email, setEmail] = useState<string>("test@gmail.com");
     const [password, setPassword] = useState<string>("Aa@123456");
     const [loading, setLoading] = useState<boolean>(false);
-    const { isMobile, useTranslate: t } = useAuth();
+    const { isMobile, t } = useAuth();
     const searchParams = useSearchParams();
 
     async function LoginUser() {

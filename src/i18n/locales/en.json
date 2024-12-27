@@ -66,6 +66,9 @@
         "submit": "Submit"
     },
     "layout": {
+        "event": {
+            "follower": "Follower"
+        },
         "menu": {
             "dashboard": "Dashboard",
             "manager_user": "User",

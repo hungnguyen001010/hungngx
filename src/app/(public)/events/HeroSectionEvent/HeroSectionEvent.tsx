@@ -28,7 +28,7 @@ const HeroSectionEvent = ({ type }: { type: number }) => {
 
     const dispatch = useAppDispatch();
     const eventHeroFulls = useSelector((state: RootState) => state.eventHeros.events);
-    const { statusUser, useRedirectPermisson } = useAuth();
+    const { statusUser, useRedirectPermisson, t } = useAuth();
 
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {
@@ -77,7 +77,9 @@ const HeroSectionEvent = ({ type }: { type: number }) => {
                                     <span className="sm-hidden text-[#D9D9D9]">•</span>
                                     <span className="font-inter-body-2 font sm-basis-full text-[#D1D5DB] flex gap-1">
                                         <UserIcon />
-                                        <div>{eventHero.followerCount} người quan tâm</div>
+                                        <div className="lowercase">
+                                            {eventHero.followerCount} {t("layout.event.follower")}
+                                        </div>
                                     </span>
                                 </div>
                             </div>

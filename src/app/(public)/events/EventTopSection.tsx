@@ -10,11 +10,13 @@ import TimeEvent from "./TimeEvent";
 import { getS3URL } from "@/utils/url-utils";
 import EmptyData from "@/components/EmptyData";
 import LoadingData from "@/components/LoadingData";
+import { useAuth } from "@/providers/auth";
 
 const EventTopSection = () => {
     const dispatch = useAppDispatch();
     const events = useSelector((state: RootState) => state.events.eventTops);
     const status = useSelector((state: RootState) => state.events.statusTop);
+    const { t } = useAuth();
 
     useEffect(() => {
         dispatch(reSetEvents());
@@ -101,7 +103,7 @@ const EventTopSection = () => {
                                                     fill="#6B7280"
                                                 />
                                             </svg>
-                                            <div>{event.followerCount} người quan tâm</div>
+                                            <div className="lowercase">{event.followerCount} {t("layout.event.follower")}</div>
                                         </div>
                                     </>
                                 }

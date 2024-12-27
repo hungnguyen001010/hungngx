@@ -12,12 +12,12 @@ import { getFollowEventAsync, postFollowEventAsync, postUnfollowEventAsync, setE
 
 const StatisticItem = ({ count, label }) => (
     <div className="self-stretch my-auto" role="status" aria-live="polite">
-        <span className="font-inter-body-2-trong text-gray-900">{count}</span> <span className="font-inter-body-2-trong text-gray-500">{label}</span>
+        <span className="font-inter-body-2-trong text-gray-900 lowercase">{count}</span> <span className="font-inter-body-2-trong text-gray-500">{label}</span>
     </div>
 );
 
 export default function BodyEvent({ detailEvent }: { detailEvent: IEventDetail }) {
-    const { profile, statusUser, useActionPermisson } = useAuth();
+    const { profile, statusUser, useActionPermisson, t } = useAuth();
     const dispatch = useAppDispatch();
     const eventDetail = useSelector((state: RootState) => state.eventDetail.eventDetail) || detailEvent;
     const status = useSelector((state: RootState) => state.eventDetail.status);
@@ -35,7 +35,7 @@ export default function BodyEvent({ detailEvent }: { detailEvent: IEventDetail }
     return (
         <div className="flex flex-wrap gap-4 items-center self-stretch p-4 bg-gray-50 rounded-lg max-w-[760px]">
             <div className="flex flex-1 shrink gap-3 items-center self-stretch my-auto text-sm font-semibold leading-none text-gray-500 basis-0 min-w-[240px]">
-                <StatisticItem count={eventDetail.followerCount} label={"người quan tâm"} />
+                <StatisticItem count={eventDetail.followerCount} label={t("layout.event.follower")} />
                 <span className="text-gray-500">•</span>
                 <StatisticItem count={0} label={"người tham gia"} />
             </div>

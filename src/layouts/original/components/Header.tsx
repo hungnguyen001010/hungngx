@@ -18,7 +18,7 @@ interface LanguageOption {
 
 const AuthenTitle = () => {
     const { profile } = useAuth();
-    const { useTranslate: t } = useAuth();
+    const { t } = useAuth();
 
     if (!profile || !profile.displayName) {
         return (
@@ -31,7 +31,7 @@ const AuthenTitle = () => {
 };
 
 const Header = ({ vLang }: { vLang: string }) => {
-    const { useTranslate: t, setLang } = useAuth();
+    const { t, setLang } = useAuth();
 
     const [dropdownOpen, setDropdownOpen] = useState(false);
     const LANGE_OPTIONS = [

@@ -111,7 +111,7 @@ export const AuthProvider: React.FC<{
                 isMobile: mobile,
                 lang: lang,
                 setLang,
-                useTranslate: useTranslate,
+                t: useTranslate,
                 useRedirectPermisson: useRedirectPermisson,
                 useActionPermisson: useActionPermisson,
                 usePopupShareLink: usePopupShareLink,

@@ -19,7 +19,7 @@ const SigninForm: React.FC = () => {
     const [password, setPassword] = useState<string>("Aa@123456");
     const [repairpassword, setRepairPassword] = useState("Aa@123456");
     const [loading, setLoading] = useState<boolean>(false);
-    const { isMobile, useTranslate: t } = useAuth();
+    const { isMobile, t } = useAuth();
 
     async function LoginUser() {
         setLoading(true);

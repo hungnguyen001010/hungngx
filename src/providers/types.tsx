@@ -19,7 +19,7 @@ export interface AuthContext {
     isMobile: boolean;
     lang: string;
     setLang: (lang: string | null) => void;
-    useTranslate: (key: string, def?: string) => string;
+    t: (key: string, def?: string) => string;
     useRedirectPermisson: (url: string, internUrl?: string) => void;
     useActionPermisson: (url: string, callback?: () => any) => void;
     usePopupShareLink: (url: string) => void;

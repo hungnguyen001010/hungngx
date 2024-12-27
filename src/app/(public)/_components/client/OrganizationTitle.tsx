@@ -1,12 +1,14 @@
 'use client';
 
 import { addFollowByAuthor, deleteFollowByAuthor } from '@/modules/interactions/get-follow-client';
+import { useAuth } from '@/providers/auth';
 import { Button, notification, Tabs, TabsProps } from 'antd';
 import { useEffect, useState } from 'react';
 
 export default function OrganizationTitle({ user, author, events, follows }) {
   const is_theodoi = follows.find(e => e.doc.value.id == author.id);
   const [loading, setLoading] = useState<boolean>(false);
+    const { t } = useAuth();
 
   return (
     <div
@@ -82,7 +84,7 @@ export default function OrganizationTitle({ user, author, events, follows }) {
       <div className='w-full grid grid-cols-3 gap-0.5'>
         <div className='text-center border-r border-[#ebebeb]'>
           <h2 className='font-inter-h1-strong'>{follows.length}</h2>
-          <p className='font-inter-body-2 text-gray-500'>người quan tâm</p>
+          <p className='font-inter-body-2 text-gray-500'>{t("layout.event.follower")}</p>
         </div>
         <div className='text-center'>
           <h2 className='font-inter-h1-strong'>{events.length}</h2>

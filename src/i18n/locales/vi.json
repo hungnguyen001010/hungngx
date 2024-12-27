@@ -66,6 +66,9 @@
         "submit": "Gửi"
     },
     "layout": {
+        "event": {
+            "follower": "người quan tâm"
+        },
         "menu": {
             "dashboard": "Trang chủ",
             "manager_user": "Thành viên",
