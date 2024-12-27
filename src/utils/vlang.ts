@@ -1,8 +1,12 @@
 import { LANG_COOKIE_NAME } from "@/common/constant";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { translateText } from "./translate-utils";
 
 export function getLang(): string {
+    const vLang = headers().get("X-VLang");
+    if (vLang != null) {
+        return vLang;
+    }
     return cookies().get(LANG_COOKIE_NAME)?.value || "";
 }
 

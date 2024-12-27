@@ -210,7 +210,7 @@ const SigninForm: React.FC = () => {
                                     onClick={handleCancle}
                                     className="w-full text-[#142A6C]"
                                 >
-                                    {t("share.cancle")}
+                                    {t("share.cancel")}
                                 </Button>
                             </div>
                             <div className="mt-4 flex items-center">
@@ -349,7 +349,7 @@ const SigninForm: React.FC = () => {
                                 {t("share.register")}
                             </Button>
                             <Button color="primary" variant="filled" size="large" loading={loading} onClick={handleCancle} className="w-full text-[#142A6C]">
-                                {t("share.cancle")}
+                                {t("share.cancel")}
                             </Button>
                         </div>
                         <div className="mt-4 flex items-center">

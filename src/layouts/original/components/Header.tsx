@@ -9,6 +9,9 @@ import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/providers/auth";
 import ButtonLink from "@/components/client/common/btn-link";
 import { UserInfo } from "./UserInfo";
+import { LANG_COOKIE_NAME } from "@/common/constant";
+import Cookies from "js-cookie";
+import { getLinkByLang, getS3URL } from "@/utils/url-utils";
 
 interface LanguageOption {
     icon: JSX.Element;
@@ -61,11 +64,18 @@ const Header = ({ vLang }: { vLang: string }) => {
     const handleOptionClick = (value: LanguageOption) => {
         setSelectedOption(value);
         setDropdownOpen(false);
+        Cookies.set(LANG_COOKIE_NAME, value?.value);
         setLang(value?.value);
-        if (typeof window !== "undefined" && document != null) {
-            document.cookie = "vLang=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC;";
-            document.cookie = "vLang=" + value?.value;
+        if (
+            pathname.startsWith("/login") ||
+            pathname.startsWith("/otp-password") ||
+            pathname.startsWith("/otp-password") ||
+            pathname.startsWith("/signin") ||
+            pathname.startsWith("/signup")
+        ) {
+            return;
         }
+        window.open(getLinkByLang(value?.value), "_self");
     };
 
     if (

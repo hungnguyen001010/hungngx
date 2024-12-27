@@ -10,6 +10,8 @@ import { useSelector } from "react-redux";
 import { useRouter } from "next/navigation";
 import { popupLoginSubmission, popupShareLink } from "@/action/popupModalSlice";
 import { translateText } from "@/utils/translate-utils";
+import { LANG_COOKIE_NAME } from "@/common/constant";
+import Cookies from "js-cookie";
 
 const Context = createContext({} as AuthContext);
 
@@ -38,6 +40,12 @@ export const AuthProvider: React.FC<{
             window.removeEventListener("resize", handleWindowSizeChange);
         };
     }, []);
+
+    useEffect(() => {
+        if (typeof window !== "undefined" && document != null) {
+            Cookies.set(LANG_COOKIE_NAME, lang);
+        }
+    }, [lang]);
 
     useEffect(() => {
         const vnToken = localStorage.getItem("vietnam-token") || "";

@@ -89,13 +89,13 @@ const menuItems = [
         enableDropdown: true,
         link: {
             type: "custom",
-            url: "/happy-vietnam",
+            url: "https://happy.vrviet.vn",
         },
         descriptionLinks: [
             {
                 link: {
                     type: "custom",
-                    url: "https://happy.vietnam.vn/cuoc-thi-2024/happyvietnam2024/",
+                    url: "https://happy.vrviet.vn/happy-vietnam/contest-entry/photo-contest",
                     label: "Photo and video consent",
                 },
                 id: "670541a7c8fec34af8bea316",
@@ -103,7 +103,7 @@ const menuItems = [
             {
                 link: {
                     type: "custom",
-                    url: "/happy-vietnam/contest-entry-detail",
+                    url: "https://happy.vrviet.vn/happy-vietnam/vote",
                     label: "Views",
                 },
                 id: "670541c3c8fec34af8bea317",

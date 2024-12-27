@@ -24,6 +24,13 @@ export function getLoginURL(callback: string = ""): string {
     return url;
 }
 
+export function getLinkByLang(lang: string): string {
+    if (!lang || lang == "vi") {
+        return `https://vrviet.vn/`;
+    }
+    return `https://${lang}.vrviet.vn/`;
+}
+
 export function getHomeVietnam(): string {
     if (window.location.origin.startsWith("http://103.")) {
         return origin + "/";
@@ -50,16 +57,16 @@ export function getLinkEvents(slug: string): string {
 }
 
 export function getLinkHpvnVote(): string {
-    return `https://vrviet.vn/happy-vietnam/vote`;
+    return `https://happy.vrviet.vn/happy-vietnam/vote`;
 }
 
 export function getLinkHpvnEnry(type: string): string {
-    return `https://vrviet.vn/happy-vietnam/contest-entry/${type}`;
+    return `https://happy.vrviet.vn/happy-vietnam/contest-entry/${type}`;
 }
 
 export function getLinkSubmissionDetail(submissionId?: string): string {
     if (!submissionId) {
         return "";
     }
-    return `https://vrviet.vn/happy-vietnam/contest-entry-detail/${submissionId}`;
+    return `https://happy.vrviet.vn/happy-vietnam/contest-entry-detail/${submissionId}`;
 }
