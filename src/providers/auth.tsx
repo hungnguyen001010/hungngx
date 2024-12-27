@@ -9,13 +9,7 @@ import { fetchProfileAsync } from "@/action/userSlice";
 import { useSelector } from "react-redux";
 import { useRouter } from "next/navigation";
 import { popupLoginSubmission, popupShareLink } from "@/action/popupModalSlice";
-import viTranslation from "@/i18n/locales/vi.json";
-import enTranslation from "@/i18n/locales/en.json";
-
-const translations: Record<string, Record<string, any>> = {
-    vi: viTranslation,
-    en: enTranslation,
-};
+import { translateText } from "@/utils/translate-utils";
 
 const Context = createContext({} as AuthContext);
 
@@ -76,18 +70,11 @@ export const AuthProvider: React.FC<{
         [profile, dispatch],
     );
 
-    const getNestedValue = (obj: Record<string, any>, path: string): string => {
-        return path.split(".").reduce((acc, key) => (acc && acc[key] !== undefined ? acc[key] : null), obj);
-    };
-
-    const dictionary = useMemo(() => translations[lang], [lang]);
-
     const useTranslate = useCallback(
-        (key: string) => {
-            const value = getNestedValue(dictionary, key);
-            return value || key;
+        (key: string, def: string = "") => {
+            return translateText(key, lang, def);
         },
-        [dictionary],
+        [lang],
     );
 
     const useActionPermisson = useCallback(
