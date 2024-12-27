@@ -58,6 +58,9 @@
         "share": "Chia sẻ",
         "restore": "Khôi phục",
         "login": "Đăng nhập",
+        "register": "Đăng ký",
+        "search_content": "Tìm kiếm nội dung",
+        "or": "Hoặc",
         "submit": "Gửi"
     },
     "layout": {
@@ -145,6 +148,14 @@
         }
     },
     "page": {
+        "login": {
+            "in_vietnam": "in Vietnam.vn",
+            "login_google": "Đăng nhập bằng Google",
+            "login_apple": "Đăng nhập bằng Apple",
+            "save_password": "Ghi nhớ đăng nhập",
+            "forget_password": "Quên mật khẩu?",
+            "no_account_yet": "Chưa có tài khoản?"
+        },
         "profile": {
             "update_profile": "Cập nhập thông tin",
             "profile_information": "Thông tin tài khoản",

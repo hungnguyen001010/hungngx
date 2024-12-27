@@ -14,6 +14,7 @@ import { useTranslation } from "react-i18next";
 interface LanguageOption {
     icon: JSX.Element;
     text: string;
+    value: string;
 }
 
 const AuthenTitle = () => {
@@ -31,7 +32,7 @@ const AuthenTitle = () => {
 };
 
 const Header = ({ vLang }: { vLang: string }) => {
-    const { i18n } = useTranslation();
+    const { i18n, t } = useTranslation();
 
     const [dropdownOpen, setDropdownOpen] = useState(false);
     const LANGE_OPTIONS = [
@@ -47,7 +48,7 @@ const Header = ({ vLang }: { vLang: string }) => {
         },
     ];
 
-    const [selectedOption, setSelectedOption] = useState(LANGE_OPTIONS.find(e => e.value == vLang) || LANGE_OPTIONS[0]);
+    const [selectedOption, setSelectedOption] = useState<LanguageOption>(LANGE_OPTIONS.find(e => e.value == vLang) || LANGE_OPTIONS[0]);
 
     const { isMobile } = useAuth();
 
@@ -58,7 +59,7 @@ const Header = ({ vLang }: { vLang: string }) => {
         setDropdownOpen(!dropdownOpen);
     };
 
-    const handleOptionClick = value => {
+    const handleOptionClick = (value: LanguageOption) => {
         setSelectedOption(value);
         setDropdownOpen(false);
         i18n.changeLanguage(value?.value);
@@ -66,10 +67,6 @@ const Header = ({ vLang }: { vLang: string }) => {
             document.cookie = "vLang=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC;";
             document.cookie = "vLang=" + value?.value;
         }
-    };
-
-    const handleLoginClick = () => {
-        router.push("/login");
     };
 
     if (
@@ -109,7 +106,11 @@ const Header = ({ vLang }: { vLang: string }) => {
                 </div>
                 <div className="flex items-center gap-6">
                     <div className="relative flex-grow-2 max-w-md w-[400px] h-10">
-                        <input type="text" className="rounded-md p-2 pl-10 h-full w-full focus:outline-none bg-[#F1F3F5]" placeholder="Tìm kiếm nội dung..." />
+                        <input
+                            type="text"
+                            className="rounded-md p-2 pl-10 h-full w-full focus:outline-none bg-[#F1F3F5]"
+                            placeholder={t("share.search_content") + " ..."}
+                        />
                         <MagnifyingGlassIcon className="h-5 text-gray-500 absolute left-3 top-1/2 transform -translate-y-1/2" />
                     </div>
                     <div className="relative flex-grow-1 min-w-14">

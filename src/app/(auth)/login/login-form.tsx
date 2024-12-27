@@ -12,6 +12,7 @@ import { postLogin } from "@/modules/auth/post-login";
 import { TOKEN_COOKIE_NAME } from "@/common/constant";
 import { useSearchParams } from "next/navigation";
 import { getHomeVietnam, getLinkLoginGoogle } from "@/utils/url-utils";
+import { useTranslation } from "react-i18next";
 
 const LoginForm: React.FC = () => {
     const [show, setShow] = useState(false);
@@ -20,6 +21,8 @@ const LoginForm: React.FC = () => {
     const [loading, setLoading] = useState<boolean>(false);
     const { isMobile } = useAuth();
     const searchParams = useSearchParams();
+    const { t } = useTranslation();
+
     async function LoginUser() {
         setLoading(true);
 
@@ -101,8 +104,8 @@ const LoginForm: React.FC = () => {
                                 />
                             </div>
                             <div className="text-center text-[#142A6C] font-bold text-2xl">
-                                <p className="mb-0 leading-35">Đăng nhập</p>
-                                <p className="mb-0 leading-35">trên Vietnam.vn</p>
+                                <p className="mb-0 leading-35">{t("share.login")}</p>
+                                <p className="mb-0 leading-35">{t("page.login.in_vietnam")}</p>
                             </div>
                             <button
                                 className="bg-white hover:bg-gray-100 text-gray-700 border-[#F7F7F7] 
@@ -110,19 +113,19 @@ const LoginForm: React.FC = () => {
                                 onClick={handleLoginGoogle}
                             >
                                 <GoogleIcon className="h-5 w-5 text-white" />
-                                Đăng nhập bằng Google
+                                {t("page.login.login_google")}
                             </button>
                             <button
                                 className="bg-white hover:bg-gray-100 text-gray-700 py-2 px-4 rounded 
                           focus:outline-none shadow-md focus:shadow-outline w-full flex flex-row items-center justify-center gap-3"
                             >
                                 <AppleIcon className="h-5 w-5" />
-                                Đăng nhập bằng Apple
+                                {t("page.login.login_apple")}
                             </button>
                         </div>
                         <div className="relative flex py-5 items-center px-8">
                             <div className="flex-grow border-t border-gray-400"></div>
-                            <span className="flex-shrink mx-4 text-gray-500">hoặc</span>
+                            <span className="flex-shrink mx-4 text-gray-500 lowercase">{t("share.or")}</span>
                             <div className="flex-grow border-t border-gray-400"></div>
                         </div>
                         <form className="bg-white shadow-md rounded px-8 pt-6 pb-8 flex-grow">
@@ -154,7 +157,7 @@ const LoginForm: React.FC = () => {
                                         type={show ? "text" : "password"}
                                         value={password}
                                         onChange={e => setPassword(e.target.value)}
-                                        placeholder="Nhập mật khẩu"
+                                        placeholder="Enter password"
                                     />
                                     {show ? (
                                         <EyeIcon className="h-5 w-5" onClick={() => setShow(false)} />
@@ -171,12 +174,12 @@ const LoginForm: React.FC = () => {
                                         id="rememberMe"
                                     />
                                     <label className="text-sm text-gray-700" htmlFor="rememberMe">
-                                        Ghi nhớ đăng nhập
+                                        {t("page.login.save_password")}
                                     </label>
                                 </div>
                                 <div className="flex">
                                     <a className="inline-block align-baseline font-bold text-sm text-primary hover:text-blue-700" href="/forgot-password">
-                                        Quên mật khẩu?
+                                        {t("page.login.forget_password")}?
                                     </a>
                                 </div>
                             </div>
@@ -189,14 +192,14 @@ const LoginForm: React.FC = () => {
                                     loading={loading}
                                     onClick={handleLogin}
                                 >
-                                    Đăng nhập
+                                    {t("share.login")}
                                 </Button>
                             </div>
                             <div className="mt-4 text-center">
                                 <p className="text-sm text-gray-700">
-                                    Chưa có tài khoản?{" "}
+                                    {t("page.login.no_account_yet")}?{" "}
                                     <a href="/signup" className="text-primary hover:text-blue-700 font-bold">
-                                        Đăng kí
+                                        {t("share.register")}
                                     </a>
                                 </p>
                             </div>
@@ -242,8 +245,8 @@ const LoginForm: React.FC = () => {
                             />
                         </div>
                         <div className="text-center text-[#142A6C] font-bold text-2xl">
-                            <p className="mb-0 leading-35">Đăng nhập</p>
-                            <p className="mb-0 leading-35">trên Vietnam.vn</p>
+                            <p className="mb-0 leading-35">{t("share.login")}</p>
+                            <p className="mb-0 leading-35">{t("page.login.in_vietnam")}</p>
                         </div>
                         <button
                             className="bg-white hover:bg-gray-100 text-gray-700 border-[#F7F7F7] 
@@ -251,19 +254,19 @@ const LoginForm: React.FC = () => {
                             onClick={handleLoginGoogle}
                         >
                             <GoogleIcon className="h-5 w-5 text-white" />
-                            Đăng nhập bằng Google
+                            <p className="mb-0 leading-35">{t("page.login.login_google")}</p>
                         </button>
                         <button
                             className="bg-white hover:bg-gray-100 text-gray-700 py-2 px-4 rounded 
                           focus:outline-none shadow-md focus:shadow-outline w-full flex flex-row items-center justify-center gap-3"
                         >
                             <AppleIcon className="h-5 w-5" />
-                            Đăng nhập bằng Apple
+                            <p className="mb-0 leading-35">{t("page.login.login_apple")}</p>
                         </button>
                     </div>
                     <div className="relative flex py-5 items-center">
                         <div className="flex-grow border-t border-gray-400"></div>
-                        <span className="flex-shrink mx-4 text-gray-500">hoặc</span>
+                        <span className="flex-shrink mx-4 text-gray-500 lowercase">{t("share.or")}</span>
                         <div className="flex-grow border-t border-gray-400"></div>
                     </div>
                     <form className="bg-white rounded pt-6 pb-8 flex-grow">
@@ -285,7 +288,7 @@ const LoginForm: React.FC = () => {
                         </div>
                         <div className="mb-6">
                             <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="password">
-                                Mật khẩu
+                                {t("share.password")}
                             </label>
                             <div className="flex flex-row items-center border rounded shadow appearance-none w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
                                 <LockClosedIcon className="h-5 w-5 text-gray-400 " />
@@ -295,7 +298,7 @@ const LoginForm: React.FC = () => {
                                     type={show ? "text" : "password"}
                                     value={password}
                                     onChange={e => setPassword(e.target.value)}
-                                    placeholder="Nhập mật khẩu"
+                                    placeholder="Enter password"
                                 />
                                 {show ? (
                                     <EyeIcon className="h-5 w-5" onClick={() => setShow(false)} />
@@ -312,12 +315,12 @@ const LoginForm: React.FC = () => {
                                     id="rememberMe"
                                 />
                                 <label className="text-sm text-gray-700" htmlFor="rememberMe">
-                                    Ghi nhớ đăng nhập
+                                    {t("page.login.save_password")}
                                 </label>
                             </div>
                             <div className="flex">
                                 <a className="inline-block align-baseline font-bold text-sm text-primary hover:text-blue-700" href="/forgot-password">
-                                    Quên mật khẩu?
+                                    {t("page.login.forget_password")}
                                 </a>
                             </div>
                         </div>
@@ -330,14 +333,14 @@ const LoginForm: React.FC = () => {
                                 onClick={handleLogin}
                                 className="bg-primary hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline w-full"
                             >
-                                Đăng nhập
+                                {t("share.login")}
                             </Button>
                         </div>
                         <div className="mt-4 text-center">
                             <p className="text-sm text-gray-700">
-                                Chưa có tài khoản?{" "}
+                                {t("page.login.no_account_yet")}{" "}
                                 <a href="/signup" className="text-primary hover:text-blue-700 font-bold">
-                                    Đăng kí
+                                    {t("share.register")}
                                 </a>
                             </p>
                         </div>

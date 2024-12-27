@@ -58,6 +58,9 @@
         "share": "Share",
         "restore": "Restore",
         "login": "Login",
+        "register": "Register",
+        "search_content": "Search content",
+        "or": "Or",
         "submit": "Submit"
     },
     "layout": {
@@ -145,6 +148,14 @@
         }
     },
     "page": {
+        "login": {
+            "in_vietnam": "in Vietnam.vn",
+            "login_google": "Login by Google",
+            "login_apple": "Login by Apple",
+            "save_password": "Remember login",
+            "forget_password": "Forgot password?",
+            "no_account_yet": "No account yet?"
+        },
         "profile": {
             "update_profile": "Update Profile",
             "profile_information": "Profile Information",
