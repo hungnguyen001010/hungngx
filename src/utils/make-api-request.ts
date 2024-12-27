@@ -27,7 +27,7 @@ export const makeApiRequest = async <T>(endpoint: string, options: ApiRequestOpt
   // Construct the full URL with query parameters
   const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://vrviet.vn';
   const langeApi = vLang && vLang != 'vi' ? vLang + '' : '';
-  const apiVersion = process.env.NEXT_PUBLIC_API_PREFIX_VERSION || 'api';
+  const apiVersion = process.env.NEXT_PUBLIC_API_PREFIX_VERSION || '/api';
   const url = new URL(`${langeApi}${apiVersion}${endpoint}`, baseUrl);
 
   const isFormData = body && body instanceof FormData;

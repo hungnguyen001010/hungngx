@@ -9,7 +9,7 @@ import Footer from '../original/components/Footer';
 function PostDetailLayout({ children }: { children: ReactNode }) {
 	return (
 		<div className="flex flex-col min-h-screen">
-			<Header />
+			<Header vLang='vi'/>
 			<Navigation />
 			{children}
 			<div className="min-h-[51rem] w-full max-h-[51rem] d-flex">
