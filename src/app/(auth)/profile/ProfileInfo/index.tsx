@@ -15,6 +15,7 @@ import { getS3URL } from "@/utils/url-utils";
 import { RootState, useAppDispatch } from "@/store/store";
 import { fetchCommentByMeAsync } from "@/action/commentSlice";
 import { useSelector } from "react-redux";
+import EditableInputWithAvatar from "@/components/EditableInputWithAvatar";
 
 const { Title } = Typography;
 
@@ -38,17 +39,7 @@ const ProfileInfo = () => {
     return (
         <div style={{ padding: "20px" }}>
             <Space direction="vertical" size="large" style={{ width: "100%" }}>
-                <div className="flex flex-row items-center justify-between">
-                    <div className="flex flex-row items-center">
-                        <Avatar size={64} icon={<UserOutlined />} src={getS3URL(profile?.avatar || profile?.avatarUrl)} />
-                        <Title level={4} className="ml-2">
-                            {profile?.displayName}
-                        </Title>
-                    </div>
-                    <Button type="default" className="flex">
-                        Chỉnh sửa
-                    </Button>
-                </div>
+                <EditableInputWithAvatar value={profile?.displayName} avatar={profile?.avatar} />
                 <Form layout="vertical">
                     <Title level={5} style={{ color: "#142A6C" }}>
                         Quản lý tài khoản
