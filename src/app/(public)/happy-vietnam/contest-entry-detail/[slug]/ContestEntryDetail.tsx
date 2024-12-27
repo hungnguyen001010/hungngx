@@ -86,7 +86,7 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
     const records = useSelector((state: RootState) => state.comment.records);
     const submission = useSelector((state: RootState) => state.happy.submissionModel.submission) || submissionServer;
     const commentCount = records[submissionServer?.submissionId]?.commentCounter || 0;
-    const { statusUser } = useAuth();
+    const { statusUser, t } = useAuth();
 
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {
@@ -134,10 +134,14 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
                                     <div className="container">
                                         <div className="mt-4">
                                             <Title level={5}>
-                                                <Text className="font-normal"> Mã bài dự thi: {submission.submissionId}</Text>
+                                                <Text className="font-normal">
+                                                    {t("share.submissionId")}: {submission.submissionId}
+                                                </Text>
                                             </Title>
                                             <Title level={5}>
-                                                <Text className="font-normal"> Đơn vị: {getLabelOriType(submission.orgType)}</Text>
+                                                <Text className="font-normal">
+                                                    {t("share.unit")}: {getLabelOriType(submission.orgType)}
+                                                </Text>
                                             </Title>
                                             <Title level={5}>
                                                 <Text className="font-normal">{submission.content}</Text>

@@ -27,7 +27,7 @@ const PostPage = (props: IPostPage) => {
     const dispatch = useAppDispatch();
     const submission = props.submission;
     const comments = props.comments;
-    const { profile, usePopupShareLink } = useAuth();
+    const { profile, usePopupShareLink, t } = useAuth();
     const records = useSelector((state: RootState) => state.comment.records);
     const commentCount = records[submission?.submissionId]?.commentCounter || 0;
 
@@ -80,19 +80,19 @@ const PostPage = (props: IPostPage) => {
                 <div className="py-4">
                     <div className="mt-4">
                         <Title level={5}>
-                            Mã bài dự thi: <Text className="font-normal">{submission.submissionId}</Text>
+                            {t("share.submissionId")}: <Text className="font-normal">{submission.submissionId}</Text>
                         </Title>
                         <Title level={5}>
-                            Tác phẩm: <Text className="font-normal">{submission.title}</Text>
+                            {t("share.work")}: <Text className="font-normal">{submission.title}</Text>
                         </Title>
                         <Title level={5}>
-                            Chụp tại: <Text className="font-normal">{LOCATION_OPTIONS.find(e => e.value == submission.location)?.label}</Text>
+                            {t("share.capture_at")}: <Text className="font-normal">{LOCATION_OPTIONS.find(e => e.value == submission.location)?.label}</Text>
                         </Title>
                         <Title level={5}>
-                            Đơn vị: <Text className="font-normal">{submission.orgType}</Text>
+                            {t("share.unit")}: <Text className="font-normal">{submission.orgType}</Text>
                         </Title>
                         <Title level={5}>
-                            Lời giới thiệu: <Text className="font-normal">{submission.content}</Text>
+                            {t("share.introduction")}: <Text className="font-normal">{submission.content}</Text>
                         </Title>
                         <p>
                             <LinkOutlined onClick={() => copyLink(linkDetail)} style={{ color: "#1677ff" }} className="mr-2" />

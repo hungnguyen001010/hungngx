@@ -39,6 +39,8 @@
         "processing": "Đang xử lý",
         "confirm_title": "Vui lòng xác nhận lại!",
         "image": "Hình ảnh",
+        "photo": "Ảnh",
+        "photo_album": "Bộ ảnh",
         "title": "Tiêu đề",
         "origin": "Đơn vị",
         "location": "Ví trí",
@@ -49,7 +51,11 @@
         "parent": "Cha",
         "excerpt": "Trích đoạn",
         "content": "Nội dung",
-        "submissionId": "Mã bài thi",
+        "submissionId": "Mã bài dự thi",
+        "work": "Tác phẩm",
+        "capture_at": "Chụp tại",
+        "unit": "Đơn vị",
+        "introduction": "Lời giới thiệu",
         "follow": "Theo dỗi",
         "unfollow": "Bỏ theo dỗi",
         "contact": "Liên hệ",
@@ -71,7 +77,6 @@
         "cancel": "Hủy",
         "submit": "Gửi"
     },
-
     "layout": {
         "event": {
             "follower": "người quan tâm"
@@ -311,6 +316,11 @@
             "update": "Cập nhập apikey",
             "delete_msg": "Bạn có chắc là muốn xóa apikey này không?"
         }
+    },
+    "hpvn": {
+        "news": "Tin mới",
+        "tlct": "Thể loại cuộc thi",
+        "contest": "Dự thi"
     },
     "options": {
         "orgType": {

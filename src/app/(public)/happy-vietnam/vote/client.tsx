@@ -16,7 +16,6 @@ import { ISubmission, ISubmissionSearch } from "@/models/submission";
 import { AsyncThunkAction, ThunkDispatch } from "@reduxjs/toolkit";
 import { UnknownAction } from "redux";
 import { useAuth } from "@/providers/auth";
-import ModelShareLink from "../../../../components/client/ModelShareLink";
 
 const { Option } = Select;
 
@@ -87,7 +86,7 @@ const ClientCommopment = () => {
     const pageSize = useSelector((state: RootState) => state.happy.pageSize);
     const search = useSelector((state: RootState) => state.happy.search);
     const [text, setText] = useState<string>("");
-    const { statusUser } = useAuth();
+    const { statusUser, t } = useAuth();
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {
             return;
@@ -186,10 +185,10 @@ const ClientCommopment = () => {
                 </div>
                 <Radio.Group value={search.type} buttonStyle="solid">
                     <Radio.Button onChange={() => dispatch(reSetSubmissions({ ...search, type: "PHOTO" }))} value="PHOTO">
-                        Ảnh
+                        {t("share.photo")}
                     </Radio.Button>
                     <Radio.Button onChange={() => dispatch(reSetSubmissions({ ...search, type: "PHOTO_ALBUM" }))} value="PHOTO_ALBUM">
-                        Bộ Ảnh
+                        {t("share.photo_album")}
                     </Radio.Button>
                     <Radio.Button onChange={() => dispatch(reSetSubmissions({ ...search, type: "VIDEO" }))} value="VIDEO">
                         Video

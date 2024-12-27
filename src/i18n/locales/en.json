@@ -39,6 +39,8 @@
         "processing": "Processing",
         "confirm_title": "Confirmation Alert!",
         "image": "Image",
+        "photo": "Photo",
+        "photo_album": "Gallery",
         "title": "Title",
         "origin": "Origin",
         "location": "Location",
@@ -49,7 +51,11 @@
         "parent": "Parent",
         "excerpt": "Excerpt",
         "content": "Content",
-        "submissionId": "SubmissionId",
+        "submissionId": "Contest Entry Code",
+        "work": "Work",
+        "capture_at": "Capture at",
+        "unit": "Unit",
+        "introduction": "Introduction",
         "follow": "Follow",
         "unfollow": "Unfollow",
         "contact": "Contact",
@@ -313,6 +319,11 @@
             "update": "Update apikey",
             "delete_msg": "Are you sure to delete this apikey"
         }
+    },
+    "hpvn": {
+        "news": "News",
+        "tlct": "Contest category",
+        "contest": "Contest"
     },
     "options": {
         "orgType": {
