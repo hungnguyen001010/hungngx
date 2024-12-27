@@ -1,6 +1,5 @@
 "use client";
 
-import { useNavigate } from "react-router-dom";
 import { IPost } from "@/models/post";
 import { formatDate } from "@/utils/dayutils";
 import { useEffect, useState } from "react";
