@@ -10,6 +10,7 @@ import { useSelector } from "react-redux";
 import { fetchPostsByTagIdAsync } from "@/action/postSlice";
 import { PostAuthorSectionCard } from "@/components/PostAuthorSectionCard";
 import { Button } from "antd";
+import { useAuth } from "@/providers/auth";
 
 const TagInfo = ({ tag }: { tag: ITag }) => {
     const dispatch = useAppDispatch();
@@ -17,6 +18,7 @@ const TagInfo = ({ tag }: { tag: ITag }) => {
     const page = useSelector((state: RootState) => state.posts.page);
     const pageSize = useSelector((state: RootState) => state.posts.pageSize);
     const more = useSelector((state: RootState) => state.posts.more);
+    const { t } = useAuth();
 
     const handleFetchMoreItem = () => {
         dispatch(fetchPostsByTagIdAsync({ tagId: tag.tagId, page: page, pageSize, more: true }));
@@ -50,7 +52,7 @@ const TagInfo = ({ tag }: { tag: ITag }) => {
             </section>
             {more && (
                 <Button color="primary" variant="filled" className="px-4 py-2 rounded-md flex mx-auto justify-center mb-6" onClick={handleFetchMoreItem}>
-                    Xem thêm
+                    {t("share.seen_more")}
                 </Button>
             )}
         </div>

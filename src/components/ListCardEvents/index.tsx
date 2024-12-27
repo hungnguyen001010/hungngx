@@ -84,7 +84,7 @@ interface IListCardNewsProps {
     onLoadMore?: () => void;
 }
 const ListCardEvents: React.FC<IListCardNewsProps> = ({ events, listTitle, isBookmark, type, loading, onLoadMore, more }) => {
-    const { isMobile } = useAuth();
+    const { t } = useAuth();
 
     return (
         <div className={`flex max-w-[1000px] w-full flex-col`}>
@@ -104,7 +104,7 @@ const ListCardEvents: React.FC<IListCardNewsProps> = ({ events, listTitle, isBoo
                             }}
                         >
                             <Button color="primary" variant="filled" className="px-4 py-2 rounded-md flex mx-auto justify-center mb-6" onClick={onLoadMore}>
-                                Xem thêm
+                                {t("share.seen_more")}
                             </Button>
                         </div>
                     ) : (

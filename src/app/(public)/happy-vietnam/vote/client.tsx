@@ -48,7 +48,7 @@ const VoteSubmission = () => {
     const more = useSelector((state: RootState) => state.happy.more);
     const search = useSelector((state: RootState) => state.happy.search);
     const status = useSelector((state: RootState) => state.happy.status);
-
+    const { t } = useAuth();
     const loading = status == "init" || status == "loading";
 
     const handleFetchMoreItem = () => {
@@ -75,7 +75,7 @@ const VoteSubmission = () => {
             )}
             {!loading && more && (
                 <Button color="primary" variant="filled" className="px-4 py-2 rounded-md flex mx-auto justify-center mb-6" onClick={handleFetchMoreItem}>
-                    Xem thêm
+                    {t("share.seen_more")}
                 </Button>
             )}
         </React.Fragment>

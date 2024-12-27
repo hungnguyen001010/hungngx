@@ -10,6 +10,7 @@ import { fetchPostsByCategoryIdAsync } from "@/action/postSlice";
 import { RootState, useAppDispatch } from "@/store/store";
 import { useSelector } from "react-redux";
 import { formatDate } from "@/utils/dayutils";
+import { useAuth } from "@/providers/auth";
 
 const { Header, Content } = Layout;
 const { Title, Paragraph } = Typography;
@@ -20,6 +21,7 @@ const HappyVietNamNews = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
 
     const posts = useSelector((state: RootState) => state.posts.posts);
     const status = useSelector((state: RootState) => state.posts.status);
+    const { t } = useAuth();
 
     useEffect(() => {
         dispatch(fetchPostsByCategoryIdAsync({ categoryId: happyEvent.categoryId, page: 0, pageSize: 3, more: false }));
@@ -41,7 +43,7 @@ const HappyVietNamNews = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                 <div className="flex justify-between">
                     <Paragraph className="flex">Thời hạn nộp tác phẩm: {formatDate(happyEvent.tsEnd, "DD/MM/YYYY", true)}</Paragraph>
                     <Button className="text-primary bg-[#EFF6FF] flex border-none">
-                        Xem thêm
+                        {t("share.seen_more")}
                         <RightOutlined className="w-5 h-5" />
                     </Button>
                 </div>

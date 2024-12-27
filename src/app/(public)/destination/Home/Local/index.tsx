@@ -14,6 +14,7 @@ import EmptyData from "@/components/EmptyData";
 import { fetchPostsByCategoryIdAsync } from "@/action/postSlice";
 import { Button, Typography } from "antd";
 import { PostAuthorSectionCard } from "@/components/PostAuthorSectionCard";
+import { useAuth } from "@/providers/auth";
 
 const LocalDestination: React.FC = () => {
     const dispatch = useAppDispatch();
@@ -22,6 +23,7 @@ const LocalDestination: React.FC = () => {
     const pageSize = useSelector((state: RootState) => state.posts.pageSize);
     const more = useSelector((state: RootState) => state.posts.more);
     const status = useSelector((state: RootState) => state.posts.status);
+    const { t } = useAuth();
 
     const handleFetchMoreItem = () => {
         dispatch(fetchPostsByCategoryIdAsync({ categoryId: "ce9e02d336a24312a4759e24920aedd7", page: page, pageSize, more: true }));
@@ -62,7 +64,7 @@ const LocalDestination: React.FC = () => {
             </div>
             {more && (
                 <Button color="primary" variant="filled" className="px-4 py-2 rounded-md flex mx-auto justify-center mb-6" onClick={handleFetchMoreItem}>
-                    Xem thêm
+                    {t("share.seen_more")}
                 </Button>
             )}
         </div>
