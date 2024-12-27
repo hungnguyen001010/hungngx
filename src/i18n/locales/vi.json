@@ -1,0 +1,287 @@
+{
+    "greeting": "Hello, {{name}}!",
+    "share": {
+        "name": "Tên",
+        "name_user": "Tên",
+        "user_name": "Tài khoản",
+        "password": "Mật khẩu",
+        "new_password": "Mật khẩu mới",
+        "confirm_password": "Nhập lại mât khẩu mới",
+        "add_new": "Thêm mới",
+        "reload": "Tải lại",
+        "action": "Hành động",
+        "status": "Trạng thái",
+        "type": "Thể loại",
+        "lang": "Ngôn ngữ",
+        "email": "Email",
+        "avatar": "Ảnh đại diện",
+        "thumpAvatar": "Ảnh nền",
+        "coverPhoto": "Ảnh bìa",
+        "description": "Ghi chú",
+        "permission": "Phân quyền",
+        "create_time": "Ngày tạo",
+        "update_time": "Ngày chỉnh sửa",
+        "published_time": "Ngày đăng",
+        "time": "Thời gian",
+        "edit": "Sửa",
+        "delete": "Xóa",
+        "add": "Thêm",
+        "active": "Đang hoạt động",
+        "inactive": "Không hoạt động",
+        "enable": "Bật",
+        "disable": "Tắt",
+        "all": "Tất cả",
+        "no": "Từ chối",
+        "yes": "Đồng ý",
+        "role": "Chức vụ",
+        "success": "Thành công",
+        "processing": "Đang xử lý",
+        "confirm_title": "Vui lòng xác nhận lại!",
+        "image": "Hình ảnh",
+        "title": "Tiêu đề",
+        "origin": "Đơn vị",
+        "location": "Ví trí",
+        "address": "Địa chỉ",
+        "linkMap": "Link Map",
+        "eventDateOn": "Thời gian diễn ra",
+        "slug": "Đường dẫn",
+        "parent": "Cha",
+        "excerpt": "Trích đoạn",
+        "content": "Nội dung",
+        "submissionId": "Mã bài thi",
+        "filename": "Tên file",
+        "url": "Đường dẫn",
+        "alt": "Alt",
+        "view": "Xem",
+        "like": "Thích",
+        "vote": "Bình chọn",
+        "share": "Chia sẻ",
+        "restore": "Khôi phục",
+        "login": "Đăng nhập",
+        "submit": "Gửi"
+    },
+    "layout": {
+        "menu": {
+            "dashboard": "Trang chủ",
+            "manager_user": "Thành viên",
+            "manager_apikey": "Quản lý Apikey",
+            "manager_project": "Quản lý dự án",
+            "manager_menu": "Menu",
+            "manager_setting_post": "Cài đặt bài viết",
+            "manager_setting_page": "Cài đặt website",
+            "manager_category": "Danh mục",
+            "manager_tag": "Chủ đề",
+            "manager_layout": "Biễu mẫu bài viết",
+            "manager_content": "Hiển thị thành phần",
+            "manager_post": "Bài viết",
+            "manager_event": "Sự kiện",
+            "manager_media": "Media",
+            "manager_glossary": "Quản lý Glossary",
+            "history_glossary": "Lịch sử Glossary",
+            "history_translate": "Lịch sử dịch",
+            "edit_translate": "Chỉnh sửa Glossary",
+            "manager_translation": "Cải thiện dịch",
+            "happy_2024": "Happy 2024",
+            "manager_submission_photo": "Cuộc thi ảnh",
+            "profile": "Tài khoản",
+            "error": "Lỗi page",
+            "error_404": "404",
+            "error_403": "403",
+            "error_500": "500",
+            "no_search_result": "Không có kết quả",
+            "to_navigate": "to navigate",
+            "to_open": "to open",
+            "items_number": "Total {{total}} items"
+        },
+        "drop_menu": {
+            "setting": "Cài đặt",
+            "profile": "Tài khoản",
+            "password": "Mật khẩu",
+            "logout": "Thoát"
+        },
+        "drawer": {
+            "close": "Đóng",
+            "open": "Mở",
+            "settings": "Cài đặt",
+            "notifications": "Thông báo",
+            "theme_mode": "Chế độ nền",
+            "others": "Khác",
+            "breadcrumb": "Breadcrumb",
+            "theme_dark": "Tối",
+            "theme_light": "Sáng",
+            "theme_system": "Hệ thống",
+            "screen_full": "Toàn màn hình",
+            "screen_exit": "Thoát toàn màn hình"
+        },
+        "glossary": {
+            "owner_name": "Người thực hiện",
+            "source_lang": "Ngôn ngữ nguồn",
+            "target_lang": "Ngôn ngữ đích",
+            "old_content": "Nội dụng cũ",
+            "source_content": "Nội dung nguồn",
+            "target_content": "Nội dung đích",
+            "format": {
+                "title": "Dạng",
+                "options": {
+                    "page": "Trang",
+                    "paragraph": "Đoạn văn",
+                    "keyword": "Từ khóa"
+                }
+            }
+        },
+        "translation": {
+            "lang": "Ngôn ngữ",
+            "owner_name": "Người thực hiện",
+            "source_lang": "Ngôn ngữ nguồn",
+            "target_lang": "Ngôn ngữ đích",
+            "source_content": "Nội dung nguồn",
+            "target_content": "Nội dung đích"
+        },
+        "translate": {
+            "lang": "Ngôn ngữ",
+            "format": "Định dạng",
+            "content": "Nội dung",
+            "translation": "Dịch"
+        }
+    },
+    "page": {
+        "profile": {
+            "update_profile": "Cập nhập thông tin",
+            "profile_information": "Thông tin tài khoản",
+            "password_setting": "Cài đặt mật khẩu"
+        },
+        "manager_project": {
+            "key": "Dự án",
+            "checked": "Xem thông tin",
+            "unchecked": "Bỏ xem thông tin",
+            "loading": "Đang tải thông tin dự án",
+            "empty": "Chưa có dự án nào",
+            "loading_error": "Có lỗi trong quá trình tải dự án"
+        },
+        "manager_user": {
+            "key": "Thành viên",
+            "keys": "Thành viên",
+            "add": "Tạo mới thành viên",
+            "update": "Cập nhập thành viên",
+            "delete_msg": "Bạn có chắc là muốn xóa thành viên này không",
+            "loading": "Đang tải thông tin thành viên",
+            "loading_error": "Chưa có thành viên nào",
+            "error": "Có lỗi trong quá trình tải danh sách thành viên"
+        },
+        "manager_glossary": {
+            "key": "Glossary",
+            "add": "Tạo mới glossary",
+            "update": "Cập nhập glossary",
+            "delete_msg": "Bạn có chắc là muốn xóa glossary này không",
+            "loading": "Đang tải thông tin glossary",
+            "loading_error": "Chưa có glossary nào",
+            "error": "Có lỗi trong quá trình tải dự án"
+        },
+        "manager_menu": {
+            "enable_new_link": "Mở tab mới",
+            "children": "Số lượng menu con"
+        },
+        "manager_category": {
+            "key": "Danh mục",
+            "keys": "Danh mục",
+            "enable_new_link": "Mở tab mới",
+            "children": "Số lượng menu con",
+            "add": "Tạo mới danh mục",
+            "update": "Cập nhập danh mục",
+            "delete_msg": "Bạn có chắc là muốn xóa danh mục này không",
+            "loading": "Đang tải thông tin danh mục",
+            "loading_error": "Chưa có danh mục nào",
+            "error": "Có lỗi trong quá trình tải dự án"
+        },
+        "manager_tag": {
+            "key": "Chủ đề",
+            "keys": "Chủ đề",
+            "enable_new_link": "Mở tab mới",
+            "children": "Số lượng chủ đề con",
+            "add": "Tạo mới chủ đề",
+            "update": "Cập nhập chủ đề",
+            "delete_msg": "Bạn có chắc là muốn xóa chủ đề này không",
+            "loading": "Đang tải thông tin chủ đề",
+            "loading_error": "Chưa có chủ đề nào",
+            "error": "Có lỗi trong quá trình tải dự án"
+        },
+        "manager_content": {
+            "key": "Cấu trúc thành phần",
+            "keys": "Cấu trúc thành phần",
+            "enable_new_link": "Mở tab mới",
+            "edit_page": "Chỉnh sữa cấu trúc",
+            "add": "Tạo mới cấu trúc",
+            "update": "Cập nhập cấu trúc",
+            "delete_msg": "Bạn có chắc là muốn xóa cấu trúc này không",
+            "loading": "Đang tải thông tin cấu trúc",
+            "loading_error": "Chưa có data nào",
+            "error": "Có lỗi trong quá trình tải dự án"
+        },
+        "manager_layout": {
+            "key": "Biễu mẫu bài viết",
+            "keys": "Biễu mẫu bài viết",
+            "enable_new_link": "Mở tab mới",
+            "children": "Số lượng bố biễu mẫu",
+            "edit_page": "Chỉnh sữa biễu mẫu",
+            "add": "Tạo mới biễu mẫu",
+            "update": "Cập nhập biễu mẫu",
+            "delete_msg": "Bạn có chắc là muốn xóa biễu mẫu này không",
+            "loading": "Đang tải thông tin biễu mẫu",
+            "loading_error": "Chưa có biễu mẫu nào",
+            "error": "Có lỗi trong quá trình tải dự án"
+        },
+        "manager_post": {
+            "key": "Bài viết",
+            "keys": "Bài viết",
+            "enable_new_link": "Mở tab mới",
+            "children": "Số lượng menu con",
+            "add": "Tạo mới bài viết",
+            "update": "Cập nhập bài viết",
+            "delete_msg": "Bạn có chắc là muốn xóa bài viết này không",
+            "loading": "Đang tải thông tin bài viết",
+            "loading_error": "Chưa có bài viết nào",
+            "error": "Có lỗi trong quá trình tải dự án"
+        },
+        "manager_event": {
+            "key": "Sự kiện",
+            "keys": "Sự kiện",
+            "enable_new_link": "Mở tab mới",
+            "children": "Số lượng menu con",
+            "add": "Tạo mới sự kiện",
+            "update": "Cập nhập sự kiện",
+            "delete_msg": "Bạn có chắc là muốn xóa sự kiện này không",
+            "loading": "Đang tải thông tin sự kiện",
+            "loading_error": "Chưa có sự kiện nào",
+            "error": "Có lỗi trong quá trình tải dự án"
+        },
+        "manager_author": {
+            "key": "Tác giả",
+            "keys": "Tác giả"
+        },
+        "manager_figure": {
+            "key": "Gương mặt",
+            "keys": "Những gương mặt"
+        },
+        "manager_media": {
+            "key": "Thư viện",
+            "keys": "Thư viện",
+            "add": "Tạo mới thư viện",
+            "update": "Cập nhập thư viện",
+            "delete_msg": "Bạn có chắc là muốn xóa thư viện này không",
+            "loading": "Đang tải thông tin thư viện",
+            "loading_error": "Chưa có thư viện nào",
+            "error": "Có lỗi trong quá trình tải dự án"
+        },
+        "manager_apikey": {
+            "add": "Tạo mới akikey",
+            "update": "Cập nhập apikey",
+            "delete_msg": "Bạn có chắc là muốn xóa apikey này không?"
+        }
+    },
+    "options": {
+        "orgType": {
+            "INDIVIDUAL": "Cá nhân",
+            "ORGANIZATION": "Tổ chức"
+        }
+    }
+}

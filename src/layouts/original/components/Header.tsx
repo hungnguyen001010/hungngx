@@ -1,139 +1,149 @@
-'use client';
+"use client";
 
-import {
-  ChevronDownIcon,
-  MagnifyingGlassIcon,
-} from '@heroicons/react/24/outline';
-import { useState } from 'react';
-import VietNameseFlagIcon from '../../../components/Icons/VietNameseFlagIcon';
-import EnglishFlagIcon from '../../../components/Icons/EnglishFlagIcon';
-import VietNamIcon from '../../../components/Icons/VietNamIcon';
-import { usePathname, useRouter, } from 'next/navigation';
-import { useAuth } from '@/providers/auth';
-import ButtonLink from '@/components/client/common/btn-link';
-import { UserInfo } from './UserInfo';
+import { ChevronDownIcon, MagnifyingGlassIcon } from "@heroicons/react/24/outline";
+import { useState } from "react";
+import VietNameseFlagIcon from "../../../components/Icons/VietNameseFlagIcon";
+import EnglishFlagIcon from "../../../components/Icons/EnglishFlagIcon";
+import VietNamIcon from "../../../components/Icons/VietNamIcon";
+import { usePathname, useRouter } from "next/navigation";
+import { useAuth } from "@/providers/auth";
+import ButtonLink from "@/components/client/common/btn-link";
+import { UserInfo } from "./UserInfo";
+import { useTranslation } from "react-i18next";
 
 interface LanguageOption {
-  icon: JSX.Element;
-  text: string;
+    icon: JSX.Element;
+    text: string;
 }
 
 const AuthenTitle = () => {
-  const { profile } = useAuth();
-  if (!profile || !profile.displayName) {
+    const { profile } = useAuth();
+    const { t } = useTranslation();
+
+    if (!profile || !profile.displayName) {
+        return (
+            <ButtonLink className="bg-[#1A2672] w-[115px]" href="/login">
+                {t("share.login")}
+            </ButtonLink>
+        );
+    }
+    return <UserInfo profile={profile} />;
+};
+
+const Header = ({ vLang }: { vLang: string }) => {
+    const { i18n } = useTranslation();
+
+    const [dropdownOpen, setDropdownOpen] = useState(false);
+    const LANGE_OPTIONS = [
+        {
+            icon: <VietNameseFlagIcon />,
+            text: "Việt nam",
+            value: "vi",
+        },
+        {
+            icon: <EnglishFlagIcon />,
+            text: "English",
+            value: "en",
+        },
+    ];
+
+    const [selectedOption, setSelectedOption] = useState(LANGE_OPTIONS.find(e => e.value == vLang) || LANGE_OPTIONS[0]);
+
+    const { isMobile } = useAuth();
+
+    const router = useRouter();
+    const pathname = usePathname();
+
+    const toggleDropdown = () => {
+        setDropdownOpen(!dropdownOpen);
+    };
+
+    const handleOptionClick = value => {
+        setSelectedOption(value);
+        setDropdownOpen(false);
+        i18n.changeLanguage(value?.value);
+        if (typeof window !== "undefined" && document != null) {
+            document.cookie = "vLang=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC;";
+            document.cookie = "vLang=" + value?.value;
+        }
+    };
+
+    const handleLoginClick = () => {
+        router.push("/login");
+    };
+
+    if (
+        isMobile &&
+        (pathname.startsWith("/login") ||
+            pathname.startsWith("/otp-password") ||
+            pathname.startsWith("/otp-password") ||
+            pathname.startsWith("/signin") ||
+            pathname.startsWith("/signup"))
+    ) {
+        return <></>;
+    }
+
+    if (isMobile) {
+        return (
+            <header className="bg-white shadow w-full">
+                <div className="mx-auto flex justify-between items-center p-4">
+                    <div className="flex items-center">
+                        <VietNamIcon className="h-10 w-22" />
+                    </div>
+                    <div className="flex items-center gap-4">
+                        <div className="relative flex-grow-2 max-w-md w-[40px] h-10">
+                            <MagnifyingGlassIcon className="h-5 text-gray-500 absolute left-3 top-1/2 transform -translate-y-1/2" />
+                        </div>
+                        <AuthenTitle />
+                    </div>
+                </div>
+            </header>
+        );
+    }
+
     return (
-      <ButtonLink className='bg-[#1A2672]' href='/login'>
-        Đăng nhập
-      </ButtonLink>
-    );
-  }
-  return <UserInfo profile={profile} />;
-}
-
-
-const Header = () => {
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [selectedOption, setSelectedOption] = useState({
-    icon: <VietNameseFlagIcon className="h-5 w-5 mr-2" />,
-    text: 'Việt nam',
-  });
-  const [options, setOptions] = useState<LanguageOption[]>([
-    { icon: <EnglishFlagIcon />, text: 'English' },
-  ]);
-  const { isMobile } = useAuth();
-
-  const router = useRouter();
-  const pathname = usePathname();
-
-  const toggleDropdown = () => {
-    setDropdownOpen(!dropdownOpen);
-  };
-
-  const handleOptionClick = (option: LanguageOption) => {
-    setOptions(() => {
-      const newOptions = options.filter((o) => o.text !== option.text);
-      return [selectedOption, ...newOptions];
-    });
-    setSelectedOption(option);
-    setDropdownOpen(false);
-  };
-
-  const handleLoginClick = () => {
-    router.push('/login');
-  };
-
-  if (isMobile && (pathname.startsWith('/login')
-    || pathname.startsWith('/otp-password')
-    || pathname.startsWith('/otp-password')
-    || pathname.startsWith('/signin')
-    || pathname.startsWith('/signup'))) {
-    return <></>
-  }
-
-
-  if (isMobile) {
-    return (
-      <header className="bg-white shadow w-full">
-        <div className="mx-auto flex justify-between items-center p-4">
-          <div className="flex items-center">
-            <VietNamIcon className="h-10 w-22" />
-          </div>
-          <div className="flex items-center gap-4">
-            <div className="relative flex-grow-2 max-w-md w-[40px] h-10">
-              <MagnifyingGlassIcon className="h-5 text-gray-500 absolute left-3 top-1/2 transform -translate-y-1/2" />
+        <header className="bg-white shadow w-full">
+            <div className="mx-auto flex justify-between items-center p-4">
+                <div className="flex items-center">
+                    <VietNamIcon className="h-12 w-34" />
+                </div>
+                <div className="flex items-center gap-6">
+                    <div className="relative flex-grow-2 max-w-md w-[400px] h-10">
+                        <input type="text" className="rounded-md p-2 pl-10 h-full w-full focus:outline-none bg-[#F1F3F5]" placeholder="Tìm kiếm nội dung..." />
+                        <MagnifyingGlassIcon className="h-5 text-gray-500 absolute left-3 top-1/2 transform -translate-y-1/2" />
+                    </div>
+                    <div className="relative flex-grow-1 min-w-14">
+                        <button
+                            onClick={toggleDropdown}
+                            className="px-4 py-2 rounded bg-white hover:bg-gray-200 flex items-center gap-2 w-[180px] h-10 justify-between"
+                        >
+                            <span className="flex-center gap-2">
+                                {selectedOption.icon}
+                                {selectedOption.text}
+                            </span>
+                            <ChevronDownIcon className="h-5 w-5 ml-2" />
+                        </button>
+                        {dropdownOpen && (
+                            <div className="absolute right-0 w-[180px] bg-white border rounded shadow-lg">
+                                {LANGE_OPTIONS.filter(e => e.value != selectedOption.value).map((option, index) => (
+                                    <a
+                                        key={index}
+                                        href="#"
+                                        className="px-4 py-2 text-gray-800 hover:bg-gray-100 flex items-center"
+                                        onClick={() => handleOptionClick(option)}
+                                    >
+                                        <span className="mr-4">{option.icon}</span>
+                                        {option.text}
+                                    </a>
+                                ))}
+                            </div>
+                        )}
+                    </div>
+                    <AuthenTitle />
+                </div>
             </div>
-            <AuthenTitle />
-          </div>
-        </div>
-      </header>
+        </header>
     );
-  }
-
-  return (
-    <header className="bg-white shadow w-full">
-      <div className="mx-auto flex justify-between items-center p-4">
-        <div className="flex items-center">
-          <VietNamIcon className="h-12 w-34" />
-        </div>
-        <div className="flex items-center gap-6">
-          <div className="relative flex-grow-2 max-w-md w-[400px] h-10">
-            <input
-              type="text"
-              className="rounded-md p-2 pl-10 h-full w-full focus:outline-none bg-[#F1F3F5]"
-              placeholder="Tìm kiếm nội dung..."
-            />
-            <MagnifyingGlassIcon className="h-5 text-gray-500 absolute left-3 top-1/2 transform -translate-y-1/2" />
-          </div>
-          <div className="relative flex-grow-1 min-w-14">
-            <button
-              onClick={toggleDropdown}
-              className="px-4 py-2 rounded bg-white hover:bg-gray-200 flex items-center gap-2 w-48 h-10"
-            >
-              {selectedOption.icon}
-              {selectedOption.text}
-              <ChevronDownIcon className="h-5 w-5 ml-2" />
-            </button>
-            {dropdownOpen && (
-              <div className="absolute right-0 mt-2 w-48 bg-white border rounded shadow-lg">
-                {options.map((option, index) => (
-                  <a
-                    key={index}
-                    href="#"
-                    className="px-4 py-2 text-gray-800 hover:bg-gray-100 flex items-center"
-                    onClick={() => handleOptionClick(option)}
-                  >
-                    <span className='mr-4'>{option.icon}</span>
-                    {option.text}
-                  </a>
-                ))}
-              </div>
-            )}
-          </div>
-          <AuthenTitle />
-        </div>
-      </div>
-    </header>
-  );
 };
 
 export default Header;

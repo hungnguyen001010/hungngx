@@ -1,0 +1,290 @@
+{
+    "greeting": "Hello, {{name}}!",
+    "share": {
+        "name": "Name",
+        "name_user": "Name",
+        "user_name": "Username",
+        "password": "Password",
+        "new_password": "New Password",
+        "confirm_password": "Confirm Password",
+        "add_new": "Add new",
+        "reload": "Reload",
+        "action": "Action",
+        "status": "Status",
+        "type": "Type",
+        "lang": "Lang",
+        "email": "Email",
+        "avatar": "Avatar",
+        "thumpAvatar": "Thump Avatar",
+        "coverPhoto": "Cover Photo",
+        "description": "Description",
+        "permission": "Permission",
+        "create_time": "Create Time",
+        "update_time": "Update Time",
+        "published_time": "Published Time",
+        "time": "Time",
+        "edit": "Edit",
+        "delete": "Delete",
+        "add": "Add",
+        "active": "Active",
+        "inactive": "Inactive",
+        "enable": "Enable",
+        "disable": "Disable",
+        "all": "All",
+        "no": "No",
+        "yes": "Yes",
+        "role": "Role",
+        "success": "Success",
+        "processing": "Processing",
+        "confirm_title": "Confirmation Alert!",
+        "image": "Image",
+        "title": "Title",
+        "origin": "Origin",
+        "location": "Location",
+        "address": "Address",
+        "linkMap": "Link Map",
+        "eventDateOn": "Event Date On",
+        "slug": "Slug",
+        "parent": "Parent",
+        "excerpt": "Excerpt",
+        "content": "Content",
+        "submissionId": "SubmissionId",
+        "filename": "File Name",
+        "url": "Url",
+        "alt": "Alt",
+        "view": "View",
+        "like": "Like",
+        "vote": "Vote",
+        "share": "Share",
+        "restore": "Restore",
+        "login": "Login",
+        "submit": "Submit"
+    },
+    "layout": {
+        "menu": {
+            "dashboard": "Dashboard",
+            "manager_user": "User",
+            "manager_apikey": "Manager Apikey",
+            "manager_project": "Manager Project",
+            "manager_setting_post": "Setting Posts",
+            "manager_setting_page": "Setting Page",
+            "manager_menu": "Menu",
+            "manager_category": "Category",
+            "manager_tag": "Tag",
+            "manager_layout": "Template Post",
+            "manager_content": "View Layout Content",
+            "manager_post": "Posts",
+            "manager_event": "Events",
+            "manager_media": "Media",
+            "manager_glossary": "Manager Glossary",
+            "history_glossary": "Manager Glossary",
+            "history_translate": "History Translate",
+            "edit_translate": "Edit Translate",
+            "manager_translation": "Improve Translations",
+            "happy_2024": "Happy 2024",
+            "manager_submission_photo": "Submission Photo",
+            "profile": "Profile",
+            "error": "Error Page",
+            "error_404": "404",
+            "error_403": "403",
+            "error_500": "500",
+            "no_search_result": "No Search Result",
+            "to_navigate": "to navigate",
+            "to_open": "to open",
+            "items_number": "Total {{total}} items"
+        },
+        "drop_menu": {
+            "setting": "Setting",
+            "profile": "Profile",
+            "password": "Password",
+            "logout": "Logout"
+        },
+        "drawer": {
+            "close": "Close",
+            "open": "Open",
+            "settings": "Settings",
+            "notifications": "Notifications",
+            "theme_mode": "Theme Mode",
+            "others": "Others",
+            "breadcrumb": "Breadcrumb",
+            "theme_dark": "Dark",
+            "theme_light": "Light",
+            "theme_system": "System",
+            "screen_full": "Full Screen",
+            "screen_exit": "Exit Full Screen"
+        },
+        "glossary": {
+            "owner_name": "Owner Name",
+            "source_lang": "Source Lang",
+            "target_lang": "Target Lang",
+            "old_content": "Old Content",
+            "source_content": "Source Content",
+            "target_content": "Target Content",
+            "format": {
+                "title": "Format",
+                "options": {
+                    "page": "Page",
+                    "paragraph": "Paragraph",
+                    "keyword": "Keyword"
+                }
+            }
+        },
+        "translation": {
+            "owner_name": "Owner Name",
+            "lang": "Ngôn ngữ",
+            "source_lang": "Source Lang",
+            "target_lang": "Target Lang",
+            "source_content": "Source Content",
+            "target_content": "Target Content"
+        },
+        "translate": {
+            "lang": "Lang",
+            "format": "Format",
+            "content": "Content",
+            "translation": "Translation"
+        }
+    },
+    "page": {
+        "profile": {
+            "update_profile": "Update Profile",
+            "profile_information": "Profile Information",
+            "password_setting": "Password Setting"
+        },
+        "manager_project": {
+            "key": "Project",
+            "checked": "Show Info",
+            "unchecked": "Hidden Info",
+            "loading": "Project is loading",
+            "loading_error": "Project is empty",
+            "error": "Error when loading"
+        },
+        "manager_user": {
+            "key": "User",
+            "keys": "Users",
+            "enable_new_link": "Enable New User",
+            "children": "Menu Children",
+            "add": "Add new user",
+            "update": "Update user",
+            "delete_msg": "Are you sure to delete this user",
+            "loading": "User is loading",
+            "loading_error": "User is empty",
+            "error": "Error when loading"
+        },
+        "manager_glossary": {
+            "key": "Glossary",
+            "source_content": "Source Content",
+            "target_content": "Target Content",
+            "add": "Add new glossary",
+            "update": "Update glossary",
+            "delete_msg": "Are you sure to delete this glossary",
+            "loading": "Glossary is loading",
+            "loading_error": "Glossary is empty",
+            "error": "Error when loading"
+        },
+        "manager_menu": {
+            "enable_new_link": "Enable New Tab",
+            "children": "Menu Children"
+        },
+        "manager_category": {
+            "key": "Category",
+            "keys": "Categories",
+            "enable_new_link": "Enable New Tab",
+            "children": "Menu Children",
+            "add": "Add new category",
+            "update": "Update category",
+            "delete_msg": "Are you sure to delete this category",
+            "loading": "Category is loading",
+            "loading_error": "Category is empty",
+            "error": "Error when loading"
+        },
+        "manager_tag": {
+            "key": "Tag",
+            "keys": "Tags",
+            "enable_new_link": "Enable New Tag",
+            "children": "Menu Children",
+            "add": "Add new tag",
+            "update": "Update tag",
+            "delete_msg": "Are you sure to delete this tag",
+            "loading": "Tag is loading",
+            "loading_error": "Tag is empty",
+            "error": "Error when loading"
+        },
+        "manager_content": {
+            "key": "Layout Content",
+            "keys": "Layout Contents",
+            "edit_page": "Edit layout content",
+            "add": "Add new layout content",
+            "update": "Update layout content",
+            "delete_msg": "Are you sure to delete this layout content",
+            "loading": "Layout content is loading",
+            "loading_error": "Layout content is empty",
+            "error": "Error when loading"
+        },
+        "manager_layout": {
+            "key": "Template Post",
+            "keys": "Template Posts",
+            "enable_new_link": "Enable New Tab",
+            "children": "Menu Children",
+            "edit_page": "Edit template",
+            "add": "Add new template",
+            "update": "Update template",
+            "delete_msg": "Are you sure to delete this template",
+            "loading": "Templates is loading",
+            "loading_error": "Templates is empty",
+            "error": "Error when loading"
+        },
+        "manager_post": {
+            "key": "Post",
+            "keys": "Posts",
+            "enable_new_link": "Enable New Tab",
+            "children": "Menu Children",
+            "add": "Add new post",
+            "update": "Update post",
+            "delete_msg": "Are you sure to delete this post",
+            "loading": "Posts is loading",
+            "loading_error": "Posts is empty",
+            "error": "Error when loading"
+        },
+        "manager_event": {
+            "key": "Event",
+            "keys": "Events",
+            "enable_new_link": "Enable New Tab",
+            "children": "Menu Children",
+            "add": "Add new event",
+            "update": "Update event",
+            "delete_msg": "Are you sure to delete this event",
+            "loading": "Events is loading",
+            "loading_error": "Events is empty",
+            "error": "Error when loading"
+        },
+        "manager_author": {
+            "key": "Author",
+            "keys": "Authors"
+        },
+        "manager_figure": {
+            "key": "Figure",
+            "keys": "Figures"
+        },
+        "manager_media": {
+            "key": "Media",
+            "keys": "Media",
+            "add": "Add new media",
+            "update": "Update media",
+            "delete_msg": "Are you sure to delete this media",
+            "loading": "Media is loading",
+            "loading_error": "Media is empty",
+            "error": "Error when loading"
+        },
+        "manager_apikey": {
+            "add": "Add new apikey",
+            "update": "Update apikey",
+            "delete_msg": "Are you sure to delete this apikey"
+        }
+    },
+    "options": {
+        "orgType": {
+            "INDIVIDUAL": "Individual",
+            "ORGANIZATION": "Organization"
+        }
+    }
+}

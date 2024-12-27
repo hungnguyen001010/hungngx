@@ -9,6 +9,8 @@ import { fetchProfileAsync } from "@/action/userSlice";
 import { useSelector } from "react-redux";
 import { useRouter } from "next/navigation";
 import { popupLoginSubmission, popupShareLink } from "@/action/popupModalSlice";
+import { useTranslation } from "react-i18next";
+import "@/i18n";
 
 const Context = createContext({} as AuthContext);
 
@@ -21,6 +23,11 @@ export const AuthProvider: React.FC<{
     const [lang, setLang] = useState<string>(vLang || "vi");
     const dispatch = useAppDispatch();
     const router = useRouter();
+    const { i18n } = useTranslation();
+
+    useEffect(() => {
+        i18n.changeLanguage(lang);
+    }, [lang]);
 
     function handleWindowSizeChange() {
         if (typeof window === "undefined") {
@@ -84,12 +91,15 @@ export const AuthProvider: React.FC<{
         [profile, dispatch],
     );
 
-    const usePopupShareLink = useCallback((url: string) => {
-        if (!url) {
-            return;
-        }
-        dispatch(popupShareLink({ open: true, link: url }));
-    }, [dispatch]);
+    const usePopupShareLink = useCallback(
+        (url: string) => {
+            if (!url) {
+                return;
+            }
+            dispatch(popupShareLink({ open: true, link: url }));
+        },
+        [dispatch],
+    );
 
     return (
         <Context.Provider

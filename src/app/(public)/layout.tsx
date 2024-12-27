@@ -8,6 +8,7 @@ import { getPostByCategories } from "@/modules/pages/get-post";
 import ContestEntryDetailPost from "./happy-vietnam/ContestEntryDetail/Post";
 import ModelLogin from "../../components/client/ModelLogin";
 import ModelShareLink from "../../components/client/ModelShareLink";
+import { getLang } from "@/utils/vlang";
 
 export async function LayoutMain({ children, hero = false }: { children?: React.ReactNode; hero?: boolean }) {
     let postHeros = null;
@@ -37,9 +38,11 @@ export async function LayoutMain({ children, hero = false }: { children?: React.
 }
 
 export default async function LandingLayout({ children }: { children: React.ReactNode }) {
+    const vLang = getLang();
+
     return (
         <main className="flex min-h-screen flex-col items-center">
-            <Header />
+            <Header vLang={vLang} />
             {children}
             <Footer />
         </main>
