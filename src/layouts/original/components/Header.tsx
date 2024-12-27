@@ -75,6 +75,9 @@ const Header = ({ vLang }: { vLang: string }) => {
         ) {
             return;
         }
+        if (window.location.hostname == "happy.vrviet.vn") {
+            return;
+        }
         window.open(getLinkByLang(value?.value), "_self");
     };
 
