@@ -12,16 +12,14 @@ import { postLogin } from "@/modules/auth/post-login";
 import { TOKEN_COOKIE_NAME } from "@/common/constant";
 import { useSearchParams } from "next/navigation";
 import { getHomeVietnam, getLinkLoginGoogle } from "@/utils/url-utils";
-import { useTranslation } from "react-i18next";
 
 const LoginForm: React.FC = () => {
     const [show, setShow] = useState(false);
     const [email, setEmail] = useState<string>("test@gmail.com");
     const [password, setPassword] = useState<string>("Aa@123456");
     const [loading, setLoading] = useState<boolean>(false);
-    const { isMobile } = useAuth();
+    const { isMobile, useTranslate: t } = useAuth();
     const searchParams = useSearchParams();
-    const { t } = useTranslation();
 
     async function LoginUser() {
         setLoading(true);

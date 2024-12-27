@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { User } from "@/app/interfaces/types";
 import { AuthContext } from "./types";
 import { isMobile as isMobileDetect } from "react-device-detect";
@@ -9,8 +9,13 @@ import { fetchProfileAsync } from "@/action/userSlice";
 import { useSelector } from "react-redux";
 import { useRouter } from "next/navigation";
 import { popupLoginSubmission, popupShareLink } from "@/action/popupModalSlice";
-import { useTranslation } from "react-i18next";
-import "@/i18n";
+import viTranslation from "@/i18n/locales/vi.json";
+import enTranslation from "@/i18n/locales/en.json";
+
+const translations: Record<string, Record<string, any>> = {
+    vi: viTranslation,
+    en: enTranslation,
+};
 
 const Context = createContext({} as AuthContext);
 
@@ -23,11 +28,6 @@ export const AuthProvider: React.FC<{
     const [lang, setLang] = useState<string>(vLang || "vi");
     const dispatch = useAppDispatch();
     const router = useRouter();
-    const { i18n } = useTranslation();
-
-    useEffect(() => {
-        i18n.changeLanguage(lang);
-    }, [lang]);
 
     function handleWindowSizeChange() {
         if (typeof window === "undefined") {
@@ -75,6 +75,21 @@ export const AuthProvider: React.FC<{
         },
         [profile, dispatch],
     );
+
+    const getNestedValue = (obj: Record<string, any>, path: string): string => {
+        return path.split(".").reduce((acc, key) => (acc && acc[key] !== undefined ? acc[key] : null), obj);
+    };
+
+    const dictionary = useMemo(() => translations[lang], [lang]);
+
+    const useTranslate = useCallback(
+        (key: string) => {
+            const value = getNestedValue(dictionary, key);
+            return value || key;
+        },
+        [dictionary],
+    );
+
     const useActionPermisson = useCallback(
         (url: string, callback?: () => any) => {
             if (!url) {
@@ -109,6 +124,7 @@ export const AuthProvider: React.FC<{
                 isMobile: mobile,
                 lang: lang,
                 setLang,
+                useTranslate: useTranslate,
                 useRedirectPermisson: useRedirectPermisson,
                 useActionPermisson: useActionPermisson,
                 usePopupShareLink: usePopupShareLink,

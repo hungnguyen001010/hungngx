@@ -7,6 +7,7 @@
         "password": "Mật khẩu",
         "new_password": "Mật khẩu mới",
         "confirm_password": "Nhập lại mât khẩu mới",
+        "repair_password": "Nhập lại mât khẩu",
         "add_new": "Thêm mới",
         "reload": "Tải lại",
         "action": "Hành động",
@@ -61,6 +62,7 @@
         "register": "Đăng ký",
         "search_content": "Tìm kiếm nội dung",
         "or": "Hoặc",
+        "cancel": "Hủy",
         "submit": "Gửi"
     },
     "layout": {
@@ -152,6 +154,14 @@
             "in_vietnam": "in Vietnam.vn",
             "login_google": "Đăng nhập bằng Google",
             "login_apple": "Đăng nhập bằng Apple",
+            "save_password": "Ghi nhớ đăng nhập",
+            "forget_password": "Quên mật khẩu?",
+            "no_account_yet": "Chưa có tài khoản?"
+        },
+        "signup ": {
+            "in_vietnam": "in Vietnam.vn",
+            "login_google": "Đăng ký bằng Google",
+            "login_apple": "Đăng ký bằng Apple",
             "save_password": "Ghi nhớ đăng nhập",
             "forget_password": "Quên mật khẩu?",
             "no_account_yet": "Chưa có tài khoản?"

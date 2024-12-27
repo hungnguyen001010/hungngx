@@ -9,7 +9,6 @@ import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/providers/auth";
 import ButtonLink from "@/components/client/common/btn-link";
 import { UserInfo } from "./UserInfo";
-import { useTranslation } from "react-i18next";
 
 interface LanguageOption {
     icon: JSX.Element;
@@ -19,7 +18,7 @@ interface LanguageOption {
 
 const AuthenTitle = () => {
     const { profile } = useAuth();
-    const { t } = useTranslation();
+    const { useTranslate: t } = useAuth();
 
     if (!profile || !profile.displayName) {
         return (
@@ -32,7 +31,7 @@ const AuthenTitle = () => {
 };
 
 const Header = ({ vLang }: { vLang: string }) => {
-    const { i18n, t } = useTranslation();
+    const { useTranslate: t, setLang } = useAuth();
 
     const [dropdownOpen, setDropdownOpen] = useState(false);
     const LANGE_OPTIONS = [
@@ -62,7 +61,7 @@ const Header = ({ vLang }: { vLang: string }) => {
     const handleOptionClick = (value: LanguageOption) => {
         setSelectedOption(value);
         setDropdownOpen(false);
-        i18n.changeLanguage(value?.value);
+        setLang(value?.value);
         if (typeof window !== "undefined" && document != null) {
             document.cookie = "vLang=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC;";
             document.cookie = "vLang=" + value?.value;
@@ -100,7 +99,7 @@ const Header = ({ vLang }: { vLang: string }) => {
 
     return (
         <header className="bg-white shadow w-full">
-            <div className="mx-auto flex justify-between items-center p-4">
+            <div className="mx-auto flex justify-between items-center p-4 pr-8">
                 <div className="flex items-center">
                     <VietNamIcon className="h-12 w-34" />
                 </div>
