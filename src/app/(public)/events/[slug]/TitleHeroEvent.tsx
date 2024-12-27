@@ -13,7 +13,7 @@ import { fetchRelationAuthorEventAsync, postRelationFollowByAuthorIdAsync, postR
 import { getS3URL } from "@/utils/url-utils";
 
 export default function TitleHeroEvent({ detailEvent }: { detailEvent: IEventDetail }) {
-    const { profile, statusUser } = useAuth();
+    const { profile, statusUser, t } = useAuth();
     const dispatch = useAppDispatch();
 
     const { relations, status: statusRelationAuthor } = useSelector((state: RootState) => state.relation);
@@ -27,10 +27,6 @@ export default function TitleHeroEvent({ detailEvent }: { detailEvent: IEventDet
     }, [statusUser, profile, dispatch]);
 
     const relation: IRelation = relations[detailEvent?.author?.userId] || { followerCount: 0, followingCount: 0, followed: false };
-
-    function t(arg0: string): React.ReactNode {
-        throw new Error("Function not implemented.");
-    }
 
     return (
         <div className="mb-6 flex justify-between items-center">
@@ -78,7 +74,7 @@ export default function TitleHeroEvent({ detailEvent }: { detailEvent: IEventDet
                         });
                     }}
                 >
-                    Đang theo dõi
+                    {t("share.unfollow")}
                 </Button>
             ) : (
                 <Button
@@ -105,7 +101,7 @@ export default function TitleHeroEvent({ detailEvent }: { detailEvent: IEventDet
                         });
                     }}
                 >
-                    Theo dõi
+                    {t("share.follow")}
                 </Button>
             )}
         </div>

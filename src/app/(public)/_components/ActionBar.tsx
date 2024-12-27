@@ -27,7 +27,7 @@ const ActionBar = ({
     link?: string;
     onShared?: () => void;
 }) => {
-    const { usePopupShareLink } = useAuth();
+    const { usePopupShareLink, t } = useAuth();
 
     const dispatch = useAppDispatch();
 
@@ -83,7 +83,7 @@ const ActionBar = ({
                         window.open("https://news.google.com/publications/CAAqBwgKMMaVowww6Y2yBA?hl=vi&gl=VN&ceid=VN%3Avi", "_bank");
                     }}
                 >
-                    Theo dõi Vietnam.vn trên
+                    {t("layout.text.follow_vn")}
                     <div className="flex row-span-3 items-center gap-1">
                         <GoogleTextLogo></GoogleTextLogo> News
                     </div>

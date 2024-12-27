@@ -68,7 +68,7 @@ const OrganizerItem = ({ organizer }: { organizer: IAuthor }) => {
                     >
                         {organizer.displayName}
                     </h4>
-                    <div className="text-sm text-gray-500 mt-3" style={{ display: "flex", alignItems: "center" }}>
+                    <div className="text-sm text-gray-500 mt-3 flex-center gap-1">
                         <svg width={17} height={17} viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path
                                 d="M8.4999 7.27131C9.82539 7.27131 10.8999 6.1968 10.8999 4.87131C10.8999 3.54583 9.82539 2.47131 8.4999 2.47131C7.17442 2.47131 6.0999 3.54583 6.0999 4.87131C6.0999 6.1968 7.17442 7.27131 8.4999 7.27131Z"
@@ -79,7 +79,7 @@ const OrganizerItem = ({ organizer }: { organizer: IAuthor }) => {
                                 fill="#6B7280"
                             />
                         </svg>
-                        <div className="flex-center w-full lowercase">
+                        <div className="flex-center lowercase">
                             {relation?.followerCount} {t("layout.event.follower")}
                         </div>
                     </div>

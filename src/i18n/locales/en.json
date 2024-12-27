@@ -50,6 +50,11 @@
         "excerpt": "Excerpt",
         "content": "Content",
         "submissionId": "SubmissionId",
+        "follow": "Follow",
+        "unfollow": "Unfollow",
+        "contact": "Contact",
+        "postnews": "Posts",
+        "events": "Events",
         "filename": "File Name",
         "url": "Url",
         "alt": "Alt",
@@ -68,6 +73,9 @@
     "layout": {
         "event": {
             "follower": "Follower"
+        },
+        "text": {
+            "follow_vn": "Follow Vietnam.vn on"
         },
         "menu": {
             "dashboard": "Dashboard",

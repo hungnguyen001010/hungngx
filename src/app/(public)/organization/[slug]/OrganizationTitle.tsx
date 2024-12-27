@@ -71,7 +71,7 @@ export default function OrganizationTitle({ author }: { author: IAuthor }) {
                                 });
                             }}
                         >
-                            Bỏ theo dõi
+                            {t("share.unfollow")}
                         </Button>
                     ) : (
                         <Button
@@ -98,11 +98,11 @@ export default function OrganizationTitle({ author }: { author: IAuthor }) {
                                 });
                             }}
                         >
-                            Theo dõi
+                            {t("share.follow")}
                         </Button>
                     )}
                     <Button type="default" style={{ width: "40%" }} size="large">
-                        Liên hệ
+                        {t("share.contact")}
                     </Button>
                 </div>
                 <div className="w-full grid grid-cols-3 gap-0.5">
@@ -112,11 +112,11 @@ export default function OrganizationTitle({ author }: { author: IAuthor }) {
                     </div>
                     <div className="text-center">
                         <h2 className="font-inter-h1-strong">{events.length}</h2>
-                        <p className="font-inter-body-2 text-gray-500">sự kiện</p>
+                        <p className="font-inter-body-2 text-gray-500 lowercase">{t("share.events")}</p>
                     </div>
                     <div className="text-center border-l border-[#ebebeb]">
                         <h2 className="font-inter-h1-strong">0</h2>
-                        <p className="font-inter-body-2 text-gray-500">tin tức</p>
+                        <p className="font-inter-body-2 text-gray-500 lowercase">{t("share.postnews")}</p>
                     </div>
                 </div>
             </div>

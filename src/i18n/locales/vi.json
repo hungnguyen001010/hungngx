@@ -50,6 +50,11 @@
         "excerpt": "Trích đoạn",
         "content": "Nội dung",
         "submissionId": "Mã bài thi",
+        "follow": "Theo dỗi",
+        "unfollow": "Bỏ theo dỗi",
+        "contact": "Liên hệ",
+        "postnews": "Tin tức",
+        "events": "Sự kiện",
         "filename": "Tên file",
         "url": "Đường dẫn",
         "alt": "Alt",
@@ -65,9 +70,13 @@
         "cancel": "Hủy",
         "submit": "Gửi"
     },
+
     "layout": {
         "event": {
             "follower": "người quan tâm"
+        },
+        "text": {
+            "follow_vn": "Theo dõi Vietnam.vn trên"
         },
         "menu": {
             "dashboard": "Trang chủ",

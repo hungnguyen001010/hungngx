@@ -12,7 +12,7 @@ import { getFollowEventAsync, postFollowEventAsync, postUnfollowEventAsync, setE
 
 const StatisticItem = ({ count, label }) => (
     <div className="self-stretch my-auto" role="status" aria-live="polite">
-        <span className="font-inter-body-2-trong text-gray-900 lowercase">{count}</span> <span className="font-inter-body-2-trong text-gray-500">{label}</span>
+        <span className="font-inter-body-2-trong text-gray-900">{count}</span> <span className="font-inter-body-2-trong text-gray-500 lowercase">{label}</span>
     </div>
 );
 
@@ -75,7 +75,7 @@ export default function BodyEvent({ detailEvent }: { detailEvent: IEventDetail }
                                 useActionPermisson("", () => postUnfollowEventAsync({ id: detailEvent.eventId }));
                             }}
                         >
-                            {"Bỏ Quan tâm"}
+                            {t("share.unfollow")}
                         </Button>
                     ) : (
                         <Button
@@ -92,7 +92,7 @@ export default function BodyEvent({ detailEvent }: { detailEvent: IEventDetail }
                                 useActionPermisson("", () => postFollowEventAsync({ id: detailEvent.eventId }));
                             }}
                         >
-                            {"Quan tâm"}
+                            {t("share.follow")}
                         </Button>
                     )}
                 </div>
