@@ -1,4 +1,4 @@
-import { UserInfoType, PostType, PageType, CategoryType, EventType, InteractionType } from "../types";
+import { UserInfoType, PostType, PageType, CategoryType, EventType, InteractionType, IMenu } from "../types";
 
 export interface ApiSuccessResponse<T> {
   error: 0;
@@ -15,7 +15,7 @@ export interface DeleteResponse {
 
 export interface MenuListResponse {
   error: number;
-  menuTree: [];
+  menu: IMenu[];
 }
 
 export interface GetUserInfoResponse {

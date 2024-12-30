@@ -46,13 +46,13 @@ export interface MenuLinkType {
     label?: string;
 }
 
-export interface MenuType {
-    id: string;
+export interface IMenu {
+    menuId: string;
     label: string;
-    link: MenuLinkType;
-    enableDirectLink: boolean;
-    descriptionLinks: MenuLinkType[];
-    navItems: [];
+    linkUrl: string;
+    openNewTab: boolean;
+    children: IMenu[];
+    active?: boolean;
 }
 
 export interface MenuUpdateType {

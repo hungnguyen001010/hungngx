@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Dropdown } from "antd";
 import { DownOutlined } from "@ant-design/icons";
 import { useRouter } from "next/navigation";
+import { IMenu } from "@/app/interfaces/types";
 
 export interface LinkTitleProps {
     active?: boolean | null;
@@ -16,33 +17,41 @@ const LinkTitle = (props: LinkTitleProps) => {
     return <li className={`flex items-center gap-1 cursor-pointer ${active ? "font-bold border-b" : "text-gray-500"}`}>{children}</li>;
 };
 
-export interface ItemNestedMenu {
-    descriptionLinks?: any | null;
-    link?: any | null;
-    enableDropdown?: boolean | null;
-    label?: string | null;
-    active?: boolean | null;
-}
-
-export interface NestedMenuProps {
-    item?: ItemNestedMenu;
-}
-
-export function NestedMenu({ item }: NestedMenuProps) {
+export function NestedMenu({ item }: { item: IMenu }) {
     const [open, setOpen] = useState<boolean>(false);
 
     const router = useRouter();
 
+    const customUrl = (url: string, open: boolean) => {
+        if (url.startsWith("http://") || url.startsWith("https://")) {
+            if (open) {
+                window.open(url, "_blank");
+            } else {
+                window.open(url, "_self");
+            }
+        } else {
+            if (window.location.hostname.endsWith(".vrviet.vn")) {
+                if (open) {
+                    window.open("https://vrviet.vn" + url, "_blank");
+                } else {
+                    window.open("https://vrviet.vn" + +url, "_self");
+                }
+            } else {
+                if (open) {
+                    window.open(url, "_blank");
+                } else {
+                    router.push(url);
+                }
+            }
+        }
+    };
+
     const handleMenuClick = (e: any) => {
         e.preventDefault();
         setOpen(false);
-        const itemCurrent = item?.descriptionLinks[e.key];
-        if (itemCurrent && itemCurrent.link && itemCurrent.link.url) {
-            if (itemCurrent.link.newTab) {
-                window.open(itemCurrent.link.url, "_blank");
-            } else {
-                router.push(itemCurrent.link.url);
-            }
+        const itemCurrent = item?.children[e.key];
+        if (itemCurrent && itemCurrent.linkUrl && itemCurrent.linkUrl) {
+            customUrl(itemCurrent.linkUrl, itemCurrent.openNewTab);
         }
     };
     const handleOpenChange = (nextOpen: boolean, info: { source: "trigger" | "menu" }) => {
@@ -50,13 +59,9 @@ export function NestedMenu({ item }: NestedMenuProps) {
             setOpen(nextOpen);
         }
     };
-    const handleClick = (itemCurrent: ItemNestedMenu) => {
-        if (itemCurrent && itemCurrent.link && itemCurrent.link.url) {
-            if (itemCurrent.link.newTab) {
-                window.open(itemCurrent.link.url, "_blank");
-            } else {
-                router.push(itemCurrent.link.url);
-            }
+    const handleClick = (itemCurrent: IMenu) => {
+        if (itemCurrent && itemCurrent.linkUrl) {
+            customUrl(itemCurrent.linkUrl, itemCurrent.openNewTab);
         }
     };
 
@@ -64,7 +69,7 @@ export function NestedMenu({ item }: NestedMenuProps) {
         return <LinkTitle />;
     }
 
-    if (!item.enableDropdown) {
+    if (!item.children || item.children.length == 0) {
         return (
             <a
                 className={`pb-4 flex items-center cursor-pointer text-menu  ${item.active ? "border-active" : ""} `}
@@ -81,8 +86,8 @@ export function NestedMenu({ item }: NestedMenuProps) {
     return (
         <Dropdown
             menu={{
-                items: item.descriptionLinks.map((e: { link: { label: any } }, idx: any) => {
-                    return { label: e.link.label, key: idx };
+                items: item.children.map((e, idx: any) => {
+                    return { label: e.label, key: idx };
                 }),
                 onClick: handleMenuClick,
             }}

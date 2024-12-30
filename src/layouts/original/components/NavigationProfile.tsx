@@ -5,66 +5,44 @@ import NestedMenu from "./NestedMenu";
 import { MenuOutlined } from "@ant-design/icons";
 import { useAuth } from "@/providers/auth";
 import { usePathname } from "next/navigation";
+import { IMenu } from "@/app/interfaces/types";
 
-const menuItems = [
+const menuItems: IMenu[] = [
     {
         label: "Thông tin tài khoản",
-        enableDirectLink: true,
-        link: {
-            type: "custom",
-            url: "/profile",
-        },
-        descriptionLinks: [],
-        navItems: [],
+        openNewTab: false,
+        linkUrl: "/profile",
+        children: [],
         active: true,
-        id: "67053ea9c8fec34af8bea30b",
+        menuId: "67053ea9c8fec34af8bea30b",
     },
     {
         label: "Hoạt động bình luận",
-        enableDirectLink: true,
-        enableDropdown: false,
-        link: {
-            type: "custom",
-            url: "/profile/comment-activity",
-        },
-        descriptionLinks: [],
-        navItems: [],
-        id: "67053edbc8fec34af8bea30c",
+        openNewTab: true,
+        linkUrl: "/profile/comment-activity",
+        children: [],
+        menuId: "67053edbc8fec34af8bea30c",
     },
     {
         label: "Tin đã xem",
-        enableDirectLink: true,
-        enableDropdown: false,
-        link: {
-            type: "custom",
-            url: "/profile/watched-news",
-        },
-        descriptionLinks: [],
-        navItems: [],
-        id: "67053f0fc8fec34af8bea30d",
+        openNewTab: true,
+        linkUrl: "/profile/watched-news",
+        children: [],
+        menuId: "67053f0fc8fec34af8bea30d",
     },
     {
         label: "Tin đã lưu",
-        enableDirectLink: true,
-        link: {
-            type: "custom",
-            url: "/profile/bookmark-news",
-        },
-        descriptionLinks: [],
-        navItems: [],
-        id: "6705417ec8fec34af8bea314",
+        openNewTab: false,
+        linkUrl: "/profile/bookmark-news",
+        children: [],
+        menuId: "6705417ec8fec34af8bea314",
     },
     {
         label: "Sự kiện đã gửi",
-        enableDirectLink: true,
-        enableDropdown: false,
-        link: {
-            type: "custom",
-            url: "/profile/bookmark-events",
-        },
-        descriptionLinks: [],
-        navItems: [],
-        id: "67053f0fc8fec34af8bea30d",
+        openNewTab: false,
+        linkUrl: "/profile/bookmark-events",
+        children: [],
+        menuId: "67053f0fc8fec34af8bea30d",
     },
 ];
 
@@ -74,7 +52,7 @@ const NavigationProfile = () => {
     const pathname = usePathname();
 
     const menuNewItems = [...menuItems];
-    const newItem = menuNewItems.slice(1).find(e => pathname.startsWith(e.link.url));
+    const newItem = menuNewItems.slice(1).find(e => pathname.startsWith(e.linkUrl));
     if (newItem) {
         newItem.active = true;
         menuNewItems[0].active = false;
