@@ -21,9 +21,9 @@ export const SectionCard = ({ post, height = 96 }) => {
                         style={{ width: '24px', height: '24px', marginRight: '20px', borderRadius: '200px' }}
                         alt={post.authors[0].photo.alt}
                         className="h-96 w-full object-cover cp-hover"
-                        onClick={() => { window.open("/authors/" + post.authors[0].id, '_self') }}
+                        onClick={() => { window.open("/authors/" + post.authors[0].userName, '_self') }}
                     />
-                    <div className="mr-3 cursor-pointer cp-hover" style={{ color: "#0B0C0D" }} onClick={() => { window.open("/authors/" + post.authors[0].id, '_self') }}>
+                    <div className="mr-3 cursor-pointer cp-hover" style={{ color: "#0B0C0D" }} onClick={() => { window.open("/authors/" + post.authors[0].userName, '_self') }}>
                         {post.authors[0].firstName}
                     </div>
                     <div>{formatDate(post.publishedOn)}</div>

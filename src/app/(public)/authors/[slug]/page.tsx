@@ -1,61 +1,56 @@
-import { getTagBySlug } from '@/modules/tags/get-tag';
-import { getPostByFigures, getPostByTags, getPostByUsers } from '@/modules/pages/get-post';
-import { notFound } from 'next/navigation'
-import { SectionCard } from '../../_components/client/SectionCard';
-import MiniDrawer from '../../_components/MiniDrawer';
-import { getAuthorById, getAuthorBySlug } from '@/modules/authors/get-author';
-import FooterSile from '../../_components/footer-slie';
+import { getCategoryBySlug } from "@/modules/categories/get-category";
+import { notFound } from "next/navigation";
+import AuthorInfo from "./AuthorInfo";
+import { LayoutMain } from "../../layout";
+import { getMetaSeo } from "@/utils/metaseo-utils";
+import { getS3URL } from "@/utils/url-utils";
+import { getAuthorByUsername } from "@/modules/authors/get-author";
 
-export default async function Page({ params: { slug = '' } }) {
+export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
+    if (!slug) {
+        return getMetaSeo();
+    }
+    const author = await getAuthorByUsername(slug);
 
-  if (!slug) {
-    return notFound();
-  }
+    if (!author) {
+        return getMetaSeo();
+    }
 
-  const author = await getAuthorBySlug(slug);
+    const metaSeo = getMetaSeo({
+        title: author.displayName,
+        description: author.displayName,
+        image: getS3URL(author.avatarUrl || author.avatar),
+    });
 
-  console.log('author', author);
+    return {
+        ...metaSeo,
+    };
+}
 
-  if (!author) {
-    return notFound();
-  }
+export default async function Page({ params: { slug = "home" } }) {
+    const author = await getAuthorByUsername(slug);
 
-  const posts = await getPostByFigures(author.id);
+    if (!author) {
+        return notFound();
+    }
 
-  const url = author?.coverPhoto?.url || author?.photo?.url
+    const avatar = getS3URL(author.avatarUrl || author.avatar);
 
-  return (
-    <div className='w-full'>
-      <MiniDrawer />
-      <div style={{ height: 515, width: 'auto' }}>
-        <img src={"https://vrviet.vn" + url} style={{ width: "100%", height: "100%", objectFit: "cover" }} alt={url} />
-      </div>
-      <div style={{ marginTop: '20px', marginBottom: '50px', marginLeft: 'min(15vw, 300px)', marginRight: 'min(20vw, 300px)', textAlign: 'left' }}>
-        <section className="container mx-auto p-4">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <SectionCard post={posts[0]} />
-            <SectionCard post={posts[1]} />
-            <SectionCard post={posts[2]} />
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <SectionCard post={posts[3]} />
-            <SectionCard post={posts[4]} />
-            <SectionCard post={posts[5]} />
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <SectionCard post={posts[6]} />
-            <SectionCard post={posts[7]} />
-            <SectionCard post={posts[8]} />
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <SectionCard post={posts[9]} />
-            <SectionCard post={posts[10]} />
-            <SectionCard post={posts[11]} />
-          </div>
-        </section>
-      </div>
-      <FooterSile />
-    </div>
-
-  );
+    return (
+        <LayoutMain>
+            <div
+                style={{
+                    background: avatar ? `linear-gradient(rgb(255 255 255 / 30%), rgb(255 255 255 / 100%)), url(${getS3URL(avatar)})` : "",
+                    backgroundSize: "100% 900px",
+                    backgroundRepeat: "no-repeat",
+                    backgroundPosition: "top",
+                    minHeight: "900px",
+                }}
+            >
+                <div className="w-full flex-center">
+                    <AuthorInfo author={author} />
+                </div>
+            </div>
+        </LayoutMain>
+    );
 }

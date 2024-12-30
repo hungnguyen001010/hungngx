@@ -26,7 +26,6 @@ const LoginForm: React.FC = () => {
 
         postLogin(email, password)
             .then(data => {
-                console.log("data", data);
                 if (data.error != 0) {
                     notification.error({
                         message: "Login Error",
@@ -79,7 +78,8 @@ const LoginForm: React.FC = () => {
     };
 
     const handleLoginGoogle = () => {
-        window.open(getLinkLoginGoogle(), "_self");
+        const callback = searchParams.get("callback");
+        window.open(getLinkLoginGoogle(callback), "_self");
     };
 
     if (isMobile) {

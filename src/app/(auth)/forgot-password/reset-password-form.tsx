@@ -12,6 +12,7 @@ import { postLogin, postRegister, postChangePassword } from "@/modules/auth/post
 import { TOKEN_COOKIE_NAME } from "@/common/constant";
 import { getHomeVietnam, getS3URL } from "@/utils/url-utils";
 import { CheckCircleFilled, CheckCircleOutlined } from "@ant-design/icons";
+import { useRouter } from "next/navigation";
 
 const ResetPasswordForm = ({ idOtp }: { idOtp: string }) => {
     const [show, setShow] = useState(false);
@@ -21,6 +22,7 @@ const ResetPasswordForm = ({ idOtp }: { idOtp: string }) => {
     const [repairpassword, setRepairPassword] = useState("Aa@123456");
     const [loading, setLoading] = useState<boolean>(false);
     const { isMobile } = useAuth();
+    const router = useRouter();
 
     const [error, setError] = useState<boolean>(false);
     const [msg, setMsg] = useState<string>("Mã OTP đã được gửi tới email của bạn, vui lòng kiểm tra để tiếp tục");
@@ -44,14 +46,14 @@ const ResetPasswordForm = ({ idOtp }: { idOtp: string }) => {
                     } else {
                         setErrorMsg(data.message || "Đã có lỗi xảy ra");
                     }
-
                     setLoading(false);
+
                 } else {
                     notification.success({
                         message: "Change password success",
                         description: `Please wait for page login`,
                     });
-                    window.open("/login", "_self");
+                    router.push("/login");
                 }
             })
             .catch(err => {
@@ -63,7 +65,7 @@ const ResetPasswordForm = ({ idOtp }: { idOtp: string }) => {
 
     const handleCancle = () => {
         setLoading(true);
-        // window.open(getHomeVietnam(), "_self");
+        window.open(getHomeVietnam(), "_self");
     };
 
     const handleForgotPassword = () => {

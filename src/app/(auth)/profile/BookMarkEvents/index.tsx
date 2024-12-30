@@ -27,7 +27,7 @@ const BookMarkEvents = () => {
     return (
         <ListCardEvents
             events={events}
-            listTitle={"Sự kiện đang theo dỗi"}
+            listTitle={"Sự kiện đang theo dõi"}
             loading={loading}
             type="POST"
             // more={true}

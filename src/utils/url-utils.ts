@@ -44,8 +44,8 @@ export function getLinkProfileVietnam(): string {
     return `https://vrviet.vn/profile`;
 }
 
-export function getLinkLoginGoogle(): string {
-    return `https://api.vrviet.vn/login/google`;
+export function getLinkLoginGoogle(callback?: string): string {
+    return `https://api.vrviet.vn/login/google?callback=${encodeURIComponent(callback)}`;
 }
 
 export function getLinkPost(slug: string): string {

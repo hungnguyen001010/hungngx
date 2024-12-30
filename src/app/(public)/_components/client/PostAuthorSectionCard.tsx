@@ -37,14 +37,14 @@ export const PostAuthorSectionCard = ({ post, type = 0 }: { post: IPost; type?: 
                         alt={post.author?.displayName}
                         className="h-[24px] w-[24px] object-cover cp-hover"
                         onClick={() => {
-                            window.open("/authors/" + post.author?.userId, "_self");
+                            window.open("/authors/" + post.author?.userName, "_self");
                         }}
                     />
                     <div
                         className="cursor-pointer cp-hover max-w-[150px]"
                         style={{ color: "#0B0C0D" }}
                         onClick={() => {
-                            window.open("/authors/" + post.author?.userId, "_self");
+                            window.open("/authors/" + post.author?.userName, "_self");
                         }}
                     >
                         {post.author?.displayName}

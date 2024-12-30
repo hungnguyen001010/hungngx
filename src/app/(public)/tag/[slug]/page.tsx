@@ -1,52 +1,53 @@
-import { getTagBySlug } from '@/modules/tags/get-tag';
-import { notFound } from 'next/navigation'
-import TagInfo from './TagInfo';
-import { LayoutMain } from '../../layout';
-import { getMetaSeo } from '@/utils/metaseo-utils';
+import { getTagBySlug } from "@/modules/tags/get-tag";
+import { notFound } from "next/navigation";
+import TagInfo from "./TagInfo";
+import { LayoutMain } from "../../layout";
+import { getMetaSeo } from "@/utils/metaseo-utils";
+import { getS3URL } from "@/utils/url-utils";
 
+export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
+    if (!slug) {
+        return getMetaSeo();
+    }
+    const tag = await getTagBySlug(slug);
 
-export async function generateMetadata({ params: { slug = '' } }: { params: { slug: string } }) {
-  if (!slug) {
-    return getMetaSeo();
-  }
-  const tag = await getTagBySlug(slug);
+    if (!tag) {
+        return getMetaSeo();
+    }
 
-  if (!tag) {
-    return getMetaSeo();
-  }
+    const metaSeo = getMetaSeo({
+        title: tag.label,
+        description: tag.description,
+        image: tag.label,
+    });
 
-  const metaSeo = getMetaSeo({
-    title: tag.label, description: tag.description, image:tag.label
-  });
-
-  return {
-    ...metaSeo,
-  };
+    return {
+        ...metaSeo,
+    };
 }
 
-export default async function Page({ params: { slug = 'home' } }) {
+export default async function Page({ params: { slug = "home" } }) {
+    const tag = await getTagBySlug(slug);
 
-  const tag = await getTagBySlug(slug);
+    if (!tag) {
+        return notFound();
+    }
 
-  if (!tag) {
-    return notFound();
-  }
-
-  return (
-    <LayoutMain>
-      <div
-        style={{
-          background:
-            "linear-gradient(rgb(255 255 255 / 30%), rgb(255 255 255 / 100%)), url(https://cdn.vietnam.vn/wp-content/uploads/2024/12/307174817-192089496555314-3083091698311674979-n-55633.jpg)",
-          backgroundSize: "100% 900px",
-          backgroundRepeat: "no-repeat",
-          backgroundPosition: "top"
-        }}
-      >
-        <div className='w-full flex-center'>
-          <TagInfo tag={tag} />
-        </div>
-      </div >
-    </LayoutMain>
-  );
+    return (
+        <LayoutMain>
+            <div
+                style={{
+                    background: tag?.thumbUrl ? `linear-gradient(rgb(255 255 255 / 30%), rgb(255 255 255 / 100%)), url(${getS3URL(tag?.thumbUrl)})` : "",
+                    backgroundSize: "100% 900px",
+                    backgroundRepeat: "no-repeat",
+                    backgroundPosition: "top",
+                    minHeight: "900px",
+                }}
+            >
+                <div className="w-full flex-center">
+                    <TagInfo tag={tag} />
+                </div>
+            </div>
+        </LayoutMain>
+    );
 }
