@@ -37,7 +37,7 @@ const HighlightPhotosSection = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                     <Col span={24}>
                         <Card
                             hoverable
-                            cover={<img alt={outstands?.[0].title} src={getS3URL(outstands?.[0].data?.resourceIds?.[0])} />}
+                            cover={<img alt={outstands?.[0]?.title} src={getS3URL(outstands?.[0].data?.resourceIds?.[0])} />}
                             className="shadow-lg bg-transparent"
                             bodyStyle={{ padding: 0 }}
                         >
@@ -61,7 +61,7 @@ const HighlightPhotosSection = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                             <Col span={12}>
                                 <Card
                                     hoverable
-                                    cover={<img alt={outstands?.[2].title} src={getS3URL(outstands?.[2].data?.resourceIds?.[0])} />}
+                                    cover={<img alt={outstands?.[2]?.title} src={getS3URL(outstands?.[2].data?.resourceIds?.[0])} />}
                                     className="shadow-lg bg-transparent"
                                     bodyStyle={{ padding: 0 }}
                                 >
