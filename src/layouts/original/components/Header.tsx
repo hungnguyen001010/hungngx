@@ -11,7 +11,7 @@ import ButtonLink from "@/components/client/common/btn-link";
 import { UserInfo } from "./UserInfo";
 import { LANG_COOKIE_NAME } from "@/common/constant";
 import Cookies from "js-cookie";
-import { getLinkByLang, getS3URL } from "@/utils/url-utils";
+import { getLinkByLang, getLoginURL, getS3URL } from "@/utils/url-utils";
 
 interface LanguageOption {
     icon: JSX.Element;
@@ -25,7 +25,7 @@ const AuthenTitle = () => {
 
     if (!profile || !profile.displayName) {
         return (
-            <ButtonLink className="bg-[#1A2672] w-[115px]" href="/login">
+            <ButtonLink className="bg-[#1A2672] w-[115px]" href={getLoginURL()}>
                 {t("share.login")}
             </ButtonLink>
         );

@@ -61,7 +61,7 @@ const SendMailForm = ({ onChangeStep }: { onChangeStep: (id: string) => void }) 
 
     const handleCancle = () => {
         setLoading(true);
-        // window.open(getHomeVietnam(), "_self");
+        window.open(getHomeVietnam(), "_self");
     };
 
     const handleForgotPassword = () => {
