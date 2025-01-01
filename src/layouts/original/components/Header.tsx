@@ -22,8 +22,17 @@ interface LanguageOption {
 const AuthenTitle = () => {
     const { profile } = useAuth();
     const { t } = useAuth();
+    const pathname = usePathname();
 
-    if (!profile || !profile.displayName) {
+    if (
+        !profile ||
+        !profile.displayName ||
+        pathname.startsWith("/login") ||
+        pathname.startsWith("/otp-password") ||
+        pathname.startsWith("/otp-password") ||
+        pathname.startsWith("/signin") ||
+        pathname.startsWith("/signup")
+    ) {
         return (
             <ButtonLink className="bg-[#1A2672] w-[115px]" href={getLoginURL()}>
                 {t("share.login")}

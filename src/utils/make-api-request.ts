@@ -60,7 +60,9 @@ export const makeApiRequest = async <T>(endpoint: string, options: ApiRequestOpt
     method,
     headers: defaultHeaders,
     body: body ? (body instanceof FormData ? body : JSON.stringify(body)) : undefined,
+    credentials: 'include',
     cache: 'no-cache',
+    mode: 'cors',
     next: next,
   };
 
