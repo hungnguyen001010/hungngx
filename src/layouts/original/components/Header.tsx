@@ -11,7 +11,7 @@ import ButtonLink from "@/components/client/common/btn-link";
 import { UserInfo } from "./UserInfo";
 import { LANG_COOKIE_NAME } from "@/common/constant";
 import Cookies from "js-cookie";
-import { getLinkByLang, getLoginURL, getS3URL } from "@/utils/url-utils";
+import { getHomeVietnam, getLinkByLang, getLinkVietnam, getLoginURL, getS3URL } from "@/utils/url-utils";
 
 interface LanguageOption {
     icon: JSX.Element;
@@ -106,7 +106,13 @@ const Header = ({ vLang }: { vLang: string }) => {
             <header className="bg-white shadow w-full">
                 <div className="mx-auto flex justify-between items-center p-4">
                     <div className="flex items-center">
-                        <VietNamIcon className="h-10 w-22" />
+                        <img
+                            className="h-10 w-22 cp-hover"
+                            src="https://vrviet.vn/vietnam/resource/IMAGE/2024/12/24/f25541706a394d788576c9e0e3cca9c3"
+                            onClick={() => {
+                                window.open(getHomeVietnam(), "_self");
+                            }}
+                        />
                     </div>
                     <div className="flex items-center gap-4">
                         <div className="relative flex-grow-2 max-w-md w-[40px] h-10">
@@ -123,7 +129,13 @@ const Header = ({ vLang }: { vLang: string }) => {
         <header className="bg-white shadow w-full">
             <div className="mx-auto flex justify-between items-center p-4 pr-8">
                 <div className="flex items-center">
-                    <VietNamIcon className="h-12 w-34" />
+                    <img
+                        className="h-12 w-34 cp-hover"
+                        src="https://vrviet.vn/vietnam/resource/IMAGE/2024/12/24/f25541706a394d788576c9e0e3cca9c3"
+                        onClick={() => {
+                            window.open(getHomeVietnam(), "_self");
+                        }}
+                    />
                 </div>
                 <div className="flex items-center gap-6">
                     <div className="relative flex-grow-2 max-w-md w-[400px] h-10">

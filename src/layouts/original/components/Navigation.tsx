@@ -7,19 +7,33 @@ import { useAuth } from "@/providers/auth";
 import { usePathname } from "next/navigation";
 import { IMenu } from "@/app/interfaces/types";
 
+function getPathname(url) {
+    try {
+        if (!(url.startsWith("http://") || url.startsWith("https://"))) {
+            return url;
+        }
+        const urlObj = new URL(url);
+        if (url == "https://happy.vrviet.vn" || url == "https://happy.vrviet.vn/") {
+            return "/happy-vietnam";
+        }
+        return urlObj.pathname;
+    } catch (error) {
+        return url;
+    }
+}
+
 const Navigation = ({ menuItems = [] }: { menuItems?: IMenu[] }) => {
     const pathname = usePathname();
 
     const { isMobile } = useAuth();
     const menuNewItems = [...menuItems];
-    const newItem = menuNewItems
-        .slice(1)
-        .find(e => pathname.startsWith(e.linkUrl) || (e.children && e.children?.find(k => pathname.startsWith(k?.linkUrl))));
+    const newItem = menuNewItems.slice(1).find(e => {
+        return pathname == getPathname(e.linkUrl) || (e.children && e.children?.find(k => pathname == getPathname(k?.linkUrl)) != null);
+    });
     if (newItem) {
         newItem.active = true;
         menuNewItems[0].active = false;
     }
-
     return (
         <Affix offsetTop={0} style={{ fontSize: "14px" }}>
             <nav className={`bg-white shadow-sm flex-items-center`} style={{ width: "100%", overflowX: "auto", whiteSpace: "nowrap" }}>
