@@ -4,7 +4,7 @@ import { getLangClient } from "@/utils/vlang-client";
 
 
 export const getPostsByAuthor = async (authorName: string, page: number, pageSize: number) => {
-    const lang = await getLangClient();
+    const lang = getLangClient();
 
     const data = await getApiRequest<GetListPostResponse>(`/page/author/${authorName}?page=${page}&limit=${pageSize}`, { vLang: lang });
 
@@ -15,7 +15,7 @@ export const getPostsByAuthor = async (authorName: string, page: number, pageSiz
 };
 
 export const getPostsByCategory = async (cateogryId: string, page: number, pageSize: number) => {
-    const lang = await getLangClient();
+    const lang = getLangClient();
 
     const data = await getApiRequest<GetListPostResponse>(`/page/category/${cateogryId}?page=${page}&limit=${pageSize}`, { vLang: lang });
 
@@ -43,7 +43,7 @@ export const getPostByBookmark = async (type: string, page: number, pageSize: nu
 
 
 export const getPostsByTag = async (tagId: string, page: number, pageSize: number) => {
-    const lang = await getLangClient();
+    const lang = getLangClient();
 
     const data = await getApiRequest<GetListPostResponse>(`/page/tag/${tagId}?page=${page}&limit=${pageSize}`, { vLang: lang });
 

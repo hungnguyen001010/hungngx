@@ -1,7 +1,7 @@
 "use client";
 import { formatDate } from "@/lib/dayutils";
 import { IPost } from "@/models/post";
-import { getS3URL } from "@/utils/url-utils";
+import { getLinkPost, getS3URL } from "@/utils/url-utils";
 
 export const PostAuthorSectionCard = ({ post, type = 0, isDisplayDestination = false }: { post: IPost; type?: number; isDisplayDestination?: boolean }) => {
     if (!post) {
@@ -17,7 +17,7 @@ export const PostAuthorSectionCard = ({ post, type = 0, isDisplayDestination = f
                     height: "",
                 }}
                 onClick={() => {
-                    window.open("/" + post.slug, "_self");
+                    window.open(getLinkPost(post.slug), "_self");
                 }}
             />
             <div className="mt-5">

@@ -1,4 +1,6 @@
-import { PUBLIC_DOMAIN, PUBLIC_DOMAIN_ID, S3_URL } from "@/common/constant";
+"use client";
+import { DEFAULT_LANG, PUBLIC_DOMAIN, PUBLIC_DOMAIN_ID, S3_URL } from "@/common/constant";
+import { getLangClient } from "./vlang-client";
 
 export function getS3URL(url?: string): string {
     if (!url) {
@@ -16,6 +18,21 @@ export function getS3URL(url?: string): string {
     return S3_URL + "" + url;
 }
 
+export function getLinkVietnam(slug: string) {
+    if (slug?.startsWith("http://") || slug?.startsWith("https://")) {
+        return slug;
+    }
+    const lang = getLangClient();
+    if (!slug?.startsWith("/")) {
+        slug = slug + "/"
+    }
+    if (lang && lang != DEFAULT_LANG) {
+        slug = "/" + lang + slug
+    }
+    const baseUrl = 'https://vrviet.vn';
+    return `${baseUrl}${slug}`;
+}
+
 export function getLoginURL(callback: string = ""): string {
     let url = `${PUBLIC_DOMAIN_ID}/login`;
     if (callback) {
@@ -23,6 +40,8 @@ export function getLoginURL(callback: string = ""): string {
     }
     return url;
 }
+
+
 
 export function getLinkByLang(lang: string): string {
     if (!lang || lang == "vi") {

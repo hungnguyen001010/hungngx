@@ -18,7 +18,7 @@ export const postContestEntryClient = async (body: ISubmissionAdd) => {
 };
 
 export const getSubmissions = async (search: ISubmissionSearch, page: number, pageSize: number) => {
-    const lang = await getLangClient();
+    const lang = getLangClient();
 
     console.log("search", search);
     const data = await getApiRequest<GetListSubmissionResponse>(
@@ -35,7 +35,7 @@ export const getSubmissions = async (search: ISubmissionSearch, page: number, pa
 };
 
 export const getSubmissionBySlug = async (slug: string) => {
-    const lang = await getLangClient();
+    const lang = getLangClient();
 
     const data = await getApiRequest<GetSubmissionResponse>(
         `/happy/happy-2024/submission/${slug}`,
@@ -52,7 +52,7 @@ export const getSubmissionBySlug = async (slug: string) => {
 };
 
 export const getHpvnDashboard = async (slug: string) => {
-    const lang = await getLangClient();
+    const lang = getLangClient();
 
     const data = await getApiRequest<GetSubmissionResponse>(
         `/happy/${slug}/dashboard`,

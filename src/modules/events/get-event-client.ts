@@ -3,7 +3,7 @@ import { deleteApiRequest, getApiRequest, postApiRequest } from "@/utils/make-ap
 import { getLangClient } from "@/utils/vlang-client";
 
 export const getEventsByDate = async (date: number, authorId: number, page: number, pageSize: number) => {
-    const lang = await getLangClient();
+    const lang = getLangClient();
 
     const data = await getApiRequest<GetListEventResponse>(`/event?inTs=${date}&authorId=${authorId}&page=${page}&limit=${pageSize}`, { vLang: lang });
 
@@ -14,7 +14,7 @@ export const getEventsByDate = async (date: number, authorId: number, page: numb
 };
 
 export const getEventBySlug = async (slug: string) => {
-    const lang = await getLangClient();
+    const lang = getLangClient();
     return getApiRequest<GetEventResponse>(`/event/${slug}`, { vLang: lang });
 };
 

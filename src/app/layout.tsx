@@ -9,9 +9,10 @@ import "./globals.css";
 import ThemeProvider from "./ThemeProvider";
 import { AuthProvider } from "@/providers/auth";
 import { headers, cookies } from "next/headers";
-import { LANG_COOKIE_NAME } from "@/common/constant";
+import { DEFAULT_LANG, LANG_COOKIE_NAME } from "@/common/constant";
 import { SettingsProvider } from "@/providers/setting";
 import { getWebsetting as getWebSettings } from "@/modules/globals/get-setting";
+import { getLang } from "@/utils/vlang";
 
 const geistSans = localFont({
     src: "./fonts/GeistVF.woff",
@@ -48,21 +49,13 @@ export default async function RootLayout({
         return Boolean(userAgent.match(/Android|BlackBerry|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i));
     };
 
-    function getLang() {
-        const vLang = headers().get("X-VLang");
-        if (vLang != null) {
-            return vLang;
-        }
-        return cookies().get(LANG_COOKIE_NAME)?.value || "vi";
-    }
-
     const isMobile = checkIsMobile();
     const vLang = getLang();
 
     const settings = await getWebSettings();
 
     return (
-        <html lang={vLang != "en" ? "vi" : "en"}>
+        <html lang={vLang != "" ? vLang : DEFAULT_LANG}>
             <head>
                 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
                 <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
