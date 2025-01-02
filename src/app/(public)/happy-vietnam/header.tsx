@@ -10,10 +10,16 @@ export default function HeaderHPVN() {
     const router = useRouter();
     const pathname = usePathname();
     const { t } = useAuth();
-    const [selectedKey, setSelectedKey] = useState<string>(pathname);
+    const getPathName = (pathname: string) => {
+        if (pathname.startsWith("/happy-vietnam/contest-entry")) {
+            return "/happy-vietnam/contest-entry";
+        }
+        return pathname;
+    };
+    const [selectedKey, setSelectedKey] = useState<string>(getPathName(pathname));
 
     useEffect(() => {
-        setSelectedKey(pathname);
+        setSelectedKey(getPathName(pathname));
     }, [pathname]);
 
     return (
@@ -25,7 +31,7 @@ export default function HeaderHPVN() {
                 <Menu.Item key="/happy-vietnam/contest-rules">
                     <LinkHref href="/happy-vietnam/contest-rules" title={t("hpvn.tlct")} />
                 </Menu.Item>
-                <Menu.Item key="/happy-vietnam/contest-entry/photo-contest">
+                <Menu.Item key="/happy-vietnam/contest-entry">
                     <LinkHref href="/happy-vietnam/contest-entry/photo-contest" title={t("hpvn.contest")} />
                 </Menu.Item>
                 <Menu.Item key="/happy-vietnam/vote">
