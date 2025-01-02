@@ -20,7 +20,7 @@ const AuthorPost = ({ postDetail }: { postDetail: IPostDetail }) => {
                 <span className="flex items-center gap-2">
                     <span className='finter-caption text-gray-900'>{postDetail?.author?.displayName}</span>
                     <span className='finter-caption text-gray-500'>•</span>
-                    <span className='finter-caption text-gray-500'>{formatDate(postDetail?.tsUpdated)}</span>
+                    <span className='finter-caption text-gray-500'>{formatDate(postDetail?.tsPublished)}</span>
                 </span>
             </div>
         </div>

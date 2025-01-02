@@ -49,7 +49,7 @@ const ListItem = ({ post, type }: { post: IPost; type: string }) => {
                             <div className="flex flex-row gap-2">
                                 <img src={getS3URL(post.author?.avatarUrl)} className="w-6 h-6" />
                                 <Text>
-                                    {post.author?.displayName} • {formatDate(post.tsUpdated)}
+                                    {post.author?.displayName} • {formatDate(post.tsPublished)}
                                 </Text>
                             </div>
                             <div className="flex flex-row gap-2">

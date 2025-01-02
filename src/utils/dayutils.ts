@@ -10,7 +10,7 @@ export const getFullDate = (dateString: string | number): string => {
     return date.format('YYYY-MM-DD HH:mm:ss');
 };
 
-export const formatDate = (dateString: string | number, format: string = "YYYY-MM-DD", forceDay: boolean = false): string => {
+export const formatDate = (dateString: string | number, format: string = "DD/MM/YYYY", forceDay: boolean = false): string => {
     const date = dayjs(dateString);
     const now = dayjs();
     const differenceInHours = now.diff(date, "hour");

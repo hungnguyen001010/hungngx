@@ -97,7 +97,7 @@ export const ImageHero = ({ post }: { post: IPost }) => {
                         <div className="mr-3 cursor-pointer font-inter-body-caption cp-hover text-white" onClick={() => { window.open("/authors/" + post.author?.userName, '_self') }}>
                             {post.author?.displayName}
                         </div>
-                        <TimeText className='font-inter-time text-white' time={post.tsUpdated} />
+                        <TimeText className='font-inter-time text-white' time={post.tsPublished} />
                     </div>
 
                 </div>

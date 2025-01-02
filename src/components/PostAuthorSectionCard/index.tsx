@@ -55,7 +55,7 @@ export const PostAuthorSectionCard = ({ post, type = 0, isDisplayDestination = f
                         {post.author?.displayName}
                     </div>
                     <span className="cicon sm-hidden">•</span>
-                    <div className="min-w-[80px]">{formatDate(post.tsUpdated)}</div>
+                    <div className="min-w-[80px]">{formatDate(post.tsPublished)}</div>
                 </div>
             </div>
         </div>

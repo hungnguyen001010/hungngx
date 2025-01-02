@@ -9,7 +9,7 @@ export interface IPost {
   thumbUrl: string;
   author: IAuthor;
   figure: IAuthor;
-  tsPublished: string;
+  tsPublished: number;
   tsUpdated: number;
   description: string;
   bookmark: boolean;
@@ -25,6 +25,7 @@ export interface IPostDetail {
   layout: ILayout;
   author: IAuthor;
   created_at: string;
+  tsPublished: number;
   tsUpdated: number;
   description: string;
   commentCounter: number;

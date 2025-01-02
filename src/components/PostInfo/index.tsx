@@ -53,7 +53,7 @@ const PostInfo = (props: IPostInfoProps) => {
 								/>
 								<span className='finter-caption text-gray-900' onClick={handleAuthorClick(item.author?.userName)}>{item.author?.displayName}</span>
 								<span className='finter-caption text-gray-500'>•</span>
-								<span className='finter-caption text-gray-500'>{formatDate(item.tsUpdated)}</span>
+								<span className='finter-caption text-gray-500'>{formatDate(item.tsPublished)}</span>
 							</div>
 						</div>
 					</div>
