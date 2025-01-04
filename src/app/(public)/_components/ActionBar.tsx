@@ -18,6 +18,7 @@ const ActionBar = ({
     onShared = undefined,
     postId = "",
     type = "POST",
+    hashtag = [],
     fetchData = false,
 }: {
     postId?: string;
@@ -25,6 +26,7 @@ const ActionBar = ({
     comment?: number;
     type?: string;
     link?: string;
+    hashtag?: string[];
     onShared?: () => void;
 }) => {
     const { usePopupShareLink, t } = useAuth();
@@ -32,7 +34,7 @@ const ActionBar = ({
     const dispatch = useAppDispatch();
 
     const records = useSelector((state: RootState) => state.bookmark.records);
-    const { statusUser } = useAuth();
+    const { statusUser, useActionPermisson } = useAuth();
 
     const bookmark = records[postId]?.bookmark;
 
@@ -44,7 +46,7 @@ const ActionBar = ({
     }, [postId, statusUser, dispatch]);
 
     const handleShareLink = () => {
-        usePopupShareLink(link);
+        usePopupShareLink(link, hashtag);
         if (onShared) {
             onShared();
         }
@@ -64,11 +66,13 @@ const ActionBar = ({
     };
 
     const handleBookmark = () => {
-        if (bookmark) {
-            dispatch(postDeleteBookmarkAsync({ id: postId, type }));
-        } else {
-            dispatch(postAddBookmarkAsync({ id: postId, type }));
-        }
+        useActionPermisson("", () => {
+            if (bookmark) {
+                dispatch(postDeleteBookmarkAsync({ id: postId, type }));
+            } else {
+                dispatch(postAddBookmarkAsync({ id: postId, type }));
+            }
+        });
     };
 
     return (

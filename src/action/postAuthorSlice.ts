@@ -1,3 +1,4 @@
+import { GetListPostResponse } from "@/app/interfaces/api-response/api-response";
 import { IEvent, IEventDetail } from "@/models/event";
 import { IPost } from "@/models/post";
 import { IStatus } from "@/models/types";
@@ -12,6 +13,7 @@ interface PostAuthorState {
     errorMore?: string | null;
     page: number;
     pageSize: number;
+    total: number;
 }
 
 const initialState: PostAuthorState = {
@@ -22,9 +24,10 @@ const initialState: PostAuthorState = {
     error: null,
     page: 0,
     pageSize: 6,
+    total: 0,
 };
 
-export const fetchPostsByAuthorAsync = createAsyncThunk<IPost[], { authorName: string; page: number; pageSize: number }>(
+export const fetchPostsByAuthorAsync = createAsyncThunk<GetListPostResponse, { authorName: string; page: number; pageSize: number }>(
     "posts/fetchPostsByAuthorAsync",
     async ({ authorName, page, pageSize }, thunkApi) => {
         try {
@@ -36,7 +39,7 @@ export const fetchPostsByAuthorAsync = createAsyncThunk<IPost[], { authorName: s
     },
 );
 
-export const fetchMorePostsByAuthorAsync = createAsyncThunk<IPost[], { authorName: string; page: number; pageSize: number }>(
+export const fetchMorePostsByAuthorAsync = createAsyncThunk<GetListPostResponse, { authorName: string; page: number; pageSize: number }>(
     "posts/fetchMorePostsByAuthorAsync",
     async ({ authorName, page, pageSize }, thunkApi) => {
         try {
@@ -64,8 +67,9 @@ const postAuthorSlice = createSlice({
             })
             .addCase(fetchPostsByAuthorAsync.fulfilled, (state, action) => {
                 state.status = "succeeded";
-                state.posts = action.payload;
+                state.posts = action.payload?.listNewsPage || [];
                 state.page = 0;
+                state.total = action.payload?.total;
             })
             .addCase(fetchPostsByAuthorAsync.rejected, (state, action) => {
                 state.status = "failed";
@@ -77,8 +81,11 @@ const postAuthorSlice = createSlice({
             })
             .addCase(fetchMorePostsByAuthorAsync.fulfilled, (state, action) => {
                 state.statusMore = "succeeded";
-                state.posts = [...state.posts, ...action.payload];
-                state.page += 1;
+                if (action.payload?.listNewsPage) {
+                    state.posts = [...state.posts, ...action.payload?.listNewsPage];
+                    state.page += 1;
+                }
+
             })
             .addCase(fetchMorePostsByAuthorAsync.rejected, (state, action) => {
                 state.statusMore = "failed";

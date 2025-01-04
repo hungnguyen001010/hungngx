@@ -102,11 +102,11 @@ export const AuthProvider: React.FC<{
     );
 
     const usePopupShareLink = useCallback(
-        (url: string) => {
+        (url: string, hashtag?: string[]) => {
             if (!url) {
                 return;
             }
-            dispatch(popupShareLink({ open: true, link: url }));
+            dispatch(popupShareLink({ open: true, link: url, hashtag: hashtag }));
         },
         [dispatch],
     );
@@ -117,6 +117,7 @@ export const AuthProvider: React.FC<{
                 profile: profile,
                 statusUser: status,
                 isMobile: mobile,
+                isLogin: profile && profile.displayName ? true : false,
                 lang: lang,
                 setLang,
                 t: useTranslate,

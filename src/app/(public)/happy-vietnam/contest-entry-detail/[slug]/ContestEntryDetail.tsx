@@ -127,6 +127,7 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
                                         type="SUBMISSION"
                                         comment={commentCount}
                                         link={linkDetail}
+                                        hashtag={["HappyVietnam2024"]}
                                         onShared={() => {
                                             handleShareLinkClick(linkDetail);
                                         }}
@@ -157,6 +158,7 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
                                         type="SUBMISSION"
                                         comment={commentCount}
                                         link={linkDetail}
+                                        hashtag={["HappyVietnam2024"]}
                                         onShared={() => {
                                             handleShareLinkClick(linkDetail);
                                         }}

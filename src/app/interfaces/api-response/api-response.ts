@@ -51,6 +51,7 @@ export type GetTagResponse = {
 
 export interface GetListPostResponse {
     listNewsPage: IPost[];
+    total: number;
 }
 
 export interface GetPostDetailResponse {

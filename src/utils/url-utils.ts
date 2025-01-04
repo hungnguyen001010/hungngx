@@ -1,4 +1,3 @@
-"use client";
 import { DEFAULT_LANG, PUBLIC_DOMAIN, PUBLIC_DOMAIN_ID, S3_URL } from "@/common/constant";
 import { getLangClient } from "./vlang-client";
 

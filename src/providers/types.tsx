@@ -18,11 +18,12 @@ export interface AuthContext {
     statusUser?: IStatus | null;
     isMobile: boolean;
     lang: string;
+    isLogin: boolean;
     setLang: (lang: string | null) => void;
     t: (key: string, def?: string) => string;
     useRedirectPermisson: (url: string, internUrl?: string) => void;
     useActionPermisson: (url: string, callback?: () => any) => void;
-    usePopupShareLink: (url: string) => void;
+    usePopupShareLink: (url: string, hashtag?: string[]) => void;
     // logout: Logout
     // login: Login
     // create: Create
