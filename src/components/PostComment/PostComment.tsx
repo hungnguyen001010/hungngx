@@ -45,7 +45,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
             return;
         }
         dispatch(fetchCommentSubmissionAsync({ id: postId, type: type }));
-    }, [postId, statusUser, dispatch]);
+    }, [postId, statusUser, dispatch, type]);
 
     const addComment = (comment: string, parentId: string): Promise<boolean> => {
         return new Promise(resolve => {

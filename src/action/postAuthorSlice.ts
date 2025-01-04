@@ -32,7 +32,12 @@ export const fetchPostsByAuthorAsync = createAsyncThunk<GetListPostResponse, { a
     async ({ authorName, page, pageSize }, thunkApi) => {
         try {
             const data = await getPostsByAuthor(authorName, page, pageSize);
-            return data;
+            if (data == null) {
+                return {
+                    listNewsPage: [],
+                    total: 0
+                }
+            }
         } catch (err: any) {
             return thunkApi.rejectWithValue({ error: err.data });
         }
@@ -44,6 +49,12 @@ export const fetchMorePostsByAuthorAsync = createAsyncThunk<GetListPostResponse,
     async ({ authorName, page, pageSize }, thunkApi) => {
         try {
             const data = await getPostsByAuthor(authorName, page, pageSize);
+            if (data == null) {
+                return {
+                    listNewsPage: [],
+                    total: 0
+                }
+            }
             return data;
         } catch (err: any) {
             return thunkApi.rejectWithValue({ error: err.data });
@@ -81,8 +92,9 @@ const postAuthorSlice = createSlice({
             })
             .addCase(fetchMorePostsByAuthorAsync.fulfilled, (state, action) => {
                 state.statusMore = "succeeded";
-                if (action.payload?.listNewsPage) {
-                    state.posts = [...state.posts, ...action.payload?.listNewsPage];
+                if (action.payload?.listNewsPage?.length > 0) {
+                    const listNewsPage = action.payload?.listNewsPage || [];
+                    state.posts = [...state.posts, ...listNewsPage];
                     state.page += 1;
                 }
 
