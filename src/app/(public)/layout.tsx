@@ -10,7 +10,7 @@ import ModelLogin from "../../components/client/ModelLogin";
 import ModelShareLink from "../../components/client/ModelShareLink";
 import { getLang } from "@/utils/vlang";
 
-export async function LayoutMain({ children, hero = false }: { children?: React.ReactNode; hero?: boolean }) {
+export async function LayoutMain({ children, hero = false, sidebar = true }: { children?: React.ReactNode; hero?: boolean; sidebar?: boolean }) {
     let postHeros = null;
     if (hero) {
         postHeros = await getPostByCategories(["0599256757e84a2b9506a0d7367f24a2", "a06d17f7097845f99f398a3072c3c1fd"], 6);
@@ -25,7 +25,7 @@ export async function LayoutMain({ children, hero = false }: { children?: React.
                 </div>
             ) : null}
             <Row wrap={false} className="w-full">
-                <Sidebar />
+                {sidebar && <Sidebar />}
                 <Col flex="auto" className="w-full">
                     {children}
                 </Col>
