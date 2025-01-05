@@ -24,10 +24,10 @@ const ContentPost = ({ postDetail }: { postDetail: IPostDetail }) => {
             <div className="container">
                 <div className="text-content" dangerouslySetInnerHTML={{ __html: postDetail.layout.content.replace(/\[ad_\d+\]/g, "") }}></div>
             </div>
-            <hr className="" />
             <ActionBar postId={postDetail?.id} type="POST" link={link} comment={commentCount} hashtag={hashtag}></ActionBar>
+            <hr className="" />
             <TagSection detailPost={postDetail} />
-            <PostComment showTop={false} postId={postDetail?.id} type={"POST"} commentName={"comment-post"}></PostComment>
+            <PostComment showTop={true} postId={postDetail?.id} type={"POST"} commentName={"comment-post"}></PostComment>
         </div>
     );
 };

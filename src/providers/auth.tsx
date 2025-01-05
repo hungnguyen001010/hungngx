@@ -75,7 +75,7 @@ export const AuthProvider: React.FC<{
                 }
             }
         },
-        [profile, dispatch],
+        [profile, router, dispatch],
     );
 
     const useTranslate = useCallback(

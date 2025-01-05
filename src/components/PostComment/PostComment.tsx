@@ -153,7 +153,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
                 <>
                     <Typography.Title level={4}>Bình luận ({commentCount || 0})</Typography.Title>
                     <div className="relative flex flex-col mt-4">
-                        <TextArea rows={1} value={newCommentContent} onChange={e => setNewCommentContent(e.target.value)} placeholder="Write your comment..." />
+                        <TextArea rows={4} value={newCommentContent} onChange={e => setNewCommentContent(e.target.value)} placeholder="Write your comment..." />
                         <PaperAirplaneIcon
                             onClick={handleAddNewComment}
                             className={`absolute right-2 top-1/2 -translate-y-1/2 h-6 w-6 ${

@@ -19,6 +19,9 @@ import TelegramIcon from "../Icons/TelegramIcon";
 import Facebook2Icon from "../Icons/Facebook2Icon";
 import WhatsApp from "../Icons/WhatsApp";
 import PrintIcon from "../Icons/PrintIcon";
+import Twitter2Icon from "../Icons/Twitter2Icon";
+import LinkedinIcon from "../Icons/LinkedinIcon";
+import PaperClipIcon from "../Icons/PaperClipIcon";
 
 function objectToGetParams(object: { [key: string]: string | number | undefined | null }) {
     const params = Object.entries(object)
@@ -87,6 +90,16 @@ export default function ModelShareLink() {
         openLink(urlShare);
     }
 
+    function pinterestLink(url: string) {
+        const urlShare =
+            "https://www.pinterest.com/pin/create/button/" +
+            objectToGetParams({
+                url,
+            });
+
+        openLink(urlShare);
+    }
+
     function printLink() {
         window.print();
     }
@@ -100,7 +113,7 @@ export default function ModelShareLink() {
     }
 
     return (
-        <Modal title="Chia sẻ" open={shareLinkModal.open} onClose={handleCancel} onCancel={handleCancel} width={"544px"} footer={null}>
+        <Modal title="Chia sẻ" open={shareLinkModal.open} onClose={handleCancel} onCancel={handleCancel} width={"480px"} footer={null}>
             <Space
                 style={{
                     display: "flex",
@@ -112,39 +125,45 @@ export default function ModelShareLink() {
             >
                 <Button
                     shape="circle"
-                    style={{ width: "48px", height: "48px", background: "#3D5A96" }}
+                    style={{ width: "48px", height: "48px", background: "#3D5A96", boxShadow: " 0px 7.38px 14.77px 0px #0000001A" }}
                     onClick={() => facebookLink(shareLinkModal.link, { hashtag: shareLinkModal.hashtag })}
                     icon={<Facebook2Icon />}
                 />
                 <Button
                     shape="circle"
-                    style={{ width: "48px", height: "48px" }}
+                    //;
+                    style={{ width: "48px", height: "48px", background: "#000000", boxShadow: " 0px 7.38px 14.77px 0px #0000001A" }}
                     onClick={() => twitterLink(shareLinkModal.link, { hashtag: shareLinkModal.hashtag })}
-                    icon={<TwitterOutlined width={"48px"} style={{ color: "#1DA1F2" }} />}
+                    icon={<Twitter2Icon />}
                 />
-                {/* <Button shape="circle" icon={<PaperClipOutlined width={"48px"} style={{ color: "#E60023" }} />} /> */}
                 <Button
                     shape="circle"
-                    style={{ width: "48px", height: "48px", background: "#00E510" }}
+                    style={{ width: "48px", height: "48px", background: "#FF0000", boxShadow: " 0px 7.38px 14.77px 0px #0000001A" }}
+                    onClick={() => pinterestLink(shareLinkModal.link)}
+                    icon={<PaperClipIcon />}
+                />
+                <Button
+                    shape="circle"
+                    style={{ width: "48px", height: "48px", background: "#00E510", boxShadow: " 0px 7.38px 14.77px 0px #0000001A" }}
                     onClick={() => whatsappLink(shareLinkModal.link, {})}
                     icon={<WhatsApp />}
                 />
                 <Button
                     shape="circle"
-                    style={{ width: "48px", height: "48px" }}
+                    style={{ width: "48px", height: "48px", background: "#007AB7", boxShadow: " 0px 7.38px 14.77px 0px #0000001A" }}
                     onClick={() => linkedinLink(shareLinkModal.link, {})}
-                    icon={<LinkedinOutlined width={"48px"} style={{ color: "#0077B5" }} />}
+                    icon={<LinkedinIcon />}
                 />
                 <Button
                     shape="circle"
-                    style={{ width: "48px", height: "48px", background: "#45AEE4" }}
+                    style={{ width: "48px", height: "48px", background: "#45AEE4", boxShadow: " 0px 7.38px 14.77px 0px #0000001A" }}
                     icon={<TelegramIcon onClick={() => telegramLink(shareLinkModal.link, {})} />}
                 />
                 {/* <Button shape="circle" style={{ width: "48px", height: "48px" }} icon={<MailOutlined width={"48px"} style={{ color: "#333333" }} />} /> */}
-                <Button shape="circle" style={{ width: "48px", height: "48px", background: "#333333" }} onClick={() => printLink()} icon={<PrintIcon />} />
+                {/* <Button shape="circle" style={{ width: "48px", height: "48px", background: "#333333" }} onClick={() => printLink()} icon={<PrintIcon />} /> */}
             </Space>
             <Input.Group compact>
-                <Input value={shareLinkModal.link} readOnly style={{ width: "calc(100% - 110px)", marginLeft: "12px" }} />
+                <Input value={shareLinkModal.link} prefix={<LinkOutlined />} readOnly style={{ width: "calc(100% - 110px)", marginLeft: "12px" }} />
                 <Button type="primary" onClick={() => copyLink(shareLinkModal.link)}>
                     Sao chép
                 </Button>

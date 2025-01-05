@@ -10,7 +10,9 @@ interface ITagSectionProps {
 const TagSection = (props: ITagSectionProps) => {
     const detailPost = props.detailPost;
     const { t } = useAuth();
-
+    if (!detailPost?.tags || detailPost?.tags.length == 0) {
+        return;
+    }
     return (
         <div className="flex flex-wrap flex-items-center gap-2">
             <span
