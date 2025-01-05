@@ -3,7 +3,6 @@
 import React, { useEffect, useState } from "react";
 import { Layout, Menu } from "antd";
 import { UserOutlined, CommentOutlined, EyeOutlined, SaveOutlined, FormOutlined, CalendarOutlined, LogoutOutlined } from "@ant-design/icons";
-import { Link } from "react-router-dom";
 import LinkHref from "@/components/LinkHref";
 import { usePathname, useRouter } from "next/navigation";
 import { postLogout } from "@/modules/auth/post-logout";
@@ -21,8 +20,7 @@ const LeftNavBar = () => {
         setSelectedKey(pathname);
     }, [pathname]);
 
-    const handleLogout = async (e) => {
-
+    const handleLogout = async e => {
         localStorage.removeItem(TOKEN_COOKIE_NAME);
         await postLogout();
         window.open("/", "_self");
