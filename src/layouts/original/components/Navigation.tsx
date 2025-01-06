@@ -6,6 +6,8 @@ import { MenuOutlined } from "@ant-design/icons";
 import { useAuth } from "@/providers/auth";
 import { usePathname } from "next/navigation";
 import { IMenu } from "@/app/interfaces/types";
+import { useState } from "react";
+import Sidebar from "./Sidebar";
 
 function getPathname(url) {
     try {
@@ -24,8 +26,9 @@ function getPathname(url) {
 
 const Navigation = ({ menuItems = [] }: { menuItems?: IMenu[] }) => {
     const pathname = usePathname();
-
     const { isMobile } = useAuth();
+    const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
     const menuNewItems = [...menuItems];
     const newItem = menuNewItems.slice(1).find(e => {
         return pathname == getPathname(e.linkUrl) || (e.children && e.children?.find(k => pathname == getPathname(k?.linkUrl)) != null);
@@ -34,23 +37,31 @@ const Navigation = ({ menuItems = [] }: { menuItems?: IMenu[] }) => {
         newItem.active = true;
         menuNewItems[0].active = false;
     }
+
     return (
-        <Affix offsetTop={0} style={{ fontSize: "14px" }}>
-            <nav className={`bg-white shadow-sm flex-items-center`} style={{ width: "100%", overflowX: "auto", whiteSpace: "nowrap" }}>
-                {isMobile && (
-                    <div className="d-flex pl-4 mr-2 w-[24px]">
-                        <MenuOutlined />
+        <>
+            <Affix offsetTop={0} style={{ fontSize: "14px" }}>
+                <nav className={`bg-white shadow-sm flex-items-center`} style={{ width: "100%", overflowX: "auto", whiteSpace: "nowrap" }}>
+                    {isMobile && (
+                        <div className="d-flex pl-4 mr-2 w-[24px]" onClick={() => setIsSidebarOpen(true)}>
+                            <MenuOutlined />
+                        </div>
+                    )}
+                    <div className="mx-auto pl-4 pr-4">
+                        <ul className="flex space-x-6 pt-4 mb-0">
+                            {menuNewItems.map((item, index) => {
+                                return <NestedMenu key={index} item={item} />;
+                            })}
+                        </ul>
                     </div>
-                )}
-                <div className="mx-auto pl-4 pr-4">
-                    <ul className="flex space-x-6 pt-4 mb-0">
-                        {menuNewItems.map((item, index) => {
-                            return <NestedMenu key={index} item={item} />;
-                        })}
-                    </ul>
+                </nav>
+            </Affix>
+            {isMobile && isSidebarOpen && (
+                <div className="fixed inset-0 bg-black bg-opacity-50 z-40" onClick={() => setIsSidebarOpen(false)}>
+                    <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
                 </div>
-            </nav>
-        </Affix>
+            )}
+        </>
     );
 };
 

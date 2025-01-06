@@ -41,7 +41,7 @@ const OriginalLayout = ({ children, isShowHeroSection = true }: OriginalLayoutPr
             {isShowHeroSection ? <div className="min-h-[51rem] w-full max-h-[51rem] d-flex">{/* <HeroSection /> */}</div> : null}
             <Row wrap={false}>
                 <Col flex="none">
-                    <Sidebar />
+                    <Sidebar isOpen={true} onClose={() => {}} />
                 </Col>
                 <Col flex="auto">
                     {children}
