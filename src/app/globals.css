@@ -544,13 +544,13 @@ body {
 }
 
 @keyframes scroll {
-    from {
+    0% {
         transform: translateX(0);
         /* Bắt đầu từ vị trí ban đầu */
     }
 
-    to {
-        transform: translateX(-100%);
+    100% {
+        transform: translateX(-50%);
         /* Trượt ra ngoài */
     }
 }
@@ -594,7 +594,8 @@ body {
 }
 
 .custom-tabs .ant-tabs-nav {
-    justify-content: center; /* Căn giữa các tab */
+    justify-content: center;
+    /* Căn giữa các tab */
 }
 
 .custom-tab {
@@ -618,7 +619,8 @@ body {
 }
 
 .custom-tab:hover {
-    background-color: #f0f0f0; /* Màu nền khi hover */
+    background-color: #f0f0f0;
+    /* Màu nền khi hover */
 }
 
 .ant-tabs-tab-active .custom-tab {
@@ -627,11 +629,13 @@ body {
 }
 
 .menu-happy .ant-tabs-tab {
-    margin: 0 10px; /* Khoảng cách giữa các tab */
+    margin: 0 10px;
+    /* Khoảng cách giữa các tab */
 }
 
 .menu-happy .ant-tabs-content-holder {
-    margin-top: 20px; /* Khoảng cách nội dung so với tabs */
+    margin-top: 20px;
+    /* Khoảng cách nội dung so với tabs */
 }
 
 .readonly-input {
