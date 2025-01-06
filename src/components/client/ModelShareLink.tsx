@@ -54,7 +54,7 @@ export default function ModelShareLink() {
     };
 
     const facebookLink = (url: string, { quotes, hashtag }: { quotes?: string; hashtag?: string[] }) => {
-        const urlShare = "https://www.facebook.com/sharer/sharer.php" + objectToGetParams({ u: url, quotes, hashtag: hashtag ? "#" + hashtag[0] : undefined });
+        const urlShare = "https://www.facebook.com/sharer/sharer.php" + objectToGetParams({ u: url, quotes, hashtag: (hashtag && hashtag[0]) ? ("#" + hashtag[0].replaceAll(" ","_")) : undefined });
         openLink(urlShare);
     };
     const twitterLink = (url: string, { quotes, hashtag }: { quotes?: string; hashtag?: string[] }) => {
