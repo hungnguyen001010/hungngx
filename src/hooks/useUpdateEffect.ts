@@ -17,7 +17,7 @@ const useUpdateEffect = (
     } else {
       effect();
     }
-  }, deps);
+  }, [effect, deps]);
 };
 
 export default useUpdateEffect;

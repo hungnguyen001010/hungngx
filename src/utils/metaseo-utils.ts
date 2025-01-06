@@ -7,5 +7,10 @@ export const getMetaSeo = (meta?: { title?: string, description?: string, image?
         icons: {
             icon: meta?.image || META_DATA?.icon,
         },
+        openGraph: {
+            title: meta?.title || META_DATA.title,
+            description: meta?.description || META_DATA.description,
+            images: meta?.image || META_DATA?.icon,
+        },
     }
 };

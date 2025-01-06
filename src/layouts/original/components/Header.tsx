@@ -108,6 +108,7 @@ const Header = ({ vLang }: { vLang: string }) => {
                     <div className="flex items-center">
                         <img
                             className="h-10 w-22 cp-hover"
+                            alt=""
                             src="https://vrviet.vn/vietnam/resource/IMAGE/2024/12/24/f25541706a394d788576c9e0e3cca9c3"
                             onClick={() => {
                                 window.open(getHomeVietnam(), "_self");
@@ -131,6 +132,7 @@ const Header = ({ vLang }: { vLang: string }) => {
                 <div className="flex items-center">
                     <img
                         className="h-12 w-34 cp-hover"
+                        alt=""
                         src="https://vrviet.vn/vietnam/resource/IMAGE/2024/12/24/f25541706a394d788576c9e0e3cca9c3"
                         onClick={() => {
                             window.open(getHomeVietnam(), "_self");

@@ -35,7 +35,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
     const dispatch = useAppDispatch();
 
     const records = useSelector((state: RootState) => state.comment.records);
-    const { statusUser } = useAuth();
+    const { statusUser, useActionPermisson } = useAuth();
 
     const comments = records[postId]?.comments || [];
     const commentCount = records[postId]?.commentCounter || 0;
@@ -45,7 +45,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
             return;
         }
         dispatch(fetchCommentSubmissionAsync({ id: postId, type: type }));
-    }, [postId, statusUser, dispatch]);
+    }, [postId, statusUser, dispatch, type]);
 
     const addComment = (comment: string, parentId: string): Promise<boolean> => {
         return new Promise(resolve => {
@@ -60,7 +60,9 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
     };
 
     const handleLike = (comId: string, parentId: string, liked: boolean) => {
-        dispatch(postLikeCommentSubmissionAsync({ id: postId, type: type, commentId: comId, parentId: parentId, like: liked }));
+        useActionPermisson("", () => {
+            dispatch(postLikeCommentSubmissionAsync({ id: postId, type: type, commentId: comId, parentId: parentId, like: liked }));
+        });
     };
 
     const renderReplies = (replies: IComment[], parentComId: string) =>
@@ -107,15 +109,17 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
             return;
         }
         if (replyContent.trim()) {
-            setCommenting(true);
-            addComment(replyContent, parentComId)
-                .then(data => {
-                    setReplyContent("");
-                    setActiveCommentId(null);
-                })
-                .finally(() => {
-                    setCommenting(false);
-                });
+            useActionPermisson("", () => {
+                setCommenting(true);
+                addComment(replyContent, parentComId)
+                    .then(data => {
+                        setReplyContent("");
+                        setActiveCommentId(null);
+                    })
+                    .finally(() => {
+                        setCommenting(false);
+                    });
+            });
         }
     };
 
@@ -124,12 +128,14 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
             return;
         }
         if (newCommentContent.trim()) {
-            setCommenting(true);
-            addComment(newCommentContent, "")
-                .then(data => {
-                    setNewCommentContent("");
-                })
-                .finally(() => setCommenting(false));
+            useActionPermisson("", () => {
+                setCommenting(true);
+                addComment(newCommentContent, "")
+                    .then(data => {
+                        setNewCommentContent("");
+                    })
+                    .finally(() => setCommenting(false));
+            });
         }
     };
 
@@ -147,7 +153,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
                 <>
                     <Typography.Title level={4}>Bình luận ({commentCount || 0})</Typography.Title>
                     <div className="relative flex flex-col mt-4">
-                        <TextArea rows={1} value={newCommentContent} onChange={e => setNewCommentContent(e.target.value)} placeholder="Write your comment..." />
+                        <TextArea rows={4} value={newCommentContent} onChange={e => setNewCommentContent(e.target.value)} placeholder="Write your comment..." />
                         <PaperAirplaneIcon
                             onClick={handleAddNewComment}
                             className={`absolute right-2 top-1/2 -translate-y-1/2 h-6 w-6 ${

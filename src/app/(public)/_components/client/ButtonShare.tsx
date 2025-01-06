@@ -70,7 +70,7 @@ export default function ButtonShare({ shareLink }) {
                 onClick={showModal}
             >
             </Button>
-            <Modal
+            {/* <Modal
                 title="Chia sẻ"
                 open={isModalVisible}
                 onOk={handleOk}
@@ -130,7 +130,7 @@ export default function ButtonShare({ shareLink }) {
                         Sao chép
                     </Button>
                 </Input.Group>
-            </Modal>
+            </Modal> */}
         </div>
     )
 }

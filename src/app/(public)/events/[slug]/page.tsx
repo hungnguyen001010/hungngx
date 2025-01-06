@@ -8,8 +8,8 @@ import TitleEvent from "./TitleEvent";
 import { getMetaSeo } from "@/utils/metaseo-utils";
 import NewsSectionEvent from "./NewsSectionEvent";
 import { LayoutMain } from "../../layout";
-import NewsSection2 from "../../_components/NewsSection2";
 import EventRecomendSection from "./EventRecomendSection";
+import { getS3URL } from "@/utils/url-utils";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
     if (!slug) {
@@ -22,8 +22,9 @@ export async function generateMetadata({ params: { slug = "" } }: { params: { sl
     }
 
     const metaSeo = getMetaSeo({
-        ...detailEvent,
-        image: detailEvent.thumbUrl,
+        title: detailEvent?.meta?.title || detailEvent.title,
+        description: detailEvent?.meta?.destination || detailEvent?.title,
+        image: getS3URL(detailEvent?.meta?.image || detailEvent?.thumbUrl)
     });
 
     return {

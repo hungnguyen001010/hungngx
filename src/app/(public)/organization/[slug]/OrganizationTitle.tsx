@@ -17,8 +17,9 @@ export default function OrganizationTitle({ author }: { author: IAuthor }) {
     const dispatch = useAppDispatch();
     const { relations, status: statusRelationAuthor } = useSelector((state: RootState) => state.relation);
     const { events, status: statusEventAuthor } = useSelector((state: RootState) => state.eventAuthor);
+    const { total: totalPost } = useSelector((state: RootState) => state.postAuthor);
 
-    const { statusUser, profile, t } = useAuth();
+    const { statusUser, isLogin, t, useActionPermisson } = useAuth();
     const userId = author?.userId;
 
     useEffect(() => {
@@ -53,7 +54,7 @@ export default function OrganizationTitle({ author }: { author: IAuthor }) {
                 />
                 <h1 className="font-inter-h1-strong text-[#0B0C0D]">{author.displayName}</h1>
                 <div className="w-full flex justify-between">
-                    {profile && is_theodoi ? (
+                    {isLogin && is_theodoi ? (
                         <Button
                             type="default"
                             disabled={statusRelationAuthor == "init"}
@@ -61,13 +62,15 @@ export default function OrganizationTitle({ author }: { author: IAuthor }) {
                             style={{ width: "40%" }}
                             size="large"
                             onClick={() => {
-                                dispatch(postRelationUnfollowByAuthorIdAsync({ id: userId })).then(action => {
-                                    if (!postRelationUnfollowByAuthorIdAsync.fulfilled.match(action)) {
-                                        notification.error({
-                                            message: "Error",
-                                            description: `Theo dõi thất bại. Vui lòng thử lại`,
-                                        });
-                                    }
+                                useActionPermisson("", () => {
+                                    dispatch(postRelationUnfollowByAuthorIdAsync({ id: userId })).then(action => {
+                                        if (!postRelationUnfollowByAuthorIdAsync.fulfilled.match(action)) {
+                                            notification.error({
+                                                message: "Error",
+                                                description: `Theo dõi thất bại. Vui lòng thử lại`,
+                                            });
+                                        }
+                                    });
                                 });
                             }}
                         >
@@ -81,20 +84,15 @@ export default function OrganizationTitle({ author }: { author: IAuthor }) {
                             loading={statusRelationAuthor == "loading"}
                             size="large"
                             onClick={() => {
-                                if (!profile || !profile.displayName) {
-                                    notification.error({
-                                        message: "Error",
-                                        description: `Vui lòng đăng nhập`,
+                                useActionPermisson("", () => {
+                                    dispatch(postRelationFollowByAuthorIdAsync({ id: userId })).then(action => {
+                                        if (!postRelationFollowByAuthorIdAsync.fulfilled.match(action)) {
+                                            notification.error({
+                                                message: "Error",
+                                                description: `Theo dõi thất bại. Vui lòng thử lại`,
+                                            });
+                                        }
                                     });
-                                    return;
-                                }
-                                dispatch(postRelationFollowByAuthorIdAsync({ id: userId })).then(action => {
-                                    if (!postRelationFollowByAuthorIdAsync.fulfilled.match(action)) {
-                                        notification.error({
-                                            message: "Error",
-                                            description: `Theo dõi thất bại. Vui lòng thử lại`,
-                                        });
-                                    }
                                 });
                             }}
                         >
@@ -115,7 +113,7 @@ export default function OrganizationTitle({ author }: { author: IAuthor }) {
                         <p className="font-inter-body-2 text-gray-500 lowercase">{t("share.events")}</p>
                     </div>
                     <div className="text-center border-l border-[#ebebeb]">
-                        <h2 className="font-inter-h1-strong">0</h2>
+                        <h2 className="font-inter-h1-strong">{totalPost}</h2>
                         <p className="font-inter-body-2 text-gray-500 lowercase">{t("share.postnews")}</p>
                     </div>
                 </div>

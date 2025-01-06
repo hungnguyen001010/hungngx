@@ -18,6 +18,7 @@ const ActionBar = ({
     onShared = undefined,
     postId = "",
     type = "POST",
+    hashtag = [],
     fetchData = false,
 }: {
     postId?: string;
@@ -25,6 +26,7 @@ const ActionBar = ({
     comment?: number;
     type?: string;
     link?: string;
+    hashtag?: string[];
     onShared?: () => void;
 }) => {
     const { usePopupShareLink, t } = useAuth();
@@ -32,7 +34,7 @@ const ActionBar = ({
     const dispatch = useAppDispatch();
 
     const records = useSelector((state: RootState) => state.bookmark.records);
-    const { statusUser } = useAuth();
+    const { statusUser, useActionPermisson } = useAuth();
 
     const bookmark = records[postId]?.bookmark;
 
@@ -44,7 +46,7 @@ const ActionBar = ({
     }, [postId, statusUser, dispatch]);
 
     const handleShareLink = () => {
-        usePopupShareLink(link);
+        usePopupShareLink(link, hashtag);
         if (onShared) {
             onShared();
         }
@@ -64,11 +66,13 @@ const ActionBar = ({
     };
 
     const handleBookmark = () => {
-        if (bookmark) {
-            dispatch(postDeleteBookmarkAsync({ id: postId, type }));
-        } else {
-            dispatch(postAddBookmarkAsync({ id: postId, type }));
-        }
+        useActionPermisson("", () => {
+            if (bookmark) {
+                dispatch(postDeleteBookmarkAsync({ id: postId, type }));
+            } else {
+                dispatch(postAddBookmarkAsync({ id: postId, type }));
+            }
+        });
     };
 
     return (
@@ -98,7 +102,7 @@ const ActionBar = ({
                         size="large"
                         styles={{ icon: { width: "40px", height: "40px", display: "flex", justifyContent: "center", alignItems: "center" } }}
                         icon={<ShareAltOutlined style={{ fontSize: "19px", height: "40px" }} />}
-                        style={{ borderColor: "#d9d9d9" }}
+                        className="text-[#4B4C4E] border-[#d9d9d9] hover:text-[#4096ff] hover:border-[#4096ff]"
                         onClick={handleShareLink}
                     />
                 </Tooltip>
@@ -110,7 +114,7 @@ const ActionBar = ({
                         onClick={handleCopyLink}
                         styles={{ icon: { width: "40px", height: "40px", display: "flex", justifyContent: "center", alignItems: "center" } }}
                         icon={<LinkOutlined style={{ fontSize: "21px", height: "40px" }} />}
-                        style={{ borderColor: "#d9d9d9" }}
+                        className="text-[#4B4C4E] border-[#d9d9d9] hover:text-[#4096ff] hover:border-[#4096ff]"
                     />
                 </Tooltip>
 
@@ -119,8 +123,8 @@ const ActionBar = ({
                         shape="circle"
                         size="large"
                         styles={{ icon: { width: "40px", height: "40px", display: "flex", justifyContent: "center", alignItems: "center" } }}
-                        icon={bookmark ? <BookmarkIconSolid style={{ width: "24px", color: "#4096ff" }} /> : <BookmarkIcon style={{ width: "24px" }} />}
-                        style={{ borderColor: "#d9d9d9" }}
+                        icon={bookmark ? <BookmarkIconSolid style={{ width: "24px" }} /> : <BookmarkIcon style={{ width: "24px" }} />}
+                        className={`border-[#d9d9d9] hover:text-[#4096ff] hover:border-[#4096ff] ${bookmark ? "#4096ff" : "#4B4C4E"}`}
                         onClick={handleBookmark}
                     />
                 </Tooltip>
@@ -130,8 +134,8 @@ const ActionBar = ({
                         size="large"
                         styles={{ icon: { width: "24px", height: "24px" } }}
                         icon={<MessageOutlined style={{ fontSize: "18px", height: "24px" }} />}
-                        style={{ borderColor: "#d9d9d9", borderRadius: "20px" }}
-                        className="px-[7px]"
+                        style={{ borderRadius: "20px" }}
+                        className="px-[7px] text-[#4B4C4E] border-[#d9d9d9] hover:text-[#4096ff] hover:border-[#4096ff]"
                         onClick={handleGotoComment}
                     >
                         {comment}

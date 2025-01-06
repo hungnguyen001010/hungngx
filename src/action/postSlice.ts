@@ -2,6 +2,7 @@ import { IPost, IPostDetail } from "@/models/post";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { IStatus } from "@/models/types";
 import { getPostsByAuthor, getPostsByCategory, getPostsByTag } from "@/modules/pages/get-post-client";
+import { GetListPostResponse } from "@/app/interfaces/api-response/api-response";
 
 interface PostState {
     posts: IPost[];
@@ -10,6 +11,7 @@ interface PostState {
     page: number;
     pageSize: number;
     more: boolean;
+    total: number;
 }
 
 const initialState: PostState = {
@@ -19,6 +21,7 @@ const initialState: PostState = {
     page: 0,
     pageSize: 6,
     more: true,
+    total: 0,
 };
 
 export const fetchPostsByCategoryIdAsync = createAsyncThunk<IPost[], { categoryId: string; page: number; pageSize: number; more: boolean }>(
@@ -45,11 +48,17 @@ export const fetchPostsByTagIdAsync = createAsyncThunk<IPost[], { tagId: string;
     },
 );
 
-export const fetchPostsByAuthorIdAsync = createAsyncThunk<IPost[], { authorId: string; page: number; pageSize: number; more: boolean }>(
+export const fetchPostsByAuthorIdAsync = createAsyncThunk<GetListPostResponse, { authorId: string; page: number; pageSize: number; more: boolean }>(
     "aithor/fetchPostsByAuthorIdAsync",
     async ({ authorId, page, pageSize }, thunkApi) => {
         try {
             const data = await getPostsByAuthor(authorId, page, pageSize);
+            if (data == null) {
+                return {
+                    listNewsPage: [],
+                    total: 0
+                }
+            }
             return data;
         } catch (err: any) {
             return thunkApi.rejectWithValue({ error: err.data });
@@ -112,13 +121,18 @@ const postSlice = createSlice({
             .addCase(fetchPostsByAuthorIdAsync.fulfilled, (state, action) => {
                 state.status = "succeeded";
                 if (action.meta.arg.more) {
-                    state.posts = [...state.posts, ...action.payload];
-                    state.page += 1;
+                    if (action.payload?.listNewsPage?.length > 0) {
+                        const listNewsPage = action.payload?.listNewsPage || [];
+                        state.posts = [...state.posts, ...listNewsPage];
+                        state.page += 1;
+                    }
+
                 } else {
-                    state.posts = action.payload;
+                    state.posts = action.payload?.listNewsPage || [];
+                    state.total = action.payload?.total;
                     state.page = action.meta.arg.page + 1;
                 }
-                state.more = action.payload.length != 0 && action.payload.length == action.meta.arg.pageSize;
+                state.more = action.payload?.listNewsPage.length != 0 && action.payload?.listNewsPage?.length == action.meta.arg.pageSize;
             })
             .addCase(fetchPostsByAuthorIdAsync.rejected, (state, action) => {
                 state.status = "failed";

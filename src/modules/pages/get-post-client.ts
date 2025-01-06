@@ -8,10 +8,10 @@ export const getPostsByAuthor = async (authorName: string, page: number, pageSiz
 
     const data = await getApiRequest<GetListPostResponse>(`/page/author/${authorName}?page=${page}&limit=${pageSize}`, { vLang: lang });
 
-    if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {
-        return [];
+    if (!data || data.error != 0 || !data.data || !data.data) {
+        return null;
     }
-    return data.data.listNewsPage;
+    return data.data;
 };
 
 export const getPostsByCategory = async (cateogryId: string, page: number, pageSize: number) => {

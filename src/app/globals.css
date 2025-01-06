@@ -89,6 +89,15 @@ body {
     }
 }
 
+@media print {
+    .ant-modal {
+        display: none !important; /* Ẩn modal khi in */
+    }
+    body * {
+        visibility: visible; /* Hiển thị các nội dung khác */
+    }
+}
+
 .finter-author {
     font-family: Inter;
     font-size: 24px;
