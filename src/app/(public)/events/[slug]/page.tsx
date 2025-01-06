@@ -23,7 +23,7 @@ export async function generateMetadata({ params: { slug = "" } }: { params: { sl
 
     const metaSeo = getMetaSeo({
         title: detailEvent?.meta?.title || detailEvent.title,
-        description: detailEvent?.meta?.destination || detailEvent?.title,
+        description: detailEvent?.meta?.description || detailEvent?.title,
         image: getS3URL(detailEvent?.meta?.image || detailEvent?.thumbUrl)
     });
 

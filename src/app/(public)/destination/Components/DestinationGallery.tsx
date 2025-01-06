@@ -6,9 +6,9 @@ import ImageWithTextForward from "@/components/ImageWithTextForward";
 import LinkHref from "@/components/LinkHref";
 
 export interface IDestinationGalleryDataProps {
-    title: string;
-    thumbnailUrl: string;
-    targetThumbnailUrl: string;
+    title?: string;
+    thumbnailUrl?: string;
+    targetThumbnailUrl?: string;
 }
 export interface IDestinationGalleryProps {
     galleyDatas: IDestinationGalleryDataProps[];
@@ -35,7 +35,12 @@ const DestinationGallery: React.FC<IDestinationGalleryProps> = ({ galleyDatas, g
     const colSpan = getColSpan();
 
     return (
-        <div className="w-full bg-white container mx-auto py-8">
+        <div
+            className="w-full bg-white container mx-auto py-8"
+            style={{
+                background: "linear-gradient(180deg, rgba(0, 0, 0, 0) 38.4%, rgba(0, 0, 0, 0.8) 100%)",
+            }}
+        >
             <Typography.Title level={3} style={{ color: "#142A6C" }}>
                 {galleryTitle}
             </Typography.Title>

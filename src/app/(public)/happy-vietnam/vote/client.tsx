@@ -23,11 +23,11 @@ const filterGroupOptions = [
     {
         label: "Sắp xếp",
         options: [
-            { label: "Feature", value: "feature", icon: "" },
-            { label: "Random", value: "random", icon: "" },
+            // { label: "Feature", value: "feature", icon: "" },
+            // { label: "Random", value: "random", icon: "" },
             { label: "Ngày", value: "day", icon: "" },
-            { label: "Lượt xem", value: "view", icon: "" },
-            { label: "Lượt vote", value: "vote", icon: "" },
+            // { label: "Lượt xem", value: "view", icon: "" },
+            // { label: "Lượt vote", value: "vote", icon: "" },
             { label: "Title", value: "title", icon: "" },
         ],
     },
