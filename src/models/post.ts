@@ -1,5 +1,6 @@
 import { IAuthor } from './author';
 import { ICategory } from './category';
+import { IMetaSEO } from './metaseo';
 import { ITag } from './tag';
 
 export interface IPost {
@@ -14,6 +15,7 @@ export interface IPost {
   description: string;
   bookmark: boolean;
   destination: string;
+  meta?: IMetaSEO;
 }
 
 export interface IPostDetail {
@@ -29,6 +31,8 @@ export interface IPostDetail {
   tsUpdated: number;
   description: string;
   commentCounter: number;
+  thumbUrl: string;
+  meta?: IMetaSEO;
 }
 
 export interface ILayout {

@@ -9,6 +9,7 @@ import { getMetaSeo } from "@/utils/metaseo-utils";
 import { LayoutMain } from "../layout";
 import AuthorPost from "./AuthorPost";
 import ContentPost from "./ContentPost";
+import { getS3URL } from "@/utils/url-utils";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
     if (!slug) {
@@ -20,7 +21,11 @@ export async function generateMetadata({ params: { slug = "" } }: { params: { sl
         return getMetaSeo();
     }
 
-    const metaSeo = getMetaSeo(postDetail);
+    const metaSeo = getMetaSeo({
+        title: postDetail?.meta?.title || postDetail.title,
+        description: postDetail?.meta?.destination || postDetail?.description,
+        image: getS3URL(postDetail?.meta?.image || postDetail?.thumbUrl)
+    });
 
     return {
         ...metaSeo,
