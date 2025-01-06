@@ -53,9 +53,11 @@
         "content": "Content",
         "submissionId": "Contest Entry Code",
         "work": "Work",
+        "creation": "Creation",
         "capture_at": "Capture at",
         "unit": "Unit",
         "introduction": "Introduction",
+        "sort": "Sort",
         "follow": "Follow",
         "unfollow": "Unfollow",
         "contact": "Contact",
@@ -322,8 +324,31 @@
     },
     "hpvn": {
         "news": "News",
+       
         "tlct": "Contest category",
+        "search": "Search...",
         "contest": "Contest"
+    },
+    "thaonk": {
+        "comment": "Comment",
+        "share": "Share",
+        "vote": "Vote",
+        "title": "Vote for the Happy Vietnam 2024 Photo Contest Entries",
+        "province": "Province",
+        "organized": "Organized by",
+        "participant": "Participant",
+        "join": "Join",
+        "disjoin": "Disjoin",
+        "intro": "Introduction",
+        "discussion": "Discussion",
+        "time": "Time",
+        "place": "Place",
+        "detail": "Detail",
+        "related_posts": "Related Posts",
+        "top_interests": "Top Interests",
+        "newest": "Newest",
+        "related_events": "Related Events",
+        "last": ""
     },
     "options": {
         "orgType": {

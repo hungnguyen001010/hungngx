@@ -70,7 +70,7 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
                             {t("share.submissionId")}: <Text className="font-normal">{submission.submissionId}</Text>
                         </Title>
                         <Title level={5}>
-                            {t("share.work")}: <Text className="font-normal">{submission.title}</Text>
+                            {t("share.creation")}: <Text className="font-normal">{submission.title}</Text>
                         </Title>
                         <Title level={5}>
                             {t("share.capture_at")}: <Text className="font-normal">{getLabelLocation(submission.location)}</Text>
@@ -98,7 +98,7 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
                                 type="text"
                                 onClick={() => handleVoteClick(!submission?.voted)}
                             >
-                                {submission.voteCounter || 0} Vote
+                                {submission.voteCounter || 0} {t("thaonk.vote")}
                             </Button>
                         </Col>
                         <Col className="flex-center">
@@ -109,12 +109,12 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
                                 icon={<CommentOutlined />}
                                 type="text"
                             >
-                                {submission.commentCounter || 0} Bình luận
+                                {submission.commentCounter || 0} {t("thaonk.comment")}
                             </Button>
                         </Col>
                         <Col className="flex-center">
                             <Button icon={<ShareAltOutlined />} type="text" onClick={() => handleShareLinkClick(linkDetail)}>
-                                {submission.sharedCounter || 0} Chia sẻ
+                                {submission.sharedCounter || 0} {t("thaonk.share")}
                             </Button>
                         </Col>
                     </Row>

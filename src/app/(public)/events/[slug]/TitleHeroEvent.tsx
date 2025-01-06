@@ -41,7 +41,7 @@ export default function TitleHeroEvent({ detailEvent }: { detailEvent: IEventDet
                     }}
                 />
                 <div className={`flex items-center gap-event`}>
-                    <span className="font-inter-body-2-trong sm-basis-full text-gray-500">Tổ chức bởi</span>
+                    <span className="font-inter-body-2-trong sm-basis-full text-gray-500">{t("thaonk.organized")}</span>
                     <span
                         className="font-inter-body-2-trong sm-basis-full text-gray-900 cp-hover"
                         onClick={() => {

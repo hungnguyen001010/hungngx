@@ -53,9 +53,11 @@
         "content": "Nội dung",
         "submissionId": "Mã bài dự thi",
         "work": "Tác phẩm",
+        "creation": "Tác phẩm",
         "capture_at": "Chụp tại",
         "unit": "Đơn vị",
         "introduction": "Lời giới thiệu",
+        "sort": "Sắp xếp",
         "follow": "Theo dõi",
         "unfollow": "Bỏ theo dõi",
         "contact": "Liên hệ",
@@ -319,8 +321,31 @@
     },
     "hpvn": {
         "news": "Tin mới",
+        
         "tlct": "Thể lệ cuộc thi",
+        "search": "Tìm kiếm...",
         "contest": "Dự thi"
+    },
+    "thaonk": {
+        "comment": "Bình luận",
+        "share": "Chia sẻ",
+        "vote": "Bình chọn",
+        "title": "Bình chọn ảnh dự thi Happy Vietnam 2024",
+        "province": "Vị trí",
+        "organized": "Tổ chức bởi",
+        "participant": "người tham gia",
+        "join": "Tham gia",
+        "disjoin": "Bỏ Tham gia",
+        "intro": "Giới thiệu",
+        "discussion": "Thảo luận",
+        "time": "Thời gian diễn ra",
+        "place": "Địa điểm",
+        "detail": "Nội dung sự kiện",
+        "related_posts": "Bài viết liên quan",
+        "top_interests": "Quan tâm nhất",
+        "newest": "Mới nhất",
+        "related_events": "Những sự kiện liên quan",
+        "last": ""
     },
     "options": {
         "orgType": {

@@ -56,7 +56,7 @@ export default function BodyEvent({ detailEvent }: { detailEvent: IEventDetail }
             <div className="flex flex-1 shrink gap-3 items-center self-stretch my-auto text-sm font-semibold leading-none text-gray-500 basis-0 min-w-[240px]">
                 <StatisticItem count={eventDetail.followerCount} label={t("layout.event.follower")} />
                 <span className="text-gray-500">•</span>
-                <StatisticItem count={0} label={"người tham gia"} />
+                <StatisticItem count={0} label={t("thaonk.participant")} />
             </div>
             <div className="flex gap-2 items-start self-stretch my-auto min-w-[240px]">
                 <div className={`flex flex-col text-sm font-medium leading-none text-gray-500 min-h-[42px] w-[122px]`}>
@@ -73,7 +73,7 @@ export default function BodyEvent({ detailEvent }: { detailEvent: IEventDetail }
                             });
                         }}
                     >
-                        {"Tham gia"}
+                        {t("thaonk.join")}
                     </Button>
                 </div>
                 <div className={`flex flex-col text-sm font-medium leading-none text-gray-500 min-h-[42px] w-[125px]`}>
