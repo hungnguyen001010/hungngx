@@ -23,11 +23,11 @@ const filterGroupOptions = [
     {
         label: "Sắp xếp",
         options: [
-            { label: "Feature", value: "feature", icon: "" },
-            { label: "Random", value: "random", icon: "" },
+            // { label: "Feature", value: "feature", icon: "" },
+            // { label: "Random", value: "random", icon: "" },
             { label: "Ngày", value: "day", icon: "" },
-            { label: "Lượt xem", value: "view", icon: "" },
-            { label: "Lượt vote", value: "vote", icon: "" },
+            // { label: "Lượt xem", value: "view", icon: "" },
+            // { label: "Lượt vote", value: "vote", icon: "" },
             { label: "Title", value: "title", icon: "" },
         ],
     },
@@ -115,7 +115,7 @@ const ClientCommopment = () => {
         <div>
             <div className="p-5 text-center m-auto happy-vote-content">
                 <Title level={4} style={{ color: "#142A6C" }}>
-                    Bình chọn ảnh dự thi Happy Vietnam 2024
+                    {t("thaonk.title")}
                 </Title>
                 <div className="flex justify-center items-center mb-5 h-10">
                     <Select
@@ -129,7 +129,7 @@ const ClientCommopment = () => {
                             if (value) {
                                 return label;
                             }
-                            return <span>Vị trí</span>;
+                            return <span>{t("thaonk.province")}</span>;
                         }}
                         menuItemSelectedIcon={<CheckOutlined />} // C
                     >
@@ -140,7 +140,7 @@ const ClientCommopment = () => {
                         ))}
                     </Select>
                     <Input
-                        placeholder="Tìm kiếm..."
+                        placeholder={t("hpvn.search")}
                         value={text}
                         onChange={e => setText(e.target.value)}
                         className="flex grid-rows-8 h-10 mr-2"

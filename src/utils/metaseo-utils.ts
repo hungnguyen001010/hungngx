@@ -1,16 +1,22 @@
 import { META_DATA } from "@/common/constant";
+import { IMetaSEO } from "@/models/metaseo";
+import { getS3URL } from "./url-utils";
 
-export const getMetaSeo = (meta?: { title?: string, description?: string, image?: string }) => {
+export const getMetaSeo = (info?: { title?: string; description?: string; image?: string }, meta?: IMetaSEO) => {
+    const title = meta?.title || info?.description || META_DATA.title;
+    const description = meta?.description || info?.description || title || META_DATA.description;
+    const images = getS3URL(meta?.image || info?.image || META_DATA.icon);
+
     return {
-        title: meta?.title || META_DATA.title,
-        description: meta?.description || META_DATA.description,
+        title: title,
+        description: description,
         icons: {
-            icon: meta?.image || META_DATA?.icon,
+            icon: META_DATA?.icon,
         },
         openGraph: {
-            title: meta?.title || META_DATA.title,
-            description: meta?.description || META_DATA.description,
-            images: meta?.image || META_DATA?.icon,
+            title: title,
+            description: description,
+            images: images,
         },
-    }
+    };
 };

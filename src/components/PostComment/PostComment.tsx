@@ -35,7 +35,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
     const dispatch = useAppDispatch();
 
     const records = useSelector((state: RootState) => state.comment.records);
-    const { statusUser, useActionPermisson } = useAuth();
+    const { statusUser, useActionPermisson, t } = useAuth();
 
     const comments = records[postId]?.comments || [];
     const commentCount = records[postId]?.commentCounter || 0;
@@ -151,7 +151,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
         <div id={commentName}>
             {showTop && (
                 <>
-                    <Typography.Title level={4}>Bình luận ({commentCount || 0})</Typography.Title>
+                    <Typography.Title level={4}>{t("thaonk.comment")} ({commentCount || 0})</Typography.Title>
                     <div className="relative flex flex-col mt-4">
                         <TextArea rows={4} value={newCommentContent} onChange={e => setNewCommentContent(e.target.value)} placeholder="Write your comment..." />
                         <PaperAirplaneIcon
@@ -165,7 +165,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
             )}
 
             <Tabs defaultActiveKey="1" onChange={handleTabChange}>
-                <TabPane tab="Quan tâm nhất" key="1">
+                <TabPane tab={t("thaonk.top_interests")} key="1">
                     <List
                         className="comment-list"
                         itemLayout="horizontal"
@@ -231,7 +231,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
 							className={`absolute right-2 top-1/2 transform -translate-y-1/2 h-6 w-6 ${newCommentContent ? 'text-blue-500' : 'text-gray-400'} cursor-pointer`} />
 					</div> */}
                 </TabPane>
-                <TabPane tab="Mới nhất" key="2">
+                <TabPane tab={t("thaonk.newest")} key="2">
                     <List
                         className="comment-list"
                         itemLayout="horizontal"

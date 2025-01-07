@@ -83,7 +83,7 @@ const PostPage = (props: IPostPage) => {
                             {t("share.submissionId")}: <Text className="font-normal">{submission.submissionId}</Text>
                         </Title>
                         <Title level={5}>
-                            {t("share.work")}: <Text className="font-normal">{submission.title}</Text>
+                            {t("share.creation")}: <Text className="font-normal">{submission.title}</Text>
                         </Title>
                         <Title level={5}>
                             {t("share.capture_at")}: <Text className="font-normal">{LOCATION_OPTIONS.find(e => e.value == submission.location)?.label}</Text>

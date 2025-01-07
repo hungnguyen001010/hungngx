@@ -22,6 +22,7 @@ const StatisticItem: React.FC<StatisticProps> = ({ count, label }) => (
 );
 
 function DetailEvent({ event }) {
+    const { useActionPermisson, usePopupShareLink, t } = useAuth();
     return (
         <div>
             <div>
@@ -34,7 +35,7 @@ function DetailEvent({ event }) {
                         letterSpacing: "0.5px",
                     }}
                 >
-                    Thời gian diễn ra
+                    t("thaonk.time")
                 </div>
                 <div
                     className="flex mt-2"
@@ -63,7 +64,8 @@ function DetailEvent({ event }) {
                         letterSpacing: "0.5px",
                     }}
                 >
-                    Nội dung sự kiên
+                    
+                    {t("thaonk.detail")}
                 </div>
                 <div
                     className="mt-2"
@@ -104,12 +106,12 @@ export default function EventTitle({ event, user, author, interactions, authorFo
     const items: TabsProps["items"] = [
         {
             key: "1",
-            label: "Giới thiệu",
+            label: t("thaonk.intro"),
             children: <DetailEvent event={event} />,
         },
         {
             key: "2",
-            label: "Thảo luận",
+            label: t("thaonk.discussion"),
             children: <CommentEventSection />,
         },
     ];
@@ -138,7 +140,7 @@ export default function EventTitle({ event, user, author, interactions, authorFo
                         }}
                     />
                     <div className={`flex items-center gap-event`}>
-                        <span className="font-inter-body-2-trong sm-basis-full text-gray-500">Tổ chức bởi</span>
+                        <span className="font-inter-body-2-trong sm-basis-full text-gray-500">{t("thaonk.organized")}</span>
                         <span className="font-inter-body-2-trong sm-basis-full text-gray-900">{event.authors[0].firstName}</span>
                         <span className="cicon sm-hidden">•</span>
                         <span className="font-inter-body-caption font sm-basis-full lowercase">
@@ -206,7 +208,7 @@ export default function EventTitle({ event, user, author, interactions, authorFo
             </div>
             <div className="flex flex-wrap gap-4 items-center self-stretch p-4 bg-gray-50 rounded-lg max-w-[760px]">
                 <div className="flex flex-1 shrink gap-3 items-center self-stretch my-auto text-sm font-semibold leading-none text-gray-500 basis-0 min-w-[240px]">
-                    <StatisticItem count={joins.length} label={"người tham gia"} />
+                    <StatisticItem count={joins.length} label={t("thaonk.participant")} />
                     <span className="text-gray-500">•</span>
                     <StatisticItem count={follows.length} label={t("layout.event.follower")} />
                 </div>
@@ -232,7 +234,7 @@ export default function EventTitle({ event, user, author, interactions, authorFo
                                         });
                                 }}
                             >
-                                {"Bỏ Tham gia"}
+                                {t("thaonk.disjoin")}
                             </Button>
                         ) : (
                             <Button
@@ -269,7 +271,7 @@ export default function EventTitle({ event, user, author, interactions, authorFo
                                         });
                                 }}
                             >
-                                {"Tham gia"}
+                                {t("thaonk.join")}
                             </Button>
                         )}
                     </div>

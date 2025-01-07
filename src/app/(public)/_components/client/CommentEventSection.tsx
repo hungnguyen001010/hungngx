@@ -91,7 +91,7 @@ const CommentEventSection = () => {
         style={{ marginBottom: '16px' }}
       />
       <Button type="primary" onClick={handleAddComment}>
-        Thêm bình luận
+        {"Thêm bình luận"}
       </Button>
 
       {/* Comments List */}

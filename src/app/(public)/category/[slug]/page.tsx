@@ -15,11 +15,14 @@ export async function generateMetadata({ params: { slug = "" } }: { params: { sl
         return getMetaSeo();
     }
 
-    const metaSeo = getMetaSeo({
-        title: category.label,
-        description: category.description,
-        image: category.label,
-    });
+    const metaSeo = getMetaSeo(
+        {
+            title: category.label,
+            description: category?.description,
+            image: category?.thumbUrl,
+        },
+        category?.meta,
+    );
 
     return {
         ...metaSeo,

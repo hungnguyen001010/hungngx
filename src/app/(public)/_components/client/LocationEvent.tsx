@@ -4,6 +4,7 @@ import { GoogleMap, LoadScript, Marker } from "@react-google-maps/api";
 import { MapGoogle } from "./MapGoogle";
 import { useState } from "react";
 import { IEventDetail } from "@/models/event";
+import { useAuth } from "@/providers/auth";
 function MapIcon() {
     return (
         <svg width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -42,6 +43,7 @@ function HiddenIcon() {
 
 export const LocationEvent = ({ event }: { event: IEventDetail }) => {
     const [show, setShow] = useState<boolean>(false);
+    const { useActionPermisson, usePopupShareLink, t } = useAuth();
     return (
         <div>
             <div
@@ -54,7 +56,7 @@ export const LocationEvent = ({ event }: { event: IEventDetail }) => {
                     letterSpacing: "0.5px",
                 }}
             >
-                Địa điểm
+                {t("thaonk.place")}
             </div>
             <div
                 className="flex mt-2 mb-2"

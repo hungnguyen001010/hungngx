@@ -2,6 +2,7 @@ import { IAuthor, IRelation } from "@/models/author";
 import { IBookmark } from "@/models/bookmark";
 import { ICategory } from "@/models/category";
 import { IComment } from "@/models/comment";
+import { IGroupCategory } from "@/models/destination";
 import { IEvent, IEventDetail } from "@/models/event";
 import { IPost, IPostDetail } from "@/models/post";
 import { IResource } from "@/models/resource";
@@ -111,4 +112,9 @@ export type PostBookmarkResponse = {
 export type GetBookmarkResponse = {
     bookmarkEvent: IBookmark;
     bookmarked: boolean;
+};
+
+export type GetDestinationResponse = {
+    category: ICategory;
+    listGroupCategory?: IGroupCategory[]
 };

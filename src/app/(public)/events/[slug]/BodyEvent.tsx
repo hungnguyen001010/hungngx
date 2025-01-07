@@ -14,6 +14,7 @@ import _ from "lodash";
 import PostComment from "@/components/PostComment/PostComment";
 
 function DetailEventInfo({ event }: { event: IEventDetail }) {
+    const { useActionPermisson, usePopupShareLink, t } = useAuth();
     return (
         <div>
             <div>
@@ -26,7 +27,7 @@ function DetailEventInfo({ event }: { event: IEventDetail }) {
                         letterSpacing: "0.5px",
                     }}
                 >
-                    Thời gian diễn ra
+                    {t("thaonk.time")}
                 </div>
                 <div
                     className="flex mt-2"
@@ -57,7 +58,7 @@ function DetailEventInfo({ event }: { event: IEventDetail }) {
                         letterSpacing: "0.5px",
                     }}
                 >
-                    Nội dung sự kiên
+                    {t("thaonk.detail")}
                 </div>
                 <div
                     className="mt-2"
@@ -78,7 +79,7 @@ function DetailEventInfo({ event }: { event: IEventDetail }) {
 }
 
 export default function BodyEvent({ detailEvent }: { detailEvent: IEventDetail }) {
-    const { profile, statusUser } = useAuth();
+    const { profile, statusUser, t } = useAuth();
     const dispatch = useAppDispatch();
 
     useEffect(() => {
@@ -89,12 +90,12 @@ export default function BodyEvent({ detailEvent }: { detailEvent: IEventDetail }
     const itemTabs: TabsProps["items"] = [
         {
             key: "1",
-            label: "Giới thiệu",
+            label: t("thaonk.intro"),
             children: <DetailEventInfo event={detailEvent} />,
         },
         {
             key: "2",
-            label: "Thảo luận",
+            label: t("thaonk.discussion"),
             children: <PostComment postId={detailEvent?.eventId} type="EVENT" commentName="comment-post" showTop={true} />,
         },
     ];

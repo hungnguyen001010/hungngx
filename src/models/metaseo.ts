@@ -1,5 +1,5 @@
 export interface IMetaSEO {
     title?: string;
-    destination?: string;
+    description?: string;
     image?: string;
 }
