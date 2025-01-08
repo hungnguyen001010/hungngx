@@ -233,11 +233,21 @@ const Footer = () => {
                                 Theo dõi <span className="font-bold">Vietnam.vn</span> trên
                             </span>
                             <span className={`flex flex-row gap-3 ${isMobile ? "flex-row" : ""}`}>
-                                <FacebookIcon />
-                                <ZaloIcon />
-                                <InstagramIcon />
-                                <TiktokIcon />
-                                <YoutubeIcon />
+                                <a href="https://www.facebook.com/congthongtinvietnam" target="_blank" rel="noopener noreferrer">
+                                    <FacebookIcon />
+                                </a>
+                                <a href="https://zalo.me/3420943243086424317" target="_blank" rel="noopener noreferrer">
+                                    <ZaloIcon />
+                                </a>
+                                <a href="https://www.instagram.com/vietnam.vn_official?igsh=MTA5cXl5dnl6cDFjMg%3D%3D" target="_blank" rel="noopener noreferrer">
+                                    <InstagramIcon />
+                                </a>
+                                <a href="https://www.tiktok.com/@vietnam.vn_official?_t=8mJJOgXUyNm&_r=1" target="_blank" rel="noopener noreferrer">
+                                    <TiktokIcon />
+                                </a>
+                                <a href="https://www.youtube.com/@ttdnhappyvietnam" target="_blank" rel="noopener noreferrer">
+                                    <YoutubeIcon />
+                                </a>
                             </span>
                             <a href="#" className="text-blue-600">
                                 <i className="fab fa-zalo"></i>
