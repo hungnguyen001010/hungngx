@@ -54,7 +54,7 @@ const Footer = () => {
         },
     ];
     return (
-        <footer className="bg-white w-full">
+        <footer className="bg-white w-full text-sm">
             <div className="container mx-auto">
                 <div className="marquee mt-8 mb-8">
                     <div className="marquee-content">
@@ -212,7 +212,7 @@ const Footer = () => {
                             <h4 className="text-sm font-semibold mb-2">Hỗ trợ</h4>
                             <ul>
                                 <li>
-                                    <a href="#" className="text-[#808080] text-sm hover:text-blue-600">
+                                    <a href="http://chat.vietnam.vn/chat" className="text-[#808080] text-sm hover:text-blue-600">
                                         Trung tâm trợ giúp
                                     </a>
                                 </li>
@@ -226,12 +226,8 @@ const Footer = () => {
                     </div>
 
                     {/* Footer Bottom */}
-                    <div
-                        className={`footer-bottom flex justify-between items-center mt-8 ${
-                            isMobile ? "flex flex-col justify-center items-center w-[85%] mx-auto" : ""
-                        }`}
-                    >
-                        <p className="text-sm text-center">Giấy phép số 16/GP-TTĐT do Cục PTTH&TTĐT cấp ngày 21/03/2023</p>
+                    <div className={`flex justify-between items-center mt-8 ${isMobile ? "flex flex-col justify-center items-center w-[85%] mx-auto" : ""}`}>
+                        <p className={`text-sm ${isMobile ? "text-center" : ""}`}>Giấy phép số 16/GP-TTĐT do Cục PTTH&TTĐT cấp ngày 21/03/2023</p>
                         <div className={`flex ${isMobile ? "flex-col space-y-4" : "space-x-4"}`}>
                             <span>
                                 Theo dõi <span className="font-bold">Vietnam.vn</span> trên
