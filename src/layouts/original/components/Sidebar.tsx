@@ -7,7 +7,7 @@ import HomeIcon from "@heroicons/react/24/outline/HomeIcon";
 import { Affix, Col } from "antd";
 import { useState } from "react";
 
-const Sidebar = ({ isOpen, onClose }) => {
+const Sidebar = ({ isOpen, onClose }: { isOpen?: boolean; onClose?: () => void }) => {
     const { isMobile } = useAuth();
     const [isHovered, setIsHovered] = useState<boolean>(false);
     const [isNews, setIsNews] = useState<boolean>(false);

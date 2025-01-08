@@ -15,7 +15,7 @@ export async function generateMetadata({ params: { slug = '' } }: { params: { sl
     return getMetaSeo();
   }
   const metaSeo = getMetaSeo({
-    title: submission.title, 
+    title: "Tác phẩm " +submission.title + " - " + "Happy Vietnam 2024 - Vietnam.vn", 
     description: submission.title,
     image: getS3URL(submission?.data?.resourceIds?.[0])
   });

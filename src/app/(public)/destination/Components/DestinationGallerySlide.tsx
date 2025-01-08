@@ -7,6 +7,7 @@ import LinkHref from "@/components/LinkHref";
 
 export interface IDestinationGalleryDataProps {
     title?: string;
+    slug?: string;
     thumbnailUrl?: string;
     targetThumbnailUrl?: string;
 }
@@ -44,7 +45,7 @@ const DestinationGallerySlide: React.FC<DestinationGallerySlideProps> = ({ galle
                     return (
                         <Col key={index} {...colSpan} style={columnInRow === 5 ? { maxWidth: "20%" } : {}}>
                             <LinkHref href={galleyData.targetThumbnailUrl}>
-                                <ImageWithTextForward thumbnail={galleyData.thumbnailUrl} title={galleyData.title} />
+                                <ImageWithTextForward thumbnail={galleyData.thumbnailUrl} title={galleyData.title} slug={galleyData.slug} />
                             </LinkHref>
                         </Col>
                     );

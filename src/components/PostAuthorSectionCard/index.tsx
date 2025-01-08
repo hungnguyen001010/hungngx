@@ -1,9 +1,20 @@
 "use client";
 import { formatDate } from "@/lib/dayutils";
+import { ICategory } from "@/models/category";
 import { IPost } from "@/models/post";
 import { getLinkPost, getS3URL } from "@/utils/url-utils";
 
-export const PostAuthorSectionCard = ({ post, type = 0, isDisplayDestination = false }: { post: IPost; type?: number; isDisplayDestination?: boolean }) => {
+export const PostAuthorSectionCard = ({
+    post,
+    type = 0,
+    isDisplayDestination = false,
+    destination = null,
+}: {
+    post: IPost;
+    type?: number;
+    isDisplayDestination?: boolean;
+    destination?: ICategory;
+}) => {
     if (!post) {
         return <></>;
     }
@@ -20,10 +31,14 @@ export const PostAuthorSectionCard = ({ post, type = 0, isDisplayDestination = f
                     window.open(getLinkPost(post.slug), "_self");
                 }}
             />
-            <div className="mt-5">
-                {isDisplayDestination && (
-                    <button type="button" className="bg-blue-50 text-primary px-4 my-2 py-2 rounded-lg">
-                        {post.destination}
+            <div className="mt-4">
+                {destination && destination.label && (
+                    <button
+                        type="button"
+                        onClick={() => window.open(`/destination/${destination.slug}`, "_self")}
+                        className="bg-blue-50 font-inter-body-2-trong px-4 mb-2 py-2 rounded-lg text-[#1D4ED8]"
+                    >
+                        {destination.label}
                     </button>
                 )}
                 <h3

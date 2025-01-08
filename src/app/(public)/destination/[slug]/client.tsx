@@ -14,7 +14,12 @@ const ClientCommopment = ({ category, listGroupCategory }: { category: ICategory
                     <DestinationGallerySlide
                         key={idx}
                         galleyDatas={groupCategory?.children?.map(e => {
-                            return { title: e.category?.label, thumbnailUrl: e.thumbUrl || e.category?.thumbUrl, targetThumbnail: e.category?.slug };
+                            return {
+                                title: e.category?.label,
+                                thumbnailUrl: e.thumbUrl || e.category?.thumbUrl,
+                                targetThumbnail: e.category?.slug,
+                                slug: e.category?.slug,
+                            };
                         })}
                         galleryTitle={groupCategory.title}
                         columnInRow={groupCategory?.children?.length}
