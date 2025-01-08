@@ -1,3 +1,5 @@
+"use client";
+
 import { EnvelopeIcon, MapIcon, MapPinIcon, PhoneIcon } from "@heroicons/react/24/outline";
 import Image from "next/image";
 import FacebookIcon from "../../../components/Icons/FacebookIcon";
@@ -12,8 +14,11 @@ import techity from "@/assests/images/authors/techity.png";
 import toquoc from "@/assests/images/authors/toquoc.png";
 import tuoitre from "@/assests/images/authors/tuoitre.png";
 import vietbao from "@/assests/images/authors/vietbao.png";
+import { useAuth } from "@/providers/auth";
 
 const Footer = () => {
+    const { isMobile } = useAuth();
+
     const items = [
         {
             src: vietnamnet,
@@ -221,13 +226,17 @@ const Footer = () => {
                     </div>
 
                     {/* Footer Bottom */}
-                    <div className="flex justify-between items-center mt-8">
-                        <p className="text-sm">Giấy phép số 16/GP-TTĐT do Cục PTTH&TTĐT cấp ngày 21/03/2023</p>
-                        <div className="flex space-x-4">
+                    <div
+                        className={`footer-bottom flex justify-between items-center mt-8 ${
+                            isMobile ? "flex flex-col justify-center items-center w-[85%] mx-auto" : ""
+                        }`}
+                    >
+                        <p className="text-sm text-center">Giấy phép số 16/GP-TTĐT do Cục PTTH&TTĐT cấp ngày 21/03/2023</p>
+                        <div className={`flex ${isMobile ? "flex-col space-y-4" : "space-x-4"}`}>
                             <span>
                                 Theo dõi <span className="font-bold">Vietnam.vn</span> trên
                             </span>
-                            <span className="flex flex-row gap-3">
+                            <span className={`flex flex-row gap-3 ${isMobile ? "flex-row" : ""}`}>
                                 <FacebookIcon />
                                 <ZaloIcon />
                                 <InstagramIcon />
