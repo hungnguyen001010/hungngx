@@ -30,19 +30,7 @@ const CategoryInfo = ({ category }: { category: ICategory }) => {
     return (
         <div className="w-full max-w-[1192px]">
             <section className="container mx-auto p-8">
-                <h1
-                    style={{
-                        marginTop: "20px",
-                        textAlign: "center",
-                        color: "#142A6C",
-                        fontFamily: "Merriweather !important",
-                        fontSize: "33px !important",
-                        lineHeight: "49.5px !important",
-                        fontWeight: "700 !important",
-                    }}
-                >
-                    {category?.label}
-                </h1>
+                <h1 className="mt-5 text-center text-[#142A6C] font-merriweather text-3xl leading-[49.5px] font-bold">{category?.label}</h1>
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                     {posts.map((item, index) => {
                         return <PostAuthorSectionCard key={index} post={item} />;
