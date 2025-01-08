@@ -23,7 +23,7 @@ const HeroSectionEvent = ({ type }: { type: number }) => {
         slidesToShow: 1,
         slidesToScroll: 1,
         autoplay: true,
-        autoplaySpeed: 3000,
+        autoplaySpeed: 10000,
     };
 
     const dispatch = useAppDispatch();
@@ -53,6 +53,7 @@ const HeroSectionEvent = ({ type }: { type: number }) => {
                 {eventHeros.map((eventHero, index) => (
                     <div key={index} className="relative">
                         <img src={getS3URL(eventHero.thumbUrl)} alt={eventHero.thumbUrl} className="w-full h-[51rem] object-cover" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div> {/* Gradient overlay */}
                         <div className="absolute bottom-0 left-0 right-0 bg-opacity-50 text-white text-center py-4">
                             <div className="flex flex-col flex-items-center gap-1">
                                 <div className="flex flex-justify-center gap-4">
