@@ -1,45 +1,44 @@
-import { notFound } from 'next/navigation';
-import { getMetaSeo } from '@/utils/metaseo-utils';
-import { getSubmissionBySlug } from '@/modules/hpvn/post-contest-entry-client';
-import LayoutHappy from '../../layout-happy';
-import ContestEntryDetail from './ContestEntryDetail';
-import { getS3URL } from '@/utils/url-utils';
+import { notFound } from "next/navigation";
+import { getMetaSeo } from "@/utils/metaseo-utils";
+import { getSubmissionBySlug } from "@/modules/hpvn/post-contest-entry-client";
+import LayoutHappy from "../../layout-happy";
+import ContestEntryDetail from "./ContestEntryDetail";
+import { getS3URL } from "@/utils/url-utils";
 
-export async function generateMetadata({ params: { slug = '' } }: { params: { slug: string } }) {
-  if (!slug) {
-    return getMetaSeo();
-  }
-  const submission = await getSubmissionBySlug(slug);
+export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
+    if (!slug) {
+        return getMetaSeo();
+    }
+    const submission = await getSubmissionBySlug(slug);
 
-  if (!submission) {
-    return getMetaSeo();
-  }
-  const metaSeo = getMetaSeo({
-    title: "Tác phẩm " +submission.title + " - " + "Happy Vietnam 2024 - Vietnam.vn", 
-    description: submission.title,
-    image: getS3URL(submission?.data?.resourceIds?.[0])
-  });
+    if (!submission) {
+        return getMetaSeo();
+    }
+    const metaSeo = getMetaSeo({
+        title: "Tác phẩm " + submission.title + " - " + "Happy Vietnam 2024 - Vietnam.vn",
+        description: submission.title,
+        image: getS3URL(submission?.data?.resourceIds?.[0]),
+    });
 
-  return {
-    ...metaSeo,
-  };
+    return {
+        ...metaSeo,
+    };
 }
 
-export default async function Page({ params: { slug = '' } }: { params: any }) {
+export default async function Page({ params: { slug = "" } }: { params: any }) {
+    if (!slug) {
+        return notFound();
+    }
 
-  if (!slug) {
-    return notFound();
-  }
+    const submission = await getSubmissionBySlug(slug);
 
-  const submission = await getSubmissionBySlug(slug);
+    if (!submission) {
+        return notFound();
+    }
 
-  if (!submission) {
-    return notFound();
-  }
-
-  return (
-    <LayoutHappy menu={false}>
-      <ContestEntryDetail submissionServer={submission} />
-    </LayoutHappy>
-  );
+    return (
+        <LayoutHappy menu={false}>
+            <ContestEntryDetail submissionServer={submission} />
+        </LayoutHappy>
+    );
 }
