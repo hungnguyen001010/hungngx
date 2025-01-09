@@ -35,7 +35,7 @@ function DetailEvent({ event }) {
                         letterSpacing: "0.5px",
                     }}
                 >
-                    t("thaonk.time")
+                    {t("thaonk.time")}
                 </div>
                 <div
                     className="flex mt-2"
