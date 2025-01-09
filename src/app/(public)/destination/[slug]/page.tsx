@@ -19,11 +19,11 @@ export async function generateMetadata({ params: { slug = "" } }: { params: { sl
 
     const metaSeo = getMetaSeo(
         {
-            title: destination?.category?.label,
-            description: destination?.category?.description,
-            image: destination?.category?.thumbUrl,
+            title: destination?.destination?.displayName || destination?.category?.label,
+            description: destination?.destination?.displayName || destination?.category?.description,
+            image: destination?.destination?.avatar || destination?.destination?.avatarUrl || destination?.category?.thumbUrl,
         },
-        destination?.category?.meta,
+        destination?.destination?.meta || destination?.category?.meta,
     );
 
     return {
@@ -42,7 +42,7 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
     const submissions = await getSubmissions(
         {
             sort: "day",
-            location: "",
+            location: destination.destination?.userName,
             order: "asc",
             type: "PHOTO",
             text: "",
@@ -55,7 +55,7 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
         <LayoutMain customHero={<HeroSection submissions={submissions} />}>
             <div className="w-full flex-center">
                 <div className="w-full max-w-[1192px]">
-                    <ClientCommopment category={destination.category} listGroupCategory={destination.listGroupCategory} />
+                    <ClientCommopment destination={destination.destination} category={destination.category} listGroupCategory={destination.listGroupCategory} />
                 </div>
             </div>
         </LayoutMain>

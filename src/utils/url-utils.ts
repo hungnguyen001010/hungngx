@@ -74,6 +74,10 @@ export function getLinkEvents(slug: string): string {
     return `https://vrviet.vn/events/${slug}`;
 }
 
+export function getLinkDestination(slug: string): string {
+    return `https://vrviet.vn/destination/${slug}`;
+}
+
 export function getLinkHpvnVote(): string {
     return `https://happy.vrviet.vn/happy-vietnam/vote`;
 }

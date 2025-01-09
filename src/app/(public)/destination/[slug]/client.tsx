@@ -24,6 +24,7 @@ import KhiHauIcon from "./icon/KhiHauIcon";
 import DacDiemTuNhienIcon from "./icon/DacDiemTuNhienIcon";
 import LichSuHinhThanhIcon from "./icon/LichSuHinhThanhIcon";
 import { ChevronRightIcon } from "@heroicons/react/16/solid";
+import { IAuthor } from "@/models/author";
 
 const ShowDetailEvent = ({ events, status }: { events: IEvent[]; status: IStatus }) => {
     if (status == "init" || status == "loading") {
@@ -101,7 +102,7 @@ export const StatisticInfo = ({ info }) => {
     );
 };
 
-const ClientCommopment = ({ category, listGroupCategory }: { category: ICategory; listGroupCategory: IGroupCategory[] }) => {
+const ClientCommopment = ({ destination, category, listGroupCategory }: { destination: IAuthor; category: ICategory; listGroupCategory: IGroupCategory[] }) => {
     const dispatch = useAppDispatch();
     const { relations, status: statusRelationAuthor } = useSelector((state: RootState) => state.relation);
     const { events, status: statusEventAuthor, page, statusMore } = useSelector((state: RootState) => state.eventAuthor);
@@ -109,61 +110,61 @@ const ClientCommopment = ({ category, listGroupCategory }: { category: ICategory
     const { t, isMobile } = useAuth();
 
     useEffect(() => {
-        dispatch(fetchEventsByDestinationAsync({ authorId: 31, page: 0, pageSize: 6 }));
+        dispatch(fetchEventsByDestinationAsync({ location: destination?.userName, page: 0, pageSize: 6 }));
     }, [dispatch]);
 
     const handleFetchMoreItem = () => {
-        dispatch(fetchMoreEventsByDestinationAsync({ authorId: 31, page: page, pageSize: 6 }));
+        dispatch(fetchMoreEventsByDestinationAsync({ location: destination?.userName, page: page, pageSize: 6 }));
     };
 
     const sectionData: SectionInfo[] = [
         {
             icon: <VitriIcon />,
             label: "Vị trí",
-            value: "Hà Nội là thủ đô của nước Cộng hòa xã hội chủ nghĩa Việt Nam",
+            value: destination?.info?.vitri,
         },
         {
             icon: <DienTichIcon />,
             label: "Diện tích",
-            value: "3.359,82" + " km²",
+            value: destination?.info?.dientich + " km²",
         },
         {
             icon: <KhiHauIcon />,
             label: "Khí hậu",
-            value: "Nhiệt đới gió mùa",
+            value: destination?.info?.khihau,
         },
         {
             icon: <NgayThanhLapIcon />,
             label: "Ngày thành lập",
-            value: "21 tháng 7 năm 1888",
+            value: destination?.info?.ngaythanhlap,
         },
         {
             icon: <DanSoIcon />,
             label: "Dân số",
-            value: "8.435.700" + " " + "người",
+            value: destination?.info?.danso + " " + "người",
         },
         {
             icon: <DacDiemTuNhienIcon />,
             label: "Đặc điểm tự nhiên",
-            value: "xx",
+            value: destination?.info?.dacdiemtunhien,
             hasDetail: true,
         },
         {
             icon: <DonViHanhChinhIcon />,
             label: "Đơn vị hành chính",
-            value: "Hội đồng Nhân dân Hà Nội",
+            value: destination?.info?.donvihanhchinh,
         },
 
         {
             icon: <MatDoDanSoIcon />,
             label: "Mật độ dân số",
-            value: "2.511" + " " + "người/km²",
+            value: destination?.info?.matdodanso + " " + "người/km²",
         },
 
         {
             icon: <LichSuHinhThanhIcon />,
             label: "Lịch sử hình thành & phát triển",
-            value: "Những di chỉ khảo cổ tại",
+            value: destination?.info?.lichsuhinhthanh,
             hasDetail: true,
         },
     ];
@@ -171,23 +172,23 @@ const ClientCommopment = ({ category, listGroupCategory }: { category: ICategory
     const statisticsData = {
         items: [
             {
-                value: "91,43",
+                value: destination?.info?.parindex,
                 description: "Chỉ số cc hành chính - PAR Index",
             },
             {
-                value: "66,77",
+                value: destination?.info?.pci,
                 description: "Chỉ số năng lực cạnh tranh cấp tỉnh - PCI",
             },
             {
-                value: "43.9603",
+                value: destination?.info?.papi,
                 description: "Chỉ số hiệu quả quản trị và hc công - PAPI",
             },
             {
-                value: "62.86",
+                value: destination?.info?.pii,
                 description: "Chỉ số đổi mới sáng tạo - PII",
             },
             {
-                value: "24/63",
+                value: destination?.info?.dti,
                 description: "BCS đánh giá, xếp hạng mức độ CĐS (DTI)",
             },
         ],
@@ -208,6 +209,7 @@ const ClientCommopment = ({ category, listGroupCategory }: { category: ICategory
                 {listGroupCategory?.map((groupCategory, idx) => (
                     <DestinationGallerySlide
                         key={idx}
+                        destination={destination}
                         galleyDatas={groupCategory?.children?.map(e => {
                             return {
                                 title: e.category?.label,

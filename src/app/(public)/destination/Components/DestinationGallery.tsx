@@ -2,19 +2,32 @@
 
 import { Col, Row, Typography } from "antd";
 import React from "react";
-import ImageWithTextForward from "@/components/ImageWithTextForward";
 import LinkHref from "@/components/LinkHref";
+import { IAuthor } from "@/models/author";
+import { getS3URL } from "@/utils/url-utils";
 
-export interface IDestinationGalleryDataProps {
-    title?: string;
-    thumbnailUrl?: string;
-    targetThumbnailUrl?: string;
-}
 export interface IDestinationGalleryProps {
-    galleyDatas: IDestinationGalleryDataProps[];
+    galleyDatas: IAuthor[];
     galleryTitle?: string;
     columnInRow?: number;
 }
+
+const ImageWithTextForward = ({ thumbnail, title, slug }) => {
+    return (
+        <div
+            className="hover:shadow-lg bg-transparent h-72 relative rounded-md overflow-hidden"
+            style={{
+                background: "linear-gradient(180deg, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.8) 100%)",
+            }}
+            onClick={() => {
+                window.open(`/destination/${slug}`, "_self");
+            }}
+        >
+            <img alt="thumbnail" src={thumbnail} className="w-full h-full object-cover opacity-80" />
+            <div className="absolute flex-center bottom-0 w-full text-white py-5 font-merr-body-2">{title}</div>
+        </div>
+    );
+};
 
 const DestinationGallery: React.FC<IDestinationGalleryProps> = ({ galleyDatas, galleryTitle, columnInRow }) => {
     const getColSpan = () => {
@@ -27,6 +40,8 @@ const DestinationGallery: React.FC<IDestinationGalleryProps> = ({ galleyDatas, g
                 return { xs: 24, sm: 12, md: 6, lg: 6, xl: 6 };
             case 5:
                 return { xs: 24, sm: 12, md: 4.8, lg: 4.8, xl: 4.8 };
+            case 6:
+                return { xs: 24, sm: 12, md: 4, lg: 4, xl: 4 };
             default:
                 return { xs: 24, sm: 12, md: 8, lg: 8, xl: 8 }; // Default to 3 columns
         }
@@ -35,21 +50,20 @@ const DestinationGallery: React.FC<IDestinationGalleryProps> = ({ galleyDatas, g
     const colSpan = getColSpan();
 
     return (
-        <div
-            className="w-full bg-white container mx-auto py-8"
-            style={{
-                background: "linear-gradient(180deg, rgba(0, 0, 0, 0) 38.4%, rgba(0, 0, 0, 0.8) 100%)",
-            }}
-        >
+        <div className="w-full bg-white container mx-auto py-8" style={{}}>
             <Typography.Title level={3} style={{ color: "#142A6C" }}>
                 {galleryTitle}
             </Typography.Title>
             <Row gutter={[16, 16]}>
-                {galleyDatas.map((galleyData, index) => {
+                {galleyDatas?.map((galleyData, index) => {
                     return (
                         <Col key={index} {...colSpan} style={columnInRow === 5 ? { maxWidth: "20%" } : {}}>
-                            <LinkHref href={galleyData.targetThumbnailUrl}>
-                                <ImageWithTextForward thumbnail={galleyData.thumbnailUrl} title={galleyData.title} />
+                            <LinkHref href={`/destination/${galleyData?.userName}`}>
+                                <ImageWithTextForward
+                                    thumbnail={getS3URL(galleyData.banner || galleyData.avatar || galleyData.avatarUrl)}
+                                    title={galleyData.displayName}
+                                    slug={galleyData.userName}
+                                />
                             </LinkHref>
                         </Col>
                     );

@@ -1,0 +1,113 @@
+"use client";
+
+import { IPost } from "@/models/post";
+import { formatDate } from "@/utils/dayutils";
+import { useEffect, useState } from "react";
+import { ICategory } from "@/models/category";
+import { RootState, useAppDispatch } from "@/store/store";
+import { useSelector } from "react-redux";
+import { fetchPostsByCategoryIdAsync } from "@/action/postSlice";
+import { Button } from "antd";
+import { PostAuthorSectionCard } from "@/components/PostAuthorSectionCard";
+import { useAuth } from "@/providers/auth";
+import EmptyData from "@/components/EmptyData";
+
+const CategoryInfo = ({ category }: { category: ICategory }) => {
+    const dispatch = useAppDispatch();
+    const posts = useSelector((state: RootState) => state.posts.posts);
+    const page = useSelector((state: RootState) => state.posts.page);
+    const pageSize = useSelector((state: RootState) => state.posts.pageSize);
+    const more = useSelector((state: RootState) => state.posts.more);
+    const { t, isMobile } = useAuth();
+
+    const handleFetchMoreItem = () => {
+        dispatch(fetchPostsByCategoryIdAsync({ categoryId: category.categoryId, page: page, pageSize: 18, more: true }));
+    };
+
+    useEffect(() => {
+        dispatch(fetchPostsByCategoryIdAsync({ categoryId: category.categoryId, page: 0, pageSize: 18, more: false }));
+    }, [category, dispatch]);
+
+    if (!more && posts.length == 0) {
+        return (
+            <div className="w-full max-w-[1192px] mt-20">
+                <EmptyData text="Không có bài post nào" />
+            </div>
+        );
+    }
+
+    return (
+        <div className="w-full max-w-[1192px] p-4">
+            <section className="container mx-auto py-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                    {posts?.slice(0, 6)?.map((item, index) => {
+                        return <PostAuthorSectionCard key={index} post={item} />;
+                    })}
+                </div>
+            </section>
+            <section
+                className={`relative container mx-auto text-center py-8 flex-center w-full bg-blue-50  ${
+                    isMobile ? "px-[24px] h-[220px]" : "px-[110px] h-[230px]"
+                }`}
+                style={{
+                    borderRadius: "16px",
+                }}
+            >
+                <div className="font-merr-slice text-blue-900">
+                    Quảng bá thương hiệu, giới thiệu sản phẩm, doanh nghiệp, thương hiệu Việt Nam với bạn bè trong nước và quốc tế
+                </div>
+                <div
+                    className="absolute inset-0 bg-[url('/images/destination-info.png')] bg-cover bg-center opacity-10"
+                    style={{
+                        zIndex: -1,
+                    }}
+                ></div>
+            </section>
+            <section className="container mx-auto py-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                    {posts?.slice(6, 12)?.map((item, index) => {
+                        return <PostAuthorSectionCard key={index} post={item} />;
+                    })}
+                </div>
+            </section>
+            <section
+                className={`relative container mx-auto flex-col gap-4 text-center py-8 flex-center w-full bg-blue-50 ${
+                    isMobile ? "px-[24px] h-[220px]" : "px-[260px] h-[230px]"
+                }`}
+                style={{
+                    borderRadius: "16px",
+                }}
+            >
+                <div className="font-merr-slice text-blue-900">Doanh nghiệp có nhu cầu đưa thông tin lên Vietnam.vn vui lòng liên hệ</div>
+                <Button
+                    className="bg-[#1A2672] text-white"
+                    onClick={() => {
+                        window.open("https://www.vietnam.vn/contact-us/", "_blank");
+                    }}
+                >
+                    Contact us
+                </Button>
+                <div
+                    className="absolute inset-0 bg-[url('/images/destination-info.png')] bg-cover bg-center opacity-10"
+                    style={{
+                        zIndex: -1,
+                    }}
+                ></div>
+            </section>
+            <section className="container mx-auto py-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                    {posts?.slice(12)?.map((item, index) => {
+                        return <PostAuthorSectionCard key={index} post={item} />;
+                    })}
+                </div>
+            </section>
+            {more && (
+                <Button color="primary" variant="filled" className="px-4 py-2 rounded-md flex mx-auto justify-center mb-6" onClick={handleFetchMoreItem}>
+                    {t("share.seen_more")}
+                </Button>
+            )}
+        </div>
+    );
+};
+
+export default CategoryInfo;

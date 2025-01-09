@@ -11,7 +11,7 @@ import OriginalLayout from "@/layouts/original";
 import { IPost } from "@/models/post";
 import LoadingData from "@/components/LoadingData";
 import EmptyData from "@/components/EmptyData";
-import { fetchPostsByCategoryIdAsync } from "@/action/postSlice";
+import { fetchPostsByCategoryIdAsync, fetchPostsByCategoryIdExtraAsync } from "@/action/postSlice";
 import { Button, Typography } from "antd";
 import { PostAuthorSectionCard } from "@/components/PostAuthorSectionCard";
 import { useAuth } from "@/providers/auth";
@@ -26,11 +26,11 @@ const LocalDestination: React.FC = () => {
     const { t } = useAuth();
 
     const handleFetchMoreItem = () => {
-        dispatch(fetchPostsByCategoryIdAsync({ categoryId: "ce9e02d336a24312a4759e24920aedd7", page: page, pageSize, more: true }));
+        dispatch(fetchPostsByCategoryIdExtraAsync({ categoryId: "8f5303a8073b467786b98979a699e512", type: 1, page: page, pageSize, more: true }));
     };
 
     useEffect(() => {
-        dispatch(fetchPostsByCategoryIdAsync({ categoryId: "ce9e02d336a24312a4759e24920aedd7", page: 0, pageSize: 6, more: false }));
+        dispatch(fetchPostsByCategoryIdExtraAsync({ categoryId: "8f5303a8073b467786b98979a699e512", type: 1, page: 0, pageSize: 6, more: false }));
     }, [dispatch]);
 
     const postInfo = {
@@ -59,7 +59,7 @@ const LocalDestination: React.FC = () => {
             </Typography.Title>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                 {posts.map((item, index) => {
-                    return <PostAuthorSectionCard key={index} post={item} />;
+                    return <PostAuthorSectionCard key={index} post={item} destination={item?.categories?.find(e=> e.referenceType =='DESTINATION')}/>;
                 })}
             </div>
             {more && (

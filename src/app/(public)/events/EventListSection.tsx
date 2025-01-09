@@ -12,6 +12,7 @@ import { getS3URL } from "@/utils/url-utils";
 import EmptyData from "@/components/EmptyData";
 import LoadingData from "@/components/LoadingData";
 import { useAuth } from "@/providers/auth";
+import { getLabelLocation } from "@/common/options";
 
 const EventListSection = () => {
     const dispatch = useAppDispatch();
@@ -90,7 +91,7 @@ const EventListSection = () => {
                                                 <TimeEvent tsStart={event.tsStart} tsEnd={event.tsEnd} />
                                             </div>
                                             <div className="text-sm text-gray-500" style={{ display: "flex", alignItems: "center" }}>
-                                                <div>{event.location}</div>
+                                                <div>{getLabelLocation(event.location)}</div>
                                             </div>
                                         </div>
                                         <div className="text-sm text-gray-500 mt-3" style={{ display: "flex", alignItems: "center" }}>

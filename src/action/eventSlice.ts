@@ -29,7 +29,7 @@ export const fetchEventsByDateAsync = createAsyncThunk<IEvent[], { date: number;
     "events/fetchEventsByDateAsync",
     async ({ date, page, pageSize }, thunkApi) => {
         try {
-            const data = await getEventsByDate(date, 0, page, pageSize);
+            const data = await getEventsByDate(date, 0, '', page, pageSize);
             return data;
         } catch (err: any) {
             return thunkApi.rejectWithValue({ error: err.data });
@@ -40,7 +40,7 @@ export const fetchEventTopsAsync = createAsyncThunk<IEvent[], { date: number; pa
     "events/fetchEventTopsAsync",
     async ({ date, page, pageSize }, thunkApi) => {
         try {
-            const data = await getEventsByDate(date, 0, page, pageSize);
+            const data = await getEventsByDate(date, 0, '', page, pageSize);
             return data;
         } catch (err: any) {
             return thunkApi.rejectWithValue({ error: err.data });
@@ -52,7 +52,7 @@ export const fetchMoreEventsByDateAsync = createAsyncThunk<IEvent[], { date: num
     "events/fetchMoreEventsByDateAsync",
     async ({ date, page, pageSize }, thunkApi) => {
         try {
-            const data = await getEventsByDate(date, 0, page, pageSize);
+            const data = await getEventsByDate(date, 0, '', page, pageSize);
             return data;
         } catch (err: any) {
             return thunkApi.rejectWithValue({ error: err.data });

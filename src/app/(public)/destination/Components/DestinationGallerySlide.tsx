@@ -4,6 +4,7 @@ import { Col, Row, Typography } from "antd";
 import React from "react";
 import ImageWithTextForward from "@/components/ImageWithTextForward";
 import LinkHref from "@/components/LinkHref";
+import { IAuthor } from "@/models/author";
 
 export interface IDestinationGalleryDataProps {
     title?: string;
@@ -12,12 +13,13 @@ export interface IDestinationGalleryDataProps {
     targetThumbnailUrl?: string;
 }
 export interface DestinationGallerySlideProps {
+    destination: IAuthor;
     galleyDatas: IDestinationGalleryDataProps[];
     galleryTitle?: string;
     columnInRow?: number;
 }
 
-const DestinationGallerySlide: React.FC<DestinationGallerySlideProps> = ({ galleyDatas, galleryTitle, columnInRow }) => {
+const DestinationGallerySlide: React.FC<DestinationGallerySlideProps> = ({ galleyDatas, galleryTitle, columnInRow, destination }) => {
     const getColSpan = () => {
         switch (columnInRow) {
             case 2:
@@ -45,7 +47,11 @@ const DestinationGallerySlide: React.FC<DestinationGallerySlideProps> = ({ galle
                     return (
                         <Col key={index} {...colSpan} style={columnInRow === 5 ? { maxWidth: "20%" } : {}}>
                             <LinkHref href={galleyData.targetThumbnailUrl}>
-                                <ImageWithTextForward thumbnail={galleyData.thumbnailUrl} title={galleyData.title} slug={galleyData.slug} />
+                                <ImageWithTextForward
+                                    thumbnail={galleyData.thumbnailUrl}
+                                    title={galleyData.title}
+                                    slug={`/destination/${destination.slug}/category/${galleyData.slug}`}
+                                />
                             </LinkHref>
                         </Col>
                     );

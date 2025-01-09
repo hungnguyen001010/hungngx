@@ -1,3 +1,4 @@
+import { IAuthor } from "./author";
 import { ICategory } from "./category";
 
 export interface IGroupCategoryItem {
@@ -12,6 +13,7 @@ export interface IGroupCategory {
 }
 
 export interface IDestination {
+    destination: IAuthor;
     category: ICategory;
     listGroupCategory?: IGroupCategory[]
 }

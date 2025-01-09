@@ -25,22 +25,22 @@ const initialState: EventState = {
     more: true,
 };
 
-export const fetchEventsByDestinationAsync = createAsyncThunk<IEvent[], { authorId: number; page: number; pageSize: number }>(
+export const fetchEventsByDestinationAsync = createAsyncThunk<IEvent[], { location: string; page: number; pageSize: number }>(
     "events/fetchEventsByDestinationAsync",
-    async ({ authorId, page, pageSize }, thunkApi) => {
+    async ({ location, page, pageSize }, thunkApi) => {
         try {
-            const data = await getEventsByDate(0, authorId, page, pageSize);
+            const data = await getEventsByDate(0, 0, location, page, pageSize);
             return data;
         } catch (err: any) {
             return thunkApi.rejectWithValue({ error: err.data });
         }
     },
 );
-export const fetchMoreEventsByDestinationAsync = createAsyncThunk<IEvent[], { authorId: number; page: number; pageSize: number }>(
+export const fetchMoreEventsByDestinationAsync = createAsyncThunk<IEvent[], { location: string; page: number; pageSize: number }>(
     "events/fetchMoreEventsByDestinationAsync",
-    async ({ authorId, page, pageSize }, thunkApi) => {
+    async ({ location, page, pageSize }, thunkApi) => {
         try {
-            const data = await getEventsByDate(0, authorId, page, pageSize);
+            const data = await getEventsByDate(0, 0, location, page, pageSize);
             return data;
         } catch (err: any) {
             return thunkApi.rejectWithValue({ error: err.data });
@@ -52,7 +52,7 @@ export const fetchEventsByAuthorAsync = createAsyncThunk<IEvent[], { authorId: n
     "events/fetchEventsByAuthorAsync",
     async ({ authorId, page, pageSize }, thunkApi) => {
         try {
-            const data = await getEventsByDate(0, authorId, page, pageSize);
+            const data = await getEventsByDate(0, authorId, '', page, pageSize);
             return data;
         } catch (err: any) {
             return thunkApi.rejectWithValue({ error: err.data });
@@ -64,7 +64,7 @@ export const fetchMoreEventsByAuthorAsync = createAsyncThunk<IEvent[], { authorI
     "events/fetchMoreEventsByAuthorAsync",
     async ({ authorId, page, pageSize }, thunkApi) => {
         try {
-            const data = await getEventsByDate(0, authorId, page, pageSize);
+            const data = await getEventsByDate(0, authorId, '', page, pageSize);
             return data;
         } catch (err: any) {
             return thunkApi.rejectWithValue({ error: err.data });

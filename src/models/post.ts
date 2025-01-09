@@ -15,6 +15,7 @@ export interface IPost {
   description: string;
   bookmark: boolean;
   destination: string;
+  categories: ICategory[];
   meta?: IMetaSEO;
 }
 

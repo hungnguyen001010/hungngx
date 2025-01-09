@@ -4,6 +4,7 @@ import { IEvent } from "@/models/event";
 import { IPost } from "@/models/post";
 import { getS3URL } from "@/utils/url-utils";
 import TimeEvent from "../../events/TimeEvent";
+import { getLabelLocation } from "@/common/options";
 
 export const SectionCard2 = ({ event, height = 96 }: { event: IEvent; height?: number }) => {
     if (!event) {
@@ -53,7 +54,7 @@ export const SectionCard2 = ({ event, height = 96 }: { event: IEvent; height?: n
                     <TimeEvent tsStart={event?.tsStart} tsEnd={event?.tsEnd} />
                 </div>
                 <div className="text-sm text-gray-500 mt-4" style={{ display: "flex", alignItems: "center" }}>
-                    <div>{event?.location}</div>
+                    <div>{getLabelLocation(event?.location)}</div>
                 </div>
                 <div className="text-sm text-gray-500 mt-4" style={{ display: "flex", alignItems: "center" }}>
                     <svg width={17} height={17} viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">

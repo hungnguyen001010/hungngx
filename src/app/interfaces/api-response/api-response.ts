@@ -38,6 +38,10 @@ export interface GetListTopOrganizationResponse {
     topOrganization: IAuthor[];
 }
 
+export interface GetListTopDestinationResponse {
+    topDestination: IAuthor[];
+}
+
 export interface GetListTopFigureResponse {
     topFigure: IAuthor[];
 }
@@ -115,6 +119,7 @@ export type GetBookmarkResponse = {
 };
 
 export type GetDestinationResponse = {
+    destination: IAuthor;
     category: ICategory;
     listGroupCategory?: IGroupCategory[]
 };

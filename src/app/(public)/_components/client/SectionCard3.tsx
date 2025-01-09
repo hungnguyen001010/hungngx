@@ -4,6 +4,7 @@ import { IEvent } from "@/models/event";
 import { useAuth } from "@/providers/auth";
 import { getS3URL } from "@/utils/url-utils";
 import TimeEvent from "../../events/TimeEvent";
+import { getLabelLocation } from "@/common/options";
 
 export const SectionCard3 = ({ event }: { event: IEvent }) => {
     const { t } = useAuth();
@@ -57,7 +58,7 @@ export const SectionCard3 = ({ event }: { event: IEvent }) => {
                         <TimeEvent tsStart={event.tsStart} tsEnd={event.tsEnd} />
                     </div>
                     <div className="text-sm text-gray-500" style={{ display: "flex", alignItems: "center" }}>
-                        <div>{event.location}</div>
+                        <div>{getLabelLocation(event.location)}</div>
                     </div>
                 </div>
                 <div className="text-sm text-gray-500 gap-1" style={{ display: "flex", alignItems: "center" }}>

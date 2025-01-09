@@ -5,6 +5,7 @@ import { MapGoogle } from "./MapGoogle";
 import { useState } from "react";
 import { IEventDetail } from "@/models/event";
 import { useAuth } from "@/providers/auth";
+import { getLabelLocation } from "@/common/options";
 function MapIcon() {
     return (
         <svg width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -71,7 +72,7 @@ export const LocationEvent = ({ event }: { event: IEventDetail }) => {
             >
                 <MapIcon />
                 <div>
-                    <div>{event.address || event.location || event.linkGoogleMap}</div>
+                    <div>{event.address || getLabelLocation(event.location) || event.linkGoogleMap}</div>
                     <div
                         style={{ color: "#142A6C" }}
                         className="flex mr-2 items-center cursor-pointer"

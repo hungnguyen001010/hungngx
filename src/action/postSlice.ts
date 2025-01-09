@@ -28,13 +28,26 @@ export const fetchPostsByCategoryIdAsync = createAsyncThunk<IPost[], { categoryI
     "category/fetchPostByCategoryId",
     async ({ categoryId, page, pageSize }, thunkApi) => {
         try {
-            const data = await getPostsByCategory(categoryId, page, pageSize);
+            const data = await getPostsByCategory(categoryId, 0, page, pageSize);
             return data;
         } catch (err: any) {
             return thunkApi.rejectWithValue({ error: err.data });
         }
     },
 );
+
+export const fetchPostsByCategoryIdExtraAsync = createAsyncThunk<IPost[], { categoryId: string; type: number, page: number; pageSize: number; more: boolean }>(
+    "category/fetchPostsByCategoryIdExtraAsync",
+    async ({ categoryId, type, page, pageSize }, thunkApi) => {
+        try {
+            const data = await getPostsByCategory(categoryId, type, page, pageSize);
+            return data;
+        } catch (err: any) {
+            return thunkApi.rejectWithValue({ error: err.data });
+        }
+    },
+);
+
 
 export const fetchPostsByTagIdAsync = createAsyncThunk<IPost[], { tagId: string; page: number; pageSize: number; more: boolean }>(
     "tag/fetchPostsByTagIdAsync",
@@ -92,6 +105,25 @@ const postSlice = createSlice({
                 state.more = action.payload.length != 0 && action.payload.length == action.meta.arg.pageSize;
             })
             .addCase(fetchPostsByCategoryIdAsync.rejected, (state, action) => {
+                state.status = "failed";
+                state.error = action.error.message || null;
+            });
+        builder
+            .addCase(fetchPostsByCategoryIdExtraAsync.pending, state => {
+                state.status = "loading";
+            })
+            .addCase(fetchPostsByCategoryIdExtraAsync.fulfilled, (state, action) => {
+                state.status = "succeeded";
+                if (action.meta.arg.more) {
+                    state.posts = [...state.posts, ...action.payload];
+                    state.page += 1;
+                } else {
+                    state.posts = action.payload;
+                    state.page = action.meta.arg.page + 1;
+                }
+                state.more = action.payload.length != 0 && action.payload.length == action.meta.arg.pageSize;
+            })
+            .addCase(fetchPostsByCategoryIdExtraAsync.rejected, (state, action) => {
                 state.status = "failed";
                 state.error = action.error.message || null;
             });
