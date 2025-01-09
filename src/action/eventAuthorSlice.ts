@@ -11,6 +11,7 @@ interface EventState {
     errorMore?: string | null;
     page: number;
     pageSize: number;
+    more: boolean;
 }
 
 const initialState: EventState = {
@@ -21,7 +22,31 @@ const initialState: EventState = {
     error: null,
     page: 0,
     pageSize: 6,
+    more: true,
 };
+
+export const fetchEventsByDestinationAsync = createAsyncThunk<IEvent[], { authorId: number; page: number; pageSize: number }>(
+    "events/fetchEventsByDestinationAsync",
+    async ({ authorId, page, pageSize }, thunkApi) => {
+        try {
+            const data = await getEventsByDate(0, authorId, page, pageSize);
+            return data;
+        } catch (err: any) {
+            return thunkApi.rejectWithValue({ error: err.data });
+        }
+    },
+);
+export const fetchMoreEventsByDestinationAsync = createAsyncThunk<IEvent[], { authorId: number; page: number; pageSize: number }>(
+    "events/fetchMoreEventsByDestinationAsync",
+    async ({ authorId, page, pageSize }, thunkApi) => {
+        try {
+            const data = await getEventsByDate(0, authorId, page, pageSize);
+            return data;
+        } catch (err: any) {
+            return thunkApi.rejectWithValue({ error: err.data });
+        }
+    },
+);
 
 export const fetchEventsByAuthorAsync = createAsyncThunk<IEvent[], { authorId: number; page: number; pageSize: number }>(
     "events/fetchEventsByAuthorAsync",
@@ -65,6 +90,7 @@ const eventAuthorSlice = createSlice({
                 state.status = "succeeded";
                 state.events = action.payload;
                 state.page = 0;
+                state.more = action.payload.length == 0;
             })
             .addCase(fetchEventsByAuthorAsync.rejected, (state, action) => {
                 state.status = "failed";
@@ -78,8 +104,38 @@ const eventAuthorSlice = createSlice({
                 state.statusMore = "succeeded";
                 state.events = [...state.events, ...action.payload];
                 state.page += 1;
+                state.more = action.payload.length == 0;
             })
             .addCase(fetchMoreEventsByAuthorAsync.rejected, (state, action) => {
+                state.statusMore = "failed";
+                state.errorMore = action.error.message || null;
+            });
+
+        builder
+            .addCase(fetchEventsByDestinationAsync.pending, state => {
+                state.status = "loading";
+            })
+            .addCase(fetchEventsByDestinationAsync.fulfilled, (state, action) => {
+                state.status = "succeeded";
+                state.events = action.payload;
+                state.page = 0;
+                state.more = action.payload.length == 0;
+            })
+            .addCase(fetchEventsByDestinationAsync.rejected, (state, action) => {
+                state.status = "failed";
+                state.error = action.error.message || null;
+            });
+        builder
+            .addCase(fetchMoreEventsByDestinationAsync.pending, state => {
+                state.statusMore = "loading";
+            })
+            .addCase(fetchMoreEventsByDestinationAsync.fulfilled, (state, action) => {
+                state.statusMore = "succeeded";
+                state.events = [...state.events, ...action.payload];
+                state.page += 1;
+                state.more = action.payload.length == 0;
+            })
+            .addCase(fetchMoreEventsByDestinationAsync.rejected, (state, action) => {
                 state.statusMore = "failed";
                 state.errorMore = action.error.message || null;
             });

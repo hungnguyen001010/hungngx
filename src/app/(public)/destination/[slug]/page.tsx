@@ -4,6 +4,8 @@ import { getCategoryBySlug } from "@/modules/categories/get-category";
 import { notFound } from "next/navigation";
 import ClientCommopment from "./client";
 import { getDestinationBySlug } from "@/modules/destination/get-destination";
+import HeroSection from "../HeroSection/HeroSection";
+import { getSubmissions } from "@/modules/hpvn/get-hpvn";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
     if (!slug) {
@@ -36,8 +38,21 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
         return notFound();
     }
 
+    // search: ISubmissionSearch, page: number, pageSize: number
+    const submissions = await getSubmissions(
+        {
+            sort: "day",
+            location: "",
+            order: "asc",
+            type: "PHOTO",
+            text: "",
+        },
+        0,
+        6,
+    );
+
     return (
-        <LayoutMain>
+        <LayoutMain customHero={<HeroSection submissions={submissions} />}>
             <div className="w-full flex-center">
                 <div className="w-full max-w-[1192px]">
                     <ClientCommopment category={destination.category} listGroupCategory={destination.listGroupCategory} />

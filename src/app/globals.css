@@ -246,6 +246,13 @@ body {
     line-height: 16px;
 }
 
+.finter-700-title {
+    font-family: Inter;
+    font-size: 44px;
+    font-weight: 700;
+    line-height: 57.2px;
+}
+
 .font-inter-28px {
     font-family: Inter;
     font-size: 28px;
@@ -275,6 +282,31 @@ body {
     font-weight: 700;
     line-height: 35px;
 }
+
+.font-merr-h1 {
+    font-family: Merriweather;
+    font-size: 33px;
+    font-weight: 700;
+    line-height: 49.5px;
+    letter-spacing: 0.25px;
+}
+
+.font-merr-body-1 {
+    font-family: Merriweather;
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 23px;
+    letter-spacing: 0.5px;
+}
+
+.font-merr-body-2 {
+    font-family: Merriweather;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 23px;
+    letter-spacing: 0.5px;
+}
+
 
 .cursor-pointer {
     cursor: pointer;

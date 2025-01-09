@@ -1,4 +1,10 @@
-import { GetHpvnOutstandResponse, GetListSubmissionResponse, GetSubmissionResponse, PostSubmissionResponse, RelationResponse } from "@/app/interfaces/api-response/api-response";
+import {
+    GetHpvnOutstandResponse,
+    GetListSubmissionResponse,
+    GetSubmissionResponse,
+    PostSubmissionResponse,
+    RelationResponse,
+} from "@/app/interfaces/api-response/api-response";
 import { ISubmission, ISubmissionAdd, ISubmissionSearch } from "@/models/submission";
 import { getApiRequest, postApiRequest } from "@/utils/make-api-request";
 import { getLang } from "@/utils/vlang";
@@ -15,4 +21,22 @@ export const getHpvnOutstands = async (slug: string, type: string): Promise<ISub
     }
 
     return data.data.outstands;
+};
+
+export const getSubmissions = async (search: ISubmissionSearch, page: number, pageSize: number) => {
+    const lang = getLang();
+
+    const data = await getApiRequest<GetListSubmissionResponse>(
+        `/happy/happy-2024/submission/list?type=${search.type}&location=${search.location}&sort=${search.sort}&order=${
+            search.order
+        }&page=${page}&limit=${pageSize}&text=${encodeURIComponent(search.text)}`,
+        {
+            vLang: lang,
+        },
+    );
+
+    if (!data || data.error != 0 || !data.data || !data.data) {
+        return [];
+    }
+    return data.data.submission;
 };
