@@ -226,11 +226,11 @@ const Footer = () => {
                     </div>
 
                     {/* Footer Bottom */}
-                    <div className={`flex justify-between items-center mt-8 ${isMobile ? "flex flex-col justify-center items-center w-[85%] mx-auto" : ""}`}>
-                        <p className={`text-sm ${isMobile ? "text-center" : ""}`}>Giấy phép số 16/GP-TTĐT do Cục PTTH&TTĐT cấp ngày 21/03/2023</p>
+                    <div className={`flex justify-between items-center my-4 ml-6 gap-4 ${isMobile ? "flex flex-col justify-center items-center w-[85%] mx-auto" : ""}`}>
+                        <span className={`text-sm text-gray-900 ${isMobile ? "text-center" : ""}`}>Giấy phép số 16/GP-TTĐT do Cục PTTH&TTĐT cấp ngày 21/03/2023</span>
                         <div className={`flex ${isMobile ? "flex-col space-y-4" : "space-x-4"}`}>
-                            <span>
-                                Theo dõi <span className="font-bold">Vietnam.vn</span> trên
+                            <span className="finter-tech text-gray-400">
+                                Theo dõi <span className="font-bold font-inter-body-2-trong text-blue-900">Vietnam.vn</span> trên
                             </span>
                             <span className={`flex flex-row gap-3 ${isMobile ? "flex-row" : ""}`}>
                                 <a href="https://www.facebook.com/congthongtinvietnam" target="_blank" rel="noopener noreferrer">
@@ -249,18 +249,6 @@ const Footer = () => {
                                     <YoutubeIcon />
                                 </a>
                             </span>
-                            <a href="#" className="text-blue-600">
-                                <i className="fab fa-zalo"></i>
-                            </a>
-                            <a href="#" className="text-blue-600">
-                                <i className="fab fa-instagram"></i>
-                            </a>
-                            <a href="#" className="text-blue-600">
-                                <i className="fab fa-tiktok"></i>
-                            </a>
-                            <a href="#" className="text-blue-600">
-                                <i className="fab fa-youtube"></i>
-                            </a>
                         </div>
                     </div>
                 </div>
