@@ -90,7 +90,7 @@ const SigninForm: React.FC = () => {
 
     if (isMobile) {
         return (
-            <div className="flex h-screen" style={{ minHeight: 900 }}>
+            <div className="flex" style={{ minHeight: "max(calc(100vh - 80px), 600px)" }}>
                 <div
                     className="absolute w-full h-full bg-cover bg-center"
                     style={{

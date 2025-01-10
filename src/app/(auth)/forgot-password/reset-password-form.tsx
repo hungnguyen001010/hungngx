@@ -194,7 +194,7 @@ const ResetPasswordForm = ({ idOtp }: { idOtp: string }) => {
     }
 
     return (
-        <div className="flex h-screen" style={{ minHeight: 900 }}>
+        <div className="flex" style={{ minHeight: "max(calc(100vh - 80px), 600px)" }}>
             <div
                 className="w-full bg-cover bg-center"
                 style={{
