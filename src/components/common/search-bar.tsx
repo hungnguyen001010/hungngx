@@ -25,8 +25,19 @@ export function SearchBar(props: SearchBarProps) {
     const widthClass = props.searchBarWidth ? `w-[${props.searchBarWidth}]` : "w-[400px]";
 
     if (isMobile) {
+        if (props.searchBarWidth) {
+            return (
+                <div className={`font-inter-body-base flex-center bg-gray-100 rounded-lg px-4 py-2 ${props.searchBarWidth} h-[40px]`} onClick={handleOnClick}>
+                    <GoSearch className="w-6 h-6" />
+                    <input
+                        className="ml-2 w-full bg-transparent focus:outline-none placeholder-gray-500"
+                        placeholder={props?.placeHolder || "Tìm kiếm nội dung..."}
+                    />
+                </div>
+            );
+        }
         return (
-            <div className="font-inter-body-base flex-center rounded-lg w-[32px] h-[32px]" onClick={handleOnClick}>
+            <div className={`font-inter-body-base flex-center rounded-lg w-[32px] h-[32px]`} onClick={handleOnClick}>
                 <GoSearch className="w-6 h-6" />
             </div>
         );
