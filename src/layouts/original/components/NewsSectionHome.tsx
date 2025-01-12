@@ -5,11 +5,14 @@ import { ICategory } from "@/models/category";
 import { IPost } from "@/models/post";
 
 const NewsSectionHome = ({ categoryInfo, posts }: { categoryInfo: ICategory; posts: IPost[] }) => {
+    if (!categoryInfo) {
+        return <></>;
+    }
     return (
         <section className="container mx-auto p-4">
             <h2 className="text-2xl font-bold mb-4">
-                <LinkHref href={`/category/${categoryInfo.slug}`} className="text-primary">
-                    {categoryInfo.label}
+                <LinkHref href={`/category/${categoryInfo?.slug}`} className="text-primary">
+                    {categoryInfo?.label}
                 </LinkHref>
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

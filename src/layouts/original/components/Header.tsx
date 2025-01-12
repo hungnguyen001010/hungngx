@@ -11,7 +11,7 @@ import ButtonLink from "@/components/client/common/btn-link";
 import { UserInfo } from "./UserInfo";
 import { LANG_COOKIE_NAME } from "@/common/constant";
 import Cookies from "js-cookie";
-import { getHomeVietnam, getLinkByLang, getLinkVietnam, getLoginURL, getS3URL } from "@/utils/url-utils";
+import { getHomeVietnam, getLinkByLang, getLinkEvents, getLinkSearch, getLinkVietnam, getLoginURL, getS3URL } from "@/utils/url-utils";
 
 interface LanguageOption {
     icon: JSX.Element;
@@ -44,6 +44,7 @@ const AuthenTitle = () => {
 
 const Header = ({ vLang }: { vLang: string }) => {
     const { t, setLang } = useAuth();
+    const [text, setText] = useState<string>();
 
     const [dropdownOpen, setDropdownOpen] = useState(false);
     const LANGE_OPTIONS = [
@@ -58,6 +59,10 @@ const Header = ({ vLang }: { vLang: string }) => {
             value: "en",
         },
     ];
+
+    const handleOnClick = () => {
+        window.open(getLinkSearch(encodeURIComponent(text)), "_self");
+    };
 
     const [selectedOption, setSelectedOption] = useState<LanguageOption>(LANGE_OPTIONS.find(e => e.value == vLang) || LANGE_OPTIONS[0]);
 
@@ -143,6 +148,8 @@ const Header = ({ vLang }: { vLang: string }) => {
                     <div className="relative flex-grow-2 max-w-md w-[400px] h-10">
                         <input
                             type="text"
+                            onChange={e => setText(e.target.value)}
+                            onKeyDown={e => e.key === "Enter" && handleOnClick()}
                             className="rounded-md p-2 pl-10 h-full w-full focus:outline-none bg-[#F1F3F5]"
                             placeholder={t("share.search_content") + " ..."}
                         />

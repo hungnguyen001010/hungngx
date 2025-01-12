@@ -4,6 +4,13 @@ import { IStatus } from "@/models/types";
 import { getPostsByAuthor, getPostsByCategory, getPostsBySearchText, getPostsByTag } from "@/modules/pages/get-post-client";
 import { GetListPostResponse } from "@/app/interfaces/api-response/api-response";
 
+export interface SearchPostState {
+    text: string;
+    time: string;
+    category: string;
+    type: string;
+}
+
 interface PostState {
     posts: IPost[];
     status?: IStatus;
@@ -12,6 +19,7 @@ interface PostState {
     pageSize: number;
     more: boolean;
     total: number;
+    search: SearchPostState;
 }
 
 const initialState: PostState = {
@@ -22,6 +30,12 @@ const initialState: PostState = {
     pageSize: 6,
     more: true,
     total: 0,
+    search: {
+        text: '',
+        time: '',
+        category: '',
+        type: ''
+    }
 };
 
 export const fetchPostsByCategoryIdAsync = createAsyncThunk<IPost[], { categoryId: string; page: number; pageSize: number; more: boolean }>(
@@ -78,11 +92,11 @@ export const fetchPostsByAuthorIdAsync = createAsyncThunk<GetListPostResponse, {
     },
 );
 
-export const fetchPostBySearchText = createAsyncThunk<GetListPostResponse, { searchText: string; page: number; pageSize: number; more: boolean }>(
+export const fetchPostBySearchText = createAsyncThunk<GetListPostResponse, { search: SearchPostState; page: number; pageSize: number; more: boolean }>(
     "search/fetchPostBySearchText",
-    async ({ searchText, page, pageSize }, thunkApi) => {
+    async ({ search, page, pageSize }, thunkApi) => {
         try {
-            const data = await getPostsBySearchText(searchText, page, pageSize);
+            const data = await getPostsBySearchText(search?.text, search?.time, search?.category, page, pageSize);
             if (data == null) {
                 return {
                     listNewsPage: [],
@@ -106,6 +120,12 @@ const postSlice = createSlice({
         reSetPosts: state => {
             state.posts = [];
             state.page = 0;
+        },
+        changeSearch: (state, action) => {
+            state.search = action.payload;
+            state.posts = [];
+            state.page = 0;
+            state.status = "succeeded";
         },
     },
     extraReducers: builder => {
@@ -207,6 +227,7 @@ const postSlice = createSlice({
                     state.page = action.meta.arg.page + 1;
                 }
                 state.more = action.payload?.listNewsPage.length != 0 && action.payload?.listNewsPage?.length == action.meta.arg.pageSize;
+                state.search = action.meta.arg.search;
             })
             .addCase(fetchPostBySearchText.rejected, (state, action) => {
                 state.status = "failed";
@@ -215,5 +236,5 @@ const postSlice = createSlice({
     },
 });
 
-export const { reSetPosts } = postSlice.actions;
+export const { reSetPosts, changeSearch } = postSlice.actions;
 export default postSlice;

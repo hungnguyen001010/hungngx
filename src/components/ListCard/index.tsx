@@ -28,7 +28,15 @@ const ListItem = ({ post, type, isShowBottomIcon = true }: { post: IPost; type: 
     };
     return (
         <List.Item>
-            <Card style={{ width: "100%", border: "none" }}>
+            <Card
+                style={{ width: "100%", border: "none" }}
+                styles={{
+                    body: {
+                        paddingLeft: 0,
+                        paddingRight: 0,
+                    },
+                }}
+            >
                 <Meta
                     className={`listcard ${isMobile ? "flex-col" : "flex-row"}`}
                     avatar={
@@ -48,7 +56,7 @@ const ListItem = ({ post, type, isShowBottomIcon = true }: { post: IPost; type: 
                         <div className="flex items-center justify-between">
                             <div className="flex flex-row gap-2">
                                 <img src={getS3URL(post.author?.avatarUrl)} className="w-6 h-6" />
-                                <Text>
+                                <Text className="text-gray-400 font-inter-by">
                                     {post.author?.displayName} • {formatDate(post.tsPublished)}
                                 </Text>
                             </div>
@@ -84,7 +92,7 @@ const ListCard: React.FC<IListCardNewsProps> = ({ posts, listTitle, isBookmark, 
     const { t } = useAuth();
 
     return (
-        <div className={`flex max-w-[1000px] w-full flex-col`}>
+        <div className={`flex max-w-[760px] w-full flex-col`}>
             <h1 className="text-primary text-lg font-bold ml-6">{listTitle}</h1>
             <List
                 itemLayout="horizontal"

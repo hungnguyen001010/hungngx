@@ -74,6 +74,10 @@ export function getLinkEvents(slug: string): string {
     return `https://vrviet.vn/events/${slug}`;
 }
 
+export function getLinkSearch(text: string): string {
+    return `https://vrviet.vn/search?text=${text}`;
+}
+
 export function getLinkDestination(slug: string): string {
     return `https://vrviet.vn/destination/${slug}`;
 }

@@ -51,10 +51,10 @@ export const getPostsByTag = async (tagId: string, page: number, pageSize: numbe
     return data.data.listNewsPage;
 };
 
-export const getPostsBySearchText = async (tagId: string, page: number, pageSize: number) => {
+export const getPostsBySearchText = async (search: string, time: string, category: string, page: number, pageSize: number) => {
     const lang = getLangClient();
 
-    const data = await getApiRequest<GetListPostResponse>(`/page/search/search-text?text=${page}&limit=${pageSize}`, { vLang: lang });
+    const data = await getApiRequest<GetListPostResponse>(`/page/search/search-text?text=${encodeURIComponent(search)}&time=${time}&category=${category}&page=${page}&limit=${pageSize}`, { vLang: lang });
 
     if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {
         return [];
