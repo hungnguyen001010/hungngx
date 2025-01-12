@@ -1,31 +1,41 @@
-'use client';
+"use client";
 
-import { useAuth } from '@/providers/auth';
-import React from 'react';
-import { GoSearch } from 'react-icons/go';
+import { useAuth } from "@/providers/auth";
+import React from "react";
+import { GoSearch } from "react-icons/go";
+import { useRouter } from "next/navigation";
 
 export interface SearchBarProps {
-  placeHolder: string;
+    placeHolder: string;
+    searchBarWidth?: string;
+    onSearchClick?: () => void;
 }
 
 export function SearchBar(props: SearchBarProps) {
-  const { isMobile } = useAuth();
-  const handleOnChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    // console.log(e.target.value);
-  };
+    const { isMobile } = useAuth();
+    const router = useRouter();
 
-  if (isMobile) {
+    const handleOnClick = () => {
+        if (props.onSearchClick) {
+            props.onSearchClick();
+        }
+        router.push("/search");
+    };
+
+    const widthClass = props.searchBarWidth ? `w-[${props.searchBarWidth}]` : "w-[400px]";
+
+    if (isMobile) {
+        return (
+            <div className="font-inter-body-base flex-center rounded-lg w-[32px] h-[32px]" onClick={handleOnClick}>
+                <GoSearch className="w-6 h-6" />
+            </div>
+        );
+    }
+
     return (
-      <div className='font-inter-body-base flex-center rounded-lg w-[32px] h-[32px]'>
-        <GoSearch className='w-6 h-6' />
-      </div>
+        <div className={`font-inter-body-base flex-center bg-gray-100 rounded-lg px-4 py-2 ${widthClass} h-[40px]`} onClick={handleOnClick}>
+            <GoSearch className="w-6 h-6" />
+            <input className="ml-2 w-full bg-transparent focus:outline-none placeholder-gray-500" placeholder={props?.placeHolder || "Tìm kiếm nội dung..."} />
+        </div>
     );
-  }
-
-  return (
-    <div className='font-inter-body-base flex-center bg-gray-100 rounded-lg px-4 py-2 w-[400px] h-[40px]'>
-      <GoSearch className='w-6 h-6' />
-      <input className='ml-2 w-full bg-transparent focus:outline-none placeholder-gray-500' placeholder={props?.placeHolder || 'Tìm kiếm nội dung...'} onChange={handleOnChange} />
-    </div>
-  );
 }

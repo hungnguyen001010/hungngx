@@ -14,7 +14,7 @@ import { useAppDispatch } from "@/store/store";
 const { Meta } = Card;
 const { Text } = Typography;
 
-const ListItem = ({ post, type }: { post: IPost; type: string }) => {
+const ListItem = ({ post, type, isShowBottomIcon = true }: { post: IPost; type: string; isShowBottomIcon?: boolean }) => {
     const { isMobile } = useAuth();
     const dispatch = useAppDispatch();
 
@@ -52,14 +52,16 @@ const ListItem = ({ post, type }: { post: IPost; type: string }) => {
                                     {post.author?.displayName} • {formatDate(post.tsPublished)}
                                 </Text>
                             </div>
-                            <div className="flex flex-row gap-2">
-                                {post.bookmark ? (
-                                    <SolidBookmarkIcon className="w-5 h-5 text-primary cursor-pointer" onClick={handleBookmark} />
-                                ) : (
-                                    <OutlineBookmarkIcon className="w-5 h-5 cursor-pointer" onClick={handleBookmark} />
-                                )}
-                                <ShareIcon className="w-5 h-5 cp-hover" onClick={() => usePopupShareLink(getLinkPost(post.slug))} />
-                            </div>
+                            {isShowBottomIcon && (
+                                <div className="flex flex-row gap-2">
+                                    {post.bookmark ? (
+                                        <SolidBookmarkIcon className="w-5 h-5 text-primary cursor-pointer" onClick={handleBookmark} />
+                                    ) : (
+                                        <OutlineBookmarkIcon className="w-5 h-5 cursor-pointer" onClick={handleBookmark} />
+                                    )}
+                                    <ShareIcon className="w-5 h-5 cp-hover" onClick={() => usePopupShareLink(getLinkPost(post.slug))} />
+                                </div>
+                            )}
                         </div>
                     }
                 />
@@ -106,7 +108,7 @@ const ListCard: React.FC<IListCardNewsProps> = ({ posts, listTitle, isBookmark, 
                         <React.Fragment></React.Fragment>
                     )
                 }
-                renderItem={post => <ListItem post={post} type={type} />}
+                renderItem={post => <ListItem post={post} type={type} isShowBottomIcon={isBookmark} />}
             />
         </div>
     );

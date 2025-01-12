@@ -1,7 +1,7 @@
 import { IPost, IPostDetail } from "@/models/post";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { IStatus } from "@/models/types";
-import { getPostsByAuthor, getPostsByCategory, getPostsByTag } from "@/modules/pages/get-post-client";
+import { getPostsByAuthor, getPostsByCategory, getPostsBySearchText, getPostsByTag } from "@/modules/pages/get-post-client";
 import { GetListPostResponse } from "@/app/interfaces/api-response/api-response";
 
 interface PostState {
@@ -36,7 +36,7 @@ export const fetchPostsByCategoryIdAsync = createAsyncThunk<IPost[], { categoryI
     },
 );
 
-export const fetchPostsByCategoryIdExtraAsync = createAsyncThunk<IPost[], { categoryId: string; type: number, page: number; pageSize: number; more: boolean }>(
+export const fetchPostsByCategoryIdExtraAsync = createAsyncThunk<IPost[], { categoryId: string; type: number; page: number; pageSize: number; more: boolean }>(
     "category/fetchPostsByCategoryIdExtraAsync",
     async ({ categoryId, type, page, pageSize }, thunkApi) => {
         try {
@@ -47,7 +47,6 @@ export const fetchPostsByCategoryIdExtraAsync = createAsyncThunk<IPost[], { cate
         }
     },
 );
-
 
 export const fetchPostsByTagIdAsync = createAsyncThunk<IPost[], { tagId: string; page: number; pageSize: number; more: boolean }>(
     "tag/fetchPostsByTagIdAsync",
@@ -69,10 +68,31 @@ export const fetchPostsByAuthorIdAsync = createAsyncThunk<GetListPostResponse, {
             if (data == null) {
                 return {
                     listNewsPage: [],
-                    total: 0
-                }
+                    total: 0,
+                };
             }
             return data;
+        } catch (err: any) {
+            return thunkApi.rejectWithValue({ error: err.data });
+        }
+    },
+);
+
+export const fetchPostBySearchText = createAsyncThunk<GetListPostResponse, { searchText: string; page: number; pageSize: number; more: boolean }>(
+    "search/fetchPostBySearchText",
+    async ({ searchText, page, pageSize }, thunkApi) => {
+        try {
+            const data = await getPostsBySearchText(searchText, page, pageSize);
+            if (data == null) {
+                return {
+                    listNewsPage: [],
+                    total: 0,
+                };
+            }
+            return {
+                listNewsPage: data,
+                total: data.length,
+            };
         } catch (err: any) {
             return thunkApi.rejectWithValue({ error: err.data });
         }
@@ -158,7 +178,6 @@ const postSlice = createSlice({
                         state.posts = [...state.posts, ...listNewsPage];
                         state.page += 1;
                     }
-
                 } else {
                     state.posts = action.payload?.listNewsPage || [];
                     state.total = action.payload?.total;
@@ -167,6 +186,29 @@ const postSlice = createSlice({
                 state.more = action.payload?.listNewsPage.length != 0 && action.payload?.listNewsPage?.length == action.meta.arg.pageSize;
             })
             .addCase(fetchPostsByAuthorIdAsync.rejected, (state, action) => {
+                state.status = "failed";
+                state.error = action.error.message || null;
+            });
+        builder
+            .addCase(fetchPostBySearchText.pending, state => {
+                state.status = "loading";
+            })
+            .addCase(fetchPostBySearchText.fulfilled, (state, action) => {
+                state.status = "succeeded";
+                if (action.meta.arg.more) {
+                    if (action.payload?.listNewsPage?.length > 0) {
+                        const listNewsPage = action.payload?.listNewsPage || [];
+                        state.posts = [...state.posts, ...listNewsPage];
+                        state.page += 1;
+                    }
+                } else {
+                    state.posts = action.payload?.listNewsPage || [];
+                    state.total = action.payload?.total;
+                    state.page = action.meta.arg.page + 1;
+                }
+                state.more = action.payload?.listNewsPage.length != 0 && action.payload?.listNewsPage?.length == action.meta.arg.pageSize;
+            })
+            .addCase(fetchPostBySearchText.rejected, (state, action) => {
                 state.status = "failed";
                 state.error = action.error.message || null;
             });
