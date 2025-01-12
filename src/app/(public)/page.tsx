@@ -6,6 +6,7 @@ import EventCalendar from "./_components/EventCalendar";
 import CarouselEvent from "@/components/client/pages/home/carousel-event";
 import { getEvents } from "@/modules/events/get-event";
 import { getCategoryBySlug } from "@/modules/categories/get-category";
+import HappyVietNameSection from "@/layouts/HomeLayout/components/HappyVietNam";
 export default async function Home() {
     const postChinhTri = await getPostByCategory("371cdfb31b1e472c88bf7a121bb908b6", 6);
     const postChinhTriCate = await getCategoryBySlug("chinh-tri");
@@ -26,6 +27,7 @@ export default async function Home() {
                     <NewsSectionHome categoryInfo={postChinhTriCate} posts={postChinhTri} />
                     <NewsSectionHome categoryInfo={postThoiSuCate} posts={postThoiSu} />
                     <NewsSectionHome categoryInfo={postsFigureCate} posts={postsFigure} />
+                    <HappyVietNameSection></HappyVietNameSection>
                 </div>
             </div>
         </LayoutMain>
