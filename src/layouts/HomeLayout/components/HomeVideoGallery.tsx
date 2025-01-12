@@ -13,41 +13,9 @@ import { getS3URL } from "@/utils/url-utils";
 import React, { useEffect } from "react";
 import { useSelector } from "react-redux";
 
-const videos = [
-    {
-        url: "https://tinyurl.com/veqnvideo",
-        thumbnail: "https://tinyurl.com/hanoiimg", // Add a thumbnail for the video
-        title: "Hà nội mùa vắng  những cơn mưa",
-        description: "Description for video 1",
-    },
-    {
-        url: "https://tinyurl.com/duongsatvn",
-        thumbnail: "https://tinyurl.com/honsonkg", // Add a thumbnail for the video
-        title: "Đường sắt Việt Nam",
-        description: "Description for video 2",
-    },
-    {
-        url: " https://tinyurl.com/phuquocvideo ",
-        thumbnail: "https://tinyurl.com/pquocimg", // Add a thumbnail for the video
-        title: "Phúc Quốc hòn đảo ngọc",
-        description: "Description for video 3",
-    },
-    {
-        url: "https://tinyurl.com/giangsinhvn",
-        thumbnail: "https://tinyurl.com/thiennhienvn", // Add a thumbnail for the video
-        title: "Việt Nam tươi đẹp",
-        description: "Description for video 4",
-    },
-    // Add more video objects as needed
-];
-
 const HomeVideoGallery = () => {
     const dispatch = useAppDispatch();
     const posts = useSelector((state: RootState) => state.posts.posts);
-    const page = useSelector((state: RootState) => state.posts.page);
-    const pageSize = useSelector((state: RootState) => state.posts.pageSize);
-    const more = useSelector((state: RootState) => state.posts.more);
-    const { t } = useAuth();
 
     const categoryId = "7d11554a79a34e10a4fa77bb2bdc7204";
 

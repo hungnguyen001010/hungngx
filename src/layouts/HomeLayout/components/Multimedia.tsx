@@ -1,31 +1,73 @@
 // import VideoCard, {
 //   IVideoCardProps,
 // } from '../../../components/VideoGallery/VideoCard';
+"use client";
 
-const videos = [
-  {
-    url: 'https://tinyurl.com/veqnvideo',
-    thumbnail: 'https://tinyurl.com/hanoiimg', // Add a thumbnail for the video
-    title: 'Hà nội mùa vắng  những cơn mưa',
-    description: 'Description for video 1',
-  },
-  // Add more video objects as needed
-];
+import { fetchPostsByCategoryIdAsync } from "@/action/postSlice";
+import VideoCard, { IVideo, IVideoCardProps } from "@/components/VideoGallery/VideoCard";
+import { RootState, useAppDispatch } from "@/store/store";
+import { getS3URL } from "@/utils/url-utils";
+import Slider from "react-slick";
+import { useEffect } from "react";
+import { useSelector } from "react-redux";
+import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
 
 const Multimedia = () => {
-  // const featuredVideoCard = {
-  //   videos: [videos[0]],
-  //   colSpan: 24,
-  //   galleryStyle: '',
-  //   cardStyle: '',
-  // } as IVideoCardProps;
+    const dispatch = useAppDispatch();
+    const posts = useSelector((state: RootState) => state.posts.posts);
+    const categoryId = "0599256757e84a2b9506a0d7367f24a2";
 
-  return (
-    <div className="pt-5">
-      <h2 className="text-2xl font-bold mb-4">Multimedia</h2>
-      {/* <VideoCard {...featuredVideoCard} /> */}
-    </div>
-  );
+    useEffect(() => {
+        dispatch(fetchPostsByCategoryIdAsync({ categoryId: categoryId, page: 0, pageSize: 6, more: false }));
+    }, [dispatch]);
+
+    const featuredVideos = posts.map(post => ({
+        thumbUrl: post.thumbUrl,
+        thumbVideo: getS3URL(post.thumbVideo),
+        title: post.title,
+        description: post.description,
+    })) as IVideo[];
+
+    const settings = {
+        dots: false,
+        infinite: true,
+        speed: 500,
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        autoplay: true,
+        autoplaySpeed: 10000,
+    };
+
+    return (
+        <div className="pt-5 w-full">
+            <h2 className="text-2xl font-bold text-primary">Multimedia</h2>
+            <section className="relative w-full max-h-[51rem]">
+                <Slider {...settings}>
+                    {featuredVideos?.length > 0 ? (
+                        featuredVideos?.map((video, index) => (
+                            <div key={index}>
+                                <VideoCard videos={[video]} isFeatured={true} colSpan={24} />
+                            </div>
+                        ))
+                    ) : (
+                        <p>No videos available</p>
+                    )}
+                </Slider>
+                <div className="absolute top-1/2 transform -translate-y-1/2 left-4 z-10">
+                    <ChevronLeftIcon
+                        className="w-14 h-14 text-white rounded-full p-2 cursor-pointer"
+                        onClick={() => (document.querySelector(".slick-prev") as HTMLElement)?.click()}
+                    />
+                </div>
+                <div className="absolute top-1/2 transform -translate-y-1/2 right-4 z-10">
+                    <ChevronRightIcon
+                        className="w-14 h-14 text-white rounded-full p-2 cursor-pointer"
+                        onClick={() => (document.querySelector(".slick-next") as HTMLElement)?.click()}
+                    />
+                </div>
+            </section>
+        </div>
+    );
 };
 
 export default Multimedia;

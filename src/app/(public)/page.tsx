@@ -8,6 +8,7 @@ import { getEvents } from "@/modules/events/get-event";
 import { getCategoryBySlug } from "@/modules/categories/get-category";
 import HappyVietNameSection from "@/layouts/HomeLayout/components/HappyVietNam";
 import HomeVideoGallery from "@/layouts/HomeLayout/components/HomeVideoGallery";
+import Multimedia from "@/layouts/HomeLayout/components/Multimedia";
 export default async function Home() {
     const postChinhTri = await getPostByCategory("371cdfb31b1e472c88bf7a121bb908b6", 6);
     const postChinhTriCate = await getCategoryBySlug("chinh-tri");
@@ -28,10 +29,9 @@ export default async function Home() {
                     <NewsSectionHome categoryInfo={postChinhTriCate} posts={postChinhTri} />
                     <NewsSectionHome categoryInfo={postThoiSuCate} posts={postThoiSu} />
                     <HappyVietNameSection></HappyVietNameSection>
-                    {/* <NewsSectionHome title="Figure" /> */}
                     <NewsSectionHome categoryInfo={postsFigureCate} posts={postsFigure} />
                     <HomeVideoGallery></HomeVideoGallery>
-                    {/* <Multimedia></Multimedia> */}
+                    <Multimedia></Multimedia>
                 </div>
             </div>
         </LayoutMain>
