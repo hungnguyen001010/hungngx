@@ -7,21 +7,15 @@
 import { fetchPostsByCategoryIdAsync } from "@/action/postSlice";
 import { IVideo, IVideoCardProps } from "@/components/VideoGallery/VideoCard";
 import VideoGallery, { IVideoGalleryProps } from "@/components/VideoGallery/VideoGallery";
+import { IPost } from "@/models/post";
 import { useAuth } from "@/providers/auth";
 import { RootState, useAppDispatch } from "@/store/store";
 import { getS3URL } from "@/utils/url-utils";
 import React, { useEffect } from "react";
-import { useSelector } from "react-redux";
 
-const HomeVideoGallery = () => {
+const HomeVideoGallery = ({ postsVideo }: { postsVideo: IPost[] }) => {
     const dispatch = useAppDispatch();
-    const posts = useSelector((state: RootState) => state.posts.posts);
-
-    const categoryId = "7d11554a79a34e10a4fa77bb2bdc7204";
-
-    useEffect(() => {
-        dispatch(fetchPostsByCategoryIdAsync({ categoryId: categoryId, page: 0, pageSize: 4, more: false }));
-    }, [categoryId, dispatch]);
+    const posts = postsVideo;
 
     const featuredVideoCard = {
         videos: [

@@ -40,12 +40,14 @@ const Multimedia = () => {
     };
 
     return (
-        <div className="pt-5 w-full">
-            <h2 className="text-2xl font-bold">
-                <LinkHref href="/category/multimedia" className="text-primary">
-                    Multimedia
-                </LinkHref>
-            </h2>
+        <div className="pt-5 w-full flex flex-col">
+            <div className="w-full flex-center">
+                <h2 className="text-2xl font-bold w-full session-width">
+                    <LinkHref href="/category/multimedia" className="text-primary">
+                        Multimedia
+                    </LinkHref>
+                </h2>
+            </div>
             <section className="relative w-full max-h-[51rem]">
                 <Slider {...settings}>
                     {featuredVideos?.length > 0 ? (

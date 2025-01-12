@@ -21,16 +21,24 @@ export default async function Home() {
 
     const events = await getEvents();
 
+    const postsVideo = await getPostByCategory("7d11554a79a34e10a4fa77bb2bdc7204", 4);
+
     return (
         <LayoutMain hero={true}>
-            <div className="w-full flex-center">
+            <div className="w-full flex-center flex-col gap-12">
                 <div className="w-full session-width">
                     <CarouselEvent events={events} />
                     <NewsSectionHome categoryInfo={postChinhTriCate} posts={postChinhTri} />
                     <NewsSectionHome categoryInfo={postThoiSuCate} posts={postThoiSu} />
+                </div>
+                <div className="w-full ">
                     <HappyVietNameSection></HappyVietNameSection>
+                </div>
+                <div className="w-full session-width">
                     <NewsSectionHome categoryInfo={postsFigureCate} posts={postsFigure} />
-                    <HomeVideoGallery></HomeVideoGallery>
+                    <HomeVideoGallery postsVideo={postsVideo}></HomeVideoGallery>
+                </div>
+                <div className="w-full ">
                     <Multimedia></Multimedia>
                 </div>
             </div>

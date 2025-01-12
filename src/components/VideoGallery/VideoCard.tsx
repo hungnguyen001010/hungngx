@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Row, Col, Card, Modal, Typography } from "antd";
 import { PlayCircleOutlined } from "@ant-design/icons";
+import PlayIcon from "../Icons/PlayIcon";
 
 export interface IVideo {
     thumbVideo: string;
@@ -23,8 +24,6 @@ const VideoCard = (props: IVideoCardProps) => {
     const { videos, galleryStyle, colSpan, cardStyle, isFeatured = false } = props;
     const [isModalVisible, setIsModalVisible] = useState(false);
     const [currentVideo, setCurrentVideo] = useState<IVideo | null>(null);
-
-    console.log("videos", videos);
 
     const showModal = (video: IVideo) => {
         setCurrentVideo(video);
@@ -54,7 +53,7 @@ const VideoCard = (props: IVideoCardProps) => {
                                         className={`w-full ${isFeatured ? "h-[610px]" : "h-48"} object-cover`}
                                     />
                                     <div className="absolute inset-0 flex items-center justify-center">
-                                        <PlayCircleOutlined className="text-white text-6xl opacity-75 cursor-pointer " onClick={() => showModal(video)} />
+                                        <PlayIcon className="text-white text-6xl opacity-75 cursor-pointer " onClick={() => showModal(video)} />
                                     </div>
                                     <div className={`absolute bottom-0 w-full text-white text-center ${titleFontSize} font-bold bg-opacity-50 p-2`}>
                                         {video.title}
