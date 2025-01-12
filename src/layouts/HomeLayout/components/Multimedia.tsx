@@ -11,6 +11,7 @@ import Slider from "react-slick";
 import { useEffect } from "react";
 import { useSelector } from "react-redux";
 import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
+import LinkHref from "@/components/LinkHref";
 
 const Multimedia = () => {
     const dispatch = useAppDispatch();
@@ -40,7 +41,11 @@ const Multimedia = () => {
 
     return (
         <div className="pt-5 w-full">
-            <h2 className="text-2xl font-bold text-primary">Multimedia</h2>
+            <h2 className="text-2xl font-bold">
+                <LinkHref href="/category/multimedia" className="text-primary">
+                    Multimedia
+                </LinkHref>
+            </h2>
             <section className="relative w-full max-h-[51rem]">
                 <Slider {...settings}>
                     {featuredVideos?.length > 0 ? (
