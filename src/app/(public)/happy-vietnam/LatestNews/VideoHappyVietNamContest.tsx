@@ -16,25 +16,8 @@ import PostPage from "./PostPageNews";
 
 const { Text } = Typography;
 
-const videos = [
-    {
-        url: "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
-        thumbnail: "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/BigBuckBunny.jpg", // Add a thumbnail for the video
-        title: "Hà nội mùa vắng  những cơn mưa",
-        description: "Description for video 1",
-    },
-    // Add more video objects as needed
-];
-
 // Section: Ảnh bộ Happy VietNam 2024
 const VideoHappyVietNamContest = ({ name }: { name: string }) => {
-    const featuredVideoCard = {
-        videos: [videos[0]],
-        colSpan: 24,
-        galleryStyle: "",
-        cardStyle: "",
-    } as IVideoCardProps;
-
     const dispatch = useAppDispatch();
     const status = useSelector((state: RootState) => state.happy.home["VIDEO"])?.status;
     const submissions = useSelector((state: RootState) => state.happy.home["VIDEO"])?.submissions;
@@ -82,8 +65,8 @@ const VideoHappyVietNamContest = ({ name }: { name: string }) => {
                             <VideoCard
                                 videos={[
                                     {
-                                        url: getS3URL(submissions?.[0]?.data?.resourceIds[0]),
-                                        thumbnail: "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/BigBuckBunny.jpg", // Add a thumbnail for the video
+                                        thumbVideo: getS3URL(submissions?.[0]?.data?.resourceIds[0]),
+                                        thumbUrl: "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/BigBuckBunny.jpg", // Add a thumbnail for the video
                                         title: submissions?.[0]?.title,
                                         description: submissions?.[0]?.content,
                                     },
@@ -97,8 +80,8 @@ const VideoHappyVietNamContest = ({ name }: { name: string }) => {
                             <VideoCard
                                 videos={[
                                     {
-                                        url: getS3URL(submissions?.[1]?.data?.resourceIds[0]),
-                                        thumbnail: "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/BigBuckBunny.jpg", // Add a thumbnail for the video
+                                        thumbVideo: getS3URL(submissions?.[1]?.data?.resourceIds[0]),
+                                        thumbUrl: "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/BigBuckBunny.jpg", // Add a thumbnail for the video
                                         title: submissions?.[1]?.title,
                                         description: submissions?.[1]?.content,
                                     },
@@ -112,8 +95,8 @@ const VideoHappyVietNamContest = ({ name }: { name: string }) => {
                             <VideoCard
                                 videos={[
                                     {
-                                        url: getS3URL(submissions?.[2]?.data?.resourceIds[0]),
-                                        thumbnail: "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/BigBuckBunny.jpg", // Add a thumbnail for the video
+                                        thumbVideo: getS3URL(submissions?.[2]?.data?.resourceIds[0]),
+                                        thumbUrl: "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/BigBuckBunny.jpg", // Add a thumbnail for the video
                                         title: submissions?.[2]?.title,
                                         description: submissions?.[2]?.content,
                                     },

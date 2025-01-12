@@ -1,41 +1,42 @@
-import { IAuthor } from './author';
-import { ICategory } from './category';
-import { IMetaSEO } from './metaseo';
-import { ITag } from './tag';
+import { IAuthor } from "./author";
+import { ICategory } from "./category";
+import { IMetaSEO } from "./metaseo";
+import { ITag } from "./tag";
 
 export interface IPost {
-  id: string;
-  title: string;
-  slug: string;
-  thumbUrl: string;
-  author: IAuthor;
-  figure: IAuthor;
-  tsPublished: number;
-  tsUpdated: number;
-  description: string;
-  bookmark: boolean;
-  destination: string;
-  categories: ICategory[];
-  meta?: IMetaSEO;
+    id: string;
+    title: string;
+    slug: string;
+    thumbUrl: string;
+    thumbVideo?: string;
+    author: IAuthor;
+    figure: IAuthor;
+    tsPublished: number;
+    tsUpdated: number;
+    description: string;
+    bookmark: boolean;
+    destination: string;
+    categories: ICategory[];
+    meta?: IMetaSEO;
 }
 
 export interface IPostDetail {
-  id: string;
-  title: string;
-  categories: ICategory[];
-  tags: ITag[];
-  slug: string;
-  layout: ILayout;
-  author: IAuthor;
-  created_at: string;
-  tsPublished: number;
-  tsUpdated: number;
-  description: string;
-  commentCounter: number;
-  thumbUrl: string;
-  meta?: IMetaSEO;
+    id: string;
+    title: string;
+    categories: ICategory[];
+    tags: ITag[];
+    slug: string;
+    layout: ILayout;
+    author: IAuthor;
+    created_at: string;
+    tsPublished: number;
+    tsUpdated: number;
+    description: string;
+    commentCounter: number;
+    thumbUrl: string;
+    meta?: IMetaSEO;
 }
 
 export interface ILayout {
-  content: string;
+    content: string;
 }
