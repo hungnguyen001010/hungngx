@@ -1,50 +1,49 @@
 import { notFound } from "next/navigation";
-import { getAuthorById, getAuthorByUsername } from "@/modules/authors/get-author";
+import { getAuthorById, getAuthorByUsername, getAuthorFigureByUsername } from "@/modules/authors/get-author";
 import ClientCommopment from "./client";
 import { getMetaSeo } from "@/utils/metaseo-utils";
 import { LayoutMain } from "../../layout";
 import { getS3URL } from "@/utils/url-utils";
 
+export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
+    if (!slug) {
+        return getMetaSeo();
+    }
 
-export async function generateMetadata({ params: { slug = '' } }: { params: { slug: string } }) {
-  if (!slug) {
-    return getMetaSeo();
-  }
+    const author = await getAuthorFigureByUsername(slug);
 
-  const author = await getAuthorByUsername(slug);
+    if (!author) {
+        return getMetaSeo();
+    }
 
-  if (!author) {
-    return getMetaSeo();
-  }
+    const metaSeo = getMetaSeo(
+        {
+            title: author?.displayName,
+            description: author?.displayName,
+            image: getS3URL(author?.banner || author?.avatarUrl || author?.avatar),
+        },
+        author?.meta,
+    );
 
-  const metaSeo = getMetaSeo({
-    title: author?.displayName,
-    description: author?.displayName,
-    image: getS3URL(author?.avatarUrl || author?.avatar)
-  });
-
-  return {
-    ...metaSeo,
-  };
+    return {
+        ...metaSeo,
+    };
 }
 
-export default async function Page({ params: { slug = '' } }: {
-  params: any;
-}) {
+export default async function Page({ params: { slug = "" } }: { params: any }) {
+    if (!slug) {
+        return notFound();
+    }
 
-  if (!slug) {
-    return notFound();
-  }
+    const author = await getAuthorFigureByUsername(slug);
 
-  const author = await getAuthorByUsername(slug);
+    if (!author) {
+        return notFound();
+    }
 
-  if (!author) {
-    return notFound();
-  }
-
-  return (
-    <LayoutMain>
-      <ClientCommopment author={author} />
-    </LayoutMain>
-  );
+    return (
+        <LayoutMain>
+            <ClientCommopment author={author} />
+        </LayoutMain>
+    );
 }

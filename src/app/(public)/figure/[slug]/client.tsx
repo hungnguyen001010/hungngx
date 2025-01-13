@@ -5,7 +5,7 @@ import { useAuth } from '@/providers/auth';
 import { RootState, useAppDispatch } from '@/store/store';
 import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
-import { fetchPostsByAuthorAsync } from '@/action/postAuthorSlice';
+import { fetchPostsByFigureAsync } from '@/action/postAuthorSlice';
 import { IAuthor, IRelation } from '@/models/author';
 import { Author } from '../ImageGrid';
 import EmptyData from '@/components/EmptyData';
@@ -59,7 +59,7 @@ export default function ClientCommopment({ author }: { author: IAuthor }) {
   const { relations, status: statusRelationAuthor } = useSelector((state: RootState) => state.relation);
   const { events, status: statusEventAuthor } = useSelector((state: RootState) => state.eventAuthor);
 
-  const { statusUser, profile } = useAuth();
+  const { statusUser, profile, useActionPermisson } = useAuth();
   const userId = author?.userId;
 
   useEffect(() => {
@@ -67,7 +67,7 @@ export default function ClientCommopment({ author }: { author: IAuthor }) {
       return;
     }
     dispatch(fetchRelationAuthorEventAsync({ id: userId }));
-    dispatch(fetchPostsByAuthorAsync({ authorName: author?.userName, page: 0, pageSize: 18 }));
+    dispatch(fetchPostsByFigureAsync({ userId: author?.userId, page: 0, pageSize: 18 }));
   }, [statusUser, dispatch]);
 
   if (!userId) {
@@ -83,7 +83,7 @@ export default function ClientCommopment({ author }: { author: IAuthor }) {
     <div className='w-full' >
       <div className='w-full'>
         <div style={{ height: 515, width: 'auto' }}>
-          <img src={'https://cdn.vietnam.vn/wp-content/uploads/2024/12/307174817-192089496555314-3083091698311674979-n-55633.jpg'}
+          <img src={getS3URL(author?.banner || author?.avatar || author?.avatarUrl)}
             style={{ width: "100%", height: "100%", objectFit: "cover" }}
             alt={author.displayName} />
         </div>
@@ -102,14 +102,7 @@ export default function ClientCommopment({ author }: { author: IAuthor }) {
                 size='middle'
                 color="primary" variant="outlined"
                 onClick={() => {
-                  dispatch(postRelationUnfollowByAuthorIdAsync({ id: userId })).then((action) => {
-                    if (!postRelationUnfollowByAuthorIdAsync.fulfilled.match(action)) {
-                      notification.error({
-                        message: 'Error',
-                        description: `Theo dõi thất bại. Vui lòng thử lại`,
-                      });
-                    }
-                  })
+                  useActionPermisson('', () => postRelationUnfollowByAuthorIdAsync({ id: userId }));
                 }}
               >Đang theo dõi</Button>
               :
@@ -119,21 +112,7 @@ export default function ClientCommopment({ author }: { author: IAuthor }) {
                 disabled={statusRelationAuthor == 'init'}
                 loading={statusRelationAuthor == 'loading'}
                 onClick={() => {
-                  if (!profile || !profile.displayName) {
-                    notification.error({
-                      message: 'Error',
-                      description: `Vui lòng đăng nhập`,
-                    });
-                    return;
-                  }
-                  dispatch(postRelationFollowByAuthorIdAsync({ id: userId })).then((action) => {
-                    if (!postRelationFollowByAuthorIdAsync.fulfilled.match(action)) {
-                      notification.error({
-                        message: 'Error',
-                        description: `Theo dõi thất bại. Vui lòng thử lại`,
-                      });
-                    }
-                  })
+                  useActionPermisson('', () => postRelationFollowByAuthorIdAsync({ id: userId }));
                 }}
               >Theo dõi
               </Button>

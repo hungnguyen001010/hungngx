@@ -26,6 +26,18 @@ export const getAuthorByUsername = async (username: string) => {
     return data.data.author;
 };
 
+export const getAuthorFigureByUsername = async (username: string) => {
+    const lang = await getLang();
+
+    const data = await getApiRequest<GetAuthorResponse>(`/user/figure/${username}`, { vLang: lang });
+
+    if (!data || !data.success || !data.data) {
+        return null;
+    }
+    return data.data.author;
+};
+
+
 export const getAuthorBySlug = async (slug: string) => {
     const lang = await getLang();
 

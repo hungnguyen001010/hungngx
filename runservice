@@ -28,7 +28,7 @@ build_image() {
 
 startApp() {
 	docker rm $NAME_APP
-    docker run --name $NAME_APP -p 7103:3000 -v "$PWD/.env_$CONF_APP:/home/node/app/.env" -v "$PWD/src:/home/node/app/src" -d $PROJECT_NAME:$TAG_APP
+    docker run --name $NAME_APP -p 7103:3000 -v "$PWD/.env_$CONF_APP:/home/node/app/.env" -v "$PWD/src:/home/node/app/src" -v "$PWD/public:/home/node/app/public"  -d $PROJECT_NAME:$TAG_APP
 	echo "Start app $NAME_APP" 
 }
 

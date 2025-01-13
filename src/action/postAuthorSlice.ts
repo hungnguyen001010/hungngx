@@ -2,7 +2,7 @@ import { GetListPostResponse } from "@/app/interfaces/api-response/api-response"
 import { IEvent, IEventDetail } from "@/models/event";
 import { IPost } from "@/models/post";
 import { IStatus } from "@/models/types";
-import { getPostsByAuthor } from "@/modules/pages/get-post-client";
+import { getPostsByAuthor, getPostsByFigure } from "@/modules/pages/get-post-client";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
 interface PostAuthorState {
@@ -27,6 +27,43 @@ const initialState: PostAuthorState = {
     total: 0,
 };
 
+
+export const fetchPostsByFigureAsync = createAsyncThunk<GetListPostResponse, { userId: number; page: number; pageSize: number }>(
+    "posts/fetchPostsByFigureAsync",
+    async ({ userId, page, pageSize }, thunkApi) => {
+        try {
+            const data = await getPostsByFigure(userId , page, pageSize);
+            if (data == null) {
+                return {
+                    listNewsPage: [],
+                    total: 0
+                }
+            }
+            return data;
+        } catch (err: any) {
+            return thunkApi.rejectWithValue({ error: err.data });
+        }
+    },
+);
+
+export const fetchMorePostsByFigureAsync = createAsyncThunk<GetListPostResponse, { userId: number; page: number; pageSize: number }>(
+    "posts/fetchMorePostsByFigureAsync",
+    async ({ userId, page, pageSize }, thunkApi) => {
+        try {
+            const data = await getPostsByFigure(userId, page, pageSize);
+            if (data == null) {
+                return {
+                    listNewsPage: [],
+                    total: 0
+                }
+            }
+            return data;
+        } catch (err: any) {
+            return thunkApi.rejectWithValue({ error: err.data });
+        }
+    },
+);
+
 export const fetchPostsByAuthorAsync = createAsyncThunk<GetListPostResponse, { authorName: string; page: number; pageSize: number }>(
     "posts/fetchPostsByAuthorAsync",
     async ({ authorName, page, pageSize }, thunkApi) => {
@@ -38,6 +75,7 @@ export const fetchPostsByAuthorAsync = createAsyncThunk<GetListPostResponse, { a
                     total: 0
                 }
             }
+            return data;
         } catch (err: any) {
             return thunkApi.rejectWithValue({ error: err.data });
         }
@@ -103,6 +141,39 @@ const postAuthorSlice = createSlice({
                 state.statusMore = "failed";
                 state.errorMore = action.error.message || null;
             });
+
+        builder
+            .addCase(fetchPostsByFigureAsync.pending, state => {
+                state.status = "loading";
+            })
+            .addCase(fetchPostsByFigureAsync.fulfilled, (state, action) => {
+                state.status = "succeeded";
+                state.posts = action.payload?.listNewsPage || [];
+                state.page = 0;
+                state.total = action.payload?.total;
+            })
+            .addCase(fetchPostsByFigureAsync.rejected, (state, action) => {
+                state.status = "failed";
+                state.error = action.error.message || null;
+            });
+
+        builder
+            .addCase(fetchMorePostsByFigureAsync.pending, state => {
+                state.statusMore = "loading";
+            })
+            .addCase(fetchMorePostsByFigureAsync.fulfilled, (state, action) => {
+                state.statusMore = "succeeded";
+                if (action.payload?.listNewsPage?.length > 0) {
+                    const listNewsPage = action.payload?.listNewsPage || [];
+                    state.posts = [...state.posts, ...listNewsPage];
+                    state.page += 1;
+                }
+            })
+            .addCase(fetchMorePostsByFigureAsync.rejected, (state, action) => {
+                state.statusMore = "failed";
+                state.errorMore = action.error.message || null;
+            });
+
     },
 });
 
