@@ -44,7 +44,7 @@ const AuthenTitle = () => {
 
 const Header = ({ vLang }: { vLang: string }) => {
     const { t, setLang } = useAuth();
-    const [text, setText] = useState<string>();
+    const [text, setText] = useState<string>("");
 
     const [dropdownOpen, setDropdownOpen] = useState(false);
     const LANGE_OPTIONS = [
@@ -122,7 +122,10 @@ const Header = ({ vLang }: { vLang: string }) => {
                     </div>
                     <div className="flex items-center gap-4">
                         <div className="relative flex-grow-2 max-w-md w-[40px] h-10">
-                            <MagnifyingGlassIcon className="h-5 text-gray-500 absolute left-3 top-1/2 transform -translate-y-1/2" />
+                            <MagnifyingGlassIcon
+                                className="h-5 text-gray-500 absolute left-3 top-1/2 transform -translate-y-1/2"
+                                onClick={() => handleOnClick()}
+                            />
                         </div>
                         <AuthenTitle />
                     </div>
@@ -153,7 +156,7 @@ const Header = ({ vLang }: { vLang: string }) => {
                             className="rounded-md p-2 pl-10 h-full w-full focus:outline-none bg-[#F1F3F5]"
                             placeholder={t("share.search_content") + " ..."}
                         />
-                        <MagnifyingGlassIcon className="h-5 text-gray-500 absolute left-3 top-1/2 transform -translate-y-1/2" />
+                        <MagnifyingGlassIcon className="h-5 text-gray-500 absolute left-3 top-1/2 transform -translate-y-1/2" onClick={() => handleOnClick()} />
                     </div>
                     <div className="relative flex-grow-1 min-w-14">
                         <button

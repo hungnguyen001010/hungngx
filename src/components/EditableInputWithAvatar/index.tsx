@@ -8,9 +8,11 @@ import { UserOutlined } from "@ant-design/icons";
 interface EditableInputWithAvatarProps {
     value: string;
     avatar?: string;
+    checkValid?: (text: string) => string;
+    onChange?: (text: string) => void;
 }
 
-const EditableInputWithAvatar: React.FC<EditableInputWithAvatarProps> = ({ value, avatar }) => {
+const EditableInputWithAvatar: React.FC<EditableInputWithAvatarProps> = ({ value, avatar, checkValid, onChange }) => {
     const [isEditable, setIsEditable] = useState(false);
     const [inputValue, setInputValue] = useState(value);
     const [tempValue, setTempValue] = useState(value);
@@ -26,8 +28,19 @@ const EditableInputWithAvatar: React.FC<EditableInputWithAvatarProps> = ({ value
     };
 
     const handleConfirmClick = () => {
-        setInputValue(tempValue);
+        const valueNew = tempValue?.trim() || "";
+        if (checkValid) {
+            const err = checkValid(valueNew);
+            if (err) {
+                // setError(err);
+                return;
+            }
+        }
+        setInputValue(valueNew);
         setIsEditable(false);
+        if (onChange) {
+            onChange(valueNew);
+        }
     };
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {

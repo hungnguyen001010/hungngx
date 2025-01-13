@@ -26,17 +26,28 @@ export interface IUserDestinationInfo {
     dti?: string | null
 }
 
+
+export interface IUserProfileInfo {
+    date?: string | null
+    phone?: string | null
+    fullname?: string | null
+    cccd?: string | null
+    gender: string | null
+    address?: string | null
+}
+
 export interface IAuthor {
     userId: number;
     authorId: number;
     displayName: string;
     slug: string;
     userName: string;
+    email: string;
     avatar?: string;
     avatarUrl: string;
     job?: string;
     banner?: string;
-    info?: IUserDestinationInfo | null;
+    info?: (IUserDestinationInfo & IUserProfileInfo) | null;
     meta?: IMetaSEO;
 }
 

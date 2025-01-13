@@ -1,0 +1,299 @@
+"use client";
+
+import React, { useEffect } from "react";
+import { Form, Input, Button, Select, DatePicker, Avatar, Typography, Space, Radio, notification } from "antd";
+import { UserOutlined, MailOutlined, PhoneOutlined, IdcardOutlined, HomeOutlined, GoogleOutlined, AppleOutlined } from "@ant-design/icons";
+import GoogleIcon from "@/components/Icons/GoogleIcon";
+import AppleIcon from "@/components/Icons/AppleIcon";
+import EditableInput from "@/components/EditableInput/EditableInput";
+import UserIcon from "@/components/Icons/UserIcon";
+import UsersIcon from "@/components/Icons/UsersIcon";
+import { MapPinIcon, TrashIcon } from "@heroicons/react/24/outline";
+import { useAuth } from "@/providers/auth";
+import LoadingData from "@/components/LoadingData";
+import { getLoginURL, getS3URL } from "@/utils/url-utils";
+import { RootState, useAppDispatch } from "@/store/store";
+import { fetchCommentByMeAsync } from "@/action/commentSlice";
+import { useSelector } from "react-redux";
+import EditableInputWithAvatar from "@/components/EditableInputWithAvatar";
+import { validateCCCDCMND, validateVietnamPhone } from "@/utils/common-utils";
+import { DateRangeOutlined } from "@mui/icons-material";
+import { postProfileInfoAsync } from "@/action/userSlice";
+
+const { Title } = Typography;
+
+const ProfileInfo = () => {
+    const dispatch = useAppDispatch();
+    const comments = useSelector((state: RootState) => state.comment.comments);
+    const status = useSelector((state: RootState) => state.comment.status);
+
+    const { profile, statusUser, useActionPermisson, isMobile } = useAuth();
+    useEffect(() => {
+        if (statusUser == "init" || statusUser == "loading") {
+            return;
+        }
+        dispatch(fetchCommentByMeAsync({}));
+    }, [statusUser, dispatch]);
+
+    if (statusUser == "init" || statusUser == "loading" || status == "init" || status == "loading") {
+        return <LoadingData className="h-[400px]" />;
+    }
+
+    // if (!profile || !profile.displayName) {
+    //     window.open(getLoginURL(), "_self");
+    //     return;
+    // }
+
+    return (
+        <div style={{ margin: "16px", marginLeft: isMobile ? "16px" : "-240px" }} className="max-w-[760px] w-full">
+            <Space direction="vertical" size="large" style={{ width: "100%" }}>
+                <EditableInputWithAvatar
+                    value={profile?.displayName}
+                    avatar={profile?.avatar}
+                    checkValid={e => {
+                        if (e && e.length > 0) {
+                            return "";
+                        }
+                        return "Error";
+                    }}
+                    onChange={e => {
+                        useActionPermisson("", () =>
+                            postProfileInfoAsync({
+                                profile: {
+                                    ...profile,
+                                    displayName: e,
+                                },
+                            }),
+                        );
+                    }}
+                />
+                <Form layout="vertical">
+                    <Title level={5} style={{ color: "#142A6C" }}>
+                        Quản lý tài khoản
+                    </Title>
+                    <div className="flex flex-row items-center justify-between">
+                        <div className="flex flex-row gap-3">
+                            <div className="flex-col">
+                                <MailOutlined />
+                            </div>
+                            <div className="flex-col">
+                                <Typography.Text className="text-gray-700 font-semibold">Email</Typography.Text>
+                                <p>{profile?.userName}</p>
+                            </div>
+                        </div>
+                        <Button type="default" className="bg-green-100 text-green-800 rounded-full font-semibold">
+                            Đã xác minh
+                        </Button>
+                    </div>
+                    <Form.Item label="Liên kết tài khoản">
+                        <div className="flex flex-col w-full">
+                            <div className="flex font-bold hover:bg-gray-100 hover:cursor-pointer w-full border-2 border-[#F7F7F7] rounded-md p-2 items-center justify-between shadow-md focus:outline-none focus:shadow-outline mb-2">
+                                <div className="flex flex-row gap-2">
+                                    <GoogleIcon className="h-5 w-5" />
+                                    {profile?.email}
+                                </div>
+                                <Button type="default" className="bg-none border-none">
+                                    Ngắt kết nối
+                                </Button>
+                            </div>
+                            <div className="flex hover:bg-gray-100 hover:cursor-pointer w-full border-2 border-[#F7F7F7] rounded-md p-2 items-center justify-between shadow-md focus:outline-none focus:shadow-outline mb-2">
+                                <div className="flex flex-row gap-2">
+                                    <AppleIcon className="h-5 w-5" />
+                                    Apple
+                                </div>
+                                <Button type="default" className="bg-none border-none text-green-800">
+                                    Kết nối
+                                </Button>
+                            </div>
+                            <Typography.Text>Sau khi liên kết, bạn có thể đăng nhập bằng tài khoản mạng xã hội </Typography.Text>
+                        </div>
+                    </Form.Item>
+
+                    {/* Personal Information */}
+                    <Title level={5} style={{ color: "#142A6C" }}>
+                        Thông tin cá nhân
+                    </Title>
+                    <EditableInput
+                        label="Họ và tên"
+                        value={profile?.info?.fullname}
+                        onChange={e => {
+                            useActionPermisson("", () => {
+                                postProfileInfoAsync({
+                                    profile: {
+                                        ...profile,
+                                        info: {
+                                            ...profile?.info,
+                                            fullname: e,
+                                        },
+                                    },
+                                });
+                            });
+                        }}
+                        icon={<UserIcon />}
+                    />
+                    <hr />
+                    <EditableInput
+                        label="Ngày sinh"
+                        value={profile?.info?.date}
+                        type="date"
+                        checkValid={e => {
+                            if (!e) {
+                                return "";
+                            }
+                            // if (validateVietnamPhone(e)) {
+                            //     return "";
+                            // }
+                            // return "Số điện thoại không hợp lệ";
+                        }}
+                        onChange={e => {
+                            useActionPermisson("", () => {
+                                postProfileInfoAsync({
+                                    profile: {
+                                        ...profile,
+                                        info: {
+                                            ...profile?.info,
+                                            date: e,
+                                        },
+                                    },
+                                });
+                            });
+                        }}
+                        icon={<DateRangeOutlined />}
+                    />
+                    <hr />
+                    <EditableInput
+                        label="Giới tính"
+                        type={"radio"}
+                        value={profile?.info?.gender}
+                        options={[
+                            {
+                                value: "nam",
+                                lable: "Nam",
+                            },
+                            {
+                                value: "nu",
+                                lable: "Nữ",
+                            },
+                        ]}
+                        checkValid={e => {
+                            return "";
+                        }}
+                        onChange={e => {
+                            useActionPermisson("", () => {
+                                postProfileInfoAsync({
+                                    profile: {
+                                        ...profile,
+                                        info: {
+                                            ...profile?.info,
+                                            gender: e,
+                                        },
+                                    },
+                                });
+                            });
+                        }}
+                        icon={<UsersIcon className="h-5 w-5" />}
+                    />
+                    <hr />
+                    <EditableInput
+                        label="Số điện thoại"
+                        value={profile?.info?.phone}
+                        checkValid={e => {
+                            if (!e) {
+                                return "";
+                            }
+                            if (validateVietnamPhone(e)) {
+                                return "";
+                            }
+                            return "Số điện thoại không hợp lệ";
+                        }}
+                        onChange={e => {
+                            useActionPermisson("", () => {
+                                postProfileInfoAsync({
+                                    profile: {
+                                        ...profile,
+                                        info: {
+                                            ...profile?.info,
+                                            phone: e,
+                                        },
+                                    },
+                                });
+                            });
+                        }}
+                        icon={<PhoneOutlined />}
+                    />
+                    <hr />
+                    <EditableInput
+                        label="CCCD/CMND"
+                        value={profile?.info?.cccd}
+                        checkValid={e => {
+                            if (!e) {
+                                return "";
+                            }
+                            if (validateCCCDCMND(e)) {
+                                return "";
+                            }
+                            return "CCCD/CMND không hợp lệ";
+                        }}
+                        onChange={e => {
+                            useActionPermisson("", () => {
+                                postProfileInfoAsync({
+                                    profile: {
+                                        ...profile,
+                                        info: {
+                                            ...profile?.info,
+                                            cccd: e,
+                                        },
+                                    },
+                                });
+                            });
+                        }}
+                        icon={<IdcardOutlined />}
+                    />
+                    <hr />
+                    <EditableInput
+                        label="Địa chỉ"
+                        value={profile?.info?.address}
+                        checkValid={e => {
+                            return "";
+                        }}
+                        onChange={e => {
+                            useActionPermisson("", () => {
+                                postProfileInfoAsync({
+                                    profile: {
+                                        ...profile,
+                                        info: {
+                                            ...profile?.info,
+                                            address: e,
+                                        },
+                                    },
+                                });
+                            });
+                        }}
+                        icon={<MapPinIcon className="h-5 w-5" />}
+                    />
+                    {/* <Form.Item
+                        label={
+                            <div className="flex items-center">
+                                <div className="mr-2">
+                                    <TrashIcon className="h-5 w-5" />
+                                </div>
+                                Xóa tài khoản
+                            </div>
+                        }
+                    >
+                        <div className="flex flex-row justify-between items-center">
+                            <Typography.Text>
+                                Tất cả tin đã lưu và lịch sử đọc sẽ bị xóa.
+                                <br />
+                                Người dùng khác vẫn có thể thấy ý kiến và lượt thích của bạn.
+                            </Typography.Text>
+                            <Button type="default">Xóa</Button>
+                        </div>
+                    </Form.Item> */}
+                </Form>
+            </Space>
+        </div>
+    );
+};
+
+export default ProfileInfo;

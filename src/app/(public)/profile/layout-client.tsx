@@ -5,8 +5,9 @@ import LeftNavBar from "./LeftNavBar";
 import ModelShareLink from "@/components/client/ModelShareLink";
 import { useAuth } from "@/providers/auth";
 import NavigationProfile from "@/layouts/original/components/NavigationProfile";
+import React from "react";
 
-export default function LayoutProfile({ children }) {
+export default function LayoutClient({ children }: { children: React.ReactNode }) {
     const { isMobile } = useAuth();
 
     return (
