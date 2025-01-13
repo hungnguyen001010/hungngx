@@ -197,7 +197,7 @@ const ClientCommopment = ({ destination, category, listGroupCategory }: { destin
     return (
         <div className="flex-col w-full flex-center">
             <div className={`relative w-full max-w-[1192px] px-11 ${isMobile ? "pt-6" : "pt-20"} pb-20`}>
-                <div className="absolute inset-0 bg-[url('/images/destination-info.png')] bg-cover bg-center opacity-10"></div>
+                <div className="absolute inset-0 bg-[url('/images/destination-info.png')] bg-cover bg-center opacity-10" style={{ zIndex: -1 }}></div>
 
                 <div className={`grid grid-cols-1 md:grid-cols-3 gap-10 mt-4`}>
                     {sectionData.map((info, idx) => {

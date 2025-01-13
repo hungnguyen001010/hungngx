@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { resourceUsage } from "process";
 function LinkHref({
     href,
     title,
@@ -17,6 +18,9 @@ function LinkHref({
     const router = useRouter();
     const handleClick = e => {
         e.preventDefault();
+        if (!href) {
+            return;
+        }
         router.push(href);
     };
     return (

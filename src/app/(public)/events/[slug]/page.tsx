@@ -24,7 +24,7 @@ export async function generateMetadata({ params: { slug = "" } }: { params: { sl
     const metaSeo = getMetaSeo({
         title: detailEvent?.meta?.title || detailEvent.title,
         description: detailEvent?.meta?.description || detailEvent?.title,
-        image: getS3URL(detailEvent?.meta?.image || detailEvent?.thumbUrl)
+        image: getS3URL(detailEvent?.meta?.image || detailEvent?.thumbUrl),
     });
 
     return {
@@ -40,7 +40,7 @@ export default async function Page({ params: { slug = "home" } }) {
     }
 
     return (
-        <LayoutMain>
+        <LayoutMain sidebar={false}>
             <Flex vertical className="w-full items-center" justify="center">
                 <div className="w-full">
                     <div style={{ height: 515, width: "auto" }}>

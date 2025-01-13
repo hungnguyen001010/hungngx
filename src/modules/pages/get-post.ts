@@ -67,7 +67,15 @@ export const getPostByTags = async (tags: string[], limit: number = 10) => {
     }
     return data.data.listNewsPage;
 };
+export const getPostByAuthor = async (author: string, limit: number = 10) => {
+    limit = limit < 20 ? limit : 20;
+    const data = await getApiRequest<GetListPostResponse>(`/page/author/${author}?page=0&limit=${limit}`, { vLang: await getLang() });
 
+    if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {
+        return [];
+    }
+    return data.data.listNewsPage;
+};
 export const getPostByUsers = async (users: string, limit: number = 10) => {
     limit = limit > 6 ? limit : 7;
     const data = await getApiRequest<ListPostResponse>(`/posts/?limit=${limit}&where[authors][in]=${users}`, { vLang: await getLang() });
