@@ -7,8 +7,10 @@ import { getLinkPost } from "@/utils/url-utils";
 import ActionBar from "../_components/ActionBar";
 import TagSection from "./TagSection";
 import PostComment from "@/components/PostComment/PostComment";
-import { RootState } from "@/store/store";
+import { RootState, useAppDispatch } from "@/store/store";
 import { useSelector } from "react-redux";
+import { useAuth } from "@/providers/auth";
+import { getPostAsync } from "@/action/postDetailSlice";
 
 const ContentPost = ({ postDetail }: { postDetail: IPostDetail }) => {
     const records = useSelector((state: RootState) => state.comment.records);
@@ -16,6 +18,18 @@ const ContentPost = ({ postDetail }: { postDetail: IPostDetail }) => {
 
     const hashtag = postDetail.tags?.map(e => e.label);
     const link = getLinkPost(postDetail?.slug);
+
+    // const postDetail = await getPostBySlug(slug);
+    const dispatch = useAppDispatch();
+
+    const { statusUser, profile, useActionPermisson } = useAuth();
+
+    useEffect(() => {
+        if (statusUser == "init" || statusUser == "loading") {
+            return;
+        }
+        dispatch(getPostAsync({ slug: postDetail.id }));
+    }, [statusUser, dispatch]);
 
     return (
         <div className="flex flex-col gap-4">

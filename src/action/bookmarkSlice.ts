@@ -45,7 +45,7 @@ export const fetchEventsByBookmarkAsync = createAsyncThunk<IResponseState<IEvent
     "bookmark/fetchEventsByBookmarkAsync",
     async ({ type }, thunkApi) => {
         try {
-            const response = await getEventsByDate(0, 0, '', 0, 16);
+            const response = await getEventsByBookmark(0, 16);
             // if (response == null) {
             //     return thunkApi.rejectWithValue({ error: "Error", status: "failed" });
             // }

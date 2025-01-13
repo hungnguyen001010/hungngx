@@ -26,8 +26,8 @@ export const postUnfollowEvent = (eventId: string) => {
     return postApiRequest<RelationResponse>(`/event/unfollow/${eventId}`);
 };
 
-export const getEventsByBookmark = async (type: string, page: number, pageSize: number) => {
-    const data = await getApiRequest<GetListEventResponse>(`/event/me/bookmarks?type=${type}&page=${page}&limit=${pageSize}`);
+export const getEventsByBookmark = async (page: number, pageSize: number) => {
+    const data = await getApiRequest<GetListEventResponse>(`/event/me?page=${page}&limit=${pageSize}`);
     if (!data || !data.success || !data.data) {
         return [];
     }

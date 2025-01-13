@@ -1,4 +1,4 @@
-import { GetListEventResponse, GetListPostResponse } from "@/app/interfaces/api-response/api-response";
+import { GetListEventResponse, GetListPostResponse, GetPostDetailResponse } from "@/app/interfaces/api-response/api-response";
 import { getApiRequest } from "@/utils/make-api-request";
 import { getLangClient } from "@/utils/vlang-client";
 
@@ -71,4 +71,26 @@ export const getPostsBySearchText = async (search: string, time: string, categor
         return [];
     }
     return data.data.listNewsPage;
+};
+
+export const getPostBySlug = async (slug: string) => {
+    const lang = getLangClient();
+
+    const data = await getApiRequest<GetPostDetailResponse>("/page/" + slug, { vLang: lang });
+
+    if (!data || !data.success || !data.data || !data.data.newspage) {
+        return null;
+    }
+    return data.data.newspage;
+};
+
+export const getPostById = async (id: string) => {
+    const lang = getLangClient();
+
+    const data = await getApiRequest<GetPostDetailResponse>("/page/id/" + id + "?isViewUser=true", { vLang: lang });
+
+    if (!data || !data.success || !data.data || !data.data.newspage) {
+        return null;
+    }
+    return data.data.newspage;
 };
