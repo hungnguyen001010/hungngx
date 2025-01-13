@@ -42,7 +42,7 @@ export interface IAuthor {
     displayName: string;
     slug: string;
     userName: string;
-    email: string;
+    email?: string;
     avatar?: string;
     avatarUrl: string;
     job?: string;

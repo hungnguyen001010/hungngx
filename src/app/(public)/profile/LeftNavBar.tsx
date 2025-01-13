@@ -36,16 +36,16 @@ const LeftNavBar = () => {
                     <LinkHref href="/profile/comment-activity" title="Hoạt động bình luận"></LinkHref>
                 </Menu.Item>
                 <Menu.Item key="/profile/watched-news" icon={<EyeOutlined />}>
-                    <LinkHref href="/profile/watched-news" title="Tin đã xem"></LinkHref>
+                    <LinkHref href="/profile/watched-news" title="Bài đã xem"></LinkHref>
                 </Menu.Item>
                 <Menu.Item key="/profile/bookmark-news" icon={<SaveOutlined />}>
-                    <LinkHref href="/profile/bookmark-news" title="Tin đã lưu"></LinkHref>
+                    <LinkHref href="/profile/bookmark-news" title="Bài đã lưu"></LinkHref>
                 </Menu.Item>
-                <Menu.Item key="5" icon={<FormOutlined />}>
+                {/* <Menu.Item key="5" icon={<FormOutlined />}>
                     Bài viết đã gửi
-                </Menu.Item>
+                </Menu.Item> */}
                 <Menu.SubMenu key="sub1" icon={<CalendarOutlined />} title="Sự kiện">
-                    <Menu.Item key="6">Sự kiện đã gửi</Menu.Item>
+                    {/* <Menu.Item key="6">Sự kiện đã gửi</Menu.Item> */}
                     <Menu.Item key="/profile/bookmark-events">
                         <LinkHref href="/profile/bookmark-events" title="Sự kiện đang theo dõi"></LinkHref>
                     </Menu.Item>

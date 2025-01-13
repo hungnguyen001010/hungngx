@@ -37,8 +37,15 @@ const menuItems: IMenu[] = [
         children: [],
         menuId: "6705417ec8fec34af8bea314",
     },
+    // {
+    //     label: "Sự kiện đã gửi",
+    //     openNewTab: false,
+    //     linkUrl: "/profile/bookmark-events",
+    //     children: [],
+    //     menuId: "67053f0fc8fec34af8bea30d",
+    // },
     {
-        label: "Sự kiện đã gửi",
+        label: "Sự kiện đang theo dõi",
         openNewTab: false,
         linkUrl: "/profile/bookmark-events",
         children: [],

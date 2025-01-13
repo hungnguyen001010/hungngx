@@ -66,7 +66,7 @@ const CommentActivity = () => {
                             <div
                                 className="flex-items-center flex-row text-blue-600 gap-2 cursor-pointer"
                                 onClick={() => {
-                                    window.open(getLinkPost(comment?.post?.slug), "_self");
+                                    window.open(getLinkPost(comment?.post?.slug), "_bank");
                                 }}
                             >
                                 <a href={getLinkPost(comment?.post?.slug)} className="finter-body-2">

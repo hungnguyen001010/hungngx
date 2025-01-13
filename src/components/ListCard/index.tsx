@@ -14,7 +14,7 @@ import { useAppDispatch } from "@/store/store";
 const { Meta } = Card;
 const { Text } = Typography;
 
-const ListItem = ({ post, type, isShowBottomIcon = true }: { post: IPost; type: string; isShowBottomIcon?: boolean }) => {
+const ListItem = ({ post, type, isShowBottomIcon = true, newTab = false }: { post: IPost; type: string; isShowBottomIcon?: boolean; newTab?: boolean }) => {
     const { isMobile } = useAuth();
     const dispatch = useAppDispatch();
 
@@ -44,11 +44,14 @@ const ListItem = ({ post, type, isShowBottomIcon = true }: { post: IPost; type: 
                             src={getS3URL(post.thumbUrl)}
                             shape="square"
                             className={`object-cover cp-hover ${isMobile ? "w-full h-auto" : "w-[192px] h-[108px]"}`}
-                            onClick={() => window.open("/" + post.slug, "_self")}
+                            onClick={() => window.open("/" + post.slug, newTab ? "_blank" : "_self")}
                         />
                     }
                     title={
-                        <div className={`mb-4 cp-hover max-h-[60px] whitespace-normal`} onClick={() => window.open("/" + post.slug, "_self")}>
+                        <div
+                            className={`mb-4 cp-hover max-h-[60px] whitespace-normal`}
+                            onClick={() => window.open("/" + post.slug, newTab ? "_blank" : "_self")}
+                        >
                             {post.title}
                         </div>
                     }
@@ -85,10 +88,11 @@ interface IListCardNewsProps {
     loading?: boolean;
     more?: boolean;
     type: string;
+    newTab?: boolean;
     onLoadMore?: () => void;
 }
 
-const ListCard: React.FC<IListCardNewsProps> = ({ posts, listTitle, isBookmark, type, loading, onLoadMore, more }) => {
+const ListCard: React.FC<IListCardNewsProps> = ({ posts, listTitle, isBookmark, type, loading, onLoadMore, more, newTab = false }) => {
     const { t } = useAuth();
 
     return (
@@ -116,7 +120,7 @@ const ListCard: React.FC<IListCardNewsProps> = ({ posts, listTitle, isBookmark, 
                         <React.Fragment></React.Fragment>
                     )
                 }
-                renderItem={post => <ListItem post={post} type={type} isShowBottomIcon={isBookmark} />}
+                renderItem={post => <ListItem post={post} type={type} isShowBottomIcon={isBookmark} newTab={newTab} />}
             />
         </div>
     );

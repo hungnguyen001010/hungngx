@@ -26,9 +26,10 @@ const BookMarkNews = () => {
     return (
         <ListCard
             posts={posts}
-            listTitle={"Tin đã lưu"}
+            listTitle={"Bài đã lưu"}
             loading={loading}
             type="POST"
+            newTab={true}
             // more={true}
             // onLoadMore={() => {
             //     console.log("asda");

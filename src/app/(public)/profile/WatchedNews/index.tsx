@@ -24,7 +24,7 @@ const WatchedNews = () => {
 
     const loading = status == "init" || status == "loading";
 
-    return <ListCard posts={posts} listTitle="Tin đã xem" loading={loading} type="POST" />;
+    return <ListCard posts={posts} listTitle="Bài đã xem" loading={loading} type="POST" newTab={true} />;
 };
 
 export default WatchedNews;
