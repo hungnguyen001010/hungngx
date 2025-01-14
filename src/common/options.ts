@@ -69,10 +69,18 @@ export const ORG_TYPE_OPTIONS = [
 ];
 
 export const JOB_OPTIONS = [
-    { value: "singer", label: "Ca sĩ" },
-    { value: "nghesi", label: "Nghệ sĩ" },
-    { value: "cauthu", label: "Cầu thủ" },
-]
+    { value: "artists-and-creatives", label: "Văn hóa - Nghệ thuật" },
+    { value: "scientists-and-educators", label: "Khoa học - Giáo dục" },
+    { value: "business-leaders-and-entrepreneurs", label: "Kinh tế - Doanh nhân" },
+    { value: "sports-figures", label: "Thể thao" },
+    { value: "influencers-and-changemakers", label: "Người có sức ảnh hưởng cộng đồng" },
+    { value: "political-and-diplomatic-figures", label: "Chính trị - Ngoại giao" },
+    { value: "historical-figures", label: "Nhân vật lịch sử" },
+    { value: "technology-innovators", label: "Công nghệ - Kỹ thuật" },
+    { value: "healthcare-professionals", label: "Y tế - Sức khỏe" },
+    { value: "outstanding-youths", label: "Thế hệ trẻ tiêu biểu" },
+    { value: "overseas-vietnamese", label: "Người Việt Nam ở nước ngoài" },
+];
 
 export function getLabelLocation(val: string, def: string = "") {
     return LOCATION_OPTIONS.find(e => e.value == val)?.label || def;

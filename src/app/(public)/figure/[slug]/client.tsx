@@ -12,6 +12,8 @@ import EmptyData from '@/components/EmptyData';
 import { Button, notification } from 'antd';
 import { getS3URL } from '@/utils/url-utils';
 import { PostAuthorSectionCard } from '@/components/PostAuthorSectionCard';
+import { getLabelJob } from '@/common/options';
+
 
 export const AuthorTitle = ({ author, relation }: { author: IAuthor, relation: IRelation }) => {
   return (
@@ -28,7 +30,7 @@ export const AuthorTitle = ({ author, relation }: { author: IAuthor, relation: I
       <div className="flex flex-col justify-end gap-1 h-full w-full max-w-[400px]">
         <p className='finter-author text-[#0B0C0D] m-0 p-0'>
           <span>{author.displayName}</span>
-          <span className='finter-body-2 text-gray-500 ml-1'>({'Ca sĩ'})</span>
+          <span className='finter-body-2 text-gray-500 ml-1'>({getLabelJob(author?.job)})</span>
         </p>
         <p className='finter-body-2 text-gray-500 m-0 p-0'>{relation?.followerCount} người theo dõi</p>
       </div>

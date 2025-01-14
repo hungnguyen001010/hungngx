@@ -8,6 +8,7 @@ import { IPost, IPostDetail } from "@/models/post";
 import { IResource } from "@/models/resource";
 import { ISubmission } from "@/models/submission";
 import { ITag } from "@/models/tag";
+import { ITreeData } from "@/models/treeData";
 import { IWebSetting } from "@/models/websetting";
 
 export interface ApiResponse<T> {
@@ -122,4 +123,8 @@ export type GetDestinationResponse = {
     destination: IAuthor;
     category: ICategory;
     listGroupCategory?: IGroupCategory[]
+};
+
+export type GetListTreeDataResponse = {
+    listData: ITreeData[];
 };
