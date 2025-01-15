@@ -25,7 +25,7 @@ const CategoryInfo = ({ author }: { author: IAuthor }) => {
     };
 
     useEffect(() => {
-        dispatch(fetchPostsByAuthorIdAsync({ authorId: author.userName, page: 0, pageSize: 6, more: false }));
+        dispatch(fetchPostsByAuthorIdAsync({ authorId: author.userName, page: 0, pageSize: 15, more: false }));
     }, [author, dispatch]);
 
     return (

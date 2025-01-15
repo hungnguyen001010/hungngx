@@ -1,4 +1,4 @@
-import { DEFAULT_LANG, PUBLIC_DOMAIN, PUBLIC_DOMAIN_ID, S3_URL } from "@/common/constant";
+import { API_LOGIN, DEFAULT_LANG, PUBLIC_DOMAIN, PUBLIC_DOMAIN_BASE, PUBLIC_DOMAIN_HAPPY, PUBLIC_DOMAIN_ID, PUBLIC_DOMAIN_WEB, S3_URL } from "@/common/constant";
 import { getLangClient } from "./vlang-client";
 
 export function getS3URL(url?: string): string {
@@ -28,8 +28,8 @@ export function getLinkVietnam(slug: string) {
     if (lang && lang != DEFAULT_LANG) {
         slug = "/" + lang + slug
     }
-    const baseUrl = 'https://vrviet.vn';
-    return `${baseUrl}${slug}`;
+    const baseUrl = PUBLIC_DOMAIN_WEB;
+    return `${baseUrl}/${slug}`;
 }
 
 export function getLoginURL(callback: string = ""): string {
@@ -40,59 +40,78 @@ export function getLoginURL(callback: string = ""): string {
     return url;
 }
 
-
-
 export function getLinkByLang(lang: string): string {
     if (!lang || lang == "vi") {
-        return `https://vrviet.vn/`;
+        return `https://${PUBLIC_DOMAIN_BASE}/`;
     }
-    return `https://${lang}.vrviet.vn/`;
+    return `https://${lang}.${PUBLIC_DOMAIN_BASE}/`;
 }
 
 export function getHomeVietnam(): string {
     if (window.location.origin.startsWith("http://103.")) {
-        return origin + "/";
+        return window.location.origin + "/"
     }
-    return `https://vrviet.vn/`;
+    return PUBLIC_DOMAIN_WEB + "/"
 }
+
 export function getLinkProfileVietnam(): string {
     if (window.location.origin.startsWith("http://103.")) {
-        return origin + "/profile";
+        return origin + "/profile"
     }
-    return `https://vrviet.vn/profile`;
+    return PUBLIC_DOMAIN_WEB + "/profile"
 }
 
 export function getLinkLoginGoogle(callback?: string): string {
-    return `https://api.vrviet.vn/login/google?callback=${encodeURIComponent(callback)}`;
+    return `${API_LOGIN}/login/google?callback=${encodeURIComponent(callback)}`;
 }
 
 export function getLinkPost(slug: string): string {
-    return `https://vrviet.vn/${slug}`;
+    return `${PUBLIC_DOMAIN_WEB}/${slug}`
 }
 
+
 export function getLinkEvents(slug: string): string {
-    return `https://vrviet.vn/events/${slug}`;
+    return `${PUBLIC_DOMAIN_WEB}/events/${slug}`
 }
 
 export function getLinkSearch(text: string): string {
-    return `https://vrviet.vn/search?text=${text}`;
+    return `${PUBLIC_DOMAIN_WEB}/search?text=${text}`;
 }
 
 export function getLinkDestination(slug: string): string {
-    return `https://vrviet.vn/destination/${slug}`;
+    return `${PUBLIC_DOMAIN_WEB}/destination/${slug}`;
 }
 
 export function getLinkHpvnVote(): string {
-    return `https://happy.vrviet.vn/happy-vietnam/vote`;
+    if (window.location.origin.startsWith("http://103.")) {
+        return window.location.origin + `/happy-vietnam/vote`
+    }
+    return `${PUBLIC_DOMAIN_HAPPY}/vote`
 }
 
 export function getLinkHpvnEnry(type: string): string {
-    return `https://happy.vrviet.vn/happy-vietnam/contest-entry/${type}`;
+    if (window.location.origin.startsWith("http://103.")) {
+        return window.location.origin + `/happy-vietnam/contest-entry/${type}`
+    }
+    return `${PUBLIC_DOMAIN_HAPPY}/contest-entry/${type}`
 }
 
 export function getLinkSubmissionDetail(submissionId?: string): string {
     if (!submissionId) {
-        return "";
+        return ""
     }
-    return `https://happy.vrviet.vn/happy-vietnam/contest-entry-detail/${submissionId}`;
+    if (window.location.origin.startsWith("http://103.")) {
+        return window.location.origin + `/happy-vietnam/contest-entry-detail/${submissionId}`
+    }
+    return `${PUBLIC_DOMAIN_HAPPY}/contest-entry-detail/${submissionId}`
+}
+
+export function getLinkDetail(slug: string, type: string): string {
+    if (type == "SUBMISSION") {
+        return getLinkSubmissionDetail(slug)
+    }
+    if (type == "EVENT") {
+        return getLinkEvents(slug)
+    }
+    return getLinkPost(slug)
 }
