@@ -35,9 +35,8 @@ const ClientCommopment = ({ listData }: { listData: ITreeData[] }) => {
                     <Row gutter={[16, 16]}>
                         {/* Sản phẩm TTĐN */}
                         {listData?.map((e, idx) => (
-                            <Col xs={24} sm={12} md={12}>
+                            <Col key={idx} xs={24} sm={12} md={12}>
                                 <DocCard
-                                    key={idx}
                                     data={e}
                                     bgPanel={listColorBody[idx % listColorBody.length]}
                                     bgTitle={listColorTitle[idx % listColorTitle.length]}

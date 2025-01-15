@@ -39,7 +39,7 @@ const CollapsePanel = ({ data }: { data: ITreeData }) => {
     };
 
     const handleDownLoadDocument = (item: IResource) => {
-        var a = document.createElement("a");
+        const a = document.createElement("a");
         a.href = getS3URL(item.signedUrl);
         a.target = "_blank";
         a.download = item.fileName;
