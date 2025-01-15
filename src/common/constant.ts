@@ -8,9 +8,9 @@ export const META_DATA = {
     icon: '/favicon.ico'
 };
 
-export const PUBLIC_DOMAIN = process.env.PUBLIC_DOMAIN || "/";
+export const PUBLIC_DOMAIN = process.env.NEXT_PUBLIC_PUBLIC_DOMAIN || "/";
 
-export const PUBLIC_DOMAIN_WEB = process.env.PUBLIC_DOMAIN || "/";
+export const PUBLIC_DOMAIN_WEB = process.env.NEXT_PUBLIC_PUBLIC_DOMAIN || "/";
 
 export const PUBLIC_DOMAIN_BASE = process.env.PUBLIC_DOMAIN_BASE || "";
 

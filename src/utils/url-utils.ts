@@ -69,7 +69,6 @@ export function getLinkPost(slug: string): string {
     return `${PUBLIC_DOMAIN_WEB}/${slug}`
 }
 
-
 export function getLinkEvents(slug: string): string {
     return `${PUBLIC_DOMAIN_WEB}/events/${slug}`
 }
