@@ -8,11 +8,11 @@ export const META_DATA = {
     icon: '/favicon.ico'
 };
 
-export const PUBLIC_DOMAIN = process.env.NEXT_PUBLIC_PUBLIC_DOMAIN || "/";
+export const PUBLIC_DOMAIN = process.env.NEXT_PUBLIC_PUBLIC_DOMAIN || "https://vrviet.vn";
 
-export const PUBLIC_DOMAIN_WEB = process.env.NEXT_PUBLIC_PUBLIC_DOMAIN || "/";
+export const PUBLIC_DOMAIN_WEB = process.env.NEXT_PUBLIC_PUBLIC_DOMAIN || "https://vrviet.vn";
 
-export const PUBLIC_DOMAIN_BASE = process.env.PUBLIC_DOMAIN_BASE || "";
+export const PUBLIC_DOMAIN_BASE = process.env.PUBLIC_DOMAIN_BASE || "vrviet.vn";
 
 export const PUBLIC_DOMAIN_ID = process.env.PUBLIC_DOMAIN_ID || "https://id.vrviet.vn";
 
@@ -22,6 +22,6 @@ export const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.vrv
 
 export const API_VERSION = process.env.NEXT_PUBLIC_API_PREFIX_VERSION || "api";
 
-export const API_LOGIN = process.env.API_LOGIN || "";
+export const API_LOGIN = process.env.API_LOGIN || "https://api.vrviet.vn";
 
 export const S3_URL = process.env.S3_URL || "https://vrviet.vn/vietnam";
