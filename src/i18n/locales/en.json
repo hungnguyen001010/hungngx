@@ -175,7 +175,7 @@
             "login_google": "Login by Google",
             "login_apple": "Login by Apple",
             "save_password": "Remember login",
-            "forget_password": "Forgot password?",
+            "forget_password": "Forgot password",
             "no_account_yet": "No account yet?"
         },
         "signup": {
@@ -183,7 +183,7 @@
             "login_google": "Register by Google",
             "login_apple": "Register by Apple",
             "save_password": "Remember login",
-            "forget_password": "Forgot password?",
+            "forget_password": "Forgot password",
             "no_account_yet": "No account yet?"
         },
         "profile": {

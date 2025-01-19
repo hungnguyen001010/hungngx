@@ -175,7 +175,7 @@
             "login_google": "Đăng nhập bằng Google",
             "login_apple": "Đăng nhập bằng Apple",
             "save_password": "Ghi nhớ đăng nhập",
-            "forget_password": "Quên mật khẩu?",
+            "forget_password": "Quên mật khẩu",
             "no_account_yet": "Chưa có tài khoản?"
         },
         "signup": {
@@ -183,7 +183,7 @@
             "login_google": "Đăng ký bằng Google",
             "login_apple": "Đăng ký bằng Apple",
             "save_password": "Ghi nhớ đăng nhập",
-            "forget_password": "Quên mật khẩu?",
+            "forget_password": "Quên mật khẩu",
             "no_account_yet": "Chưa có tài khoản?"
         },
         "profile": {

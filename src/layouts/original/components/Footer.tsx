@@ -145,7 +145,7 @@ const Footer = ({ footerItems = [] }: { footerItems?: IMenu[] }) => {
                                 return (
                                     <ul key={idx} className="flex flex-col gap-[9px]">
                                         {footerChilds?.map((item, id) => (
-                                            <li>
+                                            <li key={id}>
                                                 <a
                                                     key={id}
                                                     href={item.linkUrl}

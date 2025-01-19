@@ -318,7 +318,7 @@ const LoginForm: React.FC = () => {
                             </div>
                             <div className="flex">
                                 <a className="inline-block align-baseline font-bold text-sm text-primary hover:text-blue-700" href="/forgot-password">
-                                    {t("page.login.forget_password")}
+                                    {t("page.login.forget_password")}?
                                 </a>
                             </div>
                         </div>
