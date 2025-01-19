@@ -5,6 +5,8 @@ import { Dropdown } from "antd";
 import { DownOutlined } from "@ant-design/icons";
 import { useRouter } from "next/navigation";
 import { IMenu } from "@/app/interfaces/types";
+import { useAuth } from "@/providers/auth";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
 
 export interface LinkTitleProps {
     active?: boolean | null;
@@ -19,34 +21,12 @@ const LinkTitle = (props: LinkTitleProps) => {
 
 export function NestedMenu({ item }: { item: IMenu }) {
     const [open, setOpen] = useState<boolean>(false);
+    const { useOpen } = useAuth();
 
     const router = useRouter();
 
     const customUrl = (url: string, open: boolean) => {
-        if (url.startsWith("http://") || url.startsWith("https://")) {
-            if (open) {
-                window.open(url, "_blank");
-            } else {
-                window.open(url, "_self");
-            }
-        } else {
-            if (window.location.hostname.endsWith(".vrviet.vn")) {
-                if (url?.startsWith("/")) {
-                    url = "/" + url;
-                }
-                if (open) {
-                    window.open("https://vrviet.vn" + url, "_blank");
-                } else {
-                    window.open("https://vrviet.vn" + url, "_self");
-                }
-            } else {
-                if (open) {
-                    window.open(url, "_blank");
-                } else {
-                    router.push(url);
-                }
-            }
-        }
+        useOpen(MAP_WEB_DOMAIN.VIETNAM, url, open ? "_blank" : "_self");
     };
 
     const handleMenuClick = (e: any) => {

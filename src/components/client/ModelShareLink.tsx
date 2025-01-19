@@ -48,13 +48,15 @@ export default function ModelShareLink() {
         const top = (window.innerHeight - popupHeight) / 2;
         window.open(
             url,
-            "Share on Facebook",
+            "Share vietnam",
             `width=${popupWidth},height=${popupHeight},top=${top},left=${left},scrollbars=no,toolbar=no,menubar=no,location=no,resizable=no`,
         );
     };
 
     const facebookLink = (url: string, { quotes, hashtag }: { quotes?: string; hashtag?: string[] }) => {
-        const urlShare = "https://www.facebook.com/sharer/sharer.php" + objectToGetParams({ u: url, quotes, hashtag: (hashtag && hashtag[0]) ? ("#" + hashtag[0].replaceAll(" ","_")) : undefined });
+        const urlShare =
+            "https://www.facebook.com/sharer/sharer.php" +
+            objectToGetParams({ u: url, quotes, hashtag: hashtag && hashtag[0] ? "#" + hashtag[0].replaceAll(" ", "_") : undefined });
         openLink(urlShare);
     };
     const twitterLink = (url: string, { quotes, hashtag }: { quotes?: string; hashtag?: string[] }) => {

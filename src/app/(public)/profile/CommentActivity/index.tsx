@@ -1,6 +1,7 @@
 "use client";
 
 import { fetchCommentByMeAsync } from "@/action/commentSlice";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
 import LoadingData from "@/components/LoadingData";
 import { useAuth } from "@/providers/auth";
 import { RootState, useAppDispatch } from "@/store/store";
@@ -18,7 +19,7 @@ const CommentActivity = () => {
     const comments = useSelector((state: RootState) => state.comment.comments) || [];
     const status = useSelector((state: RootState) => state.comment.status);
 
-    const { profile, statusUser } = useAuth();
+    const { profile, useOpen, statusUser } = useAuth();
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {
             return;
@@ -63,7 +64,7 @@ const CommentActivity = () => {
                             <div
                                 className="flex-items-center flex-row text-blue-600 gap-2 cursor-pointer"
                                 onClick={() => {
-                                    window.open(getLinkPost(comment?.post?.slug), "_bank");
+                                    useOpen(MAP_WEB_DOMAIN.POST, comment?.post?.slug, "_blank");
                                 }}
                             >
                                 <a

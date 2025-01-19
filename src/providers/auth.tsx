@@ -100,7 +100,7 @@ export const AuthProvider: React.FC<{
                 return url;
             } else {
                 if (!url) {
-                    url = "/";
+                    url = "";
                 }
                 if (typeof window !== "undefined" && window.location.hostname.endsWith(".vn")) {
                     if (!url?.startsWith("?") && !url?.startsWith("/")) {

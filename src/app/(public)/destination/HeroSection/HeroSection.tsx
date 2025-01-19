@@ -6,6 +6,8 @@ import "./herosection.css";
 import { ISubmission } from "@/models/submission";
 import { getLinkSubmissionDetail, getS3URL } from "@/utils/url-utils";
 import { getLabelLocation } from "@/common/options";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
+import { useAuth } from "@/providers/auth";
 
 function FlagIcon(props) {
     return (
@@ -19,6 +21,8 @@ function FlagIcon(props) {
 }
 
 const HeroSection = ({ submissions }: { submissions: ISubmission[] }) => {
+    const { isMobile, useOpen } = useAuth();
+
     const settings = {
         dots: false,
         infinite: true,
@@ -37,7 +41,7 @@ const HeroSection = ({ submissions }: { submissions: ISubmission[] }) => {
         <section className="relative h-screen w-full max-h-[51rem]">
             <Slider {...settings}>
                 {submissions?.map((submission, index) => (
-                    <div key={index} className="relative cp-hover" onClick={() => window.open(getLinkSubmissionDetail(submission?.submissionId), "_self")}>
+                    <div key={index} className="relative cp-hover" onClick={() => useOpen(MAP_WEB_DOMAIN.SUBMISSION, submission?.submissionId)}>
                         <img src={getS3URL(submission?.data?.resourceIds?.[0])} alt={submission?.title} className="w-full h-[51rem] object-cover" />
                         <div className="absolute bottom-0 left-0 right-0 bg-opacity-50 text-white text-center py-4">
                             <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-75"></div>

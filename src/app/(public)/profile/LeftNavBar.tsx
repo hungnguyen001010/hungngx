@@ -7,6 +7,7 @@ import LinkHref from "@/components/LinkHref";
 import { usePathname, useRouter } from "next/navigation";
 import { postLogout } from "@/modules/auth/post-logout";
 import { MAP_WEB_DOMAIN, TOKEN_COOKIE_NAME } from "@/common/constant";
+import { useAuth } from "@/providers/auth";
 
 const { Sider } = Layout;
 
@@ -22,6 +23,7 @@ const LeftNavBar = () => {
     const router = useRouter();
     const pathname = usePathname();
     const [selectedKey, setSelectedKey] = useState<string>("/profile");
+    const { useOpen } = useAuth();
 
     useEffect(() => {
         // Lấy pathname hiện tại để xác định menu nào active
@@ -31,7 +33,7 @@ const LeftNavBar = () => {
     const handleLogout = async () => {
         localStorage.removeItem(TOKEN_COOKIE_NAME);
         await postLogout();
-        window.open("/", "_self");
+        useOpen(MAP_WEB_DOMAIN.ID, "login");
     };
 
     return (
