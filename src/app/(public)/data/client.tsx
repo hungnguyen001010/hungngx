@@ -18,7 +18,7 @@ const ClientCommopment = ({ listData }: { listData: ITreeData[] }) => {
             <div className="w-full max-w-[1192px] flex-center">
                 <div className="w-full px-4">
                     <div className="mb-2 mt-8">
-                        <DocumentHeader />
+                        <DocumentHeader listData={listData} />
                     </div>
                     <div
                         className="flex flex-row justify-start p-5 bg-[#FAFAFA] my-4"

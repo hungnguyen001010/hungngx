@@ -11,6 +11,8 @@ interface DocState {
     contentType: string
     loading: boolean
     open: boolean
+    search: string
+    category: string
 }
 
 const initialState: DocState = {
@@ -21,6 +23,8 @@ const initialState: DocState = {
     contentType: "",
     loading: false,
     open: false,
+    search: "",
+    category: "",
 };
 
 const docViewerSlice = createSlice({
@@ -52,11 +56,15 @@ const docViewerSlice = createSlice({
             state.name = "";
             state.open = false;
         },
+        changeSearch: (state, action) => {
+            state.category = action.payload.category;
+            state.search = action.payload.search;
+        }
     },
     extraReducers: builder => {
 
     },
 });
 
-export const { openDoc, doneDoc, closeDoc } = docViewerSlice.actions;
+export const { openDoc, doneDoc, closeDoc, changeSearch } = docViewerSlice.actions;
 export default docViewerSlice;

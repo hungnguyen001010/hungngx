@@ -1,14 +1,15 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
 import { Card, Collapse, List, Button } from "antd";
 import { MinusOutlined, PlusOutlined, DownloadOutlined, FilePdfOutlined, FileWordOutlined } from "@ant-design/icons";
 import { ITreeData } from "@/models/treeData";
-import { formatFileSize } from "@/utils/common-utils";
+import { formatFileSize, textIncludes } from "@/utils/common-utils";
 import { IResource } from "@/models/resource";
 import { getS3URL } from "@/utils/url-utils";
 import { openDoc } from "@/action/docViewerSlice";
-import { useAppDispatch } from "@/store/store";
+import { RootState, useAppDispatch } from "@/store/store";
+import { useSelector } from "react-redux";
 
 const { Panel } = Collapse;
 
@@ -30,6 +31,37 @@ interface IDocument {
 
 const CollapsePanel = ({ data }: { data: ITreeData }) => {
     const dispatch = useAppDispatch();
+    const category = useSelector((state: RootState) => state.docViewer.category);
+    const search = useSelector((state: RootState) => state.docViewer.search);
+
+    const checkValue = useCallback(
+        (objects: ITreeData): boolean => {
+            const result = [];
+
+            function traverse(list: ITreeData[]) {
+                for (const obj of list) {
+                    if (Array.isArray(obj.children)) {
+                        traverse(obj.children); // Gọi đệ quy để duyệt các cấp con
+                    }
+                    if (category && obj.category.slug != category) {
+                        continue;
+                    }
+                    if (textIncludes(obj.category?.label, search)) {
+                        result.push(obj);
+                    }
+                    for (const f of obj.files) {
+                        if (textIncludes(f.fileName, search)) {
+                            result.push(obj);
+                        }
+                    }
+                }
+            }
+
+            traverse([objects]);
+            return result.length > 1;
+        },
+        [category, search],
+    );
 
     const panels = data.children || [];
     const [activeKey, setActiveKey] = useState<string | string[]>([]);
@@ -95,6 +127,9 @@ const CollapsePanel = ({ data }: { data: ITreeData }) => {
                 return null;
         }
     };
+
+    const isChild = checkValue(data);
+
     return (
         <Collapse
             activeKey={activeKey}
@@ -105,7 +140,7 @@ const CollapsePanel = ({ data }: { data: ITreeData }) => {
         >
             {panels.map((panel, index) => (
                 <Panel header={panel?.category?.label} key={index.toString()} style={{ borderBottom: index !== panels.length - 1 ? "solid 1px #ebebeb" : "" }}>
-                    {panel?.children?.length != 0 && (
+                    {isChild && panel?.children?.length != 0 && (
                         <Collapse
                             activeKey={activeKeyChild}
                             onChange={handleCollapseChangeChild}
@@ -161,7 +196,7 @@ const CollapsePanel = ({ data }: { data: ITreeData }) => {
                             ))}
                         </Collapse>
                     )}
-                    {(panel?.children?.length == 0 || panel?.files?.length != 0) && (
+                    {isChild && (panel?.children?.length == 0 || panel?.files?.length != 0) && (
                         <List
                             itemLayout="horizontal"
                             dataSource={panel?.files}
