@@ -5,6 +5,7 @@ import React from "react";
 import LinkHref from "@/components/LinkHref";
 import { IAuthor } from "@/models/author";
 import { getS3URL } from "@/utils/url-utils";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
 
 export interface IDestinationGalleryProps {
     galleyDatas: IAuthor[];
@@ -58,7 +59,7 @@ const DestinationGallery: React.FC<IDestinationGalleryProps> = ({ galleyDatas, g
                 {galleyDatas?.map((galleyData, index) => {
                     return (
                         <Col key={index} {...colSpan} style={columnInRow === 5 ? { maxWidth: "20%" } : {}}>
-                            <LinkHref href={`/destination/${galleyData?.userName}`}>
+                            <LinkHref type={MAP_WEB_DOMAIN.DESTINATION} href={galleyData?.userName} target="_self">
                                 <ImageWithTextForward
                                     thumbnail={getS3URL(galleyData.banner || galleyData.avatar || galleyData.avatarUrl)}
                                     title={galleyData.displayName}

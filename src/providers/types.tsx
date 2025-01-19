@@ -1,4 +1,5 @@
 import type { User } from "@/app/interfaces/types";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { IAuthor } from "@/models/author";
 import { IStatus } from "@/models/types";
 
@@ -13,6 +14,8 @@ export type Login = (args: { email: string; password: string }) => Promise<User>
 
 export type Logout = () => Promise<void>;
 
+export type WebDomainType = (typeof MAP_WEB_DOMAIN)[keyof typeof MAP_WEB_DOMAIN];
+
 export interface AuthContext {
     profile?: IAuthor | null;
     statusUser?: IStatus | null;
@@ -24,6 +27,9 @@ export interface AuthContext {
     useRedirectPermisson: (url: string, internUrl?: string) => void;
     useActionPermisson: (url: string, callback?: () => any) => void;
     usePopupShareLink: (url: string, hashtag?: string[]) => void;
+    useOpen: (type: WebDomainType, url: string, target?: "_self" | "_bank" | "_router") => void;
+    getLink: (type: WebDomainType, url: string) => string;
+
     // logout: Logout
     // login: Login
     // create: Create

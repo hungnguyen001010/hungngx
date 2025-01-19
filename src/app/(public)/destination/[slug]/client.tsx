@@ -25,6 +25,7 @@ import DacDiemTuNhienIcon from "./icon/DacDiemTuNhienIcon";
 import LichSuHinhThanhIcon from "./icon/LichSuHinhThanhIcon";
 import { ChevronRightIcon } from "@heroicons/react/16/solid";
 import { IAuthor } from "@/models/author";
+import { getS3URL } from "@/utils/url-utils";
 
 const ShowDetailEvent = ({ events, status }: { events: IEvent[]; status: IStatus }) => {
     if (status == "init" || status == "loading") {
@@ -213,7 +214,7 @@ const ClientCommopment = ({ destination, category, listGroupCategory }: { destin
                         galleyDatas={groupCategory?.children?.map(e => {
                             return {
                                 title: e.category?.label,
-                                thumbnailUrl: e.thumbUrl || e.category?.thumbUrl,
+                                thumbnailUrl: getS3URL(e.thumbUrl || e.category?.thumbUrl),
                                 targetThumbnail: e.category?.slug,
                                 slug: e.category?.slug,
                             };

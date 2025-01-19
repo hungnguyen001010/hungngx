@@ -6,9 +6,17 @@ import { UserOutlined, CommentOutlined, EyeOutlined, SaveOutlined, FormOutlined,
 import LinkHref from "@/components/LinkHref";
 import { usePathname, useRouter } from "next/navigation";
 import { postLogout } from "@/modules/auth/post-logout";
-import { TOKEN_COOKIE_NAME } from "@/common/constant";
+import { MAP_WEB_DOMAIN, TOKEN_COOKIE_NAME } from "@/common/constant";
 
 const { Sider } = Layout;
+
+// const MenuItem = ({ icon, title, key }: { icon?: React.ReactNode; title?: string; key?: string }) => {
+//     return (
+//         <Menu.Item key={key} icon={icon}>
+//             <LinkHref type={MAP_WEB_DOMAIN.VIETNAM} href={key} target="_router" title={title} />
+//         </Menu.Item>
+//     );
+// };
 
 const LeftNavBar = () => {
     const router = useRouter();
@@ -20,7 +28,7 @@ const LeftNavBar = () => {
         setSelectedKey(pathname);
     }, [pathname]);
 
-    const handleLogout = async e => {
+    const handleLogout = async () => {
         localStorage.removeItem(TOKEN_COOKIE_NAME);
         await postLogout();
         window.open("/", "_self");
@@ -30,16 +38,16 @@ const LeftNavBar = () => {
         <Sider width={256} className="site-layout-background">
             <Menu mode="inline" selectedKeys={[selectedKey]} style={{ height: "100%", borderRight: 0 }}>
                 <Menu.Item key="/profile" icon={<UserOutlined />}>
-                    <LinkHref href="/profile" title="Thông tin tài khoản"></LinkHref>
+                    <LinkHref type={MAP_WEB_DOMAIN.VIETNAM} href={"/profile"} target="_router" title="Thông tin tài khoản" />
                 </Menu.Item>
                 <Menu.Item key="/profile/comment-activity" icon={<CommentOutlined />}>
-                    <LinkHref href="/profile/comment-activity" title="Hoạt động bình luận"></LinkHref>
+                    <LinkHref type={MAP_WEB_DOMAIN.VIETNAM} href={"/profile/comment-activity"} target="_router" title="Hoạt động bình luận" />
                 </Menu.Item>
                 <Menu.Item key="/profile/watched-news" icon={<EyeOutlined />}>
-                    <LinkHref href="/profile/watched-news" title="Bài đã xem"></LinkHref>
+                    <LinkHref type={MAP_WEB_DOMAIN.VIETNAM} href={"/profile/watched-news"} target="_router" title="Bài đã xem" />
                 </Menu.Item>
                 <Menu.Item key="/profile/bookmark-news" icon={<SaveOutlined />}>
-                    <LinkHref href="/profile/bookmark-news" title="Bài đã lưu"></LinkHref>
+                    <LinkHref type={MAP_WEB_DOMAIN.VIETNAM} href={"/profile/bookmark-news"} target="_router" title="Bài đã lưu" />
                 </Menu.Item>
                 {/* <Menu.Item key="5" icon={<FormOutlined />}>
                     Bài viết đã gửi
@@ -47,11 +55,18 @@ const LeftNavBar = () => {
                 <Menu.SubMenu key="sub1" icon={<CalendarOutlined />} title="Sự kiện">
                     {/* <Menu.Item key="6">Sự kiện đã gửi</Menu.Item> */}
                     <Menu.Item key="/profile/bookmark-events">
-                        <LinkHref href="/profile/bookmark-events" title="Sự kiện đang theo dõi"></LinkHref>
+                        <LinkHref type={MAP_WEB_DOMAIN.VIETNAM} href={"/profile/bookmark-events"} target="_router" title="Sự kiện đang theo dõi" />
                     </Menu.Item>
                 </Menu.SubMenu>
                 <Menu.Item key="8" icon={<LogoutOutlined />}>
-                    <a onClick={handleLogout}>{"Đăng xuất"}</a>
+                    <a
+                        onClick={e => {
+                            e.preventDefault();
+                            handleLogout();
+                        }}
+                    >
+                        {"Đăng xuất"}
+                    </a>
                 </Menu.Item>
             </Menu>
         </Sider>

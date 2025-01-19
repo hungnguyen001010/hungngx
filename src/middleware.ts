@@ -1,0 +1,35 @@
+import { NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
+
+export function middleware(req: NextRequest) {
+    const { pathname, host } = req.nextUrl;
+
+    // Kiểm tra nếu đường dẫn chứa ngôn ngữ (e.g., /en, /fr)
+    const match = pathname.match(/^\/(en|fr)(\/.*|$)/);
+    if (match) {
+        const lang = match[1]; // Lấy giá trị ngôn ngữ (en hoặc fr)
+
+        // Tạo URL mới không chứa ngôn ngữ
+        const newPathname = pathname.replace(/^\/(en|fr)/, '');
+        const url = req.nextUrl.clone();
+        url.pathname = newPathname || '/'; // Đảm bảo không có đường dẫn trống
+
+        // Thêm header X-VLang
+        const response = NextResponse.rewrite(url);
+        response.headers.set('X-VLang', lang);
+
+        return response;
+    }
+
+    if (host.startsWith("id.") && !(
+        pathname.startsWith("/login")
+        || pathname.startsWith("/logout")
+        || pathname.startsWith("/forgot-password")
+    )) {
+        const url = req.nextUrl.clone();
+        url.pathname = `/login`;
+        return NextResponse.redirect(url);
+    }
+
+    return NextResponse.next();
+}

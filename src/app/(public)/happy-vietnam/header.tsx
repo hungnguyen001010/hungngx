@@ -1,5 +1,6 @@
 "use client";
 
+import { MAP_WEB_DOMAIN } from "@/common/constant";
 import LinkHref from "@/components/LinkHref";
 import { useAuth } from "@/providers/auth";
 import { Layout, Menu } from "antd";
@@ -26,16 +27,16 @@ export default function HeaderHPVN() {
         <Layout.Header className="bg-white flex items-center justify-center mb-5">
             <Menu theme="light" mode="horizontal" className="bg-white min-w-[380px]" selectedKeys={[selectedKey]}>
                 <Menu.Item key="/happy-vietnam">
-                    <LinkHref href="/happy-vietnam" title={t("hpvn.news")} />
+                    <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={"/"} target="_router" title={t("hpvn.news")} />
                 </Menu.Item>
                 <Menu.Item key="/happy-vietnam/contest-rules">
-                    <LinkHref href="/happy-vietnam/contest-rules" title={t("hpvn.tlct")} />
+                    <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={"/contest-rules"} target="_router" title={t("hpvn.tlct")} />
                 </Menu.Item>
                 <Menu.Item key="/happy-vietnam/contest-entry">
-                    <LinkHref href="/happy-vietnam/contest-entry/photo-contest" title={t("hpvn.contest")} />
+                    <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={"/contest-entry/photo-contest"} target="_router" title={t("hpvn.contest")} />
                 </Menu.Item>
                 <Menu.Item key="/happy-vietnam/vote">
-                    <LinkHref href="/happy-vietnam/vote" title={t("share.vote")} />
+                    <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={"/vote"} target="_router" title={t("share.vote")} />
                 </Menu.Item>
             </Menu>
         </Layout.Header>

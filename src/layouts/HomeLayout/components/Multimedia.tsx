@@ -1,6 +1,3 @@
-// import VideoCard, {
-//   IVideoCardProps,
-// } from '../../../components/VideoGallery/VideoCard';
 "use client";
 
 import { fetchPostsByCategoryIdAsync } from "@/action/postSlice";
@@ -12,6 +9,7 @@ import { useEffect } from "react";
 import { useSelector } from "react-redux";
 import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
 import LinkHref from "@/components/LinkHref";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
 
 const Multimedia = () => {
     const dispatch = useAppDispatch();
@@ -43,7 +41,7 @@ const Multimedia = () => {
         <div className="pt-5 w-full flex flex-col">
             <div className="w-full flex-center">
                 <h2 className="text-2xl font-bold w-full session-width">
-                    <LinkHref href="/category/multimedia" className="text-primary">
+                    <LinkHref className="text-primary" type={MAP_WEB_DOMAIN.CATEGORY} href={"multimedia"} target="_bank">
                         Multimedia
                     </LinkHref>
                 </h2>

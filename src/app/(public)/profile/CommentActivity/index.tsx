@@ -1,7 +1,6 @@
 "use client";
 
 import { fetchCommentByMeAsync } from "@/action/commentSlice";
-import LinkHref from "@/components/LinkHref";
 import LoadingData from "@/components/LoadingData";
 import { useAuth } from "@/providers/auth";
 import { RootState, useAppDispatch } from "@/store/store";

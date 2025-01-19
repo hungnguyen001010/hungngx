@@ -14,8 +14,7 @@ export const getEventsByDate = async (date: number, authorId: number, location: 
 };
 
 export const getEventBySlug = async (slug: string) => {
-    const lang = getLangClient();
-    return getApiRequest<GetEventResponse>(`/event/${slug}`, { vLang: lang });
+    return getApiRequest<GetEventResponse>(`/event/${slug}`, { vLang: getLangClient() });
 };
 
 export const postFollowEvent = (eventId: string) => {
@@ -27,7 +26,7 @@ export const postUnfollowEvent = (eventId: string) => {
 };
 
 export const getEventsByBookmark = async (page: number, pageSize: number) => {
-    const data = await getApiRequest<GetListEventResponse>(`/event/me?page=${page}&limit=${pageSize}`);
+    const data = await getApiRequest<GetListEventResponse>(`/event/me?page=${page}&limit=${pageSize}`, { vLang: getLangClient() });
     if (!data || !data.success || !data.data) {
         return [];
     }

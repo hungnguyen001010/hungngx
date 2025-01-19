@@ -2,7 +2,7 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { User } from "@/app/interfaces/types";
-import { AuthContext } from "./types";
+import { AuthContext, WebDomainType } from "./types";
 import { isMobile as isMobileDetect } from "react-device-detect";
 import { RootState, useAppDispatch } from "@/store/store";
 import { fetchProfileAsync } from "@/action/userSlice";
@@ -10,7 +10,7 @@ import { useSelector } from "react-redux";
 import { useRouter } from "next/navigation";
 import { popupLoginSubmission, popupShareLink } from "@/action/popupModalSlice";
 import { translateText } from "@/utils/translate-utils";
-import { LANG_COOKIE_NAME } from "@/common/constant";
+import { LANG_COOKIE_NAME, MAP_WEB_DOMAIN, PUBLIC_DOMAIN_HAPPY, PUBLIC_DOMAIN_ID, PUBLIC_DOMAIN_WEB } from "@/common/constant";
 import Cookies from "js-cookie";
 
 const Context = createContext({} as AuthContext);
@@ -111,6 +111,45 @@ export const AuthProvider: React.FC<{
         [dispatch],
     );
 
+    const getLink = useCallback(
+        (type: WebDomainType, url: string) => {
+            if (url.startsWith("http://") || url.startsWith("https://")) {
+                return url;
+            } else {
+                if (typeof window !== "undefined" && window.location.hostname.endsWith(".vn")) {
+                    if (!url?.startsWith("/")) {
+                        url = "/" + url;
+                    }
+                    if (lang != "vi") {
+                        return type.domain + "/" + lang + type.path + url;
+                    }
+                    return type.domain + type.path + url;
+                } else {
+                    if (!url?.startsWith("/")) {
+                        url = "/" + url;
+                    }
+                    if (type.domain == MAP_WEB_DOMAIN.HAPPY.domain) {
+                        return "/happy-vietnam" + url;
+                    }
+                    return type.path + url;
+                }
+            }
+        },
+        [lang],
+    );
+
+    const useOpen = useCallback(
+        (type: WebDomainType, url: string, target: "_self" | "_bank" | "_router" = "_self") => {
+            const newNew = getLink(type, url);
+            if (typeof window !== "undefined" && (target == "_bank" || target == "_self")) {
+                window.open(newNew, target);
+            } else {
+                router.push(newNew);
+            }
+        },
+        [lang, router, getLink],
+    );
+
     return (
         <Context.Provider
             value={{
@@ -124,6 +163,8 @@ export const AuthProvider: React.FC<{
                 useRedirectPermisson: useRedirectPermisson,
                 useActionPermisson: useActionPermisson,
                 usePopupShareLink: usePopupShareLink,
+                getLink: getLink,
+                useOpen: useOpen,
             }}
         >
             {children}

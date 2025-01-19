@@ -13,12 +13,15 @@ import { useAppDispatch } from "@/store/store";
 import { IEvent } from "@/models/event";
 import { StarIcon } from "@heroicons/react/24/outline";
 import { StarIcon as SolidStarIcon } from "@heroicons/react/24/solid";
+import { getLabelLocation } from "@/common/options";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
+import LinkHref from "../LinkHref";
 
 const { Meta } = Card;
 const { Text } = Typography;
 
 const ListItem = ({ event, type }: { event: IEvent; type: string }) => {
-    const { isMobile } = useAuth();
+    const { isMobile, useOpen } = useAuth();
     const dispatch = useAppDispatch();
 
     const { usePopupShareLink } = useAuth();
@@ -39,30 +42,25 @@ const ListItem = ({ event, type }: { event: IEvent; type: string }) => {
                             src={getS3URL(event.thumbUrl)}
                             shape="square"
                             className={`object-cover cp-hover ${isMobile ? "w-full h-auto" : "w-[192px] h-[108px]"}`}
-                            onClick={() => window.open("/" + event.slug, "_self")}
+                            onClick={() => useOpen(MAP_WEB_DOMAIN.EVENTS, event.slug, "_bank")}
                         />
                     }
                     title={
                         <div className="w-full">
-                            <div className={`mb-2 cp-hover max-h-[80px] whitespace-normal`} onClick={() => window.open("/event/" + event.slug, "_self")}>
+                            <div className={`mb-2 cp-hover max-h-[80px] whitespace-normal`} onClick={() => useOpen(MAP_WEB_DOMAIN.EVENTS, event.slug, "_bank")}>
                                 {event.title}
                             </div>
-                            <div className={`finter-body-2 mb-4 text-[#6B7280]`}>{event.location}</div>
+                            <div className={`finter-body-2 mb-4 text-[#6B7280]`}>{getLabelLocation(event.location)}</div>
                         </div>
                     }
                     description={
                         <div className="flex items-center justify-between">
-                            <div
-                                className="flex flex-row gap-2"
-                                onClick={() => {
-                                    window.open(getLinkOrganization(event?.author?.userName), "_bank");
-                                }}
-                            >
+                            <LinkHref className="flex flex-row gap-2" type={MAP_WEB_DOMAIN.ORGANIZATION} href={event?.author?.userName} target="_bank">
                                 <img src={getS3URL(event.author?.avatarUrl)} className="w-6 h-6 rounded-[200px]" />
                                 <Text>
                                     {event.author?.displayName} • {formatDate(event.tsStart)}
                                 </Text>
-                            </div>
+                            </LinkHref>
                             <div className="flex flex-row gap-2">
                                 {event.followed ? (
                                     <SolidStarIcon className="w-5 h-5 text-blue-900 cursor-pointer" color="" onClick={handleBookmark} />

@@ -11,7 +11,7 @@ export const META_DATA = {
 
 export const PUBLIC_DOMAIN = process.env.NEXT_PUBLIC_PUBLIC_DOMAIN || "https://vrviet.vn";
 
-export const PUBLIC_DOMAIN_WEB = process.env.NEXT_PUBLIC_PUBLIC_DOMAIN || "https://vrviet.vn";
+export const PUBLIC_DOMAIN_WEB: string = process.env.NEXT_PUBLIC_PUBLIC_DOMAIN || "https://vrviet.vn";
 
 export const PUBLIC_DOMAIN_BASE = process.env.PUBLIC_DOMAIN_BASE || "vrviet.vn";
 
@@ -26,3 +26,48 @@ export const API_VERSION = process.env.NEXT_PUBLIC_API_PREFIX_VERSION || "api";
 export const API_LOGIN = process.env.API_LOGIN || "https://api.vrviet.vn";
 
 export const S3_URL = process.env.S3_URL || "https://vrviet.vn/vietnam";
+
+export const MAP_WEB_DOMAIN = {
+    VIETNAM: {
+        domain: PUBLIC_DOMAIN_WEB,
+        path: "/",
+    },
+    HAPPY: {
+        domain: PUBLIC_DOMAIN_HAPPY,
+        path: "/"
+    },
+    ID: {
+        domain: PUBLIC_DOMAIN_ID,
+        path: "/"
+    },
+    S3: {
+        domain: S3_URL,
+        path: "/"
+    },
+    //
+    POST: {
+        domain: PUBLIC_DOMAIN_WEB,
+        path: "/"
+    },
+    CATEGORY: {
+        domain: PUBLIC_DOMAIN_WEB,
+        path: "/category"
+    },
+    EVENTS: {
+        domain: PUBLIC_DOMAIN_WEB,
+        path: "/events"
+    },
+    ORGANIZATION: {
+        domain: PUBLIC_DOMAIN_WEB,
+        path: "/organization"
+    },
+    DESTINATION: {
+        domain: PUBLIC_DOMAIN_WEB,
+        path: "/destination"
+    },
+    PROFILE: {
+        domain: PUBLIC_DOMAIN_WEB,
+        path: "/profile",
+    },
+
+} as const;

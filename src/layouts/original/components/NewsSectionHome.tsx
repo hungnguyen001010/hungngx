@@ -1,4 +1,5 @@
 "use client";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
 import LinkHref from "@/components/LinkHref";
 import { PostAuthorSectionCard } from "@/components/PostAuthorSectionCard";
 import { ICategory } from "@/models/category";
@@ -16,7 +17,7 @@ const NewsSectionHome = ({ categoryInfo, posts, customName = "" }: { categoryInf
                         {customName}
                     </LinkHref>
                 ) : (
-                    <LinkHref href={`/category/${categoryInfo?.slug}`} className="text-primary">
+                    <LinkHref className="text-primary" type={MAP_WEB_DOMAIN.CATEGORY} href={categoryInfo?.slug} target="_bank">
                         {categoryInfo?.label}
                     </LinkHref>
                 )}

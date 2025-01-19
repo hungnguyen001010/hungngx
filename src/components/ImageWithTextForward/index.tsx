@@ -1,5 +1,7 @@
 "use client";
 
+import { MAP_WEB_DOMAIN } from "@/common/constant";
+import { useAuth } from "@/providers/auth";
 import ArrowRightIcon from "@heroicons/react/24/solid/ArrowRightIcon";
 import { Col, Row, Typography } from "antd";
 import React from "react";
@@ -11,11 +13,13 @@ interface IImageWithTextForwardProps {
 }
 
 const ImageWithTextForward: React.FC<IImageWithTextForwardProps> = ({ thumbnail, title, slug }) => {
+    const { useOpen } = useAuth();
+
     return (
         <div
             className="hover:shadow-lg bg-transparent h-72 relative rounded-md overflow-hidden"
             onClick={() => {
-                window.open(`/destination/tp-ho-chi-minh/category/${slug}`, "_self");
+                useOpen(MAP_WEB_DOMAIN.DESTINATION, slug, "_self");
             }}
         >
             <img alt="thumbnail" src={thumbnail} className="w-full h-full object-cover opacity-80" />

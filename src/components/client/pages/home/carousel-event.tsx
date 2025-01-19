@@ -10,6 +10,7 @@ import { useAuth } from "@/providers/auth";
 import { IEvent } from "@/models/event";
 import { getS3URL } from "@/utils/url-utils";
 import LinkHref from "@/components/LinkHref";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
 
 const EventCalendarItem = ({ event }: { event: IEvent }) => {
     return (
@@ -64,7 +65,7 @@ export default function CarouselEvent({ events }) {
     return (
         <section className="container mx-auto p-4">
             <h2 className="font-merr-title color-title text-2xl font-bold mb-4">
-                <LinkHref href="events" className="text-primary">
+                <LinkHref className="text-primary" type={MAP_WEB_DOMAIN.EVENTS} href={"/"} target="_bank">
                     Event Calendar
                 </LinkHref>
             </h2>
