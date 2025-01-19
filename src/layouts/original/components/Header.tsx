@@ -21,7 +21,7 @@ interface LanguageOption {
 
 const AuthenTitle = () => {
     const { profile } = useAuth();
-    const { t } = useAuth();
+    const { t, getLink } = useAuth();
     const pathname = usePathname();
 
     if (
@@ -33,8 +33,12 @@ const AuthenTitle = () => {
         pathname.startsWith("/signin") ||
         pathname.startsWith("/signup")
     ) {
+        let url = getLink(MAP_WEB_DOMAIN.ID, "login");
+        if (typeof window !== "undefined") {
+            url = url + "?callback=" + encodeURIComponent(window.location.href);
+        }
         return (
-            <ButtonLink className="bg-[#1A2672] w-[115px]" href={getLoginURL(window.location.href)}>
+            <ButtonLink className="bg-[#1A2672] w-[115px]" href={url}>
                 {t("share.login")}
             </ButtonLink>
         );

@@ -1,5 +1,6 @@
 "use client";
 
+import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { useAuth } from "@/providers/auth";
 import { DownOutlined, UpOutlined, CloseOutlined } from "@ant-design/icons";
 import { BookOpenIcon, NewspaperIcon, PencilSquareIcon, QuestionMarkCircleIcon } from "@heroicons/react/24/outline";
@@ -8,7 +9,7 @@ import { Affix, Col } from "antd";
 import { useState } from "react";
 
 const Sidebar = ({ isOpen, onClose }: { isOpen?: boolean; onClose?: () => void }) => {
-    const { isMobile } = useAuth();
+    const { isMobile, useOpen, getLink } = useAuth();
     const [isHovered, setIsHovered] = useState<boolean>(false);
     const [isNews, setIsNews] = useState<boolean>(false);
 
@@ -49,24 +50,27 @@ const Sidebar = ({ isOpen, onClose }: { isOpen?: boolean; onClose?: () => void }
                                 <CloseOutlined className="flex-center h-6 w-6 text-[#0B0C0D] hover:text-blue-400" size={24} width={"24px"} height={"24px"} />
                             </a>
                         )}
-                        <a href="/" className={`flex-items-center gap-2 ${isHovered ? "w-[200px]" : ""}`}>
+                        <a href={getLink(MAP_WEB_DOMAIN.VIETNAM, "")} className={`flex-items-center gap-2 ${isHovered ? "w-[200px]" : ""}`}>
                             <HomeIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
                             <span className={`text-[#0B0C0D] hover:text-blue-400 ${isHovered ? "block" : "hidden"}`}>Trang chủ</span>
                         </a>
-                        <a href="/data" className={`flex-items-center gap-2 ${isHovered ? "w-[200px]" : ""}`}>
+                        <a href={getLink(MAP_WEB_DOMAIN.CATEGORY, "news")} className={`flex-items-center gap-2 ${isHovered ? "w-[200px]" : ""}`}>
                             <BookOpenIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
                             <span className={`text-[#0B0C0D] hover:text-blue-400 ${isHovered ? "block" : "hidden"}`}>Data</span>
                         </a>
                         <div className={`cp-hover hover:text-blue-400 flex flex-col ${isHovered ? "w-[200px]" : ""}`}>
                             <div className="flex-items-center w-full gap-2">
-                                <NewspaperIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" onClick={() => window.open("/category/news", "_self")} />
+                                <NewspaperIcon
+                                    className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400"
+                                    onClick={() => useOpen(MAP_WEB_DOMAIN.CATEGORY, "news")}
+                                />
                                 <div
                                     className={`justify-between ${isHovered ? "flex" : "hidden"} `}
                                     style={{
                                         width: "calc(100% - 32px)",
                                     }}
                                 >
-                                    <span className={`text-[#0B0C0D] hover:text-blue-400`} onClick={() => window.open("/category/news", "_self")}>
+                                    <span className={`text-[#0B0C0D] hover:text-blue-400`} onClick={() => useOpen(MAP_WEB_DOMAIN.CATEGORY, "news")}>
                                         News
                                     </span>
                                     {isNews ? (

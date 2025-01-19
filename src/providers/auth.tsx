@@ -60,23 +60,6 @@ export const AuthProvider: React.FC<{
 
     const profile = useSelector((state: RootState) => state.user.profile);
     const status = useSelector((state: RootState) => state.user.status);
-    const useRedirectPermisson = useCallback(
-        (url: string, internalUrl?: string) => {
-            if (!url) {
-                url = window?.location?.href || "/";
-            }
-            if (!profile || !profile.displayName) {
-                dispatch(popupLoginSubmission({ open: true, link: url }));
-            } else {
-                if (internalUrl) {
-                    router.push(internalUrl);
-                } else {
-                    window.open(url, "_self");
-                }
-            }
-        },
-        [profile, router, dispatch],
-    );
 
     const useTranslate = useCallback(
         (key: string, def: string = "") => {
@@ -116,6 +99,9 @@ export const AuthProvider: React.FC<{
             if (url.startsWith("http://") || url.startsWith("https://")) {
                 return url;
             } else {
+                if (!url) {
+                    url = "/";
+                }
                 if (typeof window !== "undefined" && window.location.hostname.endsWith(".vn")) {
                     if (!url?.startsWith("?") && !url?.startsWith("/")) {
                         url = "/" + url;
@@ -125,6 +111,7 @@ export const AuthProvider: React.FC<{
                     }
                     return type.domain + type.path + url;
                 } else {
+                    console.log("type:", type, lang, url);
                     if (!url?.startsWith("?") && !url?.startsWith("/")) {
                         url = "/" + url;
                     }
@@ -171,6 +158,20 @@ export const AuthProvider: React.FC<{
         [useOpen],
     );
 
+    const useRedirectPermisson = useCallback(
+        (type: WebDomainType, url: string, target: TargetOpen = "_self") => {
+            if (!url) {
+                url = window?.location?.href || "/";
+            }
+            if (!profile || !profile.displayName) {
+                const newNew = getLink(type, url);
+                dispatch(popupLoginSubmission({ open: true, link: newNew }));
+            } else {
+                useOpen(type, url, target);
+            }
+        },
+        [profile, useOpen],
+    );
     return (
         <Context.Provider
             value={{

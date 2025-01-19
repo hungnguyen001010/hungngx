@@ -14,6 +14,7 @@ import { fetchHeroEventsByDateAsync, reSetHeroEvents } from "@/action/eventHeroS
 import { useAuth } from "@/providers/auth";
 import { getLinkEvents, getS3URL } from "@/utils/url-utils";
 import { StarIcon } from "@heroicons/react/24/outline";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
 
 const HeroSectionEvent = ({ type }: { type: number }) => {
     const settings = {
@@ -39,7 +40,7 @@ const HeroSectionEvent = ({ type }: { type: number }) => {
     }, [statusUser, dispatch]);
 
     const handleShareLink = (slug: string) => {
-        useRedirectPermisson(getLinkEvents(slug));
+        useRedirectPermisson(MAP_WEB_DOMAIN.EVENTS, slug);
     };
 
     const size = eventHeroFulls.length;

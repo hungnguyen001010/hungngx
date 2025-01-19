@@ -12,6 +12,7 @@ import { Content } from "antd/es/layout/layout";
 import { useEffect } from "react";
 import { useSelector } from "react-redux";
 import PostPage from "./PostPageNews";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
 
 const { Text } = Typography;
 
@@ -35,8 +36,7 @@ const PhotoCollectionHappyVNContest = ({ name }: { name: string }) => {
         return <div className="w-full h-[200px]"></div>;
     }
     const handleJoin = () => {
-        const linkHappyVote = getLinkHpvnEnry("photo-album-contest");
-        useRedirectPermisson(linkHappyVote, "/happy-vietnam/contest-entry/photo-album-contest");
+        useRedirectPermisson(MAP_WEB_DOMAIN.HAPPY, "contest-entry/photo-album-contest");
     };
 
     if (loading) {

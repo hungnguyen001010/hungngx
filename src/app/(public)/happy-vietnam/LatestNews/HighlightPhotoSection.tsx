@@ -5,6 +5,7 @@ import { Layout, Menu, Row, Col, Card, Button, Typography } from "antd";
 import { IHpvnEvent } from "@/models/hpvn";
 import { getLinkHpvnEnry, getLinkHpvnVote, getS3URL } from "@/utils/url-utils";
 import { useAuth } from "@/providers/auth";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
 
 const { Header, Content } = Layout;
 const { Title } = Typography;
@@ -14,15 +15,12 @@ const { Meta } = Card;
 const HighlightPhotosSection = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const { useRedirectPermisson } = useAuth();
 
-    // dispatch(popupLoginSubmission({ open: false, link: "" }));
     const handleVote = () => {
-        const linkHappyVote = getLinkHpvnVote();
-        useRedirectPermisson(linkHappyVote, "/happy-vietnam/vote");
+        useRedirectPermisson(MAP_WEB_DOMAIN.HAPPY, "vote");
     };
 
     const handleJoin = () => {
-        const linkHappyVote = getLinkHpvnEnry("photo-contest");
-        useRedirectPermisson(linkHappyVote, "/happy-vietnam/contest-entry/photo-contest");
+        useRedirectPermisson(MAP_WEB_DOMAIN.HAPPY, "contest-entry/photo-contest");
     };
 
     const outstands = happyEvent.outstands;

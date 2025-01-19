@@ -7,16 +7,19 @@ import { postLogout } from "@/modules/auth/post-logout";
 import AvatarDefault from "./AvatarDefault";
 import { IAuthor } from "@/models/author";
 import { getS3URL } from "@/utils/url-utils";
-import { TOKEN_COOKIE_NAME } from "@/common/constant";
+import { MAP_WEB_DOMAIN, TOKEN_COOKIE_NAME } from "@/common/constant";
+import { useAuth } from "@/providers/auth";
 
 export function UserInfo({ profile }: { profile: IAuthor }) {
+    const { useOpen } = useAuth();
+
     const handleMenuClick = async e => {
         if (e.key == 2) {
             localStorage.removeItem(TOKEN_COOKIE_NAME);
             await postLogout();
-            window.open("/", "_self");
+            useOpen(MAP_WEB_DOMAIN.ID, "login");
         } else if (e.key == 1) {
-            window.open("/profile", "_self");
+            useOpen(MAP_WEB_DOMAIN.VIETNAM, "profile");
         }
     };
 

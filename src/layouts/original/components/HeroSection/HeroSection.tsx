@@ -4,8 +4,12 @@ import Slider from "react-slick";
 import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
 import "./herosection.css";
 import { IPost } from "@/models/post";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
+import { useAuth } from "@/providers/auth";
 
 const HeroSection = ({ posts }: { posts: IPost[] }) => {
+    const { isMobile, useOpen, getLink } = useAuth();
+
     const settings = {
         dots: false,
         infinite: true,
@@ -20,7 +24,7 @@ const HeroSection = ({ posts }: { posts: IPost[] }) => {
         <section className="relative h-screen w-full max-h-[51rem]">
             <Slider {...settings}>
                 {posts.map((post, index) => (
-                    <div key={index} className="relative cp-hover" onClick={() => window.open("/" + post.slug, "_self")}>
+                    <div key={index} className="relative cp-hover" onClick={() => useOpen(MAP_WEB_DOMAIN.POST, post.slug)}>
                         <img
                             src={post.thumbUrl || "https://www.vietnam.vn/wp-content/uploads/2024/10/ndo_br_f525c5123a388366da29-2410-1920x1282.jpeg"}
                             alt={post.title}

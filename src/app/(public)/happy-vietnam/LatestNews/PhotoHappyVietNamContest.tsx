@@ -12,6 +12,7 @@ import { getLinkHpvnEnry, getS3URL } from "@/utils/url-utils";
 import { useEffect } from "react";
 import { useSelector } from "react-redux";
 import PostPage from "./PostPageNews";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
 
 const { Text } = Typography;
 
@@ -35,8 +36,7 @@ const PhotoHappyVietNamContest = ({ name }: { name: string }) => {
         return <div className="w-full h-[200px]"></div>;
     }
     const handleJoin = () => {
-        const linkHappyVote = getLinkHpvnEnry("photo-contest");
-        useRedirectPermisson(linkHappyVote, "/happy-vietnam/contest-entry/photo-contest");
+        useRedirectPermisson(MAP_WEB_DOMAIN.HAPPY, "contest-entry/photo-contest");
     };
 
     if (loading) {
