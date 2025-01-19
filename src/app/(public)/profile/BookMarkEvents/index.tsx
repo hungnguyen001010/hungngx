@@ -5,7 +5,6 @@ import { RootState, useAppDispatch } from "@/store/store";
 import { useSelector } from "react-redux";
 import { fetchEventsByBookmarkAsync, fetchPostByBookmarkAsync } from "@/action/bookmarkSlice";
 import { useAuth } from "@/providers/auth";
-import ListCard from "@/components/ListCard";
 import ListCardEvents from "@/components/ListCardEvents";
 
 const BookMarkEvents = () => {

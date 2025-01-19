@@ -31,8 +31,6 @@ const CommentActivity = () => {
         return <LoadingData className="h-[400px]" />;
     }
 
-    console.log("comments", comments);
-
     return (
         <div className="flex flex-col gap-4 ml-6 mr-6">
             <Typography.Text className="text-primary text-lg font-bold">Hoạt động bình luận</Typography.Text>
@@ -69,7 +67,13 @@ const CommentActivity = () => {
                                     window.open(getLinkPost(comment?.post?.slug), "_bank");
                                 }}
                             >
-                                <a href={getLinkPost(comment?.post?.slug)} className="finter-body-2">
+                                <a
+                                    href={getLinkPost(comment?.post?.slug)}
+                                    onClick={e => {
+                                        e.preventDefault();
+                                    }}
+                                    className="finter-body-2"
+                                >
                                     Xem bài viết
                                 </a>
                                 <ChevronRightIcon className="w-5 h-5" />

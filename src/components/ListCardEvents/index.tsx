@@ -5,7 +5,7 @@ import { List, Card, Typography, Avatar, Button } from "antd";
 import { BookmarkIcon as OutlineBookmarkIcon, ShareIcon } from "@heroicons/react/24/outline";
 import { BookmarkIcon as SolidBookmarkIcon } from "@heroicons/react/16/solid";
 import { IPost, IPostDetail } from "@/models/post";
-import { getLinkEvents, getLinkPost, getS3URL } from "@/utils/url-utils";
+import { getLinkAuthor, getLinkEvents, getLinkOrganization, getLinkPost, getS3URL } from "@/utils/url-utils";
 import { formatDate } from "@/utils/dayutils";
 import { useAuth } from "@/providers/auth";
 import { postAddBookmarkAsync, postDeleteBookmarkAsync } from "@/action/bookmarkSlice";
@@ -52,7 +52,12 @@ const ListItem = ({ event, type }: { event: IEvent; type: string }) => {
                     }
                     description={
                         <div className="flex items-center justify-between">
-                            <div className="flex flex-row gap-2">
+                            <div
+                                className="flex flex-row gap-2"
+                                onClick={() => {
+                                    window.open(getLinkOrganization(event?.author?.userName), "_bank");
+                                }}
+                            >
                                 <img src={getS3URL(event.author?.avatarUrl)} className="w-6 h-6 rounded-[200px]" />
                                 <Text>
                                     {event.author?.displayName} • {formatDate(event.tsStart)}

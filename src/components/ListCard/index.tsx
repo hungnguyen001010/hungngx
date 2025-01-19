@@ -5,7 +5,7 @@ import { List, Card, Typography, Avatar, Button } from "antd";
 import { BookmarkIcon as OutlineBookmarkIcon, ShareIcon } from "@heroicons/react/24/outline";
 import { BookmarkIcon as SolidBookmarkIcon } from "@heroicons/react/16/solid";
 import { IPost, IPostDetail } from "@/models/post";
-import { getLinkPost, getS3URL } from "@/utils/url-utils";
+import { getLinkAuthor, getLinkPost, getLinkSearch, getS3URL } from "@/utils/url-utils";
 import { formatDate } from "@/utils/dayutils";
 import { useAuth } from "@/providers/auth";
 import { postAddBookmarkAsync, postDeleteBookmarkAsync } from "@/action/bookmarkSlice";
@@ -38,7 +38,7 @@ const ListItem = ({ post, type, isShowBottomIcon = true, newTab = false }: { pos
                 }}
             >
                 <Meta
-                    className={`listcard ${isMobile ? "flex-col" : "flex-row"}`}
+                    className={`listcard ${isMobile ? "flex-col listcard-mobile" : "flex-row"}`}
                     avatar={
                         <Avatar
                             src={getS3URL(post.thumbUrl)}
@@ -57,7 +57,12 @@ const ListItem = ({ post, type, isShowBottomIcon = true, newTab = false }: { pos
                     }
                     description={
                         <div className="flex items-center justify-between">
-                            <div className="flex flex-row gap-2">
+                            <div
+                                className="flex flex-row flex-items-center gap-2 cp-hover"
+                                onClick={() => {
+                                    window.open(getLinkAuthor(post?.author?.userName), "_bank");
+                                }}
+                            >
                                 <img src={getS3URL(post.author?.avatarUrl)} className="w-6 h-6" />
                                 <Text className="text-gray-400 font-inter-by">
                                     {post.author?.displayName} • {formatDate(post.tsPublished)}
@@ -97,7 +102,7 @@ const ListCard: React.FC<IListCardNewsProps> = ({ posts, listTitle, isBookmark, 
 
     return (
         <div className={`flex max-w-[760px] w-full flex-col`}>
-            <h1 className="text-primary text-lg font-bold ml-6">{listTitle}</h1>
+            <h1 className="text-primary text-lg font-bold">{listTitle}</h1>
             <List
                 itemLayout="horizontal"
                 dataSource={posts}

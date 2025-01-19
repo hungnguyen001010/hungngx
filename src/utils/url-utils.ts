@@ -69,6 +69,14 @@ export function getLinkPost(slug: string): string {
     return `${PUBLIC_DOMAIN_WEB}/${slug}`
 }
 
+export function getLinkAuthor(slug: string): string {
+    return `${PUBLIC_DOMAIN_WEB}/authors/${slug}`;
+}
+
+export function getLinkOrganization(slug: string): string {
+    return `${PUBLIC_DOMAIN_WEB}/organization/${slug}`;
+}
+
 export function getLinkVietnamPage(slug: string): string {
     return `${PUBLIC_DOMAIN_WEB}/${slug}`
 }

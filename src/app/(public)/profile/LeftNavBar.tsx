@@ -27,7 +27,7 @@ const LeftNavBar = () => {
     };
 
     return (
-        <Sider width={200} className="site-layout-background">
+        <Sider width={256} className="site-layout-background">
             <Menu mode="inline" selectedKeys={[selectedKey]} style={{ height: "100%", borderRight: 0 }}>
                 <Menu.Item key="/profile" icon={<UserOutlined />}>
                     <LinkHref href="/profile" title="Thông tin tài khoản"></LinkHref>

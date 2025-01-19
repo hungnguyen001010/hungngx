@@ -14,8 +14,6 @@ const MenuContestEntry = ({ children }) => {
     return 'Ảnh'; // Default value
   };
 
-  console.log('pathname', pathname);
-
   return (
     <div className='flex flex-col items-center'>
       <Radio.Group defaultValue='Ảnh' value={getValueFromPath(pathname)} buttonStyle='solid'>

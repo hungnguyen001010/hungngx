@@ -53,8 +53,6 @@ export default async function LandingLayout({ children }: { children: React.Reac
     const vLang = getLang();
     const footerItems = await getFooter();
 
-    console.log("footerItems", footerItems);
-
     return (
         <main className="flex min-h-screen flex-col items-center">
             <Header vLang={vLang} />

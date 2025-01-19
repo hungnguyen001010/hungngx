@@ -1,7 +1,7 @@
 "use client";
 
 import { useAuth } from "@/providers/auth";
-import { DownOutlined, UpOutlined } from "@ant-design/icons";
+import { DownOutlined, UpOutlined, CloseOutlined } from "@ant-design/icons";
 import { BookOpenIcon, NewspaperIcon, PencilSquareIcon, QuestionMarkCircleIcon } from "@heroicons/react/24/outline";
 import HomeIcon from "@heroicons/react/24/outline/HomeIcon";
 import { Affix, Col } from "antd";
@@ -37,6 +37,18 @@ const Sidebar = ({ isOpen, onClose }: { isOpen?: boolean; onClose?: () => void }
                     }}
                 >
                     <div className="first-group-icon px-6 space-y-6 finter-left">
+                        {isMobile && (
+                            <a
+                                href=""
+                                className={`flex-items-center gap-2 ${isHovered ? "w-[200px]" : ""}`}
+                                onClick={e => {
+                                    e.preventDefault();
+                                    onClose();
+                                }}
+                            >
+                                <CloseOutlined className="flex-center h-6 w-6 text-[#0B0C0D] hover:text-blue-400" size={24} width={"24px"} height={"24px"} />
+                            </a>
+                        )}
                         <a href="/" className={`flex-items-center gap-2 ${isHovered ? "w-[200px]" : ""}`}>
                             <HomeIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
                             <span className={`text-[#0B0C0D] hover:text-blue-400 ${isHovered ? "block" : "hidden"}`}>Trang chủ</span>
