@@ -29,14 +29,16 @@ const Navigation = ({ menuItems = [] }: { menuItems?: IMenu[] }) => {
     const { isMobile } = useAuth();
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
     const menuNewItems = [...menuItems];
-    const newItem = menuNewItems.slice(1).find(e => {
+    const newItem = menuNewItems?.slice(1).find(e => {
         return pathname == getPathname(e.linkUrl) || (e.children && e.children?.find(k => pathname == getPathname(k?.linkUrl)) != null);
     });
-    if (newItem) {
-        newItem.active = true;
-        menuNewItems[0].active = false;
-    } else if (pathname != "/") {
-        menuNewItems[0].active = false;
+    if (menuNewItems && menuNewItems[0]) {
+        if (newItem) {
+            newItem.active = true;
+            menuNewItems[0].active = false;
+        } else if (pathname != "/") {
+            menuNewItems[0].active = false;
+        }
     }
 
     return (

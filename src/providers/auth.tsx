@@ -111,14 +111,19 @@ export const AuthProvider: React.FC<{
                     }
                     return type.domain + type.path + url;
                 } else {
-                    console.log("type:", type, lang, url);
                     if (!url?.startsWith("?") && !url?.startsWith("/")) {
                         url = "/" + url;
                     }
                     if (type.domain == MAP_WEB_DOMAIN.HAPPY.domain) {
-                        return "/" + lang + "/happy-vietnam" + url;
+                        if (lang != "vi") {
+                            return "/" + lang + "/happy-vietnam" + url;
+                        }
+                        return "/happy-vietnam" + url;
                     }
-                    return "/" + lang + type.path + url;
+                    if (lang != "vi") {
+                        return "/" + lang + type.path + url;
+                    }
+                    return type.path + url;
                 }
             }
         },

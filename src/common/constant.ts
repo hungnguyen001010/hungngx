@@ -81,6 +81,10 @@ export const MAP_WEB_DOMAIN = {
         domain: PUBLIC_DOMAIN_WEB,
         path: "/search",
     },
+    IMAGES: {
+        domain: PUBLIC_DOMAIN_WEB,
+        path: "/images",
+    },
     SUBMISSION: {
         domain: PUBLIC_DOMAIN_HAPPY,
         path: "/contest-entry-detail",

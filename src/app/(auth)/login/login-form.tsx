@@ -9,7 +9,7 @@ import { useAuth } from "@/providers/auth";
 import { Button, notification } from "antd";
 import { validateEmail } from "@/utils/common-utils";
 import { postLogin } from "@/modules/auth/post-login";
-import { TOKEN_COOKIE_NAME } from "@/common/constant";
+import { MAP_WEB_DOMAIN, PUBLIC_DOMAIN_WEB, TOKEN_COOKIE_NAME } from "@/common/constant";
 import { useSearchParams } from "next/navigation";
 import { getHomeVietnam, getLinkLoginGoogle, getLinkVietnamPage } from "@/utils/url-utils";
 
@@ -18,7 +18,7 @@ const LoginForm: React.FC = () => {
     const [email, setEmail] = useState<string>("");
     const [password, setPassword] = useState<string>("");
     const [loading, setLoading] = useState<boolean>(false);
-    const { isMobile, t, gotoHome } = useAuth();
+    const { isMobile, t, gotoHome, getLink, useOpen } = useAuth();
     const searchParams = useSearchParams();
 
     async function LoginUser() {
@@ -88,7 +88,7 @@ const LoginForm: React.FC = () => {
                 <div
                     className="absolute w-full h-full bg-cover bg-center"
                     style={{
-                        backgroundImage: "url('https://www.vietnam.vn/wp-content/uploads/2024/10/ndo_br_f525c5123a388366da29-2410-1920x1282.jpeg')",
+                        backgroundImage: "url('" + getLink(MAP_WEB_DOMAIN.IMAGES, "ip-banner.jpeg") + "')",
                     }}
                 ></div>
                 <div className="relative px-8 py-14 flex items-center justify-center h-[840px] gap-4 w-full">
@@ -96,9 +96,10 @@ const LoginForm: React.FC = () => {
                         <div className="flex flex-col items-center mt-4 px-8  gap-[12px]">
                             <div className="flex items-center">
                                 <img
-                                    src="https://vrviet.vn/vietnam/resource/IMAGE/2024/12/24/f25541706a394d788576c9e0e3cca9c3"
+                                    src={getLink(MAP_WEB_DOMAIN.IMAGES, "full-logo.png")}
                                     alt="vietnam-icon"
                                     className="h-12 w-30"
+                                    onClick={() => gotoHome()}
                                 />
                             </div>
                             <div className="text-center text-[#142A6C] font-bold text-2xl">
@@ -227,7 +228,7 @@ const LoginForm: React.FC = () => {
             <div
                 className="w-full bg-cover bg-center"
                 style={{
-                    backgroundImage: "url('https://www.vietnam.vn/wp-content/uploads/2024/10/ndo_br_f525c5123a388366da29-2410-1920x1282.jpeg')",
+                    backgroundImage: "url('" + getLink(MAP_WEB_DOMAIN.IMAGES, "ip-banner.jpeg") + "')",
                 }}
             >
                 {/* Image on the left side */}
@@ -236,11 +237,7 @@ const LoginForm: React.FC = () => {
                 <div className="w-full max-w-md h-full flex flex-col justify-center pt-14">
                     <div className="flex flex-col items-center space-y-4 mb-6">
                         <div className="flex items-center">
-                            <img
-                                src="https://vrviet.vn/vietnam/resource/IMAGE/2024/12/24/f25541706a394d788576c9e0e3cca9c3"
-                                alt="vietnam-icon"
-                                className="h-12 w-30"
-                            />
+                            <img src={getLink(MAP_WEB_DOMAIN.IMAGES, "full-logo.png")} alt="vietnam-icon" className="h-12 w-30" onClick={() => gotoHome()} />
                         </div>
                         <div className="text-center text-[#142A6C] font-bold text-2xl">
                             <p className="mb-0 leading-35">{t("share.login")}</p>

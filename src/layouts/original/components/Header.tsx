@@ -9,9 +9,10 @@ import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/providers/auth";
 import ButtonLink from "@/components/client/common/btn-link";
 import { UserInfo } from "./UserInfo";
-import { LANG_COOKIE_NAME, MAP_WEB_DOMAIN } from "@/common/constant";
+import { LANG_COOKIE_NAME, MAP_WEB_DOMAIN, PUBLIC_DOMAIN_WEB } from "@/common/constant";
 import Cookies from "js-cookie";
 import { getHomeVietnam, getLinkByLang, getLinkEvents, getLinkSearch, getLinkVietnam, getLoginURL, getS3URL } from "@/utils/url-utils";
+import FrenchIcon from "@/components/Icons/FrenchIcon";
 
 interface LanguageOption {
     icon: JSX.Element;
@@ -130,7 +131,7 @@ const Header = ({ vLang }: { vLang: string }) => {
                         <img
                             className="h-10 w-22 cp-hover"
                             alt=""
-                            src="https://vrviet.vn/vietnam/resource/IMAGE/2024/12/24/f25541706a394d788576c9e0e3cca9c3"
+                            src={getLink(MAP_WEB_DOMAIN.IMAGES, "full-logo.png")}
                             onClick={() => {
                                 gotoHome();
                             }}
@@ -157,7 +158,7 @@ const Header = ({ vLang }: { vLang: string }) => {
                     <img
                         className="h-12 w-34 cp-hover"
                         alt=""
-                        src="https://vrviet.vn/vietnam/resource/IMAGE/2024/12/24/f25541706a394d788576c9e0e3cca9c3"
+                        src=""
                         onClick={() => {
                             gotoHome();
                         }}
@@ -186,7 +187,13 @@ const Header = ({ vLang }: { vLang: string }) => {
                             <ChevronDownIcon className="h-5 w-5 ml-2" />
                         </button>
                         {dropdownOpen && (
-                            <div className="absolute right-0 w-[180px] bg-white border rounded shadow-lg">
+                            <div
+                                className="absolute right-0 w-[180px] bg-white border rounded shadow-lg"
+                                style={{
+                                    height: (LANGE_OPTIONS?.length - 1) * 41 + "px",
+                                    zIndex: 2,
+                                }}
+                            >
                                 {LANGE_OPTIONS.filter(e => e.value != selectedOption.value).map((option, index) => (
                                     <a
                                         key={index}
