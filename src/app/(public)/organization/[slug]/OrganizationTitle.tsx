@@ -23,13 +23,13 @@ export default function OrganizationTitle({ author }: { author: IAuthor }) {
     const userId = author?.userId;
 
     useEffect(() => {
-        if (statusUser == "init" || statusUser == "loading" || !userId) {
+        if (statusUser == "init" || statusUser == "loading" || !author?.userId) {
             return;
         }
-        dispatch(fetchRelationAuthorEventAsync({ id: userId }));
-        dispatch(fetchEventsByAuthorAsync({ authorId: userId, page: 0, pageSize: 18 }));
+        dispatch(fetchRelationAuthorEventAsync({ id: author?.userId }));
+        dispatch(fetchEventsByAuthorAsync({ authorId: author?.userId, page: 0, pageSize: 18 }));
         dispatch(fetchPostsByAuthorAsync({ authorName: author?.userName, page: 0, pageSize: 18 }));
-    }, [statusUser, dispatch]);
+    }, [statusUser, author, dispatch]);
 
     if (!userId) {
         return <div className="flex flex-col justify-between items-center container mx-auto gap-3 w-[400px]"></div>;

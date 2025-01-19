@@ -28,13 +28,14 @@ const Navigation = ({ menuItems = [] }: { menuItems?: IMenu[] }) => {
     const pathname = usePathname();
     const { isMobile } = useAuth();
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-
     const menuNewItems = [...menuItems];
     const newItem = menuNewItems.slice(1).find(e => {
         return pathname == getPathname(e.linkUrl) || (e.children && e.children?.find(k => pathname == getPathname(k?.linkUrl)) != null);
     });
     if (newItem) {
         newItem.active = true;
+        menuNewItems[0].active = false;
+    } else if (pathname != "/") {
         menuNewItems[0].active = false;
     }
 

@@ -76,7 +76,9 @@ const CollapsePanel = ({ data }: { data: ITreeData }) => {
                 (typeof navigator !== "undefined" && navigator.mimeTypes && navigator.mimeTypes["application/pdf"] !== undefined) ||
                 (typeof window !== "undefined" && typeof window["PDFViewerElement"] === "function")
             );
-        } catch (ex) {}
+        } catch (ex) {
+            //no-error
+        }
         return false;
     };
 

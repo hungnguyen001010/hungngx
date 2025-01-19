@@ -47,14 +47,15 @@ const ClientCommopment = () => {
         if (statusUser == "init" || statusUser == "loading") {
             return;
         }
-        const currentUrl = new URL(window.location.href); // Lấy URL hiện tại
+
+        const textCurrent = decodeURIComponent(searchParams.get("text") || "").trim();
 
         // Kiểm tra và cập nhật param "date"
-        if (text) {
+        if (textCurrent) {
             dispatch(
                 fetchPostBySearchText({
                     search: {
-                        text: text,
+                        text: textCurrent,
                         category: "",
                         type: "",
                         time: "",
@@ -74,7 +75,7 @@ const ClientCommopment = () => {
                 }),
             );
         }
-    }, [statusUser, dispatch]);
+    }, [statusUser, searchParams, dispatch]);
     const loading = status == "init" || status == "loading";
 
     const handleSearch = (searchNew: SearchPostState) => {

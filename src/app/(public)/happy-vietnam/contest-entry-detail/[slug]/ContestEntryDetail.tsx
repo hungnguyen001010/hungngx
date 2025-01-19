@@ -92,8 +92,8 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
         if (statusUser == "init" || statusUser == "loading") {
             return;
         }
-        dispatch(fetchSubmissionBySlugAsync({ slug: submission.submissionId }));
-    }, [statusUser, dispatch]);
+        dispatch(fetchSubmissionBySlugAsync({ slug: submissionServer.submissionId }));
+    }, [statusUser, submissionServer, dispatch]);
 
     const handleShareLinkClick = (linkDetail: string) => {
         dispatch(postShareLinkSubmissionAsync({ id: submission.submissionId }));
