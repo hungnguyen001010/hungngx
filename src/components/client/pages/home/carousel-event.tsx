@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
-import ButtonPlayIcon from "../../common/button-play-icon";
 import { Modal } from "antd";
 import { formatDate } from "@/lib/dayutils";
 import { useAuth } from "@/providers/auth";

@@ -2,7 +2,6 @@ import NewsSectionHome from "@/layouts/original/components/NewsSectionHome";
 import { getPostByCategory, getPostByTag, getPostByTags } from "@/modules/pages/get-post";
 import React from "react";
 import { LayoutMain } from "./layout";
-import EventCalendar from "./_components/EventCalendar";
 import CarouselEvent from "@/components/client/pages/home/carousel-event";
 import { getEvents } from "@/modules/events/get-event";
 import { getCategoryBySlug } from "@/modules/categories/get-category";

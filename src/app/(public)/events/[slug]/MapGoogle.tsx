@@ -1,6 +1,4 @@
 "use client";
-import { GoogleMap, LoadScript, Marker } from "@react-google-maps/api";
-
 export const MapGoogle = ({ link, show }: { link: string; show: boolean }) => {
     const mapContainerStyle = {
         width: "100%",

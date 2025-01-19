@@ -7,7 +7,6 @@ import { RootState, useAppDispatch } from "@/store/store";
 import { IEventDetail } from "@/models/event";
 import { Button, notification } from "antd";
 import { StarOutlined } from "@ant-design/icons";
-import ButtonShare from "../../_components/client/ButtonShare";
 import { getFollowEventAsync, postFollowEventAsync, postUnfollowEventAsync, setEventDetails } from "@/action/eventDetailSlice";
 
 const StatisticItem = ({ count, label }) => (

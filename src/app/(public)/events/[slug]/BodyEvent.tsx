@@ -7,7 +7,7 @@ import { RootState, useAppDispatch } from "@/store/store";
 import { IEventDetail } from "@/models/event";
 import { Tabs, TabsProps } from "antd";
 import { CalendarOutlined } from "@ant-design/icons";
-import { LocationEvent } from "../../_components/client/LocationEvent";
+import { LocationEvent } from "./LocationEvent";
 import { setEventDetails } from "@/action/eventDetailSlice";
 import { formatDate } from "@/utils/dayutils";
 import _ from "lodash";

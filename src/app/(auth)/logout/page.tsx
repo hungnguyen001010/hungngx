@@ -1,4 +1,3 @@
-import FormLogin from '@/components/client/login/form-login';
 import { getSession } from '@/modules/auth/get-session';
 import { redirect } from 'next/navigation';
 

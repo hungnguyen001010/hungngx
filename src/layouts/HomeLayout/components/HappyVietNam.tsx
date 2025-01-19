@@ -9,23 +9,6 @@ import { useEffect } from "react";
 import { useSelector } from "react-redux";
 import Slider from "react-slick";
 
-const { Title } = Typography;
-
-const articles = [
-    {
-        title: "Tác phẩm: Mùa Xuân trên đỉnh Fansipan",
-        thumbnail: "https://tinyurl.com/xuantrendinhFan",
-    },
-    {
-        title: "Tác phẩm: Lễ hội đua thuyền chải Lô",
-        thumbnail: "https://tinyurl.com/thuyenchailo",
-    },
-    {
-        title: "Tác phẩm: The Artist's Look",
-        thumbnail: "https://tinyurl.com/theartistlookpic",
-    },
-];
-
 const HappyVietNameSection = () => {
     const dispatch = useAppDispatch();
     const status = useSelector((state: RootState) => state.happy.home["PHOTO_ALBUM"])?.status;
