@@ -11,6 +11,7 @@ export const getPageBySlug = async (slug: string) => {
     return data.data.docs[0];
 };
 
+
 // export const getPostByCategory = async (categories: string) => {
 //     const data = await getApiRequest<ListPostResponse>("/posts/?categories=" + categories);
 

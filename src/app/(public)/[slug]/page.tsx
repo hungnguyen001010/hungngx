@@ -4,12 +4,12 @@ import Layout, { Content } from "antd/es/layout/layout";
 import { Header as AntdHeader } from "antd/lib/layout/layout";
 import BreadcrumbNavigation from "@/components/BreadcrumbNavigation/BreadcrumbNavigation";
 import TagSection from "./TagSection";
-import { formatDate } from "@/utils/dayutils";
+import { formatDate, getDateSEO } from "@/utils/dayutils";
 import { getMetaSeo } from "@/utils/metaseo-utils";
 import { LayoutMain } from "../layout";
 import AuthorPost from "./AuthorPost";
 import ContentPost from "./ContentPost";
-import { getS3URL } from "@/utils/url-utils";
+import { getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
 import HeroSection from "@/layouts/original/components/HeroSection/HeroSection";
 import CarouselEvent from "@/components/client/pages/home/carousel-event";
 import HappyVietNameSection from "@/layouts/HomeLayout/components/HappyVietNam";
@@ -34,6 +34,13 @@ export async function generateMetadata({ params: { slug = "" } }: { params: { sl
             title: postDetail.title,
             description: postDetail?.description,
             image: postDetail?.thumbUrl,
+            url: getLinkVietnamPage(slug),
+            type: "article",
+            other: {
+                "article:published_time": getDateSEO(postDetail?.tsPublished),
+                "article:modified_time": getDateSEO(postDetail?.tsUpdated),
+                "article:publisher": "https://www.facebook.com/congthongtinvietnam",
+            },
         },
         postDetail?.meta,
     );

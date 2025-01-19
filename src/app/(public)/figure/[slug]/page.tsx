@@ -21,6 +21,10 @@ export async function generateMetadata({ params: { slug = "" } }: { params: { sl
             title: author?.displayName,
             description: author?.displayName,
             image: getS3URL(author?.banner || author?.avatarUrl || author?.avatar),
+            type: "article",
+            other: {
+                "article:publisher": "https://www.facebook.com/congthongtinvietnam",
+            },
         },
         author?.meta,
     );

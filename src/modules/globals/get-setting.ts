@@ -1,4 +1,4 @@
-import { GetSettingResponse } from "@/app/interfaces/api-response/api-response";
+import { GetPageSEOResponse, GetSettingResponse } from "@/app/interfaces/api-response/api-response";
 import { ListPostResponse } from "@/app/interfaces/api-response/api-success-response";
 import { IWebSetting } from "@/models/websetting";
 import { getApiRequest } from "@/utils/make-api-request";
@@ -15,4 +15,13 @@ export const getWebsetting = async () => {
         };
     }
     return data.data.setting;
+};
+
+export const getPageSEO = async (slug: string) => {
+    const data = await getApiRequest<GetPageSEOResponse>(`/setting/page-seo`, { vLang: getLang() });
+
+    if (!data || !data.success || !data.data || !data.data.pageSEO) {
+        return null;
+    }
+    return data.data.pageSEO[slug];
 };

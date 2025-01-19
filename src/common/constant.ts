@@ -3,8 +3,9 @@ export const LANG_COOKIE_NAME = "vLang";
 export const DEFAULT_LANG = 'vi';
 
 export const META_DATA = {
-    title: 'Việt nam',
-    description: "Vietnam's official website",
+    title: 'Vietnam.vn - Nền tảng quảng bá Việt Nam',
+    description: "Vietnam.vn - Nền tảng quảng bá Việt Nam, tin tức chính thức về Việt Nam, chính sách đối ngoại của Đảng và Nhà nước với các nước trong khu vực và trên thế giới. Cung cấp các thông tin chính thức về các hoạt động sự kiện văn hóa, du lịch, thể thao, điểm đến hấp dẫn nhất của Việt Nam.",
+    keywords: "Vietnam.vn, Việt Nam, Thông tin đối ngoại, Thông tin chính thức về Việt Nam, quảng bá Việt Nam, Thông tin du lịch Việt Nam, sự kiện nổi bật Việt Nam",
     icon: '/favicon.ico'
 };
 

@@ -3,9 +3,19 @@ import ClientCommopment from "./client";
 import { notFound } from "next/navigation";
 import { getTopDestination } from "@/modules/authors/get-author";
 import { LayoutMain } from "../layout";
+import { getLinkVietnamPage } from "@/utils/url-utils";
+import { getPageSEO } from "@/modules/globals/get-setting";
 
-export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
-    const metaSeo = getMetaSeo({});
+export async function generateMetadata() {
+    const slug = "destination";
+    const pageSEO = await getPageSEO("/" + slug);
+
+    const metaSeo = getMetaSeo({
+        ...pageSEO,
+        url: getLinkVietnamPage(slug),
+        type: "website",
+    });
+
     return {
         ...metaSeo,
     };
@@ -13,7 +23,6 @@ export async function generateMetadata({ params: { slug = "" } }: { params: { sl
 
 export default async function Page({ params: { slug = "" } }: { params: any }) {
     const topDestination = await getTopDestination();
-    console.log("topDestination", topDestination);
     if (!topDestination) {
         return notFound();
     }

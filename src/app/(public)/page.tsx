@@ -9,6 +9,25 @@ import { getCategoryBySlug } from "@/modules/categories/get-category";
 import HappyVietNameSection from "@/layouts/HomeLayout/components/HappyVietNam";
 import HomeVideoGallery from "@/layouts/HomeLayout/components/HomeVideoGallery";
 import Multimedia from "@/layouts/HomeLayout/components/Multimedia";
+import { getMetaSeo } from "@/utils/metaseo-utils";
+import { getLinkVietnamPage } from "@/utils/url-utils";
+import { getPageSEO } from "@/modules/globals/get-setting";
+
+export async function generateMetadata() {
+    const slug = "";
+    const pageSEO = await getPageSEO("/" + slug);
+
+    const metaSeo = getMetaSeo({
+        ...pageSEO,
+        url: getLinkVietnamPage(slug),
+        type: "website",
+    });
+
+    return {
+        ...metaSeo,
+    };
+}
+
 export default async function Home() {
     const postChinhTri = await getPostByCategory("371cdfb31b1e472c88bf7a121bb908b6", 6);
     const postChinhTriCate = await getCategoryBySlug("chinh-tri");

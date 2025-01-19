@@ -10,6 +10,7 @@ import NewsSectionEvent from "./NewsSectionEvent";
 import { LayoutMain } from "../../layout";
 import EventRecomendSection from "./EventRecomendSection";
 import { getS3URL } from "@/utils/url-utils";
+import { getDateSEO } from "@/utils/dayutils";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
     if (!slug) {
@@ -25,6 +26,14 @@ export async function generateMetadata({ params: { slug = "" } }: { params: { sl
         title: detailEvent?.meta?.title || detailEvent.title,
         description: detailEvent?.meta?.description || detailEvent?.title,
         image: getS3URL(detailEvent?.meta?.image || detailEvent?.thumbUrl),
+        type: "article",
+        other: {
+            "article:start_time": getDateSEO(detailEvent?.tsStart),
+            "article:end_time": getDateSEO(detailEvent?.tsEnd),
+            "article:published_time": getDateSEO(detailEvent?.tsPublished),
+            "article:modified_time": getDateSEO(detailEvent?.tsUpdated),
+            "article:publisher": "https://www.facebook.com/congthongtinvietnam",
+        },
     });
 
     return {

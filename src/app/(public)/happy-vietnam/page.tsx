@@ -6,7 +6,12 @@ import { IHpvnEvent } from "@/models/hpvn";
 import { getHpvnOutstands } from "@/modules/hpvn/get-hpvn";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
-    const metaSeo = getMetaSeo({});
+    const metaSeo = getMetaSeo({
+        type: "article",
+        other: {
+            "article:publisher": "https://www.facebook.com/congthongtinvietnam",
+        },
+    });
     return {
         ...metaSeo,
     };

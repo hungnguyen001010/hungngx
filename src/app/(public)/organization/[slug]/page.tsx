@@ -3,7 +3,7 @@ import { getAuthorById, getAuthorByUsername } from "@/modules/authors/get-author
 import OrganizationTitle from "./OrganizationTitle";
 import { getMetaSeo } from "@/utils/metaseo-utils";
 import { LayoutMain } from "../../layout";
-import { getS3URL } from "@/utils/url-utils";
+import { getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
     if (!slug) {
@@ -20,6 +20,11 @@ export async function generateMetadata({ params: { slug = "" } }: { params: { sl
         title: author.displayName,
         description: author.displayName,
         image: getS3URL(author.avatarUrl || author.avatar),
+        url: getLinkVietnamPage("organization/" + slug),
+        type: "article",
+        other: {
+            "article:publisher": "https://www.facebook.com/congthongtinvietnam",
+        },
     });
 
     return {

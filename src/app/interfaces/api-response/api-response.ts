@@ -4,6 +4,7 @@ import { ICategory } from "@/models/category";
 import { IComment } from "@/models/comment";
 import { IGroupCategory } from "@/models/destination";
 import { IEvent, IEventDetail } from "@/models/event";
+import { IMetaSEO } from "@/models/metaseo";
 import { IPost, IPostDetail } from "@/models/post";
 import { IResource } from "@/models/resource";
 import { ISubmission } from "@/models/submission";
@@ -78,6 +79,10 @@ export interface RelationResponse {
 
 export interface GetSettingResponse {
     setting: IWebSetting;
+}
+
+export interface GetPageSEOResponse {
+    pageSEO: Record<string, IMetaSEO>;
 }
 
 export type PostResourceResponse = {

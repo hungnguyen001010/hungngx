@@ -9,7 +9,7 @@ import "./globals.css";
 import ThemeProvider from "./ThemeProvider";
 import { AuthProvider } from "@/providers/auth";
 import { headers, cookies } from "next/headers";
-import { DEFAULT_LANG, LANG_COOKIE_NAME } from "@/common/constant";
+import { DEFAULT_LANG, LANG_COOKIE_NAME, META_DATA } from "@/common/constant";
 import { SettingsProvider } from "@/providers/setting";
 import { getWebsetting as getWebSettings } from "@/modules/globals/get-setting";
 import { getLang } from "@/utils/vlang";
@@ -26,10 +26,16 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-    title: "Việt nam",
-    description: "Vietnam's official website",
+    title: META_DATA.title,
+    description: META_DATA.description,
+    keywords: META_DATA.keywords,
     icons: {
-        icon: "/favicon.ico",
+        icon: META_DATA.icon,
+    },
+    openGraph: {
+        title: META_DATA.title,
+        description: META_DATA.description,
+        images: META_DATA.icon,
     },
 };
 

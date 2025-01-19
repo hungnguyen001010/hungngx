@@ -1,11 +1,18 @@
+import type { Metadata } from "next";
 import { META_DATA } from "@/common/constant";
 import { IMetaSEO } from "@/models/metaseo";
 import { getS3URL } from "./url-utils";
-
-export const getMetaSeo = (info?: { title?: string; description?: string; image?: string }, meta?: IMetaSEO) => {
+import { headers } from "next/headers";
+export const getMetaSeo = (info?: {
+    title?: string; description?: string; image?: string, keywords?: string, url?: string, type?: 'website' | 'article',
+    other?: {
+        [name: string]: string | number | Array<string | number>;
+    },
+}, meta?: IMetaSEO): Metadata => {
     const title = meta?.title || info?.title || info?.description || meta?.description || META_DATA.title;
     const description = meta?.description || info?.description || title || META_DATA.description;
-    const images = getS3URL(meta?.image || info?.image || META_DATA.icon);
+    const images = getS3URL(meta?.image || info?.image) || META_DATA.icon;
+    const keywords = meta?.keywords || info?.keywords;
 
     return {
         title: title,
@@ -13,10 +20,16 @@ export const getMetaSeo = (info?: { title?: string; description?: string; image?
         icons: {
             icon: META_DATA?.icon,
         },
+        keywords: keywords,
         openGraph: {
             title: title,
             description: description,
             images: images,
+            type: info?.type,
+            siteName: META_DATA.title,
+            url: info?.url,
+            locale: "vi_VN",
         },
+        other: info?.other,
     };
 };

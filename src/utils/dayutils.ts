@@ -10,6 +10,11 @@ export const getFullDate = (dateString: string | number): string => {
     return date.format('YYYY-MM-DD HH:mm:ss');
 };
 
+export const getDateSEO = (dateString: string | number): string => {
+    // Chuyển đổi timestamp (timespan) thành ngày theo định dạng ISO với timezone UTC
+    return dayjs(dateString).format('YYYY-MM-DDTHH:mm:ssZ');
+};
+
 export const formatDate = (dateString: string | number, format: string = "DD/MM/YYYY", forceDay: boolean = false): string => {
     const date = dayjs(dateString);
     const now = dayjs();

@@ -6,6 +6,7 @@ import ClientCommopment from "./client";
 import { getDestinationBySlug } from "@/modules/destination/get-destination";
 import HeroSection from "../HeroSection/HeroSection";
 import { getSubmissions } from "@/modules/hpvn/get-hpvn";
+import { getLinkVietnamPage } from "@/utils/url-utils";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
     if (!slug) {
@@ -22,6 +23,8 @@ export async function generateMetadata({ params: { slug = "" } }: { params: { sl
             title: destination?.destination?.displayName || destination?.category?.label,
             description: destination?.destination?.displayName || destination?.category?.description,
             image: destination?.destination?.avatar || destination?.destination?.avatarUrl || destination?.category?.thumbUrl,
+            url: getLinkVietnamPage("destination/" + slug),
+            type: "website",
         },
         destination?.destination?.meta || destination?.category?.meta,
     );

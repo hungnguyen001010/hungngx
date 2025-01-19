@@ -3,20 +3,21 @@ import { notFound } from "next/navigation";
 import CategoryInfo from "./CategoryInfo";
 import { LayoutMain } from "../layout";
 import { getMetaSeo } from "@/utils/metaseo-utils";
-import { getS3URL } from "@/utils/url-utils";
+import { getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
+import { getPageSEO } from "@/modules/globals/get-setting";
 
 export async function generateMetadata() {
-    const category = await getCategoryBySlug("enterprise");
+    const slug = "enterprise";
 
-    if (!category) {
-        return getMetaSeo();
-    }
+    const category = await getCategoryBySlug(slug);
+
+    const pageSEO = await getPageSEO("/" + slug);
 
     const metaSeo = getMetaSeo(
         {
-            title: category.label,
-            description: category?.description,
-            image: category?.thumbUrl,
+            ...pageSEO,
+            url: getLinkVietnamPage(slug),
+            type: "website",
         },
         category?.meta,
     );

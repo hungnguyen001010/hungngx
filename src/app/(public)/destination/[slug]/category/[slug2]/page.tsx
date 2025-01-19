@@ -2,11 +2,11 @@ import { getCategoryBySlug } from "@/modules/categories/get-category";
 import { notFound } from "next/navigation";
 import CategoryInfo from "./CategoryInfo";
 import { getMetaSeo } from "@/utils/metaseo-utils";
-import { getS3URL } from "@/utils/url-utils";
+import { getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
 import { LayoutMain } from "@/app/(public)/layout";
 import { getDestinationBySlug } from "@/modules/destination/get-destination";
 
-export async function generateMetadata({ params: { slug2 = "" } }: { params: { slug2: string } }) {
+export async function generateMetadata({ params: { slug = "", slug2 = "" } }: { params: { slug: string; slug2: string } }) {
     if (!slug2) {
         return getMetaSeo();
     }
@@ -21,6 +21,11 @@ export async function generateMetadata({ params: { slug2 = "" } }: { params: { s
             title: category.label,
             description: category?.description,
             image: category?.thumbUrl,
+            url: getLinkVietnamPage("destination/" + slug + "/category/" + slug2),
+            type: "article",
+            other: {
+                "article:publisher": "https://www.facebook.com/congthongtinvietnam",
+            },
         },
         category?.meta,
     );
