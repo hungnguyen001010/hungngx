@@ -7,6 +7,8 @@ import { ITreeData } from "@/models/treeData";
 import { formatFileSize } from "@/utils/common-utils";
 import { IResource } from "@/models/resource";
 import { getS3URL } from "@/utils/url-utils";
+import { openDoc } from "@/action/docViewerSlice";
+import { useAppDispatch } from "@/store/store";
 
 const { Panel } = Collapse;
 
@@ -27,6 +29,8 @@ interface IDocument {
 }
 
 const CollapsePanel = ({ data }: { data: ITreeData }) => {
+    const dispatch = useAppDispatch();
+
     const panels = data.children || [];
     const [activeKey, setActiveKey] = useState<string | string[]>([]);
     const [activeKeyChild, setActiveKeyChild] = useState<string | string[]>([]);
@@ -46,6 +50,16 @@ const CollapsePanel = ({ data }: { data: ITreeData }) => {
         a.click();
     };
 
+    const handleViewDocument = (item: IResource) => {
+        dispatch(
+            openDoc({
+                type: item.contentType,
+                name: item.fileName,
+                url: getS3URL(item.signedUrl),
+            }),
+        );
+    };
+
     const getFileIcon = (type: string) => {
         switch (type) {
             case "pdf":
@@ -55,6 +69,15 @@ const CollapsePanel = ({ data }: { data: ITreeData }) => {
             default:
                 return null;
         }
+    };
+    const isSupported = () => {
+        try {
+            return (
+                (typeof navigator !== "undefined" && navigator.mimeTypes && navigator.mimeTypes["application/pdf"] !== undefined) ||
+                (typeof window !== "undefined" && typeof window["PDFViewerElement"] === "function")
+            );
+        } catch (ex) {}
+        return false;
     };
 
     const getFileIconByType = (type: string) => {
@@ -70,10 +93,8 @@ const CollapsePanel = ({ data }: { data: ITreeData }) => {
                 return null;
         }
     };
-    console.log("panels", data, panels);
     return (
         <Collapse
-            accordion
             activeKey={activeKey}
             onChange={handleCollapseChange}
             expandIcon={({ isActive }) => (isActive ? <MinusOutlined style={{ color: "black" }} /> : <PlusOutlined style={{ color: "black" }} />)}
@@ -84,7 +105,6 @@ const CollapsePanel = ({ data }: { data: ITreeData }) => {
                 <Panel header={panel?.category?.label} key={index.toString()} style={{ borderBottom: index !== panels.length - 1 ? "solid 1px #ebebeb" : "" }}>
                     {panel?.children?.length != 0 && (
                         <Collapse
-                            accordion
                             activeKey={activeKeyChild}
                             onChange={handleCollapseChangeChild}
                             expandIcon={({ isActive }) =>
@@ -107,6 +127,11 @@ const CollapsePanel = ({ data }: { data: ITreeData }) => {
                                         dataSource={panelChild?.files}
                                         renderItem={item => (
                                             <List.Item
+                                                className="cp-hover"
+                                                onClick={e => {
+                                                    e.preventDefault();
+                                                    handleViewDocument(item);
+                                                }}
                                                 actions={[
                                                     <Button
                                                         type="link"
@@ -140,6 +165,11 @@ const CollapsePanel = ({ data }: { data: ITreeData }) => {
                             dataSource={panel?.files}
                             renderItem={item => (
                                 <List.Item
+                                    className="cp-hover"
+                                    onClick={e => {
+                                        e.preventDefault();
+                                        handleViewDocument(item);
+                                    }}
                                     actions={[<Button type="link" icon={<DownloadOutlined onClick={() => handleDownLoadDocument(item)} />} key="download" />]}
                                     style={{
                                         backgroundColor: "#FFFFFF",

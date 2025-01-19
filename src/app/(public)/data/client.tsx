@@ -7,6 +7,7 @@ import DocumentHeader from "./Document/DocumentHeader";
 import DocumentList from "./Document/DocumentList";
 import DocCard from "./Document/DocumentList/DocCard";
 import { ITreeData } from "@/models/treeData";
+import ModelViewer from "./ModelViewer";
 
 const ClientCommopment = ({ listData }: { listData: ITreeData[] }) => {
     const listColorTitle = ["bg-[#D5F1E1]", "bg-[#d1dff0]", "bg-[#dacff0]", "bg-[#D5F1E1]", "bg-[#fff3d1]", "bg-[#EEEEEE]", "bg-[#d1dff0]"];
@@ -44,8 +45,8 @@ const ClientCommopment = ({ listData }: { listData: ITreeData[] }) => {
                             </Col>
                         ))}
                     </Row>
-                    <DocumentList />
                 </div>
+                <ModelViewer />
             </div>
         </div>
     );

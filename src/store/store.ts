@@ -20,6 +20,7 @@ import happySlice from '@/action/happySlice';
 import popupModalSlice from '@/action/popupModalSlice';
 import commentSlice from '@/action/commentSlice';
 import bookmarkSlice from '@/action/bookmarkSlice';
+import docViewerSlice from '@/action/docViewerSlice';
 
 export const store = configureStore({
     devTools: process.env.NODE_ENV === 'development',
@@ -38,6 +39,7 @@ export const store = configureStore({
         happy: happySlice.reducer,
         comment: commentSlice.reducer,
         bookmark: bookmarkSlice.reducer,
+        docViewer: docViewerSlice.reducer,
     }),
 });
 
