@@ -15,10 +15,14 @@ import toquoc from "@/assests/images/authors/toquoc.png";
 import tuoitre from "@/assests/images/authors/tuoitre.png";
 import vietbao from "@/assests/images/authors/vietbao.png";
 import { useAuth } from "@/providers/auth";
+import { IMenu } from "@/app/interfaces/types";
+import { subListTwo } from "@/utils/common-utils";
+import { useRouter } from "next/navigation";
 
-const Footer = () => {
+const Footer = ({ footerItems = [] }: { footerItems?: IMenu[] }) => {
     const { isMobile } = useAuth();
-
+    const s: Record<string, string> = {};
+    const footerList = subListTwo(footerItems);
     const items = [
         {
             src: vietnamnet,
@@ -53,6 +57,42 @@ const Footer = () => {
             alt: "Tuổi trẻ",
         },
     ];
+
+    const router = useRouter();
+
+    const customUrl = (url: string, open: boolean) => {
+        if (url.startsWith("http://") || url.startsWith("https://")) {
+            if (open) {
+                window.open(url, "_blank");
+            } else {
+                window.open(url, "_self");
+            }
+        } else {
+            if (window.location.hostname.endsWith(".vrviet.vn")) {
+                if (url?.startsWith("/")) {
+                    url = "/" + url;
+                }
+                if (open) {
+                    window.open("https://vrviet.vn" + url, "_blank");
+                } else {
+                    window.open("https://vrviet.vn" + url, "_self");
+                }
+            } else {
+                if (open) {
+                    window.open(url, "_blank");
+                } else {
+                    router.push(url);
+                }
+            }
+        }
+    };
+
+    const handleClick = (itemCurrent: IMenu) => {
+        if (itemCurrent && itemCurrent.linkUrl) {
+            customUrl(itemCurrent.linkUrl, itemCurrent.openNewTab);
+        }
+    };
+
     return (
         <footer className="bg-white w-full text-sm">
             <div className="container mx-auto">
@@ -101,116 +141,33 @@ const Footer = () => {
 
                         {/* Navigation Sections */}
                         <div className="col-span-2 grid grid-cols-2 gap-4">
-                            <ul>
-                                <li>
-                                    <a href="#" className="text-[#808080] text-sm hover:text-blue-600">
-                                        Events
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" className="text-[#808080] text-sm hover:text-blue-600">
-                                        Political Activities
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" className="text-[#808080] text-sm hover:text-blue-600">
-                                        News
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" className="text-[#808080] text-sm hover:text-blue-600">
-                                        Destination
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" className="text-[#808080] text-sm hover:text-blue-600">
-                                        Happy Vietnam
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" className="text-[#808080] text-sm hover:text-blue-600">
-                                        Enterprise
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" className="text-[#808080] text-sm hover:text-blue-600">
-                                        Figure
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" className="text-[#808080] text-sm hover:text-blue-600">
-                                        Multimedia
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" className="text-[#808080] text-sm hover:text-blue-600">
-                                        Data
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" className="text-[#808080] text-sm hover:text-blue-600">
-                                        Authority of external information
-                                    </a>
-                                </li>
-                            </ul>
-                            <ul>
-                                <li>
-                                    <a href="#" className="text-[#808080] text-sm hover:text-blue-600">
-                                        Politics
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" className="text-[#808080] text-sm hover:text-blue-600">
-                                        Economics
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" className="text-[#808080] text-sm hover:text-blue-600">
-                                        Culture – Society
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" className="text-[#808080] text-sm hover:text-blue-600">
-                                        Travel
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" className="text-[#808080] text-sm hover:text-blue-600">
-                                        Science – Technology
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" className="text-[#808080] text-sm hover:text-blue-600">
-                                        Sports
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" className="text-[#808080] text-sm hover:text-blue-600">
-                                        World
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" className="text-[#808080] text-sm hover:text-blue-600">
-                                        Video
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" className="text-[#808080] text-sm hover:text-blue-600">
-                                        Human Rights
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" className="text-[#808080] text-sm hover:text-blue-600">
-                                        Border and territory
-                                    </a>
-                                </li>
-                            </ul>
+                            {footerList?.map((footerChilds, idx) => {
+                                return (
+                                    <ul key={idx} className="flex flex-col gap-[9px]">
+                                        {footerChilds?.map((item, id) => (
+                                            <li>
+                                                <a
+                                                    key={id}
+                                                    href={item.linkUrl}
+                                                    onClick={e => {
+                                                        e.preventDefault();
+                                                        handleClick(item);
+                                                    }}
+                                                    className="text-[#808080] text-sm hover:text-blue-600"
+                                                >
+                                                    {item.label}
+                                                </a>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                );
+                            })}
                         </div>
 
                         {/* Support Section */}
                         <div>
                             <h4 className="text-sm font-semibold mb-2">Hỗ trợ</h4>
-                            <ul>
+                            <ul className="flex flex-col gap-[9px]">
                                 <li>
                                     <a href="http://chat.vietnam.vn/chat" className="text-[#808080] text-sm hover:text-blue-600">
                                         Trung tâm trợ giúp
@@ -226,8 +183,14 @@ const Footer = () => {
                     </div>
 
                     {/* Footer Bottom */}
-                    <div className={`flex justify-between items-center my-4 ml-6 gap-4 ${isMobile ? "flex flex-col justify-center items-center w-[85%] mx-auto" : ""}`}>
-                        <span className={`text-sm text-gray-900 ${isMobile ? "text-center" : ""}`}>Giấy phép số 16/GP-TTĐT do Cục PTTH&TTĐT cấp ngày 21/03/2023</span>
+                    <div
+                        className={`flex justify-between items-center my-4 ml-6 gap-4 ${
+                            isMobile ? "flex flex-col justify-center items-center w-[85%] mx-auto" : ""
+                        }`}
+                    >
+                        <span className={`text-sm text-gray-900 ${isMobile ? "text-center" : ""}`}>
+                            Giấy phép số 16/GP-TTĐT do Cục PTTH&TTĐT cấp ngày 21/03/2023
+                        </span>
                         <div className={`flex ${isMobile ? "flex-col space-y-4" : "space-x-4"}`}>
                             <span className="finter-tech text-gray-400">
                                 Theo dõi <span className="font-bold font-inter-body-2-trong text-blue-900">Vietnam.vn</span> trên

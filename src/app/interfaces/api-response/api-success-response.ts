@@ -18,6 +18,11 @@ export interface MenuListResponse {
   menu: IMenu[];
 }
 
+export interface FooterListResponse {
+  error: number;
+  footer: IMenu[];
+}
+
 export interface GetUserInfoResponse {
   user: UserInfoType;
   token: string;

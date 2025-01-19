@@ -11,12 +11,12 @@ import { validateEmail } from "@/utils/common-utils";
 import { postLogin } from "@/modules/auth/post-login";
 import { TOKEN_COOKIE_NAME } from "@/common/constant";
 import { useSearchParams } from "next/navigation";
-import { getHomeVietnam, getLinkLoginGoogle } from "@/utils/url-utils";
+import { getHomeVietnam, getLinkLoginGoogle, getLinkVietnamPage } from "@/utils/url-utils";
 
 const LoginForm: React.FC = () => {
     const [show, setShow] = useState(false);
-    const [email, setEmail] = useState<string>("test@gmail.com");
-    const [password, setPassword] = useState<string>("Aa@123456");
+    const [email, setEmail] = useState<string>("");
+    const [password, setPassword] = useState<string>("");
     const [loading, setLoading] = useState<boolean>(false);
     const { isMobile, t } = useAuth();
     const searchParams = useSearchParams();
@@ -204,11 +204,11 @@ const LoginForm: React.FC = () => {
                             <div className="mt-4 flex items-center">
                                 <label className="text-sm text-gray-700" htmlFor="acceptTerms">
                                     Bạn đăng nhập là đồng ý với{" "}
-                                    <a href="/terms" className="text-primary hover:text-blue-700 underline">
+                                    <a href={getLinkVietnamPage("/docx/chinh_sac_bao_mat.docx")} className="text-primary hover:text-blue-700 underline">
                                         điều khoản sử dụng{" "}
                                     </a>
                                     và
-                                    <a href="/terms" className="text-primary hover:text-blue-700 underline">
+                                    <a href={getLinkVietnamPage("/docx/chinh_sac_bao_mat.docx")} className="text-primary hover:text-blue-700 underline">
                                         {" "}
                                         chính sách bảo mật{" "}
                                     </a>
@@ -345,11 +345,11 @@ const LoginForm: React.FC = () => {
                         <div className="mt-4 flex items-center">
                             <label className="text-sm text-gray-700" htmlFor="acceptTerms">
                                 Bạn đăng nhập là đồng ý với{" "}
-                                <a href="/terms" className="text-primary hover:text-blue-700 underline">
+                                <a href={getLinkVietnamPage("/docx/chinh_sac_bao_mat.docx")} className="text-primary hover:text-blue-700 underline">
                                     điều khoản sử dụng{" "}
                                 </a>
                                 và
-                                <a href="/terms" className="text-primary hover:text-blue-700 underline">
+                                <a href={getLinkVietnamPage("/docx/chinh_sac_bao_mat.docx")} className="text-primary hover:text-blue-700 underline">
                                     {" "}
                                     chính sách bảo mật{" "}
                                 </a>

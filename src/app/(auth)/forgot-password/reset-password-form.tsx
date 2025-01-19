@@ -18,8 +18,8 @@ const ResetPasswordForm = ({ idOtp }: { idOtp: string }) => {
     const [show, setShow] = useState(false);
     const [repairshow, setRepairShow] = useState(false);
     const [otp, setOtp] = useState<string>("");
-    const [password, setPassword] = useState<string>("Aa@123456");
-    const [repairpassword, setRepairPassword] = useState("Aa@123456");
+    const [password, setPassword] = useState<string>("");
+    const [repairpassword, setRepairPassword] = useState("");
     const [loading, setLoading] = useState<boolean>(false);
     const { isMobile } = useAuth();
     const router = useRouter();

@@ -59,3 +59,14 @@ export const formatFileSize = (size: number): string => {
     const i = Math.floor(Math.log(size) / Math.log(1024));
     return `${(size / Math.pow(1024, i)).toFixed(2)} ${units[i]}`;
 };
+
+export const subListTwo = <T>(listAll: T[]): T[][] => {
+    try {
+        const index = listAll?.length / 2;
+        const list1 = listAll.slice(0, index);
+        const list2 = listAll.slice(index);
+        return [list1, list2];
+    } catch (_) {
+        return [listAll, []];
+    }
+};

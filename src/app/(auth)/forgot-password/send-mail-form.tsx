@@ -16,9 +16,9 @@ import { CheckCircleFilled } from "@ant-design/icons";
 const SendMailForm = ({ onChangeStep }: { onChangeStep: (id: string) => void }) => {
     const [show, setShow] = useState(false);
     const [repairshow, setRepairShow] = useState(false);
-    const [email, setEmail] = useState<string>("test@gmail.com");
-    const [password, setPassword] = useState<string>("Aa@123456");
-    const [repairpassword, setRepairPassword] = useState("Aa@123456");
+    const [email, setEmail] = useState<string>("");
+    const [password, setPassword] = useState<string>("");
+    const [repairpassword, setRepairPassword] = useState("");
     const [loading, setLoading] = useState<boolean>(false);
     const { isMobile } = useAuth();
     const [error, setError] = useState<boolean>(false);

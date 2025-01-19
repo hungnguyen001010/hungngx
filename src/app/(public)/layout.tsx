@@ -9,6 +9,8 @@ import ContestEntryDetailPost from "./happy-vietnam/ContestEntryDetail/Post";
 import ModelLogin from "../../components/client/ModelLogin";
 import ModelShareLink from "../../components/client/ModelShareLink";
 import { getLang } from "@/utils/vlang";
+import { getMenu } from "@/modules/globals/get-menu";
+import { getFooter } from "@/modules/globals/get-setting";
 
 export async function LayoutMain({
     children,
@@ -28,7 +30,6 @@ export async function LayoutMain({
 
     return (
         <div className="w-full">
-            <Menu />
             {hero && postHeros ? (
                 <div className="min-h-[51rem] w-full max-h-[51rem] d-flex">
                     <HeroSection posts={postHeros} />
@@ -50,12 +51,18 @@ export async function LayoutMain({
 
 export default async function LandingLayout({ children }: { children: React.ReactNode }) {
     const vLang = getLang();
+    const footerItems = await getFooter();
+
+    console.log("footerItems", footerItems);
 
     return (
         <main className="flex min-h-screen flex-col items-center">
             <Header vLang={vLang} />
+            <div className="w-full">
+                <Menu />
+            </div>
             {children}
-            <Footer />
+            <Footer footerItems={footerItems} />
         </main>
     );
 }

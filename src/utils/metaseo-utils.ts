@@ -25,7 +25,7 @@ export const getMetaSeo = (info?: {
             title: title,
             description: description,
             images: images,
-            type: info?.type,
+            type: info?.type || 'website',
             siteName: META_DATA.title,
             url: info?.url,
             locale: "vi_VN",

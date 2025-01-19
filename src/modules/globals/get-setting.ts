@@ -1,7 +1,7 @@
 import { GetPageSEOResponse, GetSettingResponse } from "@/app/interfaces/api-response/api-response";
-import { ListPostResponse } from "@/app/interfaces/api-response/api-success-response";
+import { FooterListResponse, ListPostResponse, MenuListResponse } from "@/app/interfaces/api-response/api-success-response";
 import { IWebSetting } from "@/models/websetting";
-import { getApiRequest } from "@/utils/make-api-request";
+import { getApiRequest, makeApiRequest } from "@/utils/make-api-request";
 import { getLang } from "@/utils/vlang";
 
 export const getWebsetting = async () => {
@@ -25,3 +25,15 @@ export const getPageSEO = async (slug: string) => {
     }
     return data.data.pageSEO[slug];
 };
+
+export const getFooter = async () => {
+    const lang = await getLang();
+
+    const data = await makeApiRequest<FooterListResponse>("/setting/footer", { vLang: lang });
+
+    if (!data || !data.data || data.error != 0 || !data.data.footer) {
+        return [];
+    }
+    return data.data.footer;
+};
+
