@@ -1,6 +1,7 @@
 "use client";
 
 import { fetchRelationAuthorEventAsync, postRelationFollowByAuthorIdAsync, postRelationUnfollowByAuthorIdAsync } from "@/action/relationAuthorSlice";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
 import LoadingData from "@/components/LoadingData";
 import { IAuthor, IRelation } from "@/models/author";
 import { useAuth } from "@/providers/auth";
@@ -11,7 +12,7 @@ import { useEffect } from "react";
 import { useSelector } from "react-redux";
 
 const OrganizerItem = ({ organizer }: { organizer: IAuthor }) => {
-    const { profile, statusUser, t } = useAuth();
+    const { profile, statusUser, t, useOpen } = useAuth();
     const dispatch = useAppDispatch();
 
     const { relations, status: statusRelationAuthor } = useSelector((state: RootState) => state.relation);
@@ -55,7 +56,7 @@ const OrganizerItem = ({ organizer }: { organizer: IAuthor }) => {
                     }}
                     className="cp-hover"
                     onClick={() => {
-                        window.open("/organization/" + organizer?.userName, "_self");
+                        useOpen(MAP_WEB_DOMAIN.ORGANIZATION, organizer?.userName, "_self");
                     }}
                 />
                 <div style={{ textAlign: "center", flex: "1" }}>
@@ -63,7 +64,7 @@ const OrganizerItem = ({ organizer }: { organizer: IAuthor }) => {
                         style={{ margin: "0 0 8px", fontSize: "16px" }}
                         className="cp-hover"
                         onClick={() => {
-                            window.open("/organization/" + organizer?.userName, "_self");
+                            useOpen(MAP_WEB_DOMAIN.ORGANIZATION, organizer?.userName, "_self");
                         }}
                     >
                         {organizer.displayName}

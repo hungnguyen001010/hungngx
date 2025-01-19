@@ -11,9 +11,10 @@ import { IEventDetail } from "@/models/event";
 import { IRelation } from "@/models/author";
 import { fetchRelationAuthorEventAsync, postRelationFollowByAuthorIdAsync, postRelationUnfollowByAuthorIdAsync } from "@/action/relationAuthorSlice";
 import { getS3URL } from "@/utils/url-utils";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
 
 export default function TitleHeroEvent({ detailEvent }: { detailEvent: IEventDetail }) {
-    const { profile, statusUser,  useActionPermisson, t } = useAuth();
+    const { profile, statusUser, useActionPermisson, t, useOpen } = useAuth();
     const dispatch = useAppDispatch();
 
     const { relations, status: statusRelationAuthor } = useSelector((state: RootState) => state.relation);
@@ -37,7 +38,7 @@ export default function TitleHeroEvent({ detailEvent }: { detailEvent: IEventDet
                     alt={detailEvent.author.displayName}
                     className={`h-[32px] w-[32px] object-cover cp-hover`}
                     onClick={() => {
-                        window.open("/organization/" + detailEvent.author.userName, "_self");
+                        useOpen(MAP_WEB_DOMAIN.ORGANIZATION, detailEvent.author.userName, "_self");
                     }}
                 />
                 <div className={`flex items-center gap-event`}>
@@ -45,7 +46,7 @@ export default function TitleHeroEvent({ detailEvent }: { detailEvent: IEventDet
                     <span
                         className="font-inter-body-2-trong sm-basis-full text-gray-900 cp-hover"
                         onClick={() => {
-                            window.open("/organization/" + detailEvent.author.userName, "_self");
+                            useOpen(MAP_WEB_DOMAIN.ORGANIZATION, detailEvent.author.userName, "_self");
                         }}
                     >
                         {detailEvent.author.displayName}
@@ -64,14 +65,16 @@ export default function TitleHeroEvent({ detailEvent }: { detailEvent: IEventDet
                     loading={statusRelationAuthor == "loading"}
                     style={{ width: "120px" }}
                     onClick={() => {
-                        useActionPermisson("", () =>  dispatch(postRelationUnfollowByAuthorIdAsync({ id: detailEvent.author.userId })).then(action => {
-                            if (!postRelationUnfollowByAuthorIdAsync.fulfilled.match(action)) {
-                                notification.error({
-                                    message: "Error",
-                                    description: `Theo dõi thất bại. Vui lòng thử lại`,
-                                });
-                            }
-                        }));
+                        useActionPermisson("", () =>
+                            dispatch(postRelationUnfollowByAuthorIdAsync({ id: detailEvent.author.userId })).then(action => {
+                                if (!postRelationUnfollowByAuthorIdAsync.fulfilled.match(action)) {
+                                    notification.error({
+                                        message: "Error",
+                                        description: `Theo dõi thất bại. Vui lòng thử lại`,
+                                    });
+                                }
+                            }),
+                        );
                     }}
                 >
                     {t("share.unfollow")}
@@ -84,14 +87,16 @@ export default function TitleHeroEvent({ detailEvent }: { detailEvent: IEventDet
                     loading={statusRelationAuthor == "loading"}
                     className="custom-button-active"
                     onClick={() => {
-                        useActionPermisson("", () => dispatch(postRelationFollowByAuthorIdAsync({ id: detailEvent.author.userId })).then(action => {
-                            if (!postRelationFollowByAuthorIdAsync.fulfilled.match(action)) {
-                                notification.error({
-                                    message: "Error",
-                                    description: `Theo dõi thất bại. Vui lòng thử lại`,
-                                });
-                            }
-                        }));
+                        useActionPermisson("", () =>
+                            dispatch(postRelationFollowByAuthorIdAsync({ id: detailEvent.author.userId })).then(action => {
+                                if (!postRelationFollowByAuthorIdAsync.fulfilled.match(action)) {
+                                    notification.error({
+                                        message: "Error",
+                                        description: `Theo dõi thất bại. Vui lòng thử lại`,
+                                    });
+                                }
+                            }),
+                        );
                     }}
                 >
                     {t("share.follow")}

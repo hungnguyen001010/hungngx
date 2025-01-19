@@ -1,7 +1,9 @@
 "use client";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { formatDate } from "@/lib/dayutils";
 import { ICategory } from "@/models/category";
 import { IPost } from "@/models/post";
+import { useAuth } from "@/providers/auth";
 import { getLinkPost, getS3URL } from "@/utils/url-utils";
 
 export const PostAuthorSectionCard = ({
@@ -15,6 +17,8 @@ export const PostAuthorSectionCard = ({
     isDisplayDestination?: boolean;
     destination?: ICategory;
 }) => {
+    const { isMobile, useOpen, t } = useAuth();
+
     if (!post) {
         return <></>;
     }
@@ -28,14 +32,14 @@ export const PostAuthorSectionCard = ({
                     height: "",
                 }}
                 onClick={() => {
-                    window.open(getLinkPost(post.slug), "_self");
+                    useOpen(MAP_WEB_DOMAIN.POST, post.slug, "_self");
                 }}
             />
             <div className="mt-4">
                 {destination && destination.label && (
                     <button
                         type="button"
-                        onClick={() => window.open(`/destination/${destination.slug}`, "_self")}
+                        onClick={() => useOpen(MAP_WEB_DOMAIN.DESTINATION, destination.slug, "_self")}
                         className="bg-blue-50 font-inter-body-2-trong px-4 mb-2 py-2 rounded-lg text-[#1D4ED8]"
                     >
                         {destination.label}
@@ -45,7 +49,7 @@ export const PostAuthorSectionCard = ({
                     className="text-lg font-semibold cursor-pointer cp-hover overflow-hidden"
                     style={{ maxHeight: "60px" }}
                     onClick={() => {
-                        window.open("/" + post.slug, "_self");
+                        useOpen(MAP_WEB_DOMAIN.POST, post.slug, "_self");
                     }}
                 >
                     {post.title}
@@ -57,14 +61,14 @@ export const PostAuthorSectionCard = ({
                         alt={post.author?.displayName}
                         className="h-[24px] w-[24px] object-cover cp-hover"
                         onClick={() => {
-                            window.open("/authors/" + post.author?.userName, "_self");
+                            useOpen(MAP_WEB_DOMAIN.AUTHOR, post.author?.userName, "_self");
                         }}
                     />
                     <div
                         className="cursor-pointer cp-hover max-w-[150px]"
                         style={{ color: "#0B0C0D" }}
                         onClick={() => {
-                            window.open("/authors/" + post.author?.userName, "_self");
+                            useOpen(MAP_WEB_DOMAIN.AUTHOR, post.author?.userName, "_self");
                         }}
                     >
                         {post.author?.displayName}

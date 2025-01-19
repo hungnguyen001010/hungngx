@@ -16,7 +16,7 @@ export type Logout = () => Promise<void>;
 
 export type WebDomainType = (typeof MAP_WEB_DOMAIN)[keyof typeof MAP_WEB_DOMAIN];
 
-export type TargetOpen = "_self" | "_bank" | "_router";
+export type TargetOpen = "_self" | "_blank" | "_router";
 
 export interface AuthContext {
     profile?: IAuthor | null;

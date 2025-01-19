@@ -10,12 +10,13 @@ import { formatDate } from "@/utils/dayutils";
 import { useAuth } from "@/providers/auth";
 import { postAddBookmarkAsync, postDeleteBookmarkAsync } from "@/action/bookmarkSlice";
 import { useAppDispatch } from "@/store/store";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
 
 const { Meta } = Card;
 const { Text } = Typography;
 
 const ListItem = ({ post, type, isShowBottomIcon = true, newTab = false }: { post: IPost; type: string; isShowBottomIcon?: boolean; newTab?: boolean }) => {
-    const { isMobile } = useAuth();
+    const { isMobile, useOpen } = useAuth();
     const dispatch = useAppDispatch();
 
     const { usePopupShareLink } = useAuth();
@@ -44,13 +45,13 @@ const ListItem = ({ post, type, isShowBottomIcon = true, newTab = false }: { pos
                             src={getS3URL(post.thumbUrl)}
                             shape="square"
                             className={`object-cover cp-hover ${isMobile ? "w-full h-auto" : "w-[192px] h-[108px]"}`}
-                            onClick={() => window.open("/" + post.slug, newTab ? "_blank" : "_self")}
+                            onClick={() => useOpen(MAP_WEB_DOMAIN.POST, post.slug, newTab ? "_blank" : "_self")}
                         />
                     }
                     title={
                         <div
                             className={`mb-4 cp-hover max-h-[60px] whitespace-normal`}
-                            onClick={() => window.open("/" + post.slug, newTab ? "_blank" : "_self")}
+                            onClick={() => useOpen(MAP_WEB_DOMAIN.POST, post.slug, newTab ? "_blank" : "_self")}
                         >
                             {post.title}
                         </div>
@@ -60,7 +61,7 @@ const ListItem = ({ post, type, isShowBottomIcon = true, newTab = false }: { pos
                             <div
                                 className="flex flex-row flex-items-center gap-2 cp-hover"
                                 onClick={() => {
-                                    window.open(getLinkAuthor(post?.author?.userName), "_bank");
+                                    useOpen(MAP_WEB_DOMAIN.AUTHOR, post?.author?.userName, newTab ? "_blank" : "_self")
                                 }}
                             >
                                 <img src={getS3URL(post.author?.avatarUrl)} className="w-6 h-6" />

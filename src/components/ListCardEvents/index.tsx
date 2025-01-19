@@ -42,12 +42,15 @@ const ListItem = ({ event, type }: { event: IEvent; type: string }) => {
                             src={getS3URL(event.thumbUrl)}
                             shape="square"
                             className={`object-cover cp-hover ${isMobile ? "w-full h-auto" : "w-[192px] h-[108px]"}`}
-                            onClick={() => useOpen(MAP_WEB_DOMAIN.EVENTS, event.slug, "_bank")}
+                            onClick={() => useOpen(MAP_WEB_DOMAIN.EVENTS, event.slug, "_blank")}
                         />
                     }
                     title={
                         <div className="w-full">
-                            <div className={`mb-2 cp-hover max-h-[80px] whitespace-normal`} onClick={() => useOpen(MAP_WEB_DOMAIN.EVENTS, event.slug, "_bank")}>
+                            <div
+                                className={`mb-2 cp-hover max-h-[80px] whitespace-normal`}
+                                onClick={() => useOpen(MAP_WEB_DOMAIN.EVENTS, event.slug, "_blank")}
+                            >
                                 {event.title}
                             </div>
                             <div className={`finter-body-2 mb-4 text-[#6B7280]`}>{getLabelLocation(event.location)}</div>
@@ -55,7 +58,7 @@ const ListItem = ({ event, type }: { event: IEvent; type: string }) => {
                     }
                     description={
                         <div className="flex items-center justify-between">
-                            <LinkHref className="flex flex-row gap-2" type={MAP_WEB_DOMAIN.ORGANIZATION} href={event?.author?.userName} target="_bank">
+                            <LinkHref className="flex flex-row gap-2" type={MAP_WEB_DOMAIN.ORGANIZATION} href={event?.author?.userName} target="_blank">
                                 <img src={getS3URL(event.author?.avatarUrl)} className="w-6 h-6 rounded-[200px]" />
                                 <Text>
                                     {event.author?.displayName} • {formatDate(event.tsStart)}

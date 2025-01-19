@@ -5,8 +5,12 @@ import { IPost } from "@/models/post";
 import { getS3URL } from "@/utils/url-utils";
 import TimeEvent from "../../events/TimeEvent";
 import { getLabelLocation } from "@/common/options";
+import { useAuth } from "@/providers/auth";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
 
 export const SectionCard2 = ({ event, height = 96 }: { event: IEvent; height?: number }) => {
+    const { isMobile, useOpen, t } = useAuth();
+
     if (!event) {
         return <></>;
     }
@@ -17,7 +21,7 @@ export const SectionCard2 = ({ event, height = 96 }: { event: IEvent; height?: n
                 alt={event.title}
                 className={`h-${height} w-full object-cover cursor-pointer`}
                 onClick={() => {
-                    window.open("/events/" + event.slug, "_self");
+                    useOpen(MAP_WEB_DOMAIN.EVENTS, event.slug, "_self");
                 }}
             />
             <div className="p-6">
@@ -28,14 +32,14 @@ export const SectionCard2 = ({ event, height = 96 }: { event: IEvent; height?: n
                         alt={event?.author?.displayName}
                         className={`h-[24px] w-[24px] object-cover cp-hover`}
                         onClick={() => {
-                            window.open("/organization/" + event.author?.userName, "_self");
+                            useOpen(MAP_WEB_DOMAIN.ORGANIZATION, event.author?.userName, "_self");
                         }}
                     />
                     <div
                         className="mr-3 cursor-pointer cp-hover"
                         style={{ color: "#0B0C0D" }}
                         onClick={() => {
-                            window.open("/organization/" + event.author?.userName, "_self");
+                            useOpen(MAP_WEB_DOMAIN.ORGANIZATION, event.author?.userName, "_self");
                         }}
                     >
                         {event?.author?.displayName}
@@ -45,7 +49,7 @@ export const SectionCard2 = ({ event, height = 96 }: { event: IEvent; height?: n
                     className="text-lg font-semibold cursor-pointer cp-hover overflow-hidden"
                     style={{ maxHeight: "82px" }}
                     onClick={() => {
-                        window.open("/events/" + event.slug, "_self");
+                        useOpen(MAP_WEB_DOMAIN.EVENTS, event.slug, "_self");
                     }}
                 >
                     {event.title}
@@ -67,7 +71,9 @@ export const SectionCard2 = ({ event, height = 96 }: { event: IEvent; height?: n
                             fill="#6B7280"
                         />
                     </svg>
-                    <div>{event.followerCount} người quan tâm</div>
+                    <div>
+                        {event.followerCount} {t("layout.event.follower")}
+                    </div>
                 </div>
             </div>
         </div>

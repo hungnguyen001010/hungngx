@@ -12,6 +12,8 @@ import LinkHref from "@/components/LinkHref";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 
 const EventCalendarItem = ({ event }: { event: IEvent }) => {
+    const { useOpen } = useAuth();
+
     return (
         <a className="flex-shrink-0 bg-white overflow-hidden cursor-pointer group-event group-event-wight">
             <img
@@ -19,14 +21,14 @@ const EventCalendarItem = ({ event }: { event: IEvent }) => {
                 alt={event.title}
                 className="object-cover img-event group-event-wight rounded-xl cp-hover"
                 onClick={() => {
-                    window.open("/events/" + event.slug, "_self");
+                    useOpen(MAP_WEB_DOMAIN.EVENTS, event.slug, "_self");
                 }}
             />
             <div className="">
                 <h3
                     className="font-inter-body text-multi-line group-event-wight text-event text-[#0B0C0D] cp-hover"
                     onClick={() => {
-                        window.open("/events/" + event.slug, "_self");
+                        useOpen(MAP_WEB_DOMAIN.EVENTS, event.slug, "_self");
                     }}
                 >
                     {event.title}
@@ -37,14 +39,14 @@ const EventCalendarItem = ({ event }: { event: IEvent }) => {
                         alt={event.author?.displayName}
                         className="w-6 h-6 rounded-full"
                         onClick={() => {
-                            window.open("/organization/" + event.author?.userName, "_self");
+                            useOpen(MAP_WEB_DOMAIN.ORGANIZATION, event.author?.userName, "_self");
                         }}
                     />
                     <div className={`flex items-center gap-event flex-col sm:flex-row`}>
                         <span
                             className="font-inter-body-caption cinfo sm-basis-full cp-hover"
                             onClick={() => {
-                                window.open("/organization/" + event.author?.userName, "_self");
+                                useOpen(MAP_WEB_DOMAIN.ORGANIZATION, event.author?.userName, "_self");
                             }}
                         >
                             {event.author?.displayName}
@@ -64,7 +66,7 @@ export default function CarouselEvent({ events }) {
     return (
         <section className="container mx-auto p-4">
             <h2 className="font-merr-title color-title text-2xl font-bold mb-4">
-                <LinkHref className="text-primary" type={MAP_WEB_DOMAIN.EVENTS} href={"/"} target="_bank">
+                <LinkHref className="text-primary" type={MAP_WEB_DOMAIN.EVENTS} href={"/"} target="_blank">
                     Event Calendar
                 </LinkHref>
             </h2>

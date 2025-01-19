@@ -19,7 +19,7 @@ function LinkHref({
     className?: string;
     style?: React.CSSProperties | undefined;
     type?: WebDomainType | undefined;
-    target?: "_self" | "_bank" | "_router";
+    target?: "_self" | "_blank" | "_router";
 }) {
     const router = useRouter();
     const { useOpen, getLink } = useAuth();
@@ -36,7 +36,7 @@ function LinkHref({
         }
     };
     return (
-        <a style={style} href={type ? getLink(type, href) : href} className={className} onClick={handleClick} target={target == "_bank" ? "_blank" : "_self"}>
+        <a style={style} href={type ? getLink(type, href) : href} className={className} onClick={handleClick} target={target == "_blank" ? "_blank" : "_self"}>
             {title}
             {children}
         </a>

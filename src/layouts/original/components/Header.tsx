@@ -9,7 +9,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/providers/auth";
 import ButtonLink from "@/components/client/common/btn-link";
 import { UserInfo } from "./UserInfo";
-import { LANG_COOKIE_NAME } from "@/common/constant";
+import { LANG_COOKIE_NAME, MAP_WEB_DOMAIN } from "@/common/constant";
 import Cookies from "js-cookie";
 import { getHomeVietnam, getLinkByLang, getLinkEvents, getLinkSearch, getLinkVietnam, getLoginURL, getS3URL } from "@/utils/url-utils";
 
@@ -34,7 +34,7 @@ const AuthenTitle = () => {
         pathname.startsWith("/signup")
     ) {
         return (
-            <ButtonLink className="bg-[#1A2672] w-[115px]" href={getLoginURL()}>
+            <ButtonLink className="bg-[#1A2672] w-[115px]" href={getLoginURL(window.location.href)}>
                 {t("share.login")}
             </ButtonLink>
         );
@@ -43,7 +43,7 @@ const AuthenTitle = () => {
 };
 
 const Header = ({ vLang }: { vLang: string }) => {
-    const { t, lang, setLang } = useAuth();
+    const { t, lang, setLang, getLink } = useAuth();
     const [text, setText] = useState<string>("");
 
     const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -61,12 +61,16 @@ const Header = ({ vLang }: { vLang: string }) => {
     ];
 
     const handleOnClick = () => {
-        window.open(getLinkSearch(encodeURIComponent(text)), "_self");
+        if (text) {
+            useOpen(MAP_WEB_DOMAIN.SEARCH, ``);
+        } else {
+            useOpen(MAP_WEB_DOMAIN.SEARCH, `?text=${encodeURIComponent(text)}`);
+        }
     };
 
     const [selectedOption, setSelectedOption] = useState<LanguageOption>(LANGE_OPTIONS.find(e => e.value == vLang) || LANGE_OPTIONS[0]);
 
-    const { isMobile, useOpen } = useAuth();
+    const { isMobile, useOpen, gotoHome } = useAuth();
 
     const router = useRouter();
     const pathname = usePathname();
@@ -124,7 +128,7 @@ const Header = ({ vLang }: { vLang: string }) => {
                             alt=""
                             src="https://vrviet.vn/vietnam/resource/IMAGE/2024/12/24/f25541706a394d788576c9e0e3cca9c3"
                             onClick={() => {
-                                window.open(getHomeVietnam(), "_self");
+                                gotoHome();
                             }}
                         />
                     </div>
@@ -151,7 +155,7 @@ const Header = ({ vLang }: { vLang: string }) => {
                         alt=""
                         src="https://vrviet.vn/vietnam/resource/IMAGE/2024/12/24/f25541706a394d788576c9e0e3cca9c3"
                         onClick={() => {
-                            window.open(getHomeVietnam(), "_self");
+                            gotoHome();
                         }}
                     />
                 </div>

@@ -65,6 +65,10 @@ export const MAP_WEB_DOMAIN = {
         domain: PUBLIC_DOMAIN_WEB,
         path: "/organization"
     },
+    FIGURE: {
+        domain: PUBLIC_DOMAIN_WEB,
+        path: "figure"
+    },
     DESTINATION: {
         domain: PUBLIC_DOMAIN_WEB,
         path: "/destination"
@@ -72,6 +76,10 @@ export const MAP_WEB_DOMAIN = {
     PROFILE: {
         domain: PUBLIC_DOMAIN_WEB,
         path: "/profile",
+    },
+    SEARCH: {
+        domain: PUBLIC_DOMAIN_WEB,
+        path: "/search",
     },
 
 } as const;

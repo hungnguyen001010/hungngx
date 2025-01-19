@@ -117,7 +117,7 @@ export const AuthProvider: React.FC<{
                 return url;
             } else {
                 if (typeof window !== "undefined" && window.location.hostname.endsWith(".vn")) {
-                    if (!url?.startsWith("/")) {
+                    if (!url?.startsWith("?") && !url?.startsWith("/")) {
                         url = "/" + url;
                     }
                     if (lang != "vi") {
@@ -125,7 +125,7 @@ export const AuthProvider: React.FC<{
                     }
                     return type.domain + type.path + url;
                 } else {
-                    if (!url?.startsWith("/")) {
+                    if (!url?.startsWith("?") && !url?.startsWith("/")) {
                         url = "/" + url;
                     }
                     if (type.domain == MAP_WEB_DOMAIN.HAPPY.domain) {
@@ -141,7 +141,7 @@ export const AuthProvider: React.FC<{
     const useOpen = useCallback(
         (type: WebDomainType, url: string, target: TargetOpen = "_self") => {
             const newNew = getLink(type, url);
-            if (typeof window !== "undefined" && (target == "_bank" || target == "_self")) {
+            if (typeof window !== "undefined" && (target == "_blank" || target == "_self")) {
                 window.open(newNew, target);
             } else {
                 router.push(newNew);

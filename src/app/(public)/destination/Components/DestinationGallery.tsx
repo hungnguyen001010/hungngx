@@ -6,6 +6,7 @@ import LinkHref from "@/components/LinkHref";
 import { IAuthor } from "@/models/author";
 import { getS3URL } from "@/utils/url-utils";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
+import { useAuth } from "@/providers/auth";
 
 export interface IDestinationGalleryProps {
     galleyDatas: IAuthor[];
@@ -14,6 +15,8 @@ export interface IDestinationGalleryProps {
 }
 
 const ImageWithTextForward = ({ thumbnail, title, slug }) => {
+    const { useOpen } = useAuth();
+
     return (
         <div
             className="hover:shadow-lg bg-transparent h-72 relative rounded-md overflow-hidden"
@@ -21,7 +24,7 @@ const ImageWithTextForward = ({ thumbnail, title, slug }) => {
                 background: "linear-gradient(180deg, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.8) 100%)",
             }}
             onClick={() => {
-                window.open(`/destination/${slug}`, "_self");
+                useOpen(MAP_WEB_DOMAIN.DESTINATION, slug, "_self");
             }}
         >
             <img alt="thumbnail" src={thumbnail} className="w-full h-full object-cover opacity-80" />

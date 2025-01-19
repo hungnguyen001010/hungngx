@@ -5,9 +5,10 @@ import { useAuth } from "@/providers/auth";
 import { getS3URL } from "@/utils/url-utils";
 import TimeEvent from "../../events/TimeEvent";
 import { getLabelLocation } from "@/common/options";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
 
 export const SectionCard3 = ({ event }: { event: IEvent }) => {
-    const { t } = useAuth();
+    const { isMobile, useOpen, t } = useAuth();
 
     if (!event) {
         return <></>;
@@ -20,7 +21,7 @@ export const SectionCard3 = ({ event }: { event: IEvent }) => {
                 alt={event.title}
                 className={`h-[222px] w-full object-cover cursor-pointer rounded-lg`}
                 onClick={() => {
-                    window.open("/events/" + event.slug, "_self");
+                    useOpen(MAP_WEB_DOMAIN.EVENTS, event.slug, "_self");
                 }}
             />
             <div className="p-3 flex flex-col gap-4">
@@ -32,13 +33,13 @@ export const SectionCard3 = ({ event }: { event: IEvent }) => {
                             alt={event.author?.displayName}
                             className={`h-[24px] w-[24px] object-cover cp-hover`}
                             onClick={() => {
-                                window.open("/organization/" + event.author?.userName, "_self");
+                                useOpen(MAP_WEB_DOMAIN.ORGANIZATION, event.author?.userName, "_self");
                             }}
                         />
                         <div
                             className="mr-3 font-inter-body-2 cursor-pointer cp-hover text-[#6B7280]"
                             onClick={() => {
-                                window.open("/organization/" + event.author?.userName, "_self");
+                                useOpen(MAP_WEB_DOMAIN.ORGANIZATION, event.author?.userName, "_self");
                             }}
                         >
                             {event.author?.displayName}
@@ -49,7 +50,7 @@ export const SectionCard3 = ({ event }: { event: IEvent }) => {
                         className="text-lg font-inter-body-1-strong text-gray-900 cursor-pointer cp-hover overflow-hidden"
                         style={{ maxHeight: "54px" }}
                         onClick={() => {
-                            window.open("/events/" + event.slug, "_self");
+                            useOpen(MAP_WEB_DOMAIN.EVENTS, event.slug, "_self");
                         }}
                     >
                         {event.title}
