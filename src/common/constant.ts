@@ -53,6 +53,10 @@ export const MAP_WEB_DOMAIN = {
         domain: PUBLIC_DOMAIN_WEB,
         path: "/category"
     },
+    AUTHOR: {
+        domain: PUBLIC_DOMAIN_WEB,
+        path: "/authors"
+    },
     EVENTS: {
         domain: PUBLIC_DOMAIN_WEB,
         path: "/events"

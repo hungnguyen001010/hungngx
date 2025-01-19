@@ -19,7 +19,7 @@ const SigninForm: React.FC = () => {
     const [password, setPassword] = useState<string>("");
     const [repairpassword, setRepairPassword] = useState("");
     const [loading, setLoading] = useState<boolean>(false);
-    const { isMobile, t } = useAuth();
+    const { isMobile, t, gotoLogin } = useAuth();
 
     async function LoginUser() {
         setLoading(true);
@@ -37,7 +37,7 @@ const SigninForm: React.FC = () => {
                         message: "Register success",
                         description: `Please wait for page login`,
                     });
-                    window.open("/login", "_self");
+                    gotoLogin();
                 }
             })
             .catch(err => {
@@ -53,7 +53,7 @@ const SigninForm: React.FC = () => {
 
     const handleCancle = () => {
         setLoading(true);
-        window.open(getHomeVietnam(), "_self");
+        getHomeVietnam();
     };
 
     const handleLoginGoogle = () => {
@@ -216,11 +216,11 @@ const SigninForm: React.FC = () => {
                             <div className="mt-4 flex items-center">
                                 <label className="text-sm text-gray-700" htmlFor="acceptTerms">
                                     Bạn đăng ký là đồng ý với{" "}
-                                    <a  href={getLinkVietnamPage("/docx/chinh_sac_bao_mat.docx")} className="text-primary hover:text-blue-700 underline">
+                                    <a href={getLinkVietnamPage("/docx/chinh_sac_bao_mat.docx")} className="text-primary hover:text-blue-700 underline">
                                         điều khoản sử dụng{" "}
                                     </a>
                                     và
-                                    <a  href={getLinkVietnamPage("/docx/chinh_sac_bao_mat.docx")} className="text-primary hover:text-blue-700 underline">
+                                    <a href={getLinkVietnamPage("/docx/chinh_sac_bao_mat.docx")} className="text-primary hover:text-blue-700 underline">
                                         {" "}
                                         chính sách bảo mật{" "}
                                     </a>
@@ -355,11 +355,11 @@ const SigninForm: React.FC = () => {
                         <div className="mt-4 flex items-center">
                             <label className="text-sm text-gray-700" htmlFor="acceptTerms">
                                 Bạn đăng ký là đồng ý với{" "}
-                                <a  href={getLinkVietnamPage("/docx/chinh_sac_bao_mat.docx")} className="text-primary hover:text-blue-700 underline">
+                                <a href={getLinkVietnamPage("/docx/chinh_sac_bao_mat.docx")} className="text-primary hover:text-blue-700 underline">
                                     điều khoản sử dụng{" "}
                                 </a>
                                 và
-                                <a  href={getLinkVietnamPage("/docx/chinh_sac_bao_mat.docx")} className="text-primary hover:text-blue-700 underline">
+                                <a href={getLinkVietnamPage("/docx/chinh_sac_bao_mat.docx")} className="text-primary hover:text-blue-700 underline">
                                     {" "}
                                     chính sách bảo mật{" "}
                                 </a>

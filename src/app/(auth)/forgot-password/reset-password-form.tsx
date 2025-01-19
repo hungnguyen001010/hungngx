@@ -21,7 +21,7 @@ const ResetPasswordForm = ({ idOtp }: { idOtp: string }) => {
     const [password, setPassword] = useState<string>("");
     const [repairpassword, setRepairPassword] = useState("");
     const [loading, setLoading] = useState<boolean>(false);
-    const { isMobile } = useAuth();
+    const { isMobile, gotoHome } = useAuth();
     const router = useRouter();
 
     const [error, setError] = useState<boolean>(false);
@@ -47,7 +47,6 @@ const ResetPasswordForm = ({ idOtp }: { idOtp: string }) => {
                         setErrorMsg(data.message || "Đã có lỗi xảy ra");
                     }
                     setLoading(false);
-
                 } else {
                     notification.success({
                         message: "Change password success",
@@ -65,7 +64,7 @@ const ResetPasswordForm = ({ idOtp }: { idOtp: string }) => {
 
     const handleCancle = () => {
         setLoading(true);
-        window.open(getHomeVietnam(), "_self");
+        gotoHome();
     };
 
     const handleForgotPassword = () => {

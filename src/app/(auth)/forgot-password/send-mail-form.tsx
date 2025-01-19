@@ -20,7 +20,7 @@ const SendMailForm = ({ onChangeStep }: { onChangeStep: (id: string) => void }) 
     const [password, setPassword] = useState<string>("");
     const [repairpassword, setRepairPassword] = useState("");
     const [loading, setLoading] = useState<boolean>(false);
-    const { isMobile } = useAuth();
+    const { isMobile, gotoHome } = useAuth();
     const [error, setError] = useState<boolean>(false);
     const [msg, setMsg] = useState<string>("");
 
@@ -61,7 +61,7 @@ const SendMailForm = ({ onChangeStep }: { onChangeStep: (id: string) => void }) 
 
     const handleCancle = () => {
         setLoading(true);
-        window.open(getHomeVietnam(), "_self");
+        gotoHome();
     };
 
     const handleForgotPassword = () => {

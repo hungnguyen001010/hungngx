@@ -18,7 +18,7 @@ const LoginForm: React.FC = () => {
     const [email, setEmail] = useState<string>("");
     const [password, setPassword] = useState<string>("");
     const [loading, setLoading] = useState<boolean>(false);
-    const { isMobile, t } = useAuth();
+    const { isMobile, t, gotoHome } = useAuth();
     const searchParams = useSearchParams();
 
     async function LoginUser() {
@@ -41,7 +41,7 @@ const LoginForm: React.FC = () => {
                     if (callback) {
                         window.open(decodeURIComponent(callback), "_self");
                     } else {
-                        window.open(getHomeVietnam(), "_self");
+                        gotoHome();
                     }
                 }
             })

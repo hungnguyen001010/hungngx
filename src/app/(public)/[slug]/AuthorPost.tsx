@@ -5,8 +5,12 @@ import { Button, Tooltip } from "antd";
 import { IPostDetail } from "@/models/post";
 import { formatDate } from "@/lib/dayutils";
 import { getS3URL } from "@/utils/url-utils";
+import { useAuth } from "@/providers/auth";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
 
 const AuthorPost = ({ postDetail }: { postDetail: IPostDetail }) => {
+    const { useOpen } = useAuth();
+
     return (
         <div className="text-lg my-4">
             <div className="text-sm text-gray-900 flex items-center">
@@ -14,7 +18,7 @@ const AuthorPost = ({ postDetail }: { postDetail: IPostDetail }) => {
                     src={getS3URL(postDetail?.author?.avatarUrl)}
                     alt={postDetail?.author?.displayName}
                     className="w-6 h-6 rounded-full mr-2"
-                    onClick={() => window.open(`/authors/${postDetail?.author.userId}`, "_self")}
+                    onClick={() => useOpen(MAP_WEB_DOMAIN.AUTHOR, postDetail?.author.userName)}
                 />
                 <span className="flex items-center gap-2">
                     <span className="finter-caption text-gray-900">{postDetail?.author?.displayName}</span>

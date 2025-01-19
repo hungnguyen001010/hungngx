@@ -2,7 +2,7 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { User } from "@/app/interfaces/types";
-import { AuthContext, WebDomainType } from "./types";
+import { AuthContext, TargetOpen, WebDomainType } from "./types";
 import { isMobile as isMobileDetect } from "react-device-detect";
 import { RootState, useAppDispatch } from "@/store/store";
 import { fetchProfileAsync } from "@/action/userSlice";
@@ -139,7 +139,7 @@ export const AuthProvider: React.FC<{
     );
 
     const useOpen = useCallback(
-        (type: WebDomainType, url: string, target: "_self" | "_bank" | "_router" = "_self") => {
+        (type: WebDomainType, url: string, target: TargetOpen = "_self") => {
             const newNew = getLink(type, url);
             if (typeof window !== "undefined" && (target == "_bank" || target == "_self")) {
                 window.open(newNew, target);
@@ -148,6 +148,27 @@ export const AuthProvider: React.FC<{
             }
         },
         [lang, router, getLink],
+    );
+
+    const gotoHome = useCallback(
+        (target: TargetOpen = "_self") => {
+            useOpen(MAP_WEB_DOMAIN.VIETNAM, "", target);
+        },
+        [useOpen],
+    );
+
+    const gotoHappy = useCallback(
+        (target: TargetOpen = "_self") => {
+            useOpen(MAP_WEB_DOMAIN.HAPPY, "", target);
+        },
+        [useOpen],
+    );
+
+    const gotoLogin = useCallback(
+        (target: TargetOpen = "_self") => {
+            useOpen(MAP_WEB_DOMAIN.ID, "", target);
+        },
+        [useOpen],
     );
 
     return (
@@ -165,6 +186,9 @@ export const AuthProvider: React.FC<{
                 usePopupShareLink: usePopupShareLink,
                 getLink: getLink,
                 useOpen: useOpen,
+                gotoHome: gotoHome,
+                gotoHappy: gotoHappy,
+                gotoLogin: gotoLogin,
             }}
         >
             {children}

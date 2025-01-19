@@ -16,6 +16,8 @@ export type Logout = () => Promise<void>;
 
 export type WebDomainType = (typeof MAP_WEB_DOMAIN)[keyof typeof MAP_WEB_DOMAIN];
 
+export type TargetOpen = "_self" | "_bank" | "_router";
+
 export interface AuthContext {
     profile?: IAuthor | null;
     statusUser?: IStatus | null;
@@ -27,8 +29,11 @@ export interface AuthContext {
     useRedirectPermisson: (url: string, internUrl?: string) => void;
     useActionPermisson: (url: string, callback?: () => any) => void;
     usePopupShareLink: (url: string, hashtag?: string[]) => void;
-    useOpen: (type: WebDomainType, url: string, target?: "_self" | "_bank" | "_router") => void;
+    useOpen: (type: WebDomainType, url: string, target?: TargetOpen) => void;
     getLink: (type: WebDomainType, url: string) => string;
+    gotoHome: (target?: TargetOpen) => void;
+    gotoHappy: (target?: TargetOpen) => void;
+    gotoLogin: (target?: TargetOpen) => void;
 
     // logout: Logout
     // login: Login
