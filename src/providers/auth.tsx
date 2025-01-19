@@ -129,9 +129,9 @@ export const AuthProvider: React.FC<{
                         url = "/" + url;
                     }
                     if (type.domain == MAP_WEB_DOMAIN.HAPPY.domain) {
-                        return "/happy-vietnam" + url;
+                        return "/" + lang + "/happy-vietnam" + url;
                     }
-                    return type.path + url;
+                    return "/" + lang + type.path + url;
                 }
             }
         },

@@ -43,7 +43,7 @@ const AuthenTitle = () => {
 };
 
 const Header = ({ vLang }: { vLang: string }) => {
-    const { t, setLang } = useAuth();
+    const { t, lang, setLang } = useAuth();
     const [text, setText] = useState<string>("");
 
     const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -66,7 +66,7 @@ const Header = ({ vLang }: { vLang: string }) => {
 
     const [selectedOption, setSelectedOption] = useState<LanguageOption>(LANGE_OPTIONS.find(e => e.value == vLang) || LANGE_OPTIONS[0]);
 
-    const { isMobile } = useAuth();
+    const { isMobile, useOpen } = useAuth();
 
     const router = useRouter();
     const pathname = usePathname();
@@ -76,23 +76,31 @@ const Header = ({ vLang }: { vLang: string }) => {
     };
 
     const handleOptionClick = (value: LanguageOption) => {
+        let curPath = pathname;
+        if (!pathname.startsWith("/")) {
+            curPath = "/" + pathname;
+        }
+        if (curPath == "/" + lang) {
+            curPath = curPath + "/";
+        }
         setSelectedOption(value);
         setDropdownOpen(false);
         Cookies.set(LANG_COOKIE_NAME, value?.value);
         setLang(value?.value);
-        if (
-            pathname.startsWith("/login") ||
-            pathname.startsWith("/otp-password") ||
-            pathname.startsWith("/otp-password") ||
-            pathname.startsWith("/signin") ||
-            pathname.startsWith("/signup")
-        ) {
+
+        if (lang == value?.value) {
             return;
         }
-        if (window.location.hostname == "happy.vrviet.vn") {
-            return;
+
+        if (value?.value != "vi") {
+            if (lang != "vi") {
+                window.open(pathname.replaceAll("/" + lang + "/", "/" + value?.value + "/"), "_self");
+            } else {
+                window.open("/" + value?.value + curPath, "_self");
+            }
+        } else {
+            window.open(curPath.replaceAll("/" + lang + "/", "/"), "_self");
         }
-        window.open(getLinkByLang(value?.value), "_self");
     };
 
     if (
