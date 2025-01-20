@@ -91,7 +91,7 @@ const ClientCommopment = () => {
         if (statusUser == "init" || statusUser == "loading") {
             return;
         }
-        dispatch(fetchSubmissionsAsync({ search, page: 0, pageSize, more: false }));
+        dispatch(fetchSubmissionsAsync({ search, page: 0, pageSize: 6, more: false }));
     }, [statusUser, search, dispatch]);
 
     const handleFindText = () => {

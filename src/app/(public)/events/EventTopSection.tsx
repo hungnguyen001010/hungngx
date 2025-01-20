@@ -22,7 +22,7 @@ const EventTopSection = () => {
     useEffect(() => {
         dispatch(reSetEvents());
         dispatch(fetchEventTopsAsync({ date: 0, page: 0, pageSize: 6 }));
-    }, []);
+    }, [dispatch]);
 
     if (status === "loading" || status === "init") {
         return <LoadingData className={"min-h-[400px]"} />;

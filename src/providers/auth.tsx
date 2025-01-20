@@ -10,7 +10,7 @@ import { useSelector } from "react-redux";
 import { useRouter } from "next/navigation";
 import { popupLoginSubmission, popupShareLink } from "@/action/popupModalSlice";
 import { translateText } from "@/utils/translate-utils";
-import { LANG_COOKIE_NAME, MAP_WEB_DOMAIN, PUBLIC_DOMAIN_HAPPY, PUBLIC_DOMAIN_ID, PUBLIC_DOMAIN_WEB } from "@/common/constant";
+import { LANG_COOKIE_NAME, MAP_WEB_DOMAIN } from "@/common/constant";
 import Cookies from "js-cookie";
 
 const Context = createContext({} as AuthContext);
@@ -133,7 +133,7 @@ export const AuthProvider: React.FC<{
                 router.push(newNew);
             }
         },
-        [lang, router, getLink],
+        [router, getLink],
     );
 
     const gotoHome = useCallback(
@@ -169,7 +169,7 @@ export const AuthProvider: React.FC<{
                 useOpen(type, url, target);
             }
         },
-        [profile, useOpen],
+        [dispatch, profile, getLink, useOpen],
     );
     return (
         <Context.Provider

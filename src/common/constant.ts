@@ -9,23 +9,25 @@ export const META_DATA = {
     icon: 'https://vrviet.vn/favicon.ico'
 };
 
-export const PUBLIC_DOMAIN = process.env.NEXT_PUBLIC_PUBLIC_DOMAIN || "https://vrviet.vn";
+export const PUBLIC_DOMAIN = process.env.NEXT_PUBLIC_WEB_DOMAIN || "https://vrviet.vn";
 
-export const PUBLIC_DOMAIN_WEB: string = process.env.NEXT_PUBLIC_PUBLIC_DOMAIN || "https://vrviet.vn";
+export const PUBLIC_DOMAIN_WEB: string = process.env.NEXT_PUBLIC_WEB_DOMAIN || "https://vrviet.vn";
 
-export const PUBLIC_DOMAIN_BASE = process.env.PUBLIC_DOMAIN_BASE || "vrviet.vn";
+export const PUBLIC_DOMAIN_BASE = process.env.NEXT_PUBLIC_DOMAIN_BASE || "vrviet.vn";
 
-export const PUBLIC_DOMAIN_ID = process.env.PUBLIC_DOMAIN_ID || "https://id.vrviet.vn";
+export const NEXT_PUBLIC_DOMAIN_ID = process.env.NEXT_PUBLIC_DOMAIN_ID || "https://id.vrviet.vn";
 
-export const PUBLIC_DOMAIN_HAPPY = process.env.PUBLIC_DOMAIN_HAPPY || "https://happy.vrviet.vn";
+export const NEXT_PUBLIC_DOMAIN_HAPPY = process.env.NEXT_PUBLIC_DOMAIN_HAPPY || "https://happy.vrviet.vn";
 
-export const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.vrviet.vn";
+export const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.vrviet.vn";
 
 export const API_VERSION = process.env.NEXT_PUBLIC_API_PREFIX_VERSION || "api";
 
-export const API_LOGIN = process.env.API_LOGIN || "https://api.vrviet.vn";
+export const NEXT_PUBLIC_API_LOGIN = process.env.NEXT_PUBLIC_API_LOGIN || "https://api.vrviet.vn";
 
-export const S3_URL = process.env.S3_URL || "https://vrviet.vn/vietnam";
+export const NEXT_PUBLIC_S3_URL = process.env.NEXT_PUBLIC_S3_URL || "https://vrviet.vn/vietnam";
+
+console.log('process.env', process.env , API_BASE_URL, NEXT_PUBLIC_S3_URL)
 
 export const MAP_WEB_DOMAIN = {
     VIETNAM: {
@@ -33,15 +35,15 @@ export const MAP_WEB_DOMAIN = {
         path: "",
     },
     HAPPY: {
-        domain: PUBLIC_DOMAIN_HAPPY,
+        domain: NEXT_PUBLIC_DOMAIN_HAPPY,
         path: "/happy-vietnam"
     },
     ID: {
-        domain: PUBLIC_DOMAIN_ID,
+        domain: NEXT_PUBLIC_DOMAIN_ID,
         path: ""
     },
     S3: {
-        domain: S3_URL,
+        domain: NEXT_PUBLIC_S3_URL,
         path: ""
     },
     //
@@ -90,7 +92,7 @@ export const MAP_WEB_DOMAIN = {
         path: "/images",
     },
     SUBMISSION: {
-        domain: PUBLIC_DOMAIN_HAPPY,
+        domain: NEXT_PUBLIC_DOMAIN_HAPPY,
         path: "/happy-vietnam/contest-entry-detail",
     },
 

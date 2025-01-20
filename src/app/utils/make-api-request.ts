@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "@/common/constant";
 import { ApiResponse } from "../interfaces/api-response/api-response";
 import { ProblemDetails } from "../interfaces/api-response/prolem-details";
 
@@ -25,7 +26,7 @@ export const makeApiRequest = async <T>(
   const { method = "GET", headers = {}, body, queryParams } = options;
 
   // Construct the full URL with query parameters
-  const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || "";
+  const baseUrl = API_BASE_URL || "";
   // console.log("baseUrl", baseUrl);
   const url = new URL(endpoint, baseUrl);
 

@@ -21,14 +21,14 @@ const ContestEntryDetailPost = () => {
     const dispatch = useAppDispatch();
 
     useEffect(() => {
-        if (!open || !submission || !submission.submissionId) {
+        if (!open || !submission?.submissionId) {
             return;
         }
         setCurrentImageIndex(0);
         setIsFullScreen(false);
         setZoom(1);
         dispatch(fetchCommentSubmissionAsync({ id: submission.submissionId, type: "SUBMISSION" }));
-    }, [open, submission?.submissionId, setIsFullScreen, setCurrentImageIndex, setZoom]);
+    }, [dispatch, open, submission?.submissionId, setIsFullScreen, setCurrentImageIndex, setZoom]);
 
     const postPagaProps = {
         contentClassName: "w-[100%] m-auto",

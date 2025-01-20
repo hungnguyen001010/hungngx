@@ -29,7 +29,7 @@ const ContentPost = ({ postDetail }: { postDetail: IPostDetail }) => {
             return;
         }
         dispatch(getPostAsync({ slug: postDetail.id }));
-    }, [statusUser, dispatch]);
+    }, [statusUser, dispatch, postDetail]);
 
     return (
         <div className="flex flex-col gap-4">

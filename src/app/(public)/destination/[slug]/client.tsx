@@ -112,7 +112,7 @@ const ClientCommopment = ({ destination, category, listGroupCategory }: { destin
 
     useEffect(() => {
         dispatch(fetchEventsByDestinationAsync({ location: destination?.userName, page: 0, pageSize: 6 }));
-    }, [dispatch]);
+    }, [dispatch, destination]);
 
     const handleFetchMoreItem = () => {
         dispatch(fetchMoreEventsByDestinationAsync({ location: destination?.userName, page: page, pageSize: 6 }));

@@ -1,3 +1,4 @@
+import { API_BASE_URL, API_VERSION } from '@/common/constant';
 import { ApiResponse } from '../app/interfaces/api-response/api-response';
 import { ProblemDetails } from '../app/interfaces/api-response/prolem-details';
 
@@ -25,9 +26,9 @@ export const makeApiRequest = async <T>(endpoint: string, options: ApiRequestOpt
   const { method = 'GET', headers = {}, body, queryParams, next, vLang } = options;
 
   // Construct the full URL with query parameters
-  const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://api.vrviet.vn';
+  const baseUrl = API_BASE_URL;
   const langeApi = vLang && vLang != 'vi' ? vLang + '' : '';
-  const apiVersion = process.env.NEXT_PUBLIC_API_PREFIX_VERSION || '/api';
+  const apiVersion = API_VERSION || '/api';
   const url = new URL(`${langeApi}${apiVersion}${endpoint}`, baseUrl);
 
   const isFormData = body && body instanceof FormData;

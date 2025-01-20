@@ -23,7 +23,7 @@ const OrganizerItem = ({ organizer }: { organizer: IAuthor }) => {
         if (profile) {
             dispatch(fetchRelationAuthorEventAsync({ id: organizer?.userId }));
         }
-    }, [statusUser, profile, dispatch]);
+    }, [statusUser, profile, dispatch, organizer]);
 
     const relation: IRelation = relations[organizer?.userId] || { followerCount: 0, followingCount: 0, followed: false };
 

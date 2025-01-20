@@ -24,7 +24,7 @@ const EventListSection = () => {
     useEffect(() => {
         dispatch(reSetEvents());
         dispatch(fetchEventsByDateAsync({ date: 0, page: 0, pageSize: 12 }));
-    }, []);
+    }, [dispatch]);
 
     if (status === "loading" || status === "init") {
         return <LoadingData className={"min-h-[400px]"} />;

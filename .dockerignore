@@ -4,5 +4,4 @@ Dockerfile
 .dockerignore
 package-lock.json
 yarn.lock
-.env
 .next

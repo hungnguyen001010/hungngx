@@ -9,7 +9,7 @@ function TimeText(props: TimeTextProps) {
     const [time, setTime] = useState<string>();
     useEffect(() => {
         setTime(formatDate(props.time));
-    }, [props.time, formatDate]);
+    }, [props.time]);
     return (
         <div {...props}>
             {time}

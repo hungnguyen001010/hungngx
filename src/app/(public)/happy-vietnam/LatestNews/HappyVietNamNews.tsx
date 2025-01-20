@@ -25,7 +25,7 @@ const HappyVietNamNews = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
 
     useEffect(() => {
         dispatch(fetchPostsByCategoryIdAsync({ categoryId: happyEvent.categoryId, page: 0, pageSize: 3, more: false }));
-    }, [dispatch]);
+    }, [dispatch, happyEvent.categoryId]);
 
     if (status == "loading" || status == "init") {
         return <React.Fragment></React.Fragment>;

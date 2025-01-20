@@ -20,6 +20,8 @@ COPY *.mjs ./
 
 COPY *.ts ./
 
+COPY --chown=node:node .env .env
+
 COPY --chown=node:node src src
 
 RUN npm run build

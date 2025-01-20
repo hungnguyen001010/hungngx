@@ -25,7 +25,7 @@ export default function TitleHeroEvent({ detailEvent }: { detailEvent: IEventDet
         if (profile) {
             dispatch(fetchRelationAuthorEventAsync({ id: detailEvent.author.userId }));
         }
-    }, [statusUser, profile, dispatch]);
+    }, [statusUser, profile, dispatch, detailEvent]);
 
     const relation: IRelation = relations[detailEvent?.author?.userId] || { followerCount: 0, followingCount: 0, followed: false };
 
