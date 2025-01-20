@@ -158,7 +158,7 @@ const Header = ({ vLang }: { vLang: string }) => {
                     <img
                         className="h-12 w-34 cp-hover"
                         alt=""
-                        src=""
+                        src={getLink(MAP_WEB_DOMAIN.IMAGES, "full-logo.png")}
                         onClick={() => {
                             gotoHome();
                         }}
