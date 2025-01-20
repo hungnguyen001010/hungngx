@@ -30,7 +30,7 @@ export const S3_URL = process.env.S3_URL || "https://vrviet.vn/vietnam";
 export const MAP_WEB_DOMAIN = {
     VIETNAM: {
         domain: PUBLIC_DOMAIN_WEB,
-        path: "/",
+        path: "",
     },
     HAPPY: {
         domain: PUBLIC_DOMAIN_HAPPY,
@@ -38,16 +38,16 @@ export const MAP_WEB_DOMAIN = {
     },
     ID: {
         domain: PUBLIC_DOMAIN_ID,
-        path: "/"
+        path: ""
     },
     S3: {
         domain: S3_URL,
-        path: "/"
+        path: ""
     },
     //
     POST: {
         domain: PUBLIC_DOMAIN_WEB,
-        path: "/"
+        path: ""
     },
     CATEGORY: {
         domain: PUBLIC_DOMAIN_WEB,
@@ -71,7 +71,7 @@ export const MAP_WEB_DOMAIN = {
     },
     FIGURE: {
         domain: PUBLIC_DOMAIN_WEB,
-        path: "figure"
+        path: "/figure"
     },
     DESTINATION: {
         domain: PUBLIC_DOMAIN_WEB,
