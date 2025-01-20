@@ -15,12 +15,14 @@ import { fetchSubmissionsAsync, fetchSubmissionsHomeAsync } from "@/action/happy
 import EmptyData from "@/components/EmptyData";
 import React from "react";
 import LoadingData from "@/components/LoadingData";
+import PhotoNewHappy from "./PhotoNewHappy";
 
 const LatestNews = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     return (
         <>
             <HighlightPhotosSection happyEvent={happyEvent} />
             <HappyVietNamNews happyEvent={happyEvent}></HappyVietNamNews>
+            <PhotoNewHappy happyEvent={happyEvent} />
             <PhotoCollectionHappyVNContest name={happyEvent.name}></PhotoCollectionHappyVNContest>
             <PhotoHappyVietNamContest name={happyEvent.name}></PhotoHappyVietNamContest>
             <VideoHappyVietNamContest name={happyEvent.name}></VideoHappyVietNamContest>

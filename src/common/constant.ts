@@ -27,8 +27,6 @@ export const NEXT_PUBLIC_API_LOGIN = process.env.NEXT_PUBLIC_API_LOGIN || "https
 
 export const NEXT_PUBLIC_S3_URL = process.env.NEXT_PUBLIC_S3_URL || "https://vrviet.vn/vietnam";
 
-console.log('process.env', process.env , API_BASE_URL, NEXT_PUBLIC_S3_URL)
-
 export const MAP_WEB_DOMAIN = {
     VIETNAM: {
         domain: PUBLIC_DOMAIN_WEB,
@@ -95,5 +93,8 @@ export const MAP_WEB_DOMAIN = {
         domain: NEXT_PUBLIC_DOMAIN_HAPPY,
         path: "/happy-vietnam/contest-entry-detail",
     },
-
+    HAPPY_NEW: {
+        domain: NEXT_PUBLIC_DOMAIN_HAPPY,
+        path: "/happy-vietnam/news",
+    },
 } as const;

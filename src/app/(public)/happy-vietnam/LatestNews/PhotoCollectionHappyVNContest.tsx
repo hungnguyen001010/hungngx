@@ -49,7 +49,7 @@ const PhotoCollectionHappyVNContest = ({ name }: { name: string }) => {
 
     return (
         <Content>
-            <Row gutter={[16, 16]} className=" bg-[#EFF6FF] mx-0">
+            <Row gutter={[16, 16]} className="bg-[#EFF6FF] mx-0">
                 <Col span={8} className="m-auto h-full w-full flex flex-col items-center space-y-3">
                     <Text className="text-xl">Bình chọn cuộc thi</Text>
                     <Text className="text-3xl text-primary">Ảnh bộ</Text>
@@ -60,7 +60,7 @@ const PhotoCollectionHappyVNContest = ({ name }: { name: string }) => {
                     </Button>
                 </Col>
                 <Col span={16}>
-                    <img className="h-[600px] object-cover w-full" src={getS3URL(submissions?.[0].data?.resourceIds?.[0])} alt=""/>
+                    <img className="h-[600px] object-cover w-full" src={getS3URL(submissions?.[0].data?.resourceIds?.[0])} alt="" />
                 </Col>
             </Row>
             {submissions?.slice(1)?.map(submission => {
