@@ -102,29 +102,23 @@ export const AuthProvider: React.FC<{
                 if (!url) {
                     url = "";
                 }
-                if (typeof window !== "undefined" && window.location.hostname.endsWith(".vn")) {
-                    if (!url?.startsWith("?") && !url?.startsWith("/")) {
-                        url = "/" + url;
-                    }
-                    if (lang != "vi") {
-                        return type.domain + "/" + lang + type.path + url;
-                    }
-                    return type.domain + type.path + url;
-                } else {
-                    if (!url?.startsWith("?") && !url?.startsWith("/")) {
-                        url = "/" + url;
-                    }
-                    if (type.domain == MAP_WEB_DOMAIN.HAPPY.domain) {
-                        if (lang != "vi") {
-                            return "/" + lang + "/happy-vietnam" + url;
-                        }
-                        return "/happy-vietnam" + url;
-                    }
-                    if (lang != "vi") {
-                        return "/" + lang + type.path + url;
-                    }
-                    return type.path + url;
+                if (!url?.startsWith("?") && !url?.startsWith("/")) {
+                    url = "/" + url;
                 }
+                if (lang != "vi") {
+                    url = "/" + lang + type.path + url;
+                } else {
+                    url = type.path + url;
+                }
+
+                if (typeof window !== "undefined" && window.location.hostname.endsWith(".vn")) {
+                    if(window.location.origin != type.domain) {
+                        url = type.domain + url;
+                    }
+                }
+
+                return url;
+
             }
         },
         [lang],

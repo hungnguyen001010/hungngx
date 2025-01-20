@@ -106,7 +106,7 @@ export const StatisticInfo = ({ info }) => {
 const ClientCommopment = ({ destination, category, listGroupCategory }: { destination: IAuthor; category: ICategory; listGroupCategory: IGroupCategory[] }) => {
     const dispatch = useAppDispatch();
     const { relations, status: statusRelationAuthor } = useSelector((state: RootState) => state.relation);
-    const { events, status: statusEventAuthor, page, statusMore } = useSelector((state: RootState) => state.eventAuthor);
+    const { events, status: statusEventAuthor, page, statusMore, more } = useSelector((state: RootState) => state.eventAuthor);
     const { total: totalPost } = useSelector((state: RootState) => state.postAuthor);
     const { t, isMobile } = useAuth();
 
@@ -237,7 +237,7 @@ const ClientCommopment = ({ destination, category, listGroupCategory }: { destin
             <div className="w-full max-w-[1192px] px-4">
                 <span className="text-blue-900 font-merr-slice">Sự kiện địa phương</span>
                 <ShowDetailEvent events={events} status={statusEventAuthor} />
-                {events.length != 0 && (
+                {events.length != 0 && more && (
                     <Button
                         color="primary"
                         loading={statusEventAuthor == "loading" || statusMore == "loading"}

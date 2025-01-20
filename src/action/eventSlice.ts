@@ -77,7 +77,7 @@ const eventSlice = createSlice({
             .addCase(fetchEventsByDateAsync.fulfilled, (state, action) => {
                 state.status = "succeeded";
                 state.events = action.payload;
-                state.page = 0;
+                state.page = 1;
             })
             .addCase(fetchEventsByDateAsync.rejected, (state, action) => {
                 state.status = "failed";

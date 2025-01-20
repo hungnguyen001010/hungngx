@@ -84,7 +84,7 @@ const ActionBar = ({
                     className="rounded-full h-10"
                     style={{ maxWidth: "300px" }}
                     onClick={() => {
-                        window.open("https://news.google.com/publications/CAAqBwgKMMaVowww6Y2yBA?hl=vi&gl=VN&ceid=VN%3Avi", "_bank");
+                        window.open("https://news.google.com/publications/CAAqBwgKMMaVowww6Y2yBA?hl=vi&gl=VN&ceid=VN%3Avi", "_blank");
                     }}
                 >
                     {t("layout.text.follow_vn")}

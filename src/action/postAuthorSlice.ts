@@ -117,7 +117,7 @@ const postAuthorSlice = createSlice({
             .addCase(fetchPostsByAuthorAsync.fulfilled, (state, action) => {
                 state.status = "succeeded";
                 state.posts = action.payload?.listNewsPage || [];
-                state.page = 0;
+                state.page = 1;
                 state.total = action.payload?.total;
             })
             .addCase(fetchPostsByAuthorAsync.rejected, (state, action) => {
@@ -149,7 +149,7 @@ const postAuthorSlice = createSlice({
             .addCase(fetchPostsByFigureAsync.fulfilled, (state, action) => {
                 state.status = "succeeded";
                 state.posts = action.payload?.listNewsPage || [];
-                state.page = 0;
+                state.page = 1;
                 state.total = action.payload?.total;
             })
             .addCase(fetchPostsByFigureAsync.rejected, (state, action) => {

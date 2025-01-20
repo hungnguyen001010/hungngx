@@ -1,5 +1,7 @@
 'use client';
 
+import { MAP_WEB_DOMAIN } from '@/common/constant';
+import LinkHref from '@/components/LinkHref';
 import { Radio } from 'antd';
 import { usePathname } from 'next/navigation';
 import { Link } from 'react-router-dom';
@@ -18,13 +20,13 @@ const MenuContestEntry = ({ children }) => {
     <div className='flex flex-col items-center'>
       <Radio.Group defaultValue='Ảnh' value={getValueFromPath(pathname)} buttonStyle='solid'>
         <Radio.Button value='Ảnh'>
-          <a href='/happy-vietnam/contest-entry/photo-contest'>Dự thi ảnh</a>
+          <LinkHref href='contest-entry/photo-contest' type={MAP_WEB_DOMAIN.HAPPY} target='_router'>Dự thi ảnh</LinkHref>
         </Radio.Button>
         <Radio.Button value='Video'>
-          <a href='/happy-vietnam/contest-entry/video-contest'>Dự thi video</a>
+          <LinkHref href='contest-entry/video-contest' type={MAP_WEB_DOMAIN.HAPPY} target='_router'>Dự thi video</LinkHref>
         </Radio.Button>
         <Radio.Button value='Bộ ảnh'>
-          <a href='/happy-vietnam/contest-entry/photo-album-contest'>Dự thi bộ ảnh</a>
+          <LinkHref href='contest-entry/photo-album-contest' type={MAP_WEB_DOMAIN.HAPPY} target='_router'>Dự thi bộ ảnh</LinkHref>
         </Radio.Button>
       </Radio.Group>
       {children}

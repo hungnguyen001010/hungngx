@@ -4,6 +4,11 @@ import type { NextRequest } from 'next/server';
 export function middleware(req: NextRequest) {
     const { pathname, host } = req.nextUrl;
 
+    if(!pathname.startsWith("/_next")) {
+        console.log('recv ', req.url, ' pathname: ', pathname);
+    }
+    
+
     // Kiểm tra nếu đường dẫn chứa ngôn ngữ (e.g., /en, /fr)
     const match = pathname.match(/^\/(en|fr)(\/.*|$)/);
     if (match) {

@@ -71,7 +71,7 @@ const Footer = ({ footerItems = [] }: { footerItems?: IMenu[] }) => {
     };
 
     return (
-        <footer className="bg-white w-full text-sm">
+        <footer className={`bg-white w-full text-sm ${!isMobile? "flex-center pl-[80px]": ""}`}>
             <div className="container mx-auto">
                 <div className="marquee mt-8 mb-8">
                     <div className="marquee-content">

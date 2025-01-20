@@ -12,6 +12,7 @@ import { postLogin } from "@/modules/auth/post-login";
 import { MAP_WEB_DOMAIN, PUBLIC_DOMAIN_WEB, TOKEN_COOKIE_NAME } from "@/common/constant";
 import { useSearchParams } from "next/navigation";
 import { getHomeVietnam, getLinkLoginGoogle, getLinkVietnamPage } from "@/utils/url-utils";
+import LinkHref from "@/components/LinkHref";
 
 const LoginForm: React.FC = () => {
     const [show, setShow] = useState(false);
@@ -197,9 +198,9 @@ const LoginForm: React.FC = () => {
                             <div className="mt-4 text-center">
                                 <p className="text-sm text-gray-700">
                                     {t("page.login.no_account_yet")}?{" "}
-                                    <a href="/signup" className="text-primary hover:text-blue-700 font-bold">
+                                    <LinkHref href="signup" type={MAP_WEB_DOMAIN.ID} target="_self" className="text-primary hover:text-blue-700 font-bold">
                                         {t("share.register")}
-                                    </a>
+                                    </LinkHref>
                                 </p>
                             </div>
                             <div className="mt-4 flex items-center">
@@ -334,9 +335,9 @@ const LoginForm: React.FC = () => {
                         <div className="mt-4 text-center">
                             <p className="text-sm text-gray-700">
                                 {t("page.login.no_account_yet")}{" "}
-                                <a href="/signup" className="text-primary hover:text-blue-700 font-bold">
+                                <LinkHref href="signup"  type={MAP_WEB_DOMAIN.ID} target="_self" className="text-primary hover:text-blue-700 font-bold">
                                     {t("share.register")}
-                                </a>
+                                </LinkHref>
                             </p>
                         </div>
                         <div className="mt-4 flex items-center">

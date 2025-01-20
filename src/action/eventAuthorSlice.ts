@@ -89,7 +89,7 @@ const eventAuthorSlice = createSlice({
             .addCase(fetchEventsByAuthorAsync.fulfilled, (state, action) => {
                 state.status = "succeeded";
                 state.events = action.payload;
-                state.page = 0;
+                state.page = 1;
                 state.more = action.payload.length == 0;
             })
             .addCase(fetchEventsByAuthorAsync.rejected, (state, action) => {
@@ -118,7 +118,7 @@ const eventAuthorSlice = createSlice({
             .addCase(fetchEventsByDestinationAsync.fulfilled, (state, action) => {
                 state.status = "succeeded";
                 state.events = action.payload;
-                state.page = 0;
+                state.page = 1;
                 state.more = action.payload.length == 0;
             })
             .addCase(fetchEventsByDestinationAsync.rejected, (state, action) => {

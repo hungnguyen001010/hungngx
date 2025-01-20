@@ -25,7 +25,7 @@ const DocumentPage = () => {
     return (
         <div className="w-full max-w-[1192px]">
             <div className="mb-2">
-                <DocumentHeader />
+                <DocumentHeader listData={[]} />
             </div>
             <div className="flex flex-row justify-start ml-10 p-5 bg-[#FAFAFA] w-[95%]">
                 <ExclamationCircleIcon className="w-6 h-6 text-gray-500 mr-2" />

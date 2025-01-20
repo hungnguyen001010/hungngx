@@ -35,7 +35,7 @@ export const getTimeStatus = (tsStart: string | number, tsEnd: string | number) 
     const endDate = dayjs(tsEnd);
 
     if (now.isAfter(endDate)) {
-        return { type: 0, msg: "Đã diễn ra" };
+        return { type: 0, msg: startDate.format("DD/MM/YYYY") };
     } else if (now.isAfter(startDate) && now.isBefore(endDate)) {
         return { type: 1, msg: "Đang diễn ra" };
     } else {

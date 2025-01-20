@@ -17,7 +17,7 @@ const NewsSectionHome = ({ categoryInfo, posts, customName = "" }: { categoryInf
                         {customName}
                     </LinkHref>
                 ) : (
-                    <LinkHref className="text-primary" type={MAP_WEB_DOMAIN.CATEGORY} href={categoryInfo?.slug} target="_bank">
+                    <LinkHref className="text-primary" type={MAP_WEB_DOMAIN.CATEGORY} href={categoryInfo?.slug} target="_blank">
                         {categoryInfo?.label}
                     </LinkHref>
                 )}

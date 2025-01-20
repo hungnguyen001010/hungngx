@@ -34,7 +34,7 @@ export const MAP_WEB_DOMAIN = {
     },
     HAPPY: {
         domain: PUBLIC_DOMAIN_HAPPY,
-        path: "/"
+        path: "/happy-vietnam"
     },
     ID: {
         domain: PUBLIC_DOMAIN_ID,
@@ -56,6 +56,10 @@ export const MAP_WEB_DOMAIN = {
     AUTHOR: {
         domain: PUBLIC_DOMAIN_WEB,
         path: "/authors"
+    },
+    TAG: {
+        domain: PUBLIC_DOMAIN_WEB,
+        path: "/tag"
     },
     EVENTS: {
         domain: PUBLIC_DOMAIN_WEB,
@@ -87,7 +91,7 @@ export const MAP_WEB_DOMAIN = {
     },
     SUBMISSION: {
         domain: PUBLIC_DOMAIN_HAPPY,
-        path: "/contest-entry-detail",
+        path: "/happy-vietnam/contest-entry-detail",
     },
 
 } as const;
