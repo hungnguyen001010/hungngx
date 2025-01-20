@@ -76,7 +76,7 @@ const ActionBar = ({
     };
 
     return (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-y-4 md:gap-y-0 items-center text-center md:text-left">
+        <div className="font-inter-body-caption grid grid-cols-1 md:grid-cols-2 gap-y-4 md:gap-y-0 items-center text-center md:text-left">
             {/* Follow Button */}
             <div className="w-full">
                 <Button

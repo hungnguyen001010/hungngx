@@ -35,7 +35,7 @@ const VideoCard = (props: IVideoCardProps) => {
         setCurrentVideo(null);
     };
 
-    const titleFontSize = isFeatured ? "text-xl" : "text-ls";
+    const titleFontSize = isFeatured ? "font-merr-hp" : "font-merr-body-2";
 
     return (
         <>
@@ -55,9 +55,7 @@ const VideoCard = (props: IVideoCardProps) => {
                                     <div className="absolute inset-0 flex items-center justify-center">
                                         <PlayIcon className="text-white text-6xl opacity-75 cursor-pointer " onClick={() => showModal(video)} />
                                     </div>
-                                    <div className={`absolute bottom-0 w-full text-white text-center ${titleFontSize} font-bold bg-opacity-50 p-2`}>
-                                        {video.title}
-                                    </div>
+                                    <div className={`absolute bottom-0 w-full text-white text-center ${titleFontSize} bg-opacity-50 p-2`}>{video.title}</div>
                                 </div>
                             }
                             className="shadow-lg bg-transparent"

@@ -40,7 +40,7 @@ const Multimedia = () => {
     return (
         <div className="pt-5 w-full flex flex-col">
             <div className="w-full flex-center">
-                <h2 className="text-2xl font-bold w-full session-width">
+                <h2 className="font-merr-title w-full session-width">
                     <LinkHref className="text-primary" type={MAP_WEB_DOMAIN.CATEGORY} href={"multimedia"} target="_blank">
                         Multimedia
                     </LinkHref>

@@ -56,7 +56,7 @@ const HappyVietNameSection = () => {
                     {/* Articles Section */}
                     <div className="absolute bottom-0 left-0 w-full text-white p-4 pt-1">
                         <div className="py-3 px-4">
-                            <h3 className="text-center text-white text-xl font-bold mb-2 p-2">Tác phẩm Ngày hè</h3>
+                            <h3 className="text-center font-merr-slice text-white font-bold mb-2 p-2">Tác phẩm Ngày hè</h3>
                             <Slider {...settings}>
                                 {submissions?.map((submission, index) => (
                                     <div key={index}>
@@ -66,7 +66,7 @@ const HappyVietNameSection = () => {
                                                 <div className="relative">
                                                     <img alt="" src={getS3URL(submission.data?.resourceIds?.[0])} className="w-full h-32 object-cover" />
                                                     <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-75"></div>
-                                                    <div className="absolute bottom-0 w-full text-white text-xs font-bold p-2">{submission.title}</div>
+                                                    <div className="absolute bottom-0 w-full text-white font-merr-body-1 p-2">{submission.title}</div>
                                                 </div>
                                             }
                                             className="shadow-lg bg-transparent"
@@ -98,7 +98,7 @@ const HappyVietNameSection = () => {
                 {/* Articles Section */}
                 <div className="absolute bottom-0 left-0 w-full text-white p-4 pt-1 flex-center">
                     <div className="py-3 px-4 max-w-[1032px] w-[1032px]">
-                        <h3 className="text-center text-white text-2xl font-bold mb-2 p-2">Tác phẩm Ngày hè</h3>
+                        <h3 className="text-center text-white font-merr-slice font-bold mb-2 p-2">Tác phẩm Ngày hè</h3>
                         <Row gutter={[16, 16]}>
                             {submissions.map((submission, index) => (
                                 <Col key={index} xs={24} sm={12} md={8}>
@@ -108,7 +108,7 @@ const HappyVietNameSection = () => {
                                             <div className="relative">
                                                 <img alt="" src={getS3URL(submission.data?.resourceIds?.[0])} className="w-full h-32 object-cover" />
                                                 <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-75"></div>
-                                                <div className="absolute bottom-0 w-full text-white text-xs font-bold p-2">{submission.title}</div>
+                                                <div className="absolute bottom-0 w-full text-white font-merr-body-1 p-2">{submission.title}</div>
                                             </div>
                                         }
                                         className="shadow-lg bg-transparent"

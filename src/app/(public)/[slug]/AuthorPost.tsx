@@ -21,9 +21,9 @@ const AuthorPost = ({ postDetail }: { postDetail: IPostDetail }) => {
                     onClick={() => useOpen(MAP_WEB_DOMAIN.AUTHOR, postDetail?.author.userName)}
                 />
                 <span className="flex items-center gap-2">
-                    <span className="finter-caption text-gray-900">{postDetail?.author?.displayName}</span>
+                    <span className="font-inter-body-caption text-gray-900">{postDetail?.author?.displayName}</span>
                     <span className="finter-caption text-gray-500">•</span>
-                    <span className="finter-caption text-gray-500">{formatDate(postDetail?.tsPublished, true)}</span>
+                    <span className="font-inter-body-caption text-gray-500">{formatDate(postDetail?.tsPublished, true)}</span>
                 </span>
             </div>
         </div>

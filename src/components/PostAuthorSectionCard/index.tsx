@@ -46,7 +46,7 @@ export const PostAuthorSectionCard = ({
                     </button>
                 )}
                 <h3
-                    className="text-lg font-semibold cursor-pointer cp-hover overflow-hidden"
+                    className="text-lg font-inter-body cursor-pointer cp-hover overflow-hidden"
                     style={{ maxHeight: "60px" }}
                     onClick={() => {
                         useOpen(MAP_WEB_DOMAIN.POST, post.slug, "_self");
@@ -65,7 +65,7 @@ export const PostAuthorSectionCard = ({
                         }}
                     />
                     <div
-                        className="cursor-pointer cp-hover max-w-[150px]"
+                        className="font-inter-body-caption cursor-pointer cp-hover max-w-[150px]"
                         style={{ color: "#0B0C0D" }}
                         onClick={() => {
                             useOpen(MAP_WEB_DOMAIN.AUTHOR, post.author?.userName, "_self");
@@ -74,7 +74,7 @@ export const PostAuthorSectionCard = ({
                         {post.author?.displayName}
                     </div>
                     <span className="cicon sm-hidden">•</span>
-                    <div className="min-w-[80px]">{formatDate(post.tsPublished)}</div>
+                    <div className="font-inter-time min-w-[80px]">{formatDate(post.tsPublished)}</div>
                 </div>
             </div>
         </div>

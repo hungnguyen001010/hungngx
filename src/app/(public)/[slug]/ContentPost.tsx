@@ -32,7 +32,7 @@ const ContentPost = ({ postDetail }: { postDetail: IPostDetail }) => {
     }, [statusUser, dispatch, postDetail]);
 
     return (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4 font-merr-body-3">
             <hr className="" />
             <ActionBar fetchData={true} postId={postDetail?.id} type="POST" link={link} comment={commentCount} hashtag={hashtag}></ActionBar>
             <div className="container">

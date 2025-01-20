@@ -151,7 +151,9 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
         <div id={commentName}>
             {showTop && (
                 <>
-                    <Typography.Title level={4}>{t("thaonk.comment")} ({commentCount || 0})</Typography.Title>
+                    <Typography.Title className="font-inter-23px " level={4}>
+                        {t("thaonk.comment")} ({commentCount || 0})
+                    </Typography.Title>
                     <div className="relative flex flex-col mt-4">
                         <TextArea rows={4} value={newCommentContent} onChange={e => setNewCommentContent(e.target.value)} placeholder="Write your comment..." />
                         <PaperAirplaneIcon
@@ -169,6 +171,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
                     <List
                         className="comment-list"
                         itemLayout="horizontal"
+                        style={{ fontFamily: "Inter" }}
                         dataSource={[...comments].sort((a, b) => b.likeCount - a.likeCount)}
                         renderItem={comment => (
                             <Comment

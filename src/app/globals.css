@@ -2,8 +2,29 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-    font-family: Inter, sans-serif;
+body,
+html {
+    font-family: 'Inter', sans-serif;
+}
+
+/* Apply Merriweather font to titles */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Merriweather', serif;
+}
+
+/* Apply Merriweather font to Ant Design Typography.Title */
+.ant-typography h1,
+.ant-typography h2,
+.ant-typography h3,
+.ant-typography h4,
+.ant-typography h5,
+.ant-typography h6 {
+    font-family: 'Merriweather', serif;
 }
 
 @layer utilities {
@@ -91,10 +112,13 @@ body {
 
 @media print {
     .ant-modal {
-        display: none !important; /* Ẩn modal khi in */
+        display: none !important;
+        /* Ẩn modal khi in */
     }
+
     body * {
-        visibility: visible; /* Hiển thị các nội dung khác */
+        visibility: visible;
+        /* Hiển thị các nội dung khác */
     }
 }
 
@@ -267,6 +291,13 @@ body {
     line-height: 36.4px;
 }
 
+.font-inter-23px {
+    font-family: Inter;
+    font-size: 23px;
+    font-weight: 600;
+    line-height: 34.4px;
+}
+
 .font-merr-title {
     font-family: Merriweather;
     font-size: 19px;
@@ -314,6 +345,13 @@ body {
     letter-spacing: 0.5px;
 }
 
+.font-merr-body-3 {
+    font-family: Merriweather;
+    font-size: 19px;
+    font-weight: 300;
+    line-height: 29px;
+    letter-spacing: 0.15px;
+}
 
 .cursor-pointer {
     cursor: pointer;
