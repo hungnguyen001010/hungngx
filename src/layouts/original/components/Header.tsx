@@ -4,15 +4,14 @@ import { ChevronDownIcon, MagnifyingGlassIcon } from "@heroicons/react/24/outlin
 import { useState } from "react";
 import VietNameseFlagIcon from "../../../components/Icons/VietNameseFlagIcon";
 import EnglishFlagIcon from "../../../components/Icons/EnglishFlagIcon";
-import VietNamIcon from "../../../components/Icons/VietNamIcon";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/providers/auth";
 import ButtonLink from "@/components/client/common/btn-link";
 import { UserInfo } from "./UserInfo";
 import { LANG_COOKIE_NAME, MAP_WEB_DOMAIN, PUBLIC_DOMAIN_WEB } from "@/common/constant";
 import Cookies from "js-cookie";
-import { getHomeVietnam, getLinkByLang, getLinkEvents, getLinkSearch, getLinkVietnam, getLoginURL, getS3URL } from "@/utils/url-utils";
 import FrenchIcon from "@/components/Icons/FrenchIcon";
+import { getLinkStatic } from "@/utils/url-utils";
 
 interface LanguageOption {
     icon: JSX.Element;
@@ -131,7 +130,7 @@ const Header = ({ vLang }: { vLang: string }) => {
                         <img
                             className="h-10 w-22 cp-hover"
                             alt=""
-                            src={getLink(MAP_WEB_DOMAIN.IMAGES, "full-logo.png")}
+                            src={getLinkStatic("full-logo.png")}
                             onClick={() => {
                                 gotoHome();
                             }}
@@ -158,7 +157,7 @@ const Header = ({ vLang }: { vLang: string }) => {
                     <img
                         className="h-12 w-34 cp-hover"
                         alt=""
-                        src={getLink(MAP_WEB_DOMAIN.IMAGES, "full-logo.png")}
+                        src={getLinkStatic("full-logo.png")}
                         onClick={() => {
                             gotoHome();
                         }}

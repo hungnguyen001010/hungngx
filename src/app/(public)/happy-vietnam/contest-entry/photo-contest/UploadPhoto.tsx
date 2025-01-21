@@ -5,10 +5,70 @@ import { CloseCircleOutlined, DeleteOutlined } from "@ant-design/icons";
 import { postUploadResource } from "@/modules/hpvn/post-image-client";
 import { IResource } from "@/models/resource";
 import { getS3URL } from "@/utils/url-utils";
+import { ISubmissionResourceData } from "@/models/submission";
 
 const { Dragger } = Upload;
 
-const UploadPhoto = ({ fileList = null, onChange = null }: { fileList?: IResource[]; onChange?: any }) => {
+const UploadPhoto = ({ fileList = null, onChange = null }: { fileList?: ISubmissionResourceData[]; onChange?: any }) => {
+    const generateThumbnailFromImage = (imageFile: File): Promise<File> => {
+        return new Promise((resolve, reject) => {
+            const image = new Image();
+            const canvas = document.createElement("canvas");
+            const context = canvas.getContext("2d");
+
+            image.src = URL.createObjectURL(imageFile);
+
+            image.onload = () => {
+                const maxDimension = 1024; // Kích thước tối đa
+                let targetWidth = image.width;
+                let targetHeight = image.height;
+
+                // Tính toán lại kích thước để giữ tỉ lệ
+                if (targetWidth > maxDimension || targetHeight > maxDimension) {
+                    if (targetWidth > targetHeight) {
+                        targetHeight = (targetHeight / targetWidth) * maxDimension;
+                        targetWidth = maxDimension;
+                    } else {
+                        targetWidth = (targetWidth / targetHeight) * maxDimension;
+                        targetHeight = maxDimension;
+                    }
+                }
+
+                canvas.width = targetWidth;
+                canvas.height = targetHeight;
+
+                context?.drawImage(image, 0, 0, targetWidth, targetHeight);
+
+                URL.revokeObjectURL(image.src);
+
+                // Xử lý tên file từ imageFile
+                const originalName = imageFile.name || "thumbnail"; // Tên gốc hoặc mặc định là "thumbnail"
+                const baseName = originalName.replace(/\.[^/.]+$/, ""); // Loại bỏ đuôi nếu có
+                const thumbnailName = `${baseName}.jpg`; // Đổi thành đuôi .jpg
+
+                // Chuyển canvas thành Blob và sau đó thành File với chất lượng 80%
+                canvas.toBlob(
+                    blob => {
+                        if (blob) {
+                            const thumbnailFile = new File([blob], thumbnailName, {
+                                type: "image/jpeg",
+                            });
+                            resolve(thumbnailFile);
+                        } else {
+                            reject(new Error("Failed to create thumbnail blob."));
+                        }
+                    },
+                    "image/jpeg",
+                    0.2,
+                );
+            };
+
+            image.onerror = error => {
+                reject(error);
+            };
+        });
+    };
+
     const props = {
         name: "file",
         multiple: false,
@@ -17,17 +77,37 @@ const UploadPhoto = ({ fileList = null, onChange = null }: { fileList?: IResourc
         customRequest: async (options: any) => {
             const { file, onSuccess, onError } = options;
             try {
+                const thumbnailFile = await generateThumbnailFromImage(file);
+                if (thumbnailFile == null) {
+                    message.error("file upload failed!");
+                    onError("file upload failed!");
+                    return;
+                }
+
+                const resourceThumbnail = await postUploadResource(thumbnailFile, "thump");
+                if (resourceThumbnail == null) {
+                    onError("Upload failed");
+                    message.error(`${file.name} file upload failed.`);
+                    return;
+                }
+
                 const resource = await postUploadResource(file, "image");
                 if (resource == null) {
                     onError("Upload failed");
                     message.error(`${file.name} file upload failed.`);
                     return;
                 }
-                resource.signedUrl = getS3URL(resource.resourceId);
+                const data = [
+                    {
+                        resource: resource,
+                        thump: resourceThumbnail,
+                    },
+                ];
+
                 if (onChange) {
-                    onChange([resource]);
+                    onChange(data);
                 }
-                onSuccess(resource, file);
+                onSuccess(data, file);
                 message.success(`${file.name} file uploaded successfully.`);
             } catch (error) {
                 onError(error);
@@ -63,9 +143,9 @@ const UploadPhoto = ({ fileList = null, onChange = null }: { fileList?: IResourc
 
     return (
         <div>
-            {fileList && fileList[0] ? (
+            {fileList && fileList[0] && fileList[0].resource ? (
                 <div style={{ position: "relative" }}>
-                    <img src={fileList[0]?.signedUrl} alt="Uploaded" style={{ width: "100%", height: "auto" }} />
+                    <img src={getS3URL(fileList[0].resource.resourceId)} alt="Uploaded" style={{ width: "100%", height: "auto" }} />
                     <CloseCircleOutlined
                         onClick={handleRemoveImage}
                         style={{

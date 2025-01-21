@@ -5,13 +5,12 @@ import { CloseCircleOutlined } from "@ant-design/icons";
 import { postUploadResource } from "@/modules/hpvn/post-image-client";
 import { IResource } from "@/models/resource";
 import { getS3URL } from "@/utils/url-utils";
+import { ISubmissionResource, ISubmissionResourceData } from "@/models/submission";
 
 const { Dragger } = Upload;
 
-const UploadVideo = ({ fileList = null, onChange = null }: { fileList?: IResource[]; onChange?: any }) => {
-    const [thumbnailUrl, setThumbnailUrl] = useState<string | null>(null); // State for the video thumbnail
-
-    const generateThumbnail = (videoFile: File): Promise<string> => {
+const UploadVideo = ({ fileList = null, onChange = null }: { fileList?: ISubmissionResourceData[]; onChange?: any }) => {
+    const generateThumbnail = (videoFile: File): Promise<File> => {
         return new Promise((resolve, reject) => {
             const video = document.createElement("video");
             const canvas = document.createElement("canvas");
@@ -29,8 +28,21 @@ const UploadVideo = ({ fileList = null, onChange = null }: { fileList?: IResourc
                 canvas.height = video.videoHeight;
                 context?.drawImage(video, 0, 0, canvas.width, canvas.height);
                 URL.revokeObjectURL(video.src);
-                const thumbnailUrl = canvas.toDataURL("image/png");
-                resolve(thumbnailUrl);
+
+                // Chuyển canvas thành Blob và sau đó thành File
+                canvas.toBlob(blob => {
+                    if (blob) {
+                        const originalName = videoFile.name || "thumbnail"; // Tên gốc hoặc mặc định là "thumbnail"
+                        const baseName = originalName.replace(/\.[^/.]+$/, ""); // Loại bỏ đuôi nếu có
+                        const thumbnailName = `${baseName}.jpg`; // Đổi thành đuôi .png
+                        const thumbnailFile = new File([blob], thumbnailName, {
+                            type: "image/jpeg",
+                        });
+                        resolve(thumbnailFile);
+                    } else {
+                        reject(new Error("Failed to create thumbnail blob."));
+                    }
+                }, "image/jpg");
             };
 
             video.onerror = error => {
@@ -47,24 +59,37 @@ const UploadVideo = ({ fileList = null, onChange = null }: { fileList?: IResourc
         customRequest: async (options: any) => {
             const { file, onSuccess, onError } = options;
             try {
-                const thumbnailUrl = await generateThumbnail(file); // Generate thumbnail from video
-                if (thumbnailUrl == null) {
+                const thumbnailFile = await generateThumbnail(file); // Generate thumbnail from video
+                if (thumbnailFile == null) {
                     message.error("You can only upload MP4 or MOV files!");
                     onError("You can only upload MP4 or MOV files!");
                     return;
                 }
+
+                const resourceThumbnail = await postUploadResource(thumbnailFile, "thump");
+                if (resourceThumbnail == null) {
+                    message.error("You can only upload MP4 or MOV files!");
+                    onError("You can only upload MP4 or MOV files!");
+                    return;
+                }
+
                 const resource = await postUploadResource(file, "video");
                 if (resource == null) {
                     message.error("You can only upload MP4 or MOV files!");
                     onError("You can only upload MP4 or MOV files!");
                     return;
                 }
-                resource.signedUrl = getS3URL(resource.resourceId);
-                setThumbnailUrl(thumbnailUrl);
+                const data = [
+                    {
+                        resource: resource,
+                        thump: resourceThumbnail,
+                    },
+                ];
+
                 if (onChange) {
-                    onChange([resource]);
+                    onChange(data);
                 }
-                onSuccess([resource], file);
+                onSuccess(data, file);
 
                 message.success(`${file.name} video uploaded successfully.`);
             } catch (error) {
@@ -97,17 +122,21 @@ const UploadVideo = ({ fileList = null, onChange = null }: { fileList?: IResourc
     const handleRemoveVideo = (e: React.MouseEvent) => {
         e.stopPropagation();
         if (onChange) {
-            onChange(null);
+            onChange([]);
         }
-        setThumbnailUrl(null);
         message.success("Video removed successfully.");
     };
 
     return (
         <div>
-            {fileList && fileList[0] ? (
+            {fileList && fileList[0] && fileList[0].resource ? (
                 <div style={{ position: "relative" }}>
-                    <video src={fileList[0]?.signedUrl} controls poster={thumbnailUrl ?? ""} style={{ width: "100%", height: "auto" }} />
+                    <video
+                        src={getS3URL(fileList[0].resource?.resourceId)}
+                        controls
+                        poster={getS3URL(fileList[0].thump?.resourceId) || ""}
+                        style={{ width: "100%", height: "auto" }}
+                    />
                     <CloseCircleOutlined
                         onClick={handleRemoveVideo}
                         style={{

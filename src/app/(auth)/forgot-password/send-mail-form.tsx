@@ -10,7 +10,7 @@ import { Button, notification } from "antd";
 import { validateEmail } from "@/utils/common-utils";
 import { postLogin, postRegister, postSendMail } from "@/modules/auth/post-login";
 import { MAP_WEB_DOMAIN, PUBLIC_DOMAIN_WEB, TOKEN_COOKIE_NAME } from "@/common/constant";
-import { getHomeVietnam, getS3URL } from "@/utils/url-utils";
+import { getHomeVietnam, getLinkStatic, getS3URL } from "@/utils/url-utils";
 import { CheckCircleFilled } from "@ant-design/icons";
 
 const SendMailForm = ({ onChangeStep }: { onChangeStep: (id: string) => void }) => {
@@ -84,19 +84,14 @@ const SendMailForm = ({ onChangeStep }: { onChangeStep: (id: string) => void }) 
                 <div
                     className="absolute w-full h-full bg-cover bg-center"
                     style={{
-                        backgroundImage: "url('" + getLink(MAP_WEB_DOMAIN.IMAGES, "ip-banner.jpeg") + "')",
+                        backgroundImage: "url('" + getLinkStatic("ip-banner.jpeg") + "')",
                     }}
                 ></div>
                 <div className="relative px-8 py-14 flex items-center justify-center h-[840px] gap-4 w-full">
                     <div className="w-full max-w-md h-full flex flex-col justify-center bg-white">
                         <div className="flex flex-col items-center mt-4 px-8  gap-[12px]">
                             <div className="flex items-center">
-                                <img
-                                    src={getLink(MAP_WEB_DOMAIN.IMAGES, "full-logo.png")}
-                                    alt="vietnam-icon"
-                                    className="h-12 w-30"
-                                    onClick={() => gotoHome()}
-                                />
+                                <img src={getLinkStatic("full-logo.png")} alt="vietnam-icon" className="h-12 w-30" onClick={() => gotoHome()} />
                             </div>
                             <div className="text-center text-[#142A6C] font-bold text-2xl">
                                 <p className="mb-0 leading-35">Quên mật khẩu</p>
@@ -162,7 +157,7 @@ const SendMailForm = ({ onChangeStep }: { onChangeStep: (id: string) => void }) 
             <div
                 className="w-full bg-cover bg-center"
                 style={{
-                    backgroundImage: "url('" + getLink(MAP_WEB_DOMAIN.IMAGES, "ip-banner.jpeg") + "')",
+                    backgroundImage: "url('" + getLinkStatic("ip-banner.jpeg") + "')",
                 }}
             >
                 {/* Image on the left side */}
@@ -171,12 +166,7 @@ const SendMailForm = ({ onChangeStep }: { onChangeStep: (id: string) => void }) 
                 <div className="w-full max-w-md h-full flex flex-col justify-center pt-14">
                     <div className="flex flex-col items-center space-y-4 mb-4 px-8">
                         <div className="flex items-center">
-                            <img
-                                src={getLink(MAP_WEB_DOMAIN.IMAGES, "full-logo.png")}
-                                alt="vietnam-icon"
-                                className="h-12 w-30"
-                                onClick={() => gotoHome()}
-                            />
+                            <img src={getLinkStatic("full-logo.png")} alt="vietnam-icon" className="h-12 w-30" onClick={() => gotoHome()} />
                         </div>
                         <div className="text-center text-[#142A6C] font-bold text-2xl">
                             <p className="mb-0 leading-35">Quên mật khẩu</p>

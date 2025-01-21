@@ -1,4 +1,5 @@
 import { IAuthor } from "./author";
+import { IResource } from "./resource";
 
 export interface ISubmissionSearch {
     location: string;
@@ -7,9 +8,19 @@ export interface ISubmissionSearch {
     order: string;
     text: string;
 }
+export interface ISubmissionResourceData {
+    resource?: IResource;
+    thump?: IResource;
+}
+
+export interface ISubmissionResource {
+    resourceId?: string;
+    thumpId?: string;
+}
 
 export interface ISubmissionData {
-    resourceIds: string[];
+    resourceIds?: string[];
+    resources?: ISubmissionResource[]
 }
 
 export interface ISubmission {

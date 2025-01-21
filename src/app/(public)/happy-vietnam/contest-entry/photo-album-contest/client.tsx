@@ -24,12 +24,22 @@ const ClientCommopment = ({}) => {
 
     const onFinish = async (values: any) => {
         console.log("Success:", values);
+        if (values.resources?.length < 2 || !values.resources?.[0]?.resource || !values.resources?.[1]?.resource) {
+            message.error("Phải có ảnh đại diện và ít nhất 1 ảnh dự thi");
+            throw new Error("Phải có ảnh đại diện và ít nhất 1 ảnh dự thi");
+        }
         const response = await postContestEntryClient({
             title: values.title,
             type: values.type,
             content: values.introduction,
             data: {
-                resourceIds: values.resources ? values.resources.map(e => e.resourceId) : null,
+                resources:
+                    values.resources?.map(e => {
+                        return {
+                            resourceId: e.resource?.resourceId,
+                            thumpId: e.thump?.resourceId,
+                        };
+                    }) || [],
             },
             location: values.location,
             orgType: values.unit,
