@@ -52,8 +52,16 @@ export type GetCategoryResponse = {
     category: ICategory;
 };
 
+export type GetListCategoryResponse = {
+    listCategory: ICategory[];
+};
+
 export type GetTagResponse = {
     tag: ITag;
+};
+
+export type GetListTagResponse = {
+    listTag: ITag[];
 };
 
 export interface GetListPostResponse {

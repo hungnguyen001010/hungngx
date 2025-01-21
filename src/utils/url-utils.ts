@@ -61,6 +61,10 @@ export function getLinkLoginGoogle(callback?: string): string {
     return `${NEXT_PUBLIC_API_LOGIN}/login/google?callback=${encodeURIComponent(callback)}`;
 }
 
+export function getLinkTag(slug: string): string {
+    return `${PUBLIC_DOMAIN_WEB}/tag/${slug}`
+}
+
 export function getLinkPost(slug: string): string {
     return `${PUBLIC_DOMAIN_WEB}/${slug}`
 }

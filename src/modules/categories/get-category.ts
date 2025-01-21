@@ -1,5 +1,4 @@
-import { GetCategoryResponse, GetListTreeDataResponse } from "@/app/interfaces/api-response/api-response";
-import { ListCategoryResponse } from "@/app/interfaces/api-response/api-success-response";
+import { GetCategoryResponse, GetListCategoryResponse, GetListTreeDataResponse } from "@/app/interfaces/api-response/api-response";
 import { getApiRequest } from "@/utils/make-api-request";
 import { getLang } from "@/utils/vlang";
 
@@ -24,3 +23,15 @@ export const getCategoryTreeData = async () => {
     }
     return data.data.listData;
 };
+
+export const getCategoryAll = async () => {
+    const lang = await getLang();
+
+    const data = await getApiRequest<GetListCategoryResponse>("/category?page=0&limit=1000", { vLang: lang });
+
+    if (!data || !data.success) {
+        return [];
+    }
+    return data.data.listCategory;
+};
+
