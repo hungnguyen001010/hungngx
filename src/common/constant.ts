@@ -97,4 +97,8 @@ export const MAP_WEB_DOMAIN = {
         domain: NEXT_PUBLIC_DOMAIN_HAPPY,
         path: "/happy-vietnam/news",
     },
+    LOGIN: {
+        domain: NEXT_PUBLIC_DOMAIN_ID,
+        path: "/login",
+    },
 } as const;

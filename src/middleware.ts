@@ -29,6 +29,7 @@ export function middleware(req: NextRequest) {
     if (host.startsWith("id.") && !(
         pathname.startsWith("/login")
         || pathname.startsWith("/logout")
+        || pathname.startsWith("/signup")
         || pathname.startsWith("/forgot-password")
     )) {
         const url = req.nextUrl.clone();

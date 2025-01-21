@@ -35,7 +35,7 @@ const HighlightPhotosSection = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                     <Col span={24}>
                         <Card
                             hoverable
-                            cover={<img alt={outstands?.[0]?.title} src={getS3URL(outstands?.[0].data?.resources?.[0]?.thumpId)} />}
+                            cover={<img alt={outstands?.[0]?.title} src={getS3URL(outstands?.[0]?.data?.resources?.[0]?.thumpId)} />}
                             className="shadow-lg bg-transparent"
                             bodyStyle={{ padding: 0 }}
                         >
@@ -43,11 +43,11 @@ const HighlightPhotosSection = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                         </Card>
                     </Col>
                 </Row>
-                <Row gutter={[16, 16]}>
+                <Row gutter={[16, 16]} className="min-h-[100px]">
                     <Col span={12}>
                         <Card
                             hoverable
-                            cover={<img alt="Giải Nhì" src={getS3URL(outstands?.[1].data?.resources?.[0]?.thumpId)} />}
+                            cover={<img alt="Giải Nhì" src={getS3URL(outstands?.[1]?.data?.resources?.[0]?.thumpId)} />}
                             className="shadow-lg bg-transparent"
                             bodyStyle={{ padding: 0 }}
                         >
@@ -59,7 +59,7 @@ const HighlightPhotosSection = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                             <Col span={12}>
                                 <Card
                                     hoverable
-                                    cover={<img alt={outstands?.[2]?.title} src={getS3URL(outstands?.[2].data?.resources?.[0]?.thumpId)} />}
+                                    cover={<img alt={outstands?.[2]?.title} src={getS3URL(outstands?.[2]?.data?.resources?.[0]?.thumpId)} />}
                                     className="shadow-lg bg-transparent"
                                     bodyStyle={{ padding: 0 }}
                                 >

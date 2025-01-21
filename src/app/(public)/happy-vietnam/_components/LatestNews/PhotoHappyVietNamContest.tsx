@@ -61,19 +61,19 @@ const PhotoHappyVietNamContest = ({ name }: { name: string }) => {
                 <Col span={16} className="h-full w-full">
                     <Row className="w-full h-full" gutter={[16, 16]}>
                         <Col span={8} className="max-h-[600px]">
-                            <img src={getS3URL(submissions?.[0].data?.resources?.[0]?.thumpId)} alt="" className="h-full w-full object-cover"></img>
+                            <img src={getS3URL(submissions?.[0]?.data?.resources?.[0]?.thumpId)} alt="" className="h-full w-full object-cover"></img>
                         </Col>
                         <Col span={8}>
-                            <img src={getS3URL(submissions?.[1].data?.resources?.[0]?.thumpId)} alt="" className="h-full w-full object-cover"></img>
+                            <img src={getS3URL(submissions?.[1]?.data?.resources?.[0]?.thumpId)} alt="" className="h-full w-full object-cover"></img>
                         </Col>
                         <Col span={8}>
                             <img
-                                src={getS3URL(submissions?.[2].data?.resources?.[0]?.thumpId)}
+                                src={getS3URL(submissions?.[2]?.data?.resources?.[0]?.thumpId)}
                                 alt=""
                                 className="max-h-2/5 h-[200px] w-full object-cover"
                             ></img>
                             <img
-                                src={getS3URL(submissions?.[3].data?.resources?.[0]?.thumpId)}
+                                src={getS3URL(submissions?.[3]?.data?.resources?.[0]?.thumpId)}
                                 alt=""
                                 className="max-h-3/5 h-[400px] w-full object-cover pt-1"
                             ></img>
