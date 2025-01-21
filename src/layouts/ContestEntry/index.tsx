@@ -62,7 +62,7 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
             </Typography.Title>
             <Form name="photo_contest" layout="vertical" form={form} onFinish={onFinish} onFinishFailed={onFinishFailed}>
                 {children}
-                <Form.Item name="photoName" label={imgLabel || "Tên ảnh"} rules={[{ required: true, message: "Vui lòng nhập tên ảnh!" }]}>
+                <Form.Item name="title" label={imgLabel || "Tên ảnh"} rules={[{ required: true, message: "Vui lòng nhập tên ảnh!" }]}>
                     <Input />
                 </Form.Item>
 

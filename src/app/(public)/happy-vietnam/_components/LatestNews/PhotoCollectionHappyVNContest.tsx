@@ -60,7 +60,7 @@ const PhotoCollectionHappyVNContest = ({ name }: { name: string }) => {
                     </Button>
                 </Col>
                 <Col span={16}>
-                    <img className="h-[600px] object-cover w-full" src={getS3URL(submissions?.[0].data?.resourceIds?.[0])} alt="" />
+                    <img className="h-[600px] object-cover w-full" src={getS3URL(submissions?.[0].data?.resources?.[0]?.thumpId)} alt="" />
                 </Col>
             </Row>
             {submissions?.slice(1)?.map(submission => {

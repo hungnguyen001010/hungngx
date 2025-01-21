@@ -42,7 +42,7 @@ const HeroSection = ({ submissions }: { submissions: ISubmission[] }) => {
             <Slider {...settings}>
                 {submissions?.map((submission, index) => (
                     <div key={index} className="relative cp-hover" onClick={() => useOpen(MAP_WEB_DOMAIN.SUBMISSION, submission?.submissionId)}>
-                        <img src={getS3URL(submission?.data?.resourceIds?.[0])} alt={submission?.title} className="w-full h-[51rem] object-cover" />
+                        <img src={getS3URL(submission?.data?.resources?.[0]?.thumpId)} alt={submission?.title} className="w-full h-[51rem] object-cover" />
                         <div className="absolute bottom-0 left-0 right-0 bg-opacity-50 text-white text-center py-4">
                             <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-75"></div>
                             <div className="relative flex-center flex-col">

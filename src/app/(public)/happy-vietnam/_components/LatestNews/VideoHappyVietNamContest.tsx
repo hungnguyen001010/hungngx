@@ -65,8 +65,8 @@ const VideoHappyVietNamContest = ({ name }: { name: string }) => {
                             <VideoCard
                                 videos={[
                                     {
-                                        thumbVideo: getS3URL(submissions?.[0]?.data?.resourceIds[0]),
-                                        thumbUrl: "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/BigBuckBunny.jpg", // Add a thumbnail for the video
+                                        thumbVideo: getS3URL(submissions?.[0]?.data?.resources?.[0]?.resourceId),
+                                        thumbUrl: getS3URL(submissions?.[0]?.data?.resources?.[0]?.thumpId),
                                         title: submissions?.[0]?.title,
                                         description: submissions?.[0]?.content,
                                     },
@@ -80,8 +80,8 @@ const VideoHappyVietNamContest = ({ name }: { name: string }) => {
                             <VideoCard
                                 videos={[
                                     {
-                                        thumbVideo: getS3URL(submissions?.[1]?.data?.resourceIds[0]),
-                                        thumbUrl: "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/BigBuckBunny.jpg", // Add a thumbnail for the video
+                                        thumbVideo: getS3URL(submissions?.[1]?.data?.resources?.[0]?.resourceId),
+                                        thumbUrl: getS3URL(submissions?.[1]?.data?.resources?.[0]?.thumpId),
                                         title: submissions?.[1]?.title,
                                         description: submissions?.[1]?.content,
                                     },
@@ -95,8 +95,8 @@ const VideoHappyVietNamContest = ({ name }: { name: string }) => {
                             <VideoCard
                                 videos={[
                                     {
-                                        thumbVideo: getS3URL(submissions?.[2]?.data?.resourceIds[0]),
-                                        thumbUrl: "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/BigBuckBunny.jpg", // Add a thumbnail for the video
+                                        thumbVideo: getS3URL(submissions?.[2]?.data?.resources?.[0]?.resourceId),
+                                        thumbUrl: getS3URL(submissions?.[2]?.data?.resources?.[0]?.thumpId),
                                         title: submissions?.[2]?.title,
                                         description: submissions?.[2]?.content,
                                     },

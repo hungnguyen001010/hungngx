@@ -2,7 +2,7 @@
 
 import Layout, { Content } from "antd/es/layout/layout";
 import { Header as AntdHeader } from "antd/lib/layout/layout";
-import { ISubmission } from "@/models/submission";
+import { ISubmission, ISubmissionData, ISubmissionResource } from "@/models/submission";
 import { useAuth } from "@/providers/auth";
 import { RootState, useAppDispatch } from "@/store/store";
 import React, { useEffect, useRef, useState } from "react";
@@ -63,19 +63,18 @@ const TagSection = ({ tag }: { tag: string }) => {
     );
 };
 
-function SubmissionResource({ type, resourceIds }: { type: string; resourceIds: string[] }) {
-    const link = getS3URL(resourceIds?.[0]);
+function SubmissionResource({ type, resources }: { type: string; resources: ISubmissionResource[] }) {
+    const link = getS3URL(resources?.[0]?.resourceId);
 
     if (type == "VIDEO") {
-        return <video src={getS3URL(link)} className="w-full" controls />;
+        return <video src={getS3URL(resources?.[0]?.resourceId)} poster={getS3URL(resources?.[0]?.thumpId)} className="w-full" controls />;
     }
     if (type == "PHOTO") {
-        return <img alt={link} src={link} className="w-full" />;
+        return <img alt={getS3URL(resources?.[0]?.resourceId)} src={getS3URL(resources?.[0]?.thumpId)} className="w-full" />;
     }
     if (type == "PHOTO_ALBUM") {
-        return resourceIds?.map(id => {
-            const linkChild = getS3URL(id);
-            return <img key={id} alt={linkChild} src={linkChild} className="w-full" />;
+        return resources?.map((id, idx) => {
+            return <img key={idx} alt={getS3URL(id.thumpId)} src={getS3URL(id.thumpId)} className="w-full" />;
         });
     }
     return <React.Fragment></React.Fragment>;
@@ -148,7 +147,7 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
                                                 <Text className="font-normal">{submission.content}</Text>
                                             </Title>
                                             <div className="relative">
-                                                <SubmissionResource type={submission.type} resourceIds={submission.data.resourceIds} />
+                                                <SubmissionResource type={submission.type} resources={submission.data.resources} />
                                             </div>
                                         </div>
                                     </div>

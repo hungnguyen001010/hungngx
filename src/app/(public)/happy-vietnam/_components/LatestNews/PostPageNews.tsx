@@ -59,9 +59,18 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
                     }}
                 >
                     {submission.type == "VIDEO" ? (
-                        <video src={getS3URL(submission.data.resourceIds?.[0])} className="w-full" controls />
+                        <video
+                            src={getS3URL(submission.data.resources?.[0]?.resourceId)}
+                            poster={getS3URL(submission.data.resources?.[0]?.thumpId)}
+                            className="w-full"
+                            controls
+                        />
                     ) : (
-                        <img alt={getS3URL(submission.data.resourceIds?.[0])} src={getS3URL(submission.data.resourceIds?.[0])} className="w-full" />
+                        <img
+                            alt={getS3URL(submission.data.resources?.[0]?.thumpId)}
+                            src={getS3URL(submission.data.resources?.[0]?.thumpId)}
+                            className="w-full"
+                        />
                     )}
                 </div>
                 <div className="p-4">
