@@ -5,7 +5,7 @@ import Sidebar from "@/layouts/original/components/Sidebar";
 import Footer from "@/layouts/original/components/Footer";
 import HeroSection from "@/layouts/original/components/HeroSection/HeroSection";
 import { getPostByCategories } from "@/modules/pages/get-post";
-import ContestEntryDetailPost from "./happy-vietnam/ContestEntryDetail/Post";
+import ContestEntryDetailPost from "./happy-vietnam/_components/ContestEntryDetail/Post";
 import ModelLogin from "../../components/client/ModelLogin";
 import ModelShareLink from "../../components/client/ModelShareLink";
 import { getLang } from "@/utils/vlang";

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import LatestNews from "./LatestNews";
+import LatestNews from "./_components/LatestNews";
 import { Tabs, TabsProps } from "antd";
 import { IHpvnEvent } from "@/models/hpvn";
 

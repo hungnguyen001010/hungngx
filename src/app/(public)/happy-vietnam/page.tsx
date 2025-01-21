@@ -1,5 +1,5 @@
 import { getMetaSeo } from "@/utils/metaseo-utils";
-import LatestNews from "./LatestNews";
+import LatestNews from "./_components/LatestNews";
 import LayoutHappy from "./layout-happy";
 import ClientCommopment from "./client";
 import { IHpvnEvent } from "@/models/hpvn";
