@@ -6,7 +6,7 @@ import UploadImageIcon from "@/components/Icons/UploadImageIcon";
 import { CloseCircleOutlined } from "@ant-design/icons";
 import { postUploadResource } from "@/modules/hpvn/post-image-client";
 import { IResource } from "@/models/resource";
-import { getS3URL } from "@/utils/url-utils";
+import { getLinkStatic, getS3URL } from "@/utils/url-utils";
 import { ISubmissionResourceData } from "@/models/submission";
 
 const { Dragger } = Upload;
@@ -33,17 +33,18 @@ const UploadPhotoCollection: React.FC<IUploadPhotoCollectionProps> = ({
     const generateThumbnailFromImage = (imageFile: File): Promise<File> => {
         return new Promise((resolve, reject) => {
             const image = new Image();
+            const watermark = new Image();
             const canvas = document.createElement("canvas");
             const context = canvas.getContext("2d");
 
+            // Tải ảnh chính
             image.src = URL.createObjectURL(imageFile);
-
             image.onload = () => {
-                const maxDimension = 1024; // Kích thước tối đa
+                const maxDimension = 1024;
                 let targetWidth = image.width;
                 let targetHeight = image.height;
 
-                // Tính toán lại kích thước để giữ tỉ lệ
+                // Tính toán lại kích thước để giữ nguyên tỉ lệ
                 if (targetWidth > maxDimension || targetHeight > maxDimension) {
                     if (targetWidth > targetHeight) {
                         targetHeight = (targetHeight / targetWidth) * maxDimension;
@@ -57,34 +58,57 @@ const UploadPhotoCollection: React.FC<IUploadPhotoCollectionProps> = ({
                 canvas.width = targetWidth;
                 canvas.height = targetHeight;
 
+                // Vẽ ảnh chính lên canvas
                 context?.drawImage(image, 0, 0, targetWidth, targetHeight);
 
-                URL.revokeObjectURL(image.src);
+                // Tải watermark sau khi ảnh chính đã sẵn sàng
+                watermark.src = getLinkStatic("images/happy-vietnam-logo.png");
+                watermark.onload = () => {
+                    const watermarkWidth = targetWidth * 0.2; // Watermark chiếm 20% chiều rộng ảnh
+                    const aspectRatio = watermark.height / watermark.width;
+                    const watermarkHeight = watermarkWidth * aspectRatio;
 
-                // Xử lý tên file từ imageFile
-                const originalName = imageFile.name || "thumbnail"; // Tên gốc hoặc mặc định là "thumbnail"
-                const baseName = originalName.replace(/\.[^/.]+$/, ""); // Loại bỏ đuôi nếu có
-                const thumbnailName = `${baseName}.jpg`; // Đổi thành đuôi .jpg
+                    // Vẽ watermark ở góc phải dưới
+                    context?.drawImage(
+                        watermark,
+                        targetWidth - watermarkWidth - 20, // Cách lề phải 20px
+                        targetHeight - watermarkHeight - 20, // Cách lề dưới 20px
+                        watermarkWidth,
+                        watermarkHeight,
+                    );
 
-                // Chuyển canvas thành Blob và sau đó thành File với chất lượng 80%
-                canvas.toBlob(
-                    blob => {
-                        if (blob) {
-                            const thumbnailFile = new File([blob], thumbnailName, {
-                                type: "image/jpeg",
-                            });
-                            resolve(thumbnailFile);
-                        } else {
-                            reject(new Error("Failed to create thumbnail blob."));
-                        }
-                    },
-                    "image/jpeg",
-                    0.2,
-                );
+                    // Clean up URLs
+                    URL.revokeObjectURL(image.src);
+                    URL.revokeObjectURL(watermark.src);
+
+                    // Tạo file mới từ canvas
+                    const originalName = imageFile.name || "thumbnail"; // Tên gốc hoặc mặc định là "thumbnail"
+                    const baseName = originalName.replace(/\.[^/.]+$/, ""); // Loại bỏ đuôi nếu có
+                    const thumbnailName = `${baseName}.jpg`; // Đổi thành đuôi .jpg
+
+                    canvas.toBlob(
+                        blob => {
+                            if (blob) {
+                                const thumbnailFile = new File([blob], thumbnailName, {
+                                    type: "image/jpeg",
+                                });
+                                resolve(thumbnailFile);
+                            } else {
+                                reject(new Error("Failed to create thumbnail with watermark."));
+                            }
+                        },
+                        "image/jpeg",
+                        0.8, // Chất lượng 80%
+                    );
+                };
+
+                watermark.onerror = error => {
+                    reject(new Error("Failed to load watermark image."));
+                };
             };
 
             image.onerror = error => {
-                reject(error);
+                reject(new Error("Failed to load image."));
             };
         });
     };
@@ -166,7 +190,6 @@ const UploadPhotoCollection: React.FC<IUploadPhotoCollectionProps> = ({
                     customRequest={async (options: any) => {
                         const { file, onSuccess, onError } = options;
                         try {
-
                             await handleUpload(file, index);
                             onSuccess(null, file);
                         } catch (error) {

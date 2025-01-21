@@ -22,7 +22,7 @@ export function getLinkStatic(slug: string) {
         return slug;
     }
     if (!slug?.startsWith("/")) {
-        slug = slug + "/"
+        slug = "/" + slug
     }
     const baseUrl = PUBLIC_DOMAIN_WEB;
     return `${baseUrl}${slug}`;
