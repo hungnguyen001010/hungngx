@@ -21,7 +21,7 @@ import { useRouter } from "next/navigation";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 
 const Footer = ({ footerItems = [] }: { footerItems?: IMenu[] }) => {
-    const { isMobile, useOpen } = useAuth();
+    const { isMobile, useOpen , t} = useAuth();
     const footerList = subListTwo(footerItems);
     const items = [
         {
@@ -89,19 +89,19 @@ const Footer = ({ footerItems = [] }: { footerItems?: IMenu[] }) => {
                             <VietNamIcon className="h-16 mb-4" />
                             <div className="flex flex-col gap-2">
                                 <div className="text-sm font-semibold">
-                                    <p>CỤC THÔNG TIN ĐỐI NGOẠI</p>
-                                    <p>BỘ THÔNG TIN VÀ TRUYỀN THÔNG</p>
+                                    <p>{t('thaonk.dep_foreign_inf')}</p>
+                                    <p>{t('thaonk.MIC')}</p>
                                 </div>
                                 <div className="text-sm">
-                                    <p className="font-semibold">Chịu trách nhiệm nội dung:</p>
-                                    <p className="finter-body-2 text-[#808080]">Cục trưởng Phạm Anh Tuấn</p>
+                                    <p className="font-semibold">{t('thaonk.res_content')}:</p>
+                                    <p className="finter-body-2 text-[#808080]">{t('thaonk.name_res_content')}</p>
                                 </div>
                                 <div className="text-sm">
-                                    <p className="font-semibold">Trụ sở:</p>
+                                    <p className="font-semibold">{t('thaonk.head_office')}:</p>
                                     <div className="text-sm mt-2 flex">
                                         <MapPinIcon className="h-6 w-6 mr-2" />
                                         <span className="finter-body-2 text-[#808080]">
-                                            Tầng 9, Tòa nhà Cục Tần số vô tuyến điện, số 115 Trần Duy Hưng, Cầu Giấy, Hà Nội
+                                            {t('thaonk.bus_addr')}
                                         </span>
                                     </div>
                                     <div className="text-sm mt-2 flex items-center">
@@ -143,16 +143,16 @@ const Footer = ({ footerItems = [] }: { footerItems?: IMenu[] }) => {
 
                         {/* Support Section */}
                         <div>
-                            <h4 className="text-sm font-semibold mb-2">Hỗ trợ</h4>
+                            <h4 className="text-sm font-semibold mb-2">{t('thaonk.support')}</h4>
                             <ul className="flex flex-col gap-[9px]">
                                 <li>
                                     <a href="http://chat.vietnam.vn/chat" className="text-[#808080] text-sm hover:text-blue-600">
-                                        Trung tâm trợ giúp
+                                        {t('thaonk.help_center')}
                                     </a>
                                 </li>
                                 <li>
                                     <a href="#" className="text-[#808080] text-sm hover:text-blue-600">
-                                        Gửi ý kiến phản hồi
+                                    {t('thaonk.send_fb')}
                                     </a>
                                 </li>
                             </ul>
@@ -166,11 +166,11 @@ const Footer = ({ footerItems = [] }: { footerItems?: IMenu[] }) => {
                         }`}
                     >
                         <span className={`text-sm text-gray-900 ${isMobile ? "text-center" : ""}`}>
-                            Giấy phép số 16/GP-TTĐT do Cục PTTH&TTĐT cấp ngày 21/03/2023
+                            {t('thaonk.bus_license')}
                         </span>
                         <div className={`flex ${isMobile ? "flex-col space-y-4" : "space-x-4"}`}>
                             <span className="finter-tech text-gray-400">
-                                Theo dõi <span className="font-bold font-inter-body-2-trong text-blue-900">Vietnam.vn</span> trên
+                                {t('share.follow')} <span className="font-bold font-inter-body-2-trong text-blue-900">Vietnam.vn</span> {t('thaonk.on')}
                             </span>
                             <span className={`flex flex-row gap-3 ${isMobile ? "flex-row" : ""}`}>
                                 <a href="https://www.facebook.com/congthongtinvietnam" target="_blank" rel="noopener noreferrer">

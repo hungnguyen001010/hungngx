@@ -6,6 +6,7 @@ import { CloseOutlined } from "@ant-design/icons";
 import dayjs from "@/utils/dayutils";
 import { useAppDispatch } from "@/store/store";
 import { fetchEventsByDateAsync } from "@/action/eventSlice";
+import { useAuth } from "@/providers/auth";
 
 function DateIcon() {
     return (
@@ -40,7 +41,7 @@ export default function DatePickerDrawer({}) {
     const [disable, setDisable] = React.useState(false);
     const [open, setOpen] = React.useState(false);
     const [selectedDate, setSelectedDate] = useState(dayjs()); // Ngày được chọn (mặc định là hôm nay)
-
+const {  t } = useAuth();
     const handleThisWeek = () => {
         const today = dayjs();
         setSelectedDate(today);
@@ -79,7 +80,7 @@ export default function DatePickerDrawer({}) {
     return (
         <React.Fragment>
             <Button className="font-inter-menu text-gray-900" size="large" style={{ color: "text-gray-900" }} type="default" onClick={() => setOpen(true)}>
-                <DateIcon /> Chọn ngày
+                <DateIcon /> {t('thaonk.choose_date')}
             </Button>
             <Drawer
                 title=""
@@ -97,16 +98,16 @@ export default function DatePickerDrawer({}) {
             >
                 <div style={{}}>
                     <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 16 }}>
-                        <Button onClick={handleThisWeek}>Tuần này</Button>
-                        <Button onClick={handleNextWeek}>Tuần tới</Button>
+                        <Button onClick={handleThisWeek}>{t('thaonk.this_week')}</Button>
+                        <Button onClick={handleNextWeek}>{t('thaonk.next_week')}</Button>
                     </div>
                     <Calendar fullscreen={false} value={selectedDate} onSelect={onDateChange} />
                     <div style={{ display: "flex", justifyContent: "space-between", marginTop: 16 }}>
                         <Button icon={<RollIcon />} onClick={handleReset}>
-                            Đặt lại
+                            {t('thaonk.reset')}
                         </Button>
                         <Button type="primary" loading={disable} onClick={handleShowEvents}>
-                            Hiển thị 10 sự kiện
+                        {t('thaonk.dis_10ev')}
                         </Button>
                     </div>
                 </div>
