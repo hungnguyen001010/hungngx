@@ -546,9 +546,9 @@ h6 {
     height: 476px;
 }
 
-.group-event-wight {
-    width: 283px !important;
-    max-width: 283px !important;
+.group-event-width {
+    width: 231px !important;
+    max-width: 231px !important;
 }
 
 .img-event {
@@ -613,9 +613,9 @@ h6 {
         height: 339px;
     }
 
-    .group-event-wight {
-        width: 166px !important;
-        max-width: 166px !important;
+    .group-event-width {
+        width: 109px !important;
+        max-width: 109px !important;
     }
 
     .img-event {
