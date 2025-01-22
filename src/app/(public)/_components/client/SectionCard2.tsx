@@ -17,6 +17,7 @@ export const SectionCard2 = ({ event, height = 96 }: { event: IEvent; height?: n
     return (
         <div className="bg-white shadow rounded overflow-hidden mb-4">
             <img
+                loading="lazy"
                 src={getS3URL(event.thumbUrl)}
                 alt={event.title}
                 className={`h-${height} w-full object-cover cursor-pointer`}
@@ -27,6 +28,7 @@ export const SectionCard2 = ({ event, height = 96 }: { event: IEvent; height?: n
             <div className="p-6">
                 <div className="text-sm text-gray-500" style={{ display: "flex", alignItems: "center" }}>
                     <img
+                        loading="lazy"
                         src={getS3URL(event?.author?.avatarUrl || event?.author?.avatar)}
                         style={{ width: "24px", height: "24px", marginRight: "20px", borderRadius: "200px" }}
                         alt={event?.author?.displayName}

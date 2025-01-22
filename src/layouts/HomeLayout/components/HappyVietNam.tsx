@@ -49,7 +49,8 @@ const HappyVietNameSection = () => {
                 {/* Main Image Section */}
                 <div className="relative">
                     <img
-                        src="/images/home-happyvn-main-img.jpg" // Replace with your background image URL
+                        loading="lazy"
+                        src="/images/home-happyvn-main-img.jpg"
                         alt="Happy VietNam"
                         className="w-full h-[600px] opacity-80 p-2"
                     />
@@ -64,7 +65,7 @@ const HappyVietNameSection = () => {
                                             hoverable
                                             cover={
                                                 <div className="relative">
-                                                    <img alt="" src={getS3URL(submission.data?.resources?.[0]?.thumpId)} className="w-full h-32 object-cover" />
+                                                    <img alt="" loading="lazy" src={getS3URL(submission.data?.resources?.[0]?.thumpId)} className="w-full h-32 object-cover" />
                                                     <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-75"></div>
                                                     <div className="absolute bottom-0 w-full text-white font-merr-body-1 p-2">{submission.title}</div>
                                                 </div>
@@ -91,6 +92,7 @@ const HappyVietNameSection = () => {
             {/* Main Image Section */}
             <div className="relative">
                 <img
+                    loading="lazy"
                     src="/images/home-happyvn-main-img.jpg" // Replace with your background image URL
                     alt="Happy VietNam"
                     className="w-full h-auto opacity-80 p-2 flex-center"

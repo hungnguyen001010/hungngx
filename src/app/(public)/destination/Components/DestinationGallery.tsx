@@ -27,7 +27,7 @@ const ImageWithTextForward = ({ thumbnail, title, slug }) => {
                 useOpen(MAP_WEB_DOMAIN.DESTINATION, slug, "_self");
             }}
         >
-            <img alt="thumbnail" src={thumbnail} className="w-full h-full object-cover opacity-80" />
+            <img loading="lazy" alt="thumbnail" src={thumbnail} className="w-full h-full object-cover opacity-80" />
             <div className="absolute flex-center bottom-0 w-full text-white py-5 font-merr-body-2">{title}</div>
         </div>
     );

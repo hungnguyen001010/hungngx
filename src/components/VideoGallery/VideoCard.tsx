@@ -47,6 +47,7 @@ const VideoCard = (props: IVideoCardProps) => {
                             cover={
                                 <div className={`relative ${cardStyle}`}>
                                     <img
+                                        loading="lazy"
                                         alt={video.title}
                                         src={video.thumbUrl}
                                         onClick={() => showModal(video)}

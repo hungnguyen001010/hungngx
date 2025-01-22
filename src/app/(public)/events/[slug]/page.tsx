@@ -53,7 +53,7 @@ export default async function Page({ params: { slug = "home" } }) {
             <Flex vertical className="w-full items-center" justify="center">
                 <div className="w-full">
                     <div style={{ height: 515, width: "auto" }}>
-                        <img src={detailEvent.thumbUrl} style={{ width: "100%", height: "100%", objectFit: "cover" }}></img>
+                        <img loading="lazy" src={detailEvent.thumbUrl} style={{ width: "100%", height: "100%", objectFit: "cover" }}></img>
                     </div>
                 </div>
                 <Layout className="bg-white">

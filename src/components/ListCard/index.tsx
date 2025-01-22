@@ -64,7 +64,7 @@ const ListItem = ({ post, type, isShowBottomIcon = true, newTab = false }: { pos
                                     useOpen(MAP_WEB_DOMAIN.AUTHOR, post?.author?.userName, newTab ? "_blank" : "_self")
                                 }}
                             >
-                                <img src={getS3URL(post.author?.avatarUrl)} className="w-6 h-6" alt=""/>
+                                <img loading="lazy" src={getS3URL(post.author?.avatarUrl)} className="w-6 h-6" alt=""/>
                                 <Text className="text-gray-400 font-inter-by">
                                     {post.author?.displayName} • {formatDate(post.tsPublished)}
                                 </Text>

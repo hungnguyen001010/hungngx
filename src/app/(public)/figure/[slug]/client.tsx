@@ -86,7 +86,7 @@ export default function ClientCommopment({ author }: { author: IAuthor }) {
     <div className='w-full' >
       <div className='w-full'>
         <div style={{ height: 515, width: 'auto' }}>
-          <img src={getS3URL(author?.banner || author?.avatar || author?.avatarUrl)}
+          <img loading="lazy" src={getS3URL(author?.banner || author?.avatar || author?.avatarUrl)}
             style={{ width: "100%", height: "100%", objectFit: "cover" }}
             alt={author.displayName} />
         </div>
