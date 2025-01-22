@@ -35,7 +35,7 @@ const ContentPost = ({ postDetail }: { postDetail: IPostDetail }) => {
         <div className="flex flex-col gap-4 font-merr-body-3">
             <hr className="" />
             <ActionBar fetchData={true} postId={postDetail?.id} type="POST" link={link} comment={commentCount} hashtag={hashtag}></ActionBar>
-            <div className="container">
+            <div className="container post-detail-body">
                 <div className="text-content" dangerouslySetInnerHTML={{ __html: postDetail.layout.content.replace(/\[ad_\d+\]/g, "") }}></div>
             </div>
             <ActionBar postId={postDetail?.id} type="POST" link={link} comment={commentCount} hashtag={hashtag}></ActionBar>

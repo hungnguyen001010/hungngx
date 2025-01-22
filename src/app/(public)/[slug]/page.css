@@ -1,0 +1,41 @@
+.post-detail-container {
+    margin-top: 5px;
+    margin-left: 5px;
+    margin-right: 5px;
+    width: 760px;
+    max-width: 760px;
+}
+
+@media (max-width: 768px) {
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-size: 19px !important;
+    }
+
+    .post-detail-container {
+        margin-top: 5px !important;
+        margin-left: 20px !important;
+        margin-right: 6px !important;
+        width: 760px;
+        max-width: 760px;
+
+        .post-detail-title {
+            font-size: 19px !important;
+            font-family: 'Merriweather';
+            font-weight: 700;
+            line-height: 29px;
+            letter-spacing: 0.15px;
+            margin-right: unset !important;
+        }
+
+        .post-detail-body {
+            font-size: 15px;
+        }
+    }
+
+}
