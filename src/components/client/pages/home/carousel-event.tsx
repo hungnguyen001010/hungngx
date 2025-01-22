@@ -12,13 +12,13 @@ import LinkHref from "@/components/LinkHref";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import Slider from "react-slick";
 import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
-import './carousel-event.css';
+import "./carousel-event.css";
 
 const EventCalendarItem = ({ event }: { event: IEvent }) => {
     const { useOpen } = useAuth();
 
     return (
-        <a className="flex-shrink-0 bg-white overflow-hidden cursor-pointer groupe-event group-event-width">
+        <a className="flex-shrink-0 bg-white overflow-hidden cursor-pointer group-event group-event-width">
             <img
                 loading="lazy"
                 src={event.thumbUrl}
@@ -93,8 +93,8 @@ export default function CarouselEvent({ events }) {
                     ))}
                 </Swiper>
             </div> */}
-             <section className="relative w-full max-h-[51rem] event-calendar slider-container">
-                <Slider {...settings}>
+            <section className="relative w-full max-h-[51rem] event-calendar slider-container">
+                <Slider {...settings} className="event-setting">
                     {events?.length > 0 ? (
                         events?.map((event, index) => (
                             <div key={index} className="flex gap-4">

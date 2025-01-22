@@ -66,11 +66,12 @@ export const makeApiRequest = async <T>(endpoint: string, options: ApiRequestOpt
     mode: 'cors',
     next: next,
   };
+  const starTime = new Date().getTime();
 
   try {
-    console.log('url.toString()', url.toString());
+    console.log(starTime, 0, 'start url', url.toString());
     const response = await fetch(url.toString(), fetchOptions);
-
+    console.log(starTime, new Date().getTime() - starTime, 'success url', url.toString());
     // Parse JSON response
     const data = await response.json();
 
@@ -100,6 +101,8 @@ export const makeApiRequest = async <T>(endpoint: string, options: ApiRequestOpt
       status: 500,
       detail: (error as Error).message || 'An unknown error occurred',
     };
+    console.log(starTime, new Date().getTime() - starTime, 'error url', url.toString());
+
     return {
       success: false,
       error: -1,

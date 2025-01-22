@@ -40,7 +40,6 @@ const MobileSidebar = ({ isOpen, onClose, vLang }: { isOpen?: boolean; onClose?:
     const pathname = usePathname();
 
     const toggleDropdown = () => {
-        debugger;
         setDropdownOpen(!dropdownOpen);
     };
 

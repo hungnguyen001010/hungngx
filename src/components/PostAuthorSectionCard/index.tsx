@@ -5,6 +5,10 @@ import { ICategory } from "@/models/category";
 import { IPost } from "@/models/post";
 import { useAuth } from "@/providers/auth";
 import { getLinkPost, getS3URL } from "@/utils/url-utils";
+import PlayIcon from "../Icons/PlayIcon";
+import React from "react";
+import { popupVideoLink } from "@/action/popupModalSlice";
+import { useAppDispatch } from "@/store/store";
 
 export const PostAuthorSectionCard = ({
     post,
@@ -18,24 +22,38 @@ export const PostAuthorSectionCard = ({
     destination?: ICategory;
 }) => {
     const { isMobile, useOpen, t } = useAuth();
+    const dispatch = useAppDispatch();
 
     if (!post) {
         return <></>;
     }
     return (
         <div className="rounded overflow-hidden mb-4">
-            <img
-                src={post.thumbUrl}
-                alt={post.title}
-                loading="lazy"
-                className={` w-full object-cover cursor-pointer rounded-md ${type == 0 ? "h-[198px] sm:h-[222px]" : "h-[135px] sm:h-[135px]"} `}
-                style={{
-                    height: "",
-                }}
-                onClick={() => {
-                    useOpen(MAP_WEB_DOMAIN.POST, post.slug, "_self");
-                }}
-            />
+            <div className="relative w-full">
+                <img
+                    src={getS3URL(post.thumbUrl)}
+                    alt={post.title}
+                    loading="lazy"
+                    className={` w-full object-cover cursor-pointer rounded-md ${type == 0 ? "h-[198px] sm:h-[222px]" : "h-[135px] sm:h-[135px]"} `}
+                    style={{
+                        height: "",
+                    }}
+                    onClick={() => {
+                        useOpen(MAP_WEB_DOMAIN.POST, post.slug, "_self");
+                    }}
+                />
+                {post?.thumbType == "VIDEO" && (
+                    <React.Fragment>
+                        <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-75"></div>
+                        <div className="absolute inset-0 flex items-center justify-center">
+                            <PlayIcon
+                                className="text-white text-6xl opacity-75 cursor-pointer "
+                                onClick={() => dispatch(popupVideoLink({ open: true, link: getS3URL(post.thumbVideo) }))}
+                            />
+                        </div>
+                    </React.Fragment>
+                )}
+            </div>
             <div className="mt-4">
                 {destination && destination.label && (
                     <button
