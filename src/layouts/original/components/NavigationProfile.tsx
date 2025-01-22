@@ -69,7 +69,7 @@ const NavigationProfile = () => {
         <Affix offsetTop={0} style={{ fontSize: "14px" }} className="mb-6">
             <nav className={`bg-white shadow-sm flex-items-center`} style={{ width: "100%", overflowX: "auto", whiteSpace: "nowrap" }}>
                 <div className="mx-auto pl-4 pr-4">
-                    <ul className="flex space-x-6 pt-4 mb-0">
+                    <ul className={`flex pt-4 mb-0 ${isMobile ? "space-x-4" : "space-x-6"}`}>
                         {menuNewItems.map((item, index) => {
                             return <NestedMenu key={index} item={item} />;
                         })}

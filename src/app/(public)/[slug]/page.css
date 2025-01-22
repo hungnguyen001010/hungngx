@@ -95,3 +95,7 @@
 [data-role=content] p {
     margin: .5em 0;
 }
+
+.text-content p {
+    margin-bottom: 1em;
+}
