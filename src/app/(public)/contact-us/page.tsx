@@ -4,8 +4,28 @@ import { FaxOutlined } from "@mui/icons-material";
 import { Button, Col, Form, Input, Row } from "antd";
 
 const Page = () => {
-    const onFinish = values => {
+    const onFinish = async values => {
         console.log("Received values from form: ", values);
+        try {
+            const response = await fetch("/api/send-email", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    to: "info@vietnam.com",
+                    subject: "Contact Us Form Submission",
+                    text: `Name: ${values.name}\nEmail: ${values.email}\nMessage: ${values.message}`,
+                }),
+            });
+            if (response.ok) {
+                console.log("Email sent successfully");
+            } else {
+                console.error("Failed to send email");
+            }
+        } catch (error) {
+            console.error("Error sending email:", error);
+        }
     };
 
     return (
