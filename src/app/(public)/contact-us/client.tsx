@@ -1,13 +1,14 @@
 "use client";
 import { sendMailContact } from "@/modules/auth/get-me";
+import { useAuth } from "@/providers/auth";
 import { CheckCircleFilled, CheckCircleOutlined, CloseCircleFilled, EnvironmentOutlined, MailOutlined, PhoneOutlined } from "@ant-design/icons";
 import { FaxOutlined } from "@mui/icons-material";
 import { Button, Col, Form, Input, Modal, Row, Space } from "antd";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const ClientCommopment = () => {
-    const [open, setOpen] = useState<boolean>(true);
-    const [msg, setMsg] = useState<string>("");
+    const [open, setOpen] = useState<boolean>(false);
+    const [msg, setMsg] = useState<string>("Failed to send email");
 
     const onFinish = async values => {
         console.log("Received values from form: ", values);
@@ -28,6 +29,8 @@ const ClientCommopment = () => {
             setOpen(true);
         } catch (error) {
             console.error("Error sending email:", error);
+            setMsg("Failed to send email");
+            setOpen(true);
         }
     };
     const handleCancel = () => {
@@ -118,7 +121,7 @@ const ClientCommopment = () => {
                             }}
                         />
                     )}
-                    <div className="finter-6-mediun text-gray-900">Gửi liên hệ thành công</div>
+                    <div className="finter-6-mediun text-gray-900">{msg && msg.length > 0 ? msg : "Gửi liên hệ thành công"}</div>
                 </Space>
             </Modal>
         </div>
