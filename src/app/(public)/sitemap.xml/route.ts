@@ -26,7 +26,7 @@ export async function GET() {
                 <loc>${PUBLIC_DOMAIN_WEB}/sitemap/sitemap-page.xml</loc>
                 <lastmod>${date.toISOString()}</lastmod>
             </sitemap>
-            ${Array.from({ length: site }, (_, index) => {
+            ${Array.from({ length: site + 1 }, (_, index) => {
         return `
                         <sitemap>
                             <loc>${PUBLIC_DOMAIN_WEB}/sitemap/post/${index}.xml</loc>
