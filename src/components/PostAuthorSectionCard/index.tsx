@@ -46,7 +46,7 @@ export const PostAuthorSectionCard = ({
                     </button>
                 )}
                 <h3
-                    className="text-lg font-inter-body cursor-pointer cp-hover overflow-hidden"
+                    className="font-inter-body cursor-pointer cp-hover overflow-hidden"
                     style={{ maxHeight: "60px" }}
                     onClick={() => {
                         useOpen(MAP_WEB_DOMAIN.POST, post.slug, "_self");

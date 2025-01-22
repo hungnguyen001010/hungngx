@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Row, Col, Card, Modal, Typography } from "antd";
 import { PlayCircleOutlined } from "@ant-design/icons";
 import PlayIcon from "../Icons/PlayIcon";
+import { useAuth } from "@/providers/auth";
 
 export interface IVideo {
     thumbVideo: string;
@@ -24,6 +25,7 @@ const VideoCard = (props: IVideoCardProps) => {
     const { videos, galleryStyle, colSpan, cardStyle, isFeatured = false } = props;
     const [isModalVisible, setIsModalVisible] = useState(false);
     const [currentVideo, setCurrentVideo] = useState<IVideo | null>(null);
+    const { isMobile } = useAuth();
 
     const showModal = (video: IVideo) => {
         setCurrentVideo(video);
@@ -35,7 +37,7 @@ const VideoCard = (props: IVideoCardProps) => {
         setCurrentVideo(null);
     };
 
-    const titleFontSize = isFeatured ? "font-merr-hp" : "font-merr-body-2";
+    const titleFontSize = isFeatured ? (isMobile ? "font-merr-body-1" : "font-merr-hp") : isMobile ? "font-merr-slice-10px" : "font-merr-body-2";
 
     return (
         <>
