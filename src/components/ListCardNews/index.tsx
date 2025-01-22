@@ -38,7 +38,7 @@ const ListCardNews: React.FC<IListCardNewsProps> = ({ newsData, listTitle, isBoo
 								description={
 									<div className='flex items-center justify-between'>
 										<div className='flex flex-row gap-2'>
-											<img src={item.authorLogo} className='w-6 h-6' alt=''/>
+											<img loading="lazy" src={item.authorLogo} className='w-6 h-6' alt=''/>
 											<Text>
 												{item.author} • {item.timestamp}
 											</Text>

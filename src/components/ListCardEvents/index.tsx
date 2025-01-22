@@ -59,7 +59,7 @@ const ListItem = ({ event, type }: { event: IEvent; type: string }) => {
                     description={
                         <div className="flex items-center justify-between">
                             <LinkHref className="flex flex-row gap-2" type={MAP_WEB_DOMAIN.ORGANIZATION} href={event?.author?.userName} target="_blank">
-                                <img src={getS3URL(event.author?.avatarUrl)} className="w-6 h-6 rounded-[200px]" alt={getS3URL(event.author?.avatarUrl)} />
+                                <img loading="lazy" src={getS3URL(event.author?.avatarUrl)} className="w-6 h-6 rounded-[200px]" alt={getS3URL(event.author?.avatarUrl)} />
                                 <Text>
                                     {event.author?.displayName} • {formatDate(event.tsStart)}
                                 </Text>

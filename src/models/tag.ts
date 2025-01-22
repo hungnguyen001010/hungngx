@@ -4,4 +4,5 @@ export interface ITag {
     slug: string;
     thumbUrl: string;
     description: string;
+    tsUpdated: number;
 }

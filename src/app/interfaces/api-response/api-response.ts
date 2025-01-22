@@ -33,6 +33,11 @@ export interface GetAuthorResponse {
 }
 
 export interface GetListAuthorResponse {
+    listAccount: IAuthor[];
+    total: number;
+}
+
+export interface GetListAuthorResponse {
     users: IAuthor[];
 }
 
@@ -135,7 +140,7 @@ export type GetBookmarkResponse = {
 export type GetDestinationResponse = {
     destination: IAuthor;
     category: ICategory;
-    listGroupCategory?: IGroupCategory[]
+    listGroupCategory?: IGroupCategory[];
 };
 
 export type GetListTreeDataResponse = {

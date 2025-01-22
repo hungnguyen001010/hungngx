@@ -34,3 +34,9 @@ export const postUpdateProfile = (profile: IAuthor) => {
     body: profile
   });
 };
+
+export const sendMailContact = (profile) => {
+  return postApiRequest<GetUserInfoResponse>(`/user/send-mail`, {
+    body: profile
+  });
+};

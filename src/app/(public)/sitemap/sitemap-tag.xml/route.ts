@@ -17,7 +17,7 @@ export async function GET() {
         ${tags?.map((tag) => `
             <url>
                 <loc>${PUBLIC_DOMAIN_WEB}/tag/${tag.slug}</loc>
-                <lastmod>${date.toISOString()}</lastmod>
+                <lastmod>${new Date(tag.tsUpdated).toISOString()}</lastmod>
                 <changefreq>always</changefreq>
                 <priority>1</priority>
             </url>`).join('')}

@@ -20,6 +20,7 @@ const EventCalendarItem = ({ event }: { event: IEvent }) => {
     return (
         <a className="flex-shrink-0 bg-white overflow-hidden cursor-pointer groupe-event group-event-width">
             <img
+                loading="lazy"
                 src={event.thumbUrl}
                 alt={event.title}
                 className="object-cover img-event rounded-xl cp-hover group-event-width"
@@ -38,6 +39,7 @@ const EventCalendarItem = ({ event }: { event: IEvent }) => {
                 </h3>
                 <div className="text-sm text-gray-500 flex items-center gap-2 cp-hover">
                     <img
+                        loading="lazy"
                         src={getS3URL(event.author?.avatarUrl)}
                         alt={event.author?.displayName}
                         className="w-6 h-6 rounded-full"

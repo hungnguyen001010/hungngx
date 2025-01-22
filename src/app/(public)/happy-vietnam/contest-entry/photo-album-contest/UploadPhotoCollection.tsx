@@ -8,6 +8,7 @@ import { postUploadResource } from "@/modules/hpvn/post-image-client";
 import { IResource } from "@/models/resource";
 import { getLinkStatic, getS3URL } from "@/utils/url-utils";
 import { ISubmissionResourceData } from "@/models/submission";
+import { useAuth } from "@/providers/auth";
 
 const { Dragger } = Upload;
 
@@ -29,7 +30,7 @@ const UploadPhotoCollection: React.FC<IUploadPhotoCollectionProps> = ({
             onChange(null);
         }
     }, [resetPhotoCollection]);
-
+    const {  t} = useAuth();
     const generateThumbnailFromImage = (imageFile: File): Promise<File> => {
         return new Promise((resolve, reject) => {
             const image = new Image();
@@ -162,6 +163,7 @@ const UploadPhotoCollection: React.FC<IUploadPhotoCollectionProps> = ({
     };
 
     const renderUploadItem = (label: string, index: number) => (
+        
         <Col span={4} key={index} style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
             {fileList[index] && fileList[index].resource ? (
                 <div style={{ position: "relative" }}>
@@ -213,13 +215,13 @@ const UploadPhotoCollection: React.FC<IUploadPhotoCollectionProps> = ({
                         <UploadImageIcon />
                     </p>
                     <p className="ant-upload-text">
-                        <span style={{ color: "#1890ff", cursor: "pointer" }}>{label}</span> hoặc kéo và thả
+                        <span style={{ color: "#1890ff", cursor: "pointer" }}>{label}</span> {t('thaonk.drag_drop')}
                     </p>
                     <p className="ant-upload-hint">PNG, JPG, GIF up to 10MB</p>
                 </Dragger>
             )}
             <Button type="link" className="text-[#9CA3AF]">
-                + Thêm mô tả
+                + {t('thaonk.add_des')}
             </Button>
         </Col>
     );
@@ -227,9 +229,9 @@ const UploadPhotoCollection: React.FC<IUploadPhotoCollectionProps> = ({
     return (
         <div>
             <Row gutter={[16, 16]}>
-                {renderUploadItem("Ảnh đại diện", 0)}
+                {renderUploadItem(t('share.avatar'), 0)}
                 {Array.from({ length: fileList?.length + 1 }, (_, index) => {
-                    return renderUploadItem(`Ảnh ${index + 2}`, index + 1);
+                    return renderUploadItem(t('share.photo') + ` ${index + 2}`, index + 1);
                 })}
             </Row>
         </div>

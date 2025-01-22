@@ -17,6 +17,7 @@ export const SectionCard3 = ({ event }: { event: IEvent }) => {
     return (
         <div className="bg-white overflow-hidden mb-4">
             <img
+                loading="lazy"
                 src={event.thumbUrl}
                 alt={event.title}
                 className={`h-[222px] w-full object-cover cursor-pointer rounded-lg`}
@@ -28,6 +29,7 @@ export const SectionCard3 = ({ event }: { event: IEvent }) => {
                 <div className="flex flex-col gap-1">
                     <div className="text-sm text-gray-500" style={{ display: "flex", alignItems: "center" }}>
                         <img
+                            loading="lazy"
                             src={getS3URL(event.author?.avatarUrl)}
                             style={{ width: "24px", height: "24px", marginRight: "4px", borderRadius: "200px" }}
                             alt={event.author?.displayName}

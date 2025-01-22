@@ -19,6 +19,7 @@ import NewsSectionHome from "@/layouts/original/components/NewsSectionHome";
 import { getEvents } from "@/modules/events/get-event";
 import { getCategoryBySlug } from "@/modules/categories/get-category";
 import "./page.css";
+import { getTagBySlug } from "@/modules/tags/get-tag";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
     if (!slug) {
@@ -113,15 +114,15 @@ export default async function Page({ params: { slug = "" } }: { params: { slug: 
                 <div className="w-full flex-center flex-col gap-12">
                     <div className="w-full session-width">
                         <CarouselEvent events={events} />
-                        {postByTag.length > 0 && <NewsSectionHome posts={postByTag} customName="Cùng chủ đề" />}
-                        {postByCate.length > 0 && <NewsSectionHome posts={postByCate} customName="Cùng chuyên mục" />}
-                        <NewsSectionHome posts={postByAuthor} customName="Cùng tác giả" />
+                        {postByTag.length > 0 && <NewsSectionHome posts={postByTag} type="tag" customName="Cùng chủ đề" />}
+                        {postByCate.length > 0 && <NewsSectionHome posts={postByCate} type="category" customName="Cùng chuyên mục" />}
+                        <NewsSectionHome posts={postByAuthor} type="author" customName="Cùng tác giả" />
                     </div>
                     <div className="w-full ">
                         <HappyVietNameSection></HappyVietNameSection>
                     </div>
                     <div className="w-full session-width">
-                        <NewsSectionHome categoryInfo={postsFigureCate} posts={postsFigure} />
+                        <NewsSectionHome type="category" categoryInfo={postsFigureCate} posts={postsFigure} />
                         <HomeVideoGallery postsVideo={postsVideo}></HomeVideoGallery>
                     </div>
                     <div className="w-full ">

@@ -8,12 +8,13 @@ import { useAuth } from "@/providers/auth";
 import LoadingData from "@/components/LoadingData";
 
 const ClientCommopment = () => {
+    const { t } = useAuth();
     return (
-        <ContestEntryLayout title={"Dự thi ảnh Happy Vietnam 2024"} imgLabel="Tên ảnh" locationLabel="Địa điểm chụp ảnh">
+        <ContestEntryLayout title={t('thaonk.par_photo_hp2024')} imgLabel={t('thaonk.photo_title')} locationLabel={t('share.location')}>
             <Form.Item name="type" initialValue="PHOTO" hidden>
                 <Input />
             </Form.Item>
-            <Form.Item name="resources" label="Ảnh dự thi" valuePropName="fileList" required>
+            <Form.Item name="resources" label={t('thaonk.photo_sub')} valuePropName="fileList" required>
                 <UploadPhoto />
             </Form.Item>
         </ContestEntryLayout>

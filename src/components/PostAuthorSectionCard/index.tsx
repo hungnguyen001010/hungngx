@@ -27,6 +27,7 @@ export const PostAuthorSectionCard = ({
             <img
                 src={post.thumbUrl}
                 alt={post.title}
+                loading="lazy"
                 className={` w-full object-cover cursor-pointer rounded-md ${type == 0 ? "h-[198px] sm:h-[222px]" : "h-[135px] sm:h-[135px]"} `}
                 style={{
                     height: "",
@@ -59,6 +60,7 @@ export const PostAuthorSectionCard = ({
                         src={getS3URL(post.author?.avatarUrl)}
                         style={{ width: "24px", height: "24px", borderRadius: "200px", border: "0.96px solid #D1D5DB" }}
                         alt={post.author?.displayName}
+                        loading="lazy"
                         className="h-[24px] w-[24px] object-cover cp-hover"
                         onClick={() => {
                             useOpen(MAP_WEB_DOMAIN.AUTHOR, post.author?.userName, "_self");

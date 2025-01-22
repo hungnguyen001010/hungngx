@@ -10,10 +10,11 @@ import YoutubeIcon from "../../../components/Icons/YoutubeIcon";
 import VietNamIcon from "../../../components/Icons/VietNamIcon";
 
 import vietnamnet from "@/assests/images/authors/vietnamnet.png";
-import techity from "@/assests/images/authors/techity.png";
-import toquoc from "@/assests/images/authors/toquoc.png";
-import tuoitre from "@/assests/images/authors/tuoitre.png";
+// import techity from "@/assests/images/authors/techity.png";
+// import toquoc from "@/assests/images/authors/toquoc.png";
+// import tuoitre from "@/assests/images/authors/tuoitre.png";
 import vietbao from "@/assests/images/authors/vietbao.png";
+import vietnamplus from "@/assests/images/authors/vietnamplus.png";
 import { useAuth } from "@/providers/auth";
 import { IMenu } from "@/app/interfaces/types";
 import { subListTwo } from "@/utils/common-utils";
@@ -28,33 +29,33 @@ const Footer = ({ footerItems = [] }: { footerItems?: IMenu[] }) => {
             src: vietnamnet,
             alt: "VietNam Net",
         },
-        {
-            src: techity,
-            alt: "Tecity",
-        },
-        {
-            src: toquoc,
-            alt: "Tổ Quốc",
-        },
-        {
-            src: tuoitre,
-            alt: "Tuổi trẻ",
-        },
-        {
-            src: vietbao,
-            alt: "Việt bảo",
-        },
-        {
-            src: techity,
-            alt: "Tecity",
-        },
+        // {
+        //     src: techity,
+        //     alt: "Tecity",
+        // },
+        // {
+        //     src: toquoc,
+        //     alt: "Tổ Quốc",
+        // },
+        // {
+        //     src: tuoitre,
+        //     alt: "Tuổi trẻ",
+        // },
+        // {
+        //     src: vietbao,
+        //     alt: "Việt bảo",
+        // },
+        // {
+        //     src: techity,
+        //     alt: "Tecity",
+        // },
         {
             src: vietnamnet,
             alt: "VietNam Net",
         },
         {
-            src: tuoitre,
-            alt: "Tuổi trẻ",
+            src: vietnamplus,
+            alt: "Việt Nam +",
         },
     ];
 
@@ -75,7 +76,7 @@ const Footer = ({ footerItems = [] }: { footerItems?: IMenu[] }) => {
             <div className="container mx-auto">
                 <div className="marquee mt-8 mb-8">
                     <div className="marquee-content">
-                        {items.concat(items).map((item, idx) => {
+                        {items.map((item, idx) => {
                             return <Image className="h-16 min-w-32 w-auto" key={idx} src={item.src} alt={item.alt} />;
                         })}
                     </div>

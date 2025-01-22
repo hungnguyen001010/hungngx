@@ -60,6 +60,7 @@ export const LOCATION_OPTIONS = [
     { value: "tuyen-quang", label: "Tuyên Quang" },
     { value: "vinh-long", label: "Vĩnh Long" },
     { value: "vinh-phuc", label: "Vĩnh Phúc" },
+    { value: "ha-nam", label: "Hà Nam" },
     { value: "yen-bai", label: "Yên Bái" }
 ];
 

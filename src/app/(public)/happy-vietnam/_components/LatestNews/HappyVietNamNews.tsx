@@ -56,7 +56,7 @@ const HappyVietNamNews = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                 <Row gutter={24}>
                     {posts.map((post, index) => (
                         <Col xs={24} sm={8} md={8} lg={8} key={index} style={{ marginBottom: "12px" }}>
-                            <Card hoverable cover={<img alt={post.title} src={post.thumbUrl} />}>
+                            <Card hoverable cover={<img loading="lazy" alt={post.title} src={post.thumbUrl} />}>
                                 <Meta title={post.title} description={post.description || hardCode} />
                             </Card>
                         </Col>

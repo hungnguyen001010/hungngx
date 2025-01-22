@@ -36,7 +36,14 @@ const ContentPost = ({ postDetail }: { postDetail: IPostDetail }) => {
             <hr className="" />
             <ActionBar fetchData={true} postId={postDetail?.id} type="POST" link={link} comment={commentCount} hashtag={hashtag}></ActionBar>
             <div className="container post-detail-body">
-                <div className="text-content" dangerouslySetInnerHTML={{ __html: postDetail.layout.content.replace(/\[ad_\d+\]/g, "") }}></div>
+                <div
+                    className={`text-content content-auth-${postDetail?.author?.userName}`}
+                    dangerouslySetInnerHTML={{
+                        __html: postDetail.layout.content.replace(/\[ad_\d+\]/g, "").replace(/\[videopack id=".*?"](.+?)\[\/videopack]/g, (match, videoUrl) => {
+                            return `<video src="${videoUrl.trim()}" controls></video>`;
+                        }),
+                    }}
+                ></div>
             </div>
             <ActionBar postId={postDetail?.id} type="POST" link={link} comment={commentCount} hashtag={hashtag}></ActionBar>
             <hr className="" />

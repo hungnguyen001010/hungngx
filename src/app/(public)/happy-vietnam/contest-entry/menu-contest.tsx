@@ -39,17 +39,17 @@ const MenuContestEntry = ({ children }) => {
             <Radio.Group defaultValue="Ảnh" value={getValueFromPath(pathname)} buttonStyle="solid">
                 <Radio.Button value="Ảnh">
                     <LinkHref href="contest-entry/photo-contest" type={MAP_WEB_DOMAIN.HAPPY} target="_router">
-                        Dự thi ảnh
+                        {t('thaonk.sub_photo')}
                     </LinkHref>
                 </Radio.Button>
                 <Radio.Button value="Video">
                     <LinkHref href="contest-entry/video-contest" type={MAP_WEB_DOMAIN.HAPPY} target="_router">
-                        Dự thi video
+                    {t('thaonk.sub_video')}
                     </LinkHref>
                 </Radio.Button>
                 <Radio.Button value="Bộ ảnh">
                     <LinkHref href="contest-entry/photo-album-contest" type={MAP_WEB_DOMAIN.HAPPY} target="_router">
-                        Dự thi bộ ảnh
+                    {t('thaonk.sub_album')}
                     </LinkHref>
                 </Radio.Button>
             </Radio.Group>

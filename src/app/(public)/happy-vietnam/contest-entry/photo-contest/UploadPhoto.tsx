@@ -6,10 +6,12 @@ import { postUploadResource } from "@/modules/hpvn/post-image-client";
 import { IResource } from "@/models/resource";
 import { getLinkStatic, getS3URL } from "@/utils/url-utils";
 import { ISubmissionResourceData } from "@/models/submission";
+import { useAuth } from "@/providers/auth";
 
 const { Dragger } = Upload;
 
 const UploadPhoto = ({ fileList = null, onChange = null }: { fileList?: ISubmissionResourceData[]; onChange?: any }) => {
+    const {  t} = useAuth();
     const generateThumbnailFromImage = (imageFile: File): Promise<File> => {
         return new Promise((resolve, reject) => {
             const image = new Image();
@@ -194,7 +196,7 @@ const UploadPhoto = ({ fileList = null, onChange = null }: { fileList?: ISubmiss
                         <UploadImageIcon />
                     </p>
                     <p className="ant-upload-text">
-                        <span style={{ color: "#1890ff", cursor: "pointer" }}>Tải lên một tập tin</span> hoặc kéo và thả
+                        <span style={{ color: "#1890ff", cursor: "pointer" }}>{t('thaonk.upl_file')}</span> {t('thaonk.drag_drop')}
                     </p>
                     <p className="ant-upload-hint">PNG, JPG, GIF up to 10MB</p>
                 </Dragger>
