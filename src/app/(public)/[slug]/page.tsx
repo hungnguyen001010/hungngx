@@ -18,6 +18,7 @@ import HomeVideoGallery from "@/layouts/HomeLayout/components/HomeVideoGallery";
 import NewsSectionHome from "@/layouts/original/components/NewsSectionHome";
 import { getEvents } from "@/modules/events/get-event";
 import { getCategoryBySlug } from "@/modules/categories/get-category";
+import "./page.css";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
     if (!slug) {
@@ -83,11 +84,11 @@ export default async function Page({ params: { slug = "" } }: { params: { slug: 
                         }}
                     >
                         <div className="w-full flex-center">
-                            <div className="mt-5 ml-5 mr-5 container mx-auto w-[760px] max-w-[760px]">
+                            <div className="container post-detail-container">
                                 <BreadcrumbNavigation categories={postDetail.categories} />
                                 <AntdHeader className="bg-white mt-4 pl-0 h-full">
                                     <div className="container mx-auto">
-                                        <h1 className="text-gray-900 mb-4 font-merr-h1">{postDetail.title}</h1>
+                                        <h1 className="text-gray-900 mb-4 font-merr-h1 post-detail-title">{postDetail.title}</h1>
                                         {postDetail.description ? (
                                             <h3 className="text-3xl text-gray-800 mb-4 font-merr-h3">{postDetail.description}</h3>
                                         ) : (

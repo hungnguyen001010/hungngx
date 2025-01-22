@@ -31,19 +31,7 @@ const TagInfo = ({ tag }: { tag: ITag }) => {
     return (
         <div className="w-full max-w-[1192px]">
             <section className="container mx-auto p-8">
-                <h1
-                    style={{
-                        marginTop: "20px",
-                        textAlign: "center",
-                        color: "#142A6C",
-                        fontFamily: "Merriweather !important",
-                        fontSize: "33px !important",
-                        lineHeight: "49.5px !important",
-                        fontWeight: "700 !important",
-                    }}
-                >
-                    {tag?.label}
-                </h1>
+                <h1 className="font-merr-h1 text-primary text-center mt-5">{tag?.label}</h1>
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                     {posts.map((item, index) => {
                         return <PostAuthorSectionCard key={index} post={item} />;
