@@ -52,7 +52,7 @@ const EventCalendarItem = ({ event }: { event: IEvent }) => {
                             {event.author?.displayName}
                         </span>
                         <span className="cicon sm-hidden">•</span>
-                        <span className="font-inter-body-caption font sm-basis-full">{formatDate(event.tsUpdated)}</span>
+                        <span className="font-inter-body-caption font sm-basis-full">{formatDate(event.tsEnd)}</span>
                     </div>
                 </div>
             </div>
