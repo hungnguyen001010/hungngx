@@ -17,19 +17,15 @@ export function getS3URL(url?: string): string {
     return NEXT_PUBLIC_S3_URL + "" + url;
 }
 
-export function getLinkVietnam(slug: string) {
+export function getLinkStatic(slug: string) {
     if (slug?.startsWith("http://") || slug?.startsWith("https://")) {
         return slug;
     }
-    const lang = getLangClient();
     if (!slug?.startsWith("/")) {
-        slug = slug + "/"
-    }
-    if (lang && lang != DEFAULT_LANG) {
-        slug = "/" + lang + slug
+        slug = "/" + slug
     }
     const baseUrl = PUBLIC_DOMAIN_WEB;
-    return `${baseUrl}/${slug}`;
+    return `${baseUrl}${slug}`;
 }
 
 export function getLoginURL(callback: string = ""): string {
@@ -63,6 +59,10 @@ export function getLinkProfileVietnam(): string {
 
 export function getLinkLoginGoogle(callback?: string): string {
     return `${NEXT_PUBLIC_API_LOGIN}/login/google?callback=${encodeURIComponent(callback)}`;
+}
+
+export function getLinkTag(slug: string): string {
+    return `${PUBLIC_DOMAIN_WEB}/tag/${slug}`
 }
 
 export function getLinkPost(slug: string): string {

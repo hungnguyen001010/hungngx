@@ -16,6 +16,7 @@ import { getLabelJob } from '@/common/options';
 
 
 export const AuthorTitle = ({ author, relation }: { author: IAuthor, relation: IRelation }) => {
+  const {  t} = useAuth();
   return (
     <div className="flex gap-1.5 items-start w-full text-xs leading-none text-[#0B0C0D]">
       <img
@@ -32,7 +33,7 @@ export const AuthorTitle = ({ author, relation }: { author: IAuthor, relation: I
           <span>{author.displayName}</span>
           <span className='finter-body-2 text-gray-500 ml-1'>({getLabelJob(author?.job)})</span>
         </p>
-        <p className='finter-body-2 text-gray-500 m-0 p-0'>{relation?.followerCount} người theo dõi</p>
+        <p className='finter-body-2 text-gray-500 m-0 p-0'>{relation?.followerCount} {t('thaonk.followers')}</p>
       </div>
     </div>
   );
@@ -61,9 +62,9 @@ export default function ClientCommopment({ author }: { author: IAuthor }) {
   const { relations, status: statusRelationAuthor } = useSelector((state: RootState) => state.relation);
   const { events, status: statusEventAuthor } = useSelector((state: RootState) => state.eventAuthor);
 
-  const { statusUser, profile, useActionPermisson } = useAuth();
+  const { statusUser, profile, useActionPermisson,t } = useAuth();
   const userId = author?.userId;
-
+ 
   useEffect(() => {
     if (statusUser == 'init' || statusUser == 'loading' || !userId) {
       return;
@@ -106,7 +107,7 @@ export default function ClientCommopment({ author }: { author: IAuthor }) {
                 onClick={() => {
                   useActionPermisson('', () => postRelationUnfollowByAuthorIdAsync({ id: userId }));
                 }}
-              >Đang theo dõi</Button>
+              >{t('thaonk.following')}</Button>
               :
               <Button size='middle'
                 className='w-[176px]'
@@ -116,13 +117,13 @@ export default function ClientCommopment({ author }: { author: IAuthor }) {
                 onClick={() => {
                   useActionPermisson('', () => postRelationFollowByAuthorIdAsync({ id: userId }));
                 }}
-              >Theo dõi
+              >{t('share.follow')}
               </Button>
             }
           </div>
           <div className='flex flex-col w-full'>
             <div className='w-full'>
-              <p className='text-[#0B0C0D] font-inter-body-1-strong'>TẤT CẢ BÀI VIẾT LIÊN QUAN</p>
+              <p className='text-[#0B0C0D] font-inter-body-1-strong'>{t('thaonk.all_rel_posts')}</p>
               <hr className='background: #D6D6D6 mb-6' />
               <section className="container mx-auto">
                 <ShowDetailPost />

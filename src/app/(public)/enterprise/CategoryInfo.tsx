@@ -54,7 +54,7 @@ const CategoryInfo = ({ category }: { category: ICategory }) => {
                 }}
             >
                 <div className="font-merr-slice text-blue-900">
-                    Quảng bá thương hiệu, giới thiệu sản phẩm, doanh nghiệp, thương hiệu Việt Nam với bạn bè trong nước và quốc tế
+                    {t('thaonk.enterprise_intro')}
                 </div>
                 <div
                     className="absolute inset-0 bg-[url('/images/destination-info.png')] bg-cover bg-center opacity-10"
@@ -78,7 +78,7 @@ const CategoryInfo = ({ category }: { category: ICategory }) => {
                     borderRadius: "16px",
                 }}
             >
-                <div className="font-merr-slice text-blue-900">Doanh nghiệp có nhu cầu đưa thông tin lên Vietnam.vn vui lòng liên hệ</div>
+                <div className="font-merr-slice text-blue-900">{t('thaonk.enterprise_contact')}</div>
                 <Button
                     className="bg-[#1A2672] text-white"
                     onClick={() => {

@@ -105,7 +105,7 @@ const OrganizerItem = ({ organizer }: { organizer: IAuthor }) => {
                             });
                         }}
                     >
-                        Đang theo dõi
+                        {t('thaonk.following')}
                     </Button>
                 ) : (
                     <Button
@@ -133,7 +133,7 @@ const OrganizerItem = ({ organizer }: { organizer: IAuthor }) => {
                             });
                         }}
                     >
-                        Theo dõi
+                        {t('share.follow')} 
                     </Button>
                 )}
             </div>
@@ -142,6 +142,7 @@ const OrganizerItem = ({ organizer }: { organizer: IAuthor }) => {
 };
 
 const OrganizerSection = ({ topOrganization }: { topOrganization: IAuthor[] }) => {
+    const { profile, statusUser, t } = useAuth();
     return (
         <Flex
             justify="space-between"
@@ -150,10 +151,10 @@ const OrganizerSection = ({ topOrganization }: { topOrganization: IAuthor[] }) =
         >
             <div style={{ textAlign: "left", marginBottom: "16px" }}>
                 <h3 style={{ margin: "0 0 8px", color: "#142A6C" }} className="font-merr-H2">
-                    Ban tổ chức nổi bật
+                    {t('thaonk.notable_org')}
                 </h3>
                 <p style={{ color: "#888" }} className="finter-body2">
-                    Theo dõi những người tổ chức từ những sự kiện này và nhận thông báo khi họ tạo sự kiện mới.
+                {t('thaonk.ev_follow')}
                 </p>
             </div>
             <div className="w-full grid grid-cols-1 md:grid-cols-5 gap-4" style={{ width: "100%", margin: "0 auto" }}>

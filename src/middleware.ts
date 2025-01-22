@@ -4,10 +4,10 @@ import type { NextRequest } from 'next/server';
 export function middleware(req: NextRequest) {
     const { pathname, host } = req.nextUrl;
 
-    if(!pathname.startsWith("/_next")) {
+    if (!pathname.startsWith("/_next") && !pathname.startsWith("/__next")) {
         console.log('recv ', req.url, ' pathname: ', pathname);
     }
-    
+
 
     // Kiểm tra nếu đường dẫn chứa ngôn ngữ (e.g., /en, /fr)
     const match = pathname.match(/^\/(en|fr)(\/.*|$)/);
@@ -29,6 +29,7 @@ export function middleware(req: NextRequest) {
     if (host.startsWith("id.") && !(
         pathname.startsWith("/login")
         || pathname.startsWith("/logout")
+        || pathname.startsWith("/signup")
         || pathname.startsWith("/forgot-password")
     )) {
         const url = req.nextUrl.clone();

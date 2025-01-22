@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import { Input, Select, Button, Radio, SelectProps } from "antd";
 import { SearchOutlined, FilterOutlined, CheckOutlined, ArrowUpOutlined } from "@ant-design/icons";
 import Title from "antd/es/typography/Title";
-import PostPage from "../LatestNews/PostPageNews";
+import PostPage from "../_components/LatestNews/PostPageNews";
 import { BarsArrowDownIcon, BarsArrowUpIcon } from "@heroicons/react/24/outline";
 import { RootState, useAppDispatch } from "@/store/store";
 import { useSelector } from "react-redux";

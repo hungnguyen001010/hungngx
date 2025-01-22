@@ -58,11 +58,11 @@ const ContestEntryDetailPost = () => {
     };
 
     const handlePrevImage = () => {
-        setCurrentImageIndex(prevIndex => (prevIndex > 0 ? prevIndex - 1 : submission?.data?.resourceIds?.length - 1));
+        setCurrentImageIndex(prevIndex => (prevIndex > 0 ? prevIndex - 1 : submission?.data?.resources?.length - 1));
     };
 
     const handleNextImage = () => {
-        setCurrentImageIndex(prevIndex => (prevIndex < submission?.data?.resourceIds?.length - 1 ? prevIndex + 1 : 0));
+        setCurrentImageIndex(prevIndex => (prevIndex < submission?.data?.resources?.length - 1 ? prevIndex + 1 : 0));
     };
 
     const handleClose = () => {
@@ -95,14 +95,15 @@ const ContestEntryDetailPost = () => {
                         <div className={`max-h-screen relative ${zoom > 1 ? "-z-0" : ""}`} ref={imageRef} style={{ height: isFullScreen ? "100vh" : "100%" }}>
                             {submission?.type == "VIDEO" ? (
                                 <video
-                                    src={getS3URL(submission?.data?.resourceIds?.[currentImageIndex])}
+                                    src={getS3URL(submission?.data?.resources?.[currentImageIndex]?.resourceId)}
+                                    poster={getS3URL(submission?.data?.resources?.[currentImageIndex]?.thumpId)}
                                     style={{ width: "100%", objectFit: "cover", transform: `scale(${zoom})`, height: isFullScreen ? "100vh" : "100%" }}
                                     controls
                                 />
                             ) : (
                                 <img
-                                    alt={getS3URL(submission?.data?.resourceIds?.[currentImageIndex])}
-                                    src={getS3URL(submission?.data?.resourceIds?.[currentImageIndex])}
+                                    alt={getS3URL(submission?.data?.resources?.[currentImageIndex]?.thumpId)}
+                                    src={getS3URL(submission?.data?.resources?.[currentImageIndex]?.thumpId)}
                                     style={{ width: "100%", objectFit: "cover", transform: `scale(${zoom})`, height: isFullScreen ? "100vh" : "100%" }}
                                 />
                             )}

@@ -15,6 +15,10 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 interface SubmissionState {
     submissions: ISubmission[];
     home: {
+        NEW: {
+            status?: IStatus;
+            submissions: ISubmission[];
+        }
         PHOTO: {
             status?: IStatus;
             submissions: ISubmission[];
@@ -55,6 +59,10 @@ const initialState: SubmissionState = {
     voteIds: {},
     shareIds: {},
     home: {
+        NEW: {
+            status: "init",
+            submissions: [],
+        },
         PHOTO: {
             status: "init",
             submissions: [],
@@ -101,7 +109,7 @@ export const fetchSubmissionsHomeAsync = createAsyncThunk<ISubmission[], { type:
     async ({ type, pageSize }, thunkApi) => {
         try {
             const search: ISubmissionSearch = {
-                type: type,
+                type: type == "NEW" ? "PHOTO" : type,
                 location: "",
                 sort: "day",
                 order: "desc",

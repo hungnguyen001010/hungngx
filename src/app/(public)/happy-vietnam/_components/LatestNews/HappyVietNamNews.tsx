@@ -11,6 +11,9 @@ import { RootState, useAppDispatch } from "@/store/store";
 import { useSelector } from "react-redux";
 import { formatDate } from "@/utils/dayutils";
 import { useAuth } from "@/providers/auth";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
+import { fetchSubmissionsHomeAsync } from "@/action/happySlice";
+import PostPage from "./PostPageNews";
 
 const { Header, Content } = Layout;
 const { Title, Paragraph } = Typography;
@@ -21,8 +24,7 @@ const HappyVietNamNews = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
 
     const posts = useSelector((state: RootState) => state.posts.posts);
     const status = useSelector((state: RootState) => state.posts.status);
-    const { t } = useAuth();
-
+    const { t, useOpen } = useAuth();
     useEffect(() => {
         dispatch(fetchPostsByCategoryIdAsync({ categoryId: happyEvent.categoryId, page: 0, pageSize: 3, more: false }));
     }, [dispatch, happyEvent.categoryId]);
@@ -37,12 +39,14 @@ const HappyVietNamNews = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
         "và video mang tên “Việt Nam Hạnh phúc - Happy Vietnam 2024” do Bộ Thông tin và Truyền thông cùng với Hội Nghệ sĩ Nhiếp ảnh";
 
     return (
-        <Layout>
+        <Layout className="bg-[#EFF6FF]">
             <Header className="bg-[#EFF6FF] px-4 py-0">
-                <Title level={2}>Happy Vietnam news</Title>
+                <Title level={2} className="text-[#142A6C]">
+                    Happy Vietnam news
+                </Title>
                 <div className="flex justify-between">
                     <Paragraph className="flex">Thời hạn nộp tác phẩm: {formatDate(happyEvent.tsEnd, "DD/MM/YYYY", true)}</Paragraph>
-                    <Button className="text-primary bg-[#EFF6FF] flex border-none">
+                    <Button className="text-primary bg-[#EFF6FF] flex border-none" onClick={() => useOpen(MAP_WEB_DOMAIN.HAPPY_NEW, "", "_blank")}>
                         {t("share.seen_more")}
                         <RightOutlined className="w-5 h-5" />
                     </Button>

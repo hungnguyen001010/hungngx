@@ -26,6 +26,15 @@ export const getPageSEO = async (slug: string) => {
     return data.data.pageSEO[slug];
 };
 
+export const getPageAllSEO = async () => {
+    const data = await getApiRequest<GetPageSEOResponse>(`/setting/page-seo`, { vLang: getLang() });
+
+    if (!data || !data.success || !data.data || !data.data.pageSEO) {
+        return {};
+    }
+    return data.data.pageSEO;
+};
+
 export const getFooter = async () => {
     const lang = await getLang();
 

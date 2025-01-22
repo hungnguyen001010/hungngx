@@ -64,7 +64,7 @@ const HappyVietNameSection = () => {
                                             hoverable
                                             cover={
                                                 <div className="relative">
-                                                    <img alt="" src={getS3URL(submission.data?.resourceIds?.[0])} className="w-full h-32 object-cover" />
+                                                    <img alt="" src={getS3URL(submission.data?.resources?.[0]?.thumpId)} className="w-full h-32 object-cover" />
                                                     <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-75"></div>
                                                     <div className="absolute bottom-0 w-full text-white font-merr-body-1 p-2">{submission.title}</div>
                                                 </div>
@@ -106,7 +106,7 @@ const HappyVietNameSection = () => {
                                         hoverable
                                         cover={
                                             <div className="relative">
-                                                <img alt="" src={getS3URL(submission.data?.resourceIds?.[0])} className="w-full h-32 object-cover" />
+                                                <img alt="" src={getS3URL(submission.data?.resources?.[0]?.thumpId)} className="w-full h-32 object-cover" />
                                                 <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-75"></div>
                                                 <div className="absolute bottom-0 w-full text-white font-merr-body-1 p-2">{submission.title}</div>
                                             </div>

@@ -1,0 +1,32 @@
+import { PUBLIC_DOMAIN_WEB } from '@/common/constant';
+import { getTagAll } from '@/modules/tags/get-tag';
+import { NextResponse } from 'next/server';
+
+const date = new Date();
+
+export async function GET() {
+    const tags = await getTagAll();
+
+    const xsl = `
+        <?xml-stylesheet type="text/xsl" href="/sitemap/default-sitemap.xsl"?>
+        <urlset
+            xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+       	    xmlns:xhtml="http://www.w3.org/1999/xhtml"
+	        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        >
+        ${tags?.map((tag) => `
+            <url>
+                <loc>${PUBLIC_DOMAIN_WEB}/tag/${tag.slug}</loc>
+                <lastmod>${date.toISOString()}</lastmod>
+                <changefreq>always</changefreq>
+                <priority>1</priority>
+            </url>`).join('')}
+        </urlset>
+  `;
+
+    return new NextResponse(xsl, {
+        headers: {
+            'Content-Type': 'application/xml',
+        },
+    });
+}
