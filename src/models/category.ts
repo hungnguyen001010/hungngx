@@ -10,4 +10,5 @@ export interface ICategory {
     thumbUrl: string;
     description: string;
     meta: IMetaSEO;
+    tsUpdated: number;
 }

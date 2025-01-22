@@ -28,7 +28,7 @@ export async function generateMetadata() {
     };
 }
 
-export async function NewsSectionTag({ slug }: { slug: string }) {
+async function NewsSectionTag({ slug }: { slug: string }) {
     const postChinhTriCate = await getTagBySlug(slug);
     if (!postChinhTriCate) {
         return <></>;
@@ -37,7 +37,7 @@ export async function NewsSectionTag({ slug }: { slug: string }) {
     return <NewsSectionHome type="tag" categoryInfo={postChinhTriCate} posts={postChinhTri} />;
 }
 
-export async function NewsSectionCategory({ slug }: { slug: string }) {
+async function NewsSectionCategory({ slug }: { slug: string }) {
     const postChinhTriCate = await getCategoryBySlug(slug);
     if (!postChinhTriCate) {
         return <></>;
@@ -46,7 +46,7 @@ export async function NewsSectionCategory({ slug }: { slug: string }) {
     return <NewsSectionHome type="category" categoryInfo={postChinhTriCate} posts={postChinhTri} />;
 }
 
-export async function NewsSectionPage({ slug }: { slug: string }) {
+async function NewsSectionPage({ slug }: { slug: string }) {
     const postChinhTriCate = await getCategoryBySlug(slug);
     if (!postChinhTriCate) {
         return <></>;
@@ -55,7 +55,7 @@ export async function NewsSectionPage({ slug }: { slug: string }) {
     return <NewsSectionHome type="page" categoryInfo={postChinhTriCate} posts={postChinhTri} />;
 }
 
-export async function NewsSection({ slug, type }: { slug: string; type: string }) {
+async function NewsSection({ slug, type }: { slug: string; type: string }) {
     if (type == "category") {
         return <NewsSectionCategory slug={slug} />;
     }

@@ -16,7 +16,7 @@ export async function GET() {
         ${categories?.map((category) => `
             <url>
                 <loc>${PUBLIC_DOMAIN_WEB}/category/${category.slug}</loc>
-                <lastmod>${date.toISOString()}</lastmod>
+                <lastmod>${new Date(category.tsUpdated).toISOString()}</lastmod>
                 <changefreq>always</changefreq>
                 <priority>1</priority>
             </url>`).join('')}

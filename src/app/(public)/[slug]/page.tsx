@@ -21,35 +21,6 @@ import { getCategoryBySlug } from "@/modules/categories/get-category";
 import "./page.css";
 import { getTagBySlug } from "@/modules/tags/get-tag";
 
-
-
-export async function NewsSectionTag({ slug }: { slug: string }) {
-    const postChinhTriCate = await getTagBySlug(slug);
-    if (!postChinhTriCate) {
-        return <></>;
-    }
-    const postChinhTri = await getPostByTag(postChinhTriCate?.tagId, 6);
-    return <NewsSectionHome type="tag" categoryInfo={postChinhTriCate} posts={postChinhTri} />;
-}
-
-export async function NewsSectionCategory({ slug }: { slug: string }) {
-    const postChinhTriCate = await getCategoryBySlug(slug);
-    if (!postChinhTriCate) {
-        return <></>;
-    }
-    const postChinhTri = await getPostByCategory(postChinhTriCate?.categoryId, 6);
-    return <NewsSectionHome type="category" categoryInfo={postChinhTriCate} posts={postChinhTri} />;
-}
-
-export async function NewsSectionPage({ slug }: { slug: string }) {
-    const postChinhTriCate = await getCategoryBySlug(slug);
-    if (!postChinhTriCate) {
-        return <></>;
-    }
-    const postChinhTri = await getPostByCategory(postChinhTriCate?.categoryId, 6);
-    return <NewsSectionHome type="page" categoryInfo={postChinhTriCate} posts={postChinhTri} />;
-}
-
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
     if (!slug) {
         return getMetaSeo();
