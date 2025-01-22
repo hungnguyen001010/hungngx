@@ -76,7 +76,7 @@ const Footer = ({ footerItems = [] }: { footerItems?: IMenu[] }) => {
             <div className="container mx-auto">
                 <div className="marquee mt-8 mb-8">
                     <div className="marquee-content">
-                        {items.concat(items).map((item, idx) => {
+                        {items.map((item, idx) => {
                             return <Image className="h-16 min-w-32 w-auto" key={idx} src={item.src} alt={item.alt} />;
                         })}
                     </div>
