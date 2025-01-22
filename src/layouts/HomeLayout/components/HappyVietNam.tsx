@@ -40,10 +40,10 @@ const HappyVietNameSection = () => {
 
     if (isMobile) {
         return (
-            <div className="h-[700px] bg-blue-900">
+            <div className="h-[600px] bg-blue-900">
                 {/* Header Section */}
                 <div className="py-6">
-                    <HappyHomeIcon />
+                    <HappyHomeIcon height={48} />
                 </div>
 
                 {/* Main Image Section */}
@@ -52,7 +52,7 @@ const HappyVietNameSection = () => {
                         loading="lazy"
                         src="/images/home-happyvn-main-img.jpg"
                         alt="Happy VietNam"
-                        className="w-full h-[600px] opacity-80 p-2"
+                        className="w-full h-[494px] opacity-80 p-2"
                     />
                     {/* Articles Section */}
                     <div className="absolute bottom-0 left-0 w-full text-white p-4 pt-1">

@@ -25,7 +25,7 @@ const EventCalendarItem = ({ event }: { event: IEvent }) => {
                     useOpen(MAP_WEB_DOMAIN.EVENTS, event.slug, "_self");
                 }}
             />
-            <div className="">
+            <div>
                 <h3
                     className="font-inter-body text-multi-line group-event-wight text-event text-[#0B0C0D] cp-hover"
                     onClick={() => {
@@ -54,7 +54,7 @@ const EventCalendarItem = ({ event }: { event: IEvent }) => {
                             {event.author?.displayName}
                         </span>
                         <span className="cicon sm-hidden">•</span>
-                        <span className="font-inter-body-caption font sm-basis-full">{formatDate(event.tsUpdated)}</span>
+                        <span className="font-inter-body-caption font sm-basis-full">{formatDate(event.tsEnd)}</span>
                     </div>
                 </div>
             </div>
@@ -67,7 +67,7 @@ export default function CarouselEvent({ events }) {
 
     return (
         <section className="container mx-auto p-4">
-            <h2 className="font-merr-title color-title text-2xl font-bold mb-4">
+            <h2 className="font-merr-title color-title mb-4">
                 <LinkHref className="text-primary" type={MAP_WEB_DOMAIN.EVENTS} href={"/"} target="_blank">
                     Event Calendar
                 </LinkHref>

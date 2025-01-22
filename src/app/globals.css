@@ -321,6 +321,14 @@ h6 {
     letter-spacing: 0.15000000596046448px;
 }
 
+.font-merr-slice-10px {
+    font-family: Merriweather;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 15px;
+    letter-spacing: 0.15000000596046448px;
+}
+
 .font-merr-hp {
     font-family: Merriweather;
     font-size: 23px;
@@ -369,7 +377,7 @@ h6 {
     color: #111827;
 }
 
-.font-merr-body > p {
+.font-merr-body>p {
     font-family: Merriweather;
     font-size: 18px;
     font-weight: 300;
@@ -447,24 +455,24 @@ h6 {
     }
 
     /* Apply Merriweather font to titles */
-    h1,
+    /* h1,
     h2,
     h3,
     h4,
     h5,
     h6 {
         font-size: 23px !important;
-    }
+    } */
 
     /* Apply Merriweather font to Ant Design Typography.Title */
-    .ant-typography h1,
-    .ant-typography h2,
+    /* .ant-typography h1, */
+    /* .ant-typography h2,
     .ant-typography h3,
     .ant-typography h4,
     .ant-typography h5,
     .ant-typography h6 {
         font-size: 23px !important;
-    }
+    } */
 }
 
 .swiper-button-prev {
