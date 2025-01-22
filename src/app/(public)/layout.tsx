@@ -1,7 +1,7 @@
 import Header from "@/layouts/original/components/Header";
 import Menu from "@/components/common/menu";
 import { Col, Row } from "antd";
-import Sidebar from "@/layouts/original/components/Sidebar";
+import Sidebar from "@/layouts/original/components/Sidebar/Sidebar";
 import Footer from "@/layouts/original/components/Footer";
 import HeroSection from "@/layouts/original/components/HeroSection/HeroSection";
 import { getPostByCategories } from "@/modules/pages/get-post";

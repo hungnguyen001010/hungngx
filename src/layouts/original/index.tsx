@@ -2,7 +2,7 @@
 
 import Header from "./components/Header";
 import Navigation from "./components/Navigation";
-import Sidebar from "./components/Sidebar";
+import Sidebar from "./components/Sidebar/Sidebar";
 import HeroSection from "./components/HeroSection/HeroSection";
 import Footer from "./components/Footer";
 import { Col, Flex, Row } from "antd";
