@@ -4,8 +4,19 @@ import LinkHref from "@/components/LinkHref";
 import { PostAuthorSectionCard } from "@/components/PostAuthorSectionCard";
 import { ICategory } from "@/models/category";
 import { IPost } from "@/models/post";
+import { ITag } from "@/models/tag";
 
-const NewsSectionHome = ({ categoryInfo, posts, customName = "" }: { categoryInfo?: ICategory; posts: IPost[]; customName?: string }) => {
+const NewsSectionHome = ({
+    categoryInfo,
+    posts,
+    type,
+    customName = "",
+}: {
+    categoryInfo?: ICategory | ITag;
+    posts: IPost[];
+    type: string;
+    customName?: string;
+}) => {
     if (!categoryInfo && !customName) {
         return <></>;
     }
@@ -17,7 +28,12 @@ const NewsSectionHome = ({ categoryInfo, posts, customName = "" }: { categoryInf
                         {customName}
                     </LinkHref>
                 ) : (
-                    <LinkHref className="text-primary" type={MAP_WEB_DOMAIN.CATEGORY} href={categoryInfo?.slug} target="_blank">
+                    <LinkHref
+                        className="text-primary"
+                        type={type == "category" ? MAP_WEB_DOMAIN.CATEGORY : type == "tag" ? MAP_WEB_DOMAIN.TAG : MAP_WEB_DOMAIN.VIETNAM}
+                        href={categoryInfo?.slug}
+                        target="_blank"
+                    >
                         {categoryInfo?.label}
                     </LinkHref>
                 )}

@@ -1,6 +1,13 @@
-import { GetAuthorResponse, GetListTopDestinationResponse, GetListTopFigureResponse, GetListTopOrganizationResponse } from "@/app/interfaces/api-response/api-response";
+import {
+    GetAuthorResponse,
+    GetListAuthorResponse,
+    GetListTopDestinationResponse,
+    GetListTopFigureResponse,
+    GetListTopOrganizationResponse,
+} from "@/app/interfaces/api-response/api-response";
 import { ListEventResponse, ListUserResponse } from "@/app/interfaces/api-response/api-success-response";
 import { UserInfoType } from "@/app/interfaces/types";
+import { IAuthor } from "@/models/author";
 import { getApiRequest } from "@/utils/make-api-request";
 import { getLang } from "@/utils/vlang";
 
@@ -36,7 +43,6 @@ export const getAuthorFigureByUsername = async (username: string) => {
     }
     return data.data.author;
 };
-
 
 export const getAuthorBySlug = async (slug: string) => {
     const lang = await getLang();
@@ -82,3 +88,16 @@ export const getTopFigure = async () => {
     return data.data.topFigure;
 };
 
+export const getAuthorAllSitemap = async (accountType: number) => {
+    const lang = await getLang();
+
+    const data = await getApiRequest<GetListAuthorResponse>(`/user/list/sitemap?accountType=${accountType}`, { vLang: lang });
+
+    if (!data || !data.success || !data.data) {
+        return {
+            listAccount: [] as IAuthor[],
+            total: 0,
+        };
+    }
+    return data.data;
+};

@@ -60,6 +60,8 @@ export default async function RootLayout({
 
     const settings = await getWebSettings();
 
+    const GA_TRACKING_ID = "UA-168378997-1";
+
     return (
         <html lang={vLang != "" ? vLang : DEFAULT_LANG}>
             <head>
@@ -67,6 +69,19 @@ export default async function RootLayout({
                 <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
                 <link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick.css" />
                 <link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick-theme.css" />
+                <script async src={`https://www.googletagmanager.com/gtag/js?id=${GA_TRACKING_ID}`} />
+                <script
+                    dangerouslySetInnerHTML={{
+                        __html: `
+                        window.dataLayer = window.dataLayer || [];
+                        function gtag(){dataLayer.push(arguments);}
+                        gtag('js', new Date());
+                        gtag('config', '${GA_TRACKING_ID}', {
+                            page_path: window.location.pathname,
+                        });
+                        `,
+                    }}
+                />
             </head>
             <body className={`antialiased`}>
                 <div></div>

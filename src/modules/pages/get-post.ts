@@ -13,8 +13,8 @@ export const getPostBySlug = async (slug: string) => {
     return data.data.newspage;
 };
 
-export const getPostByCategory = async (cateogryId: string, limit: number = 10) => {
-    limit = limit < 20 ? limit : 20;
+export const getPostByCategory = async (cateogryId: string, limit: number = 500) => {
+    limit = limit < 500 ? limit : 500;
     const data = await getApiRequest<GetListPostResponse>(`/page/category/${cateogryId}?limit=${limit}`, { vLang: await getLang() });
 
     if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {

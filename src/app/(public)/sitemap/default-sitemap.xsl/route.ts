@@ -3,10 +3,6 @@ import { getCategoryAll } from '@/modules/categories/get-category';
 import { NextResponse } from 'next/server';
 
 export async function GET() {
-    const categories = await getCategoryAll();
-    // <?xml version="1.0" encoding="UTF-8"?>
-    // <?xml-stylesheet type="text/xsl" href="/sitemap/default-sitemap.xsl?sitemap=category"?>
-
     const xsl = `
        <xsl:stylesheet version="2.0"
             xmlns:html="http://www.w3.org/TR/REC-html40"
