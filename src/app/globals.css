@@ -207,7 +207,7 @@ h6 {
 }
 
 .font-inter-body-caption {
-    font-family: Inter;
+    font-family: 'Inter', sans-serif;
     font-size: 12px;
     font-weight: 400;
     line-height: 16px;
@@ -346,7 +346,7 @@ h6 {
 }
 
 .font-merr-body-3 {
-    font-family: Merriweather;
+    font-family: Merriweather !important;
     font-size: 19px;
     font-weight: 300;
     line-height: 29px;
@@ -419,6 +419,26 @@ h6 {
 @media (max-width: 768px) {
     .menu-text {
         height: 52px;
+    }
+
+    /* Apply Merriweather font to titles */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-size: 23px !important;
+    }
+
+    /* Apply Merriweather font to Ant Design Typography.Title */
+    .ant-typography h1,
+    .ant-typography h2,
+    .ant-typography h3,
+    .ant-typography h4,
+    .ant-typography h5,
+    .ant-typography h6 {
+        font-size: 23px !important;
     }
 }
 
