@@ -13,12 +13,12 @@ const AuthorPost = ({ postDetail }: { postDetail: IPostDetail }) => {
 
     return (
         <div className="text-lg my-4">
-            <div className="text-sm text-gray-900 flex items-center">
+            <div className="text-sm text-gray-900 flex items-center cp-hover" onClick={() => useOpen(MAP_WEB_DOMAIN.AUTHOR, postDetail?.author.userName)}>
                 <img
+                    loading="lazy"
                     src={getS3URL(postDetail?.author?.avatarUrl)}
                     alt={postDetail?.author?.displayName}
-                    className="w-6 h-6 rounded-full mr-2"
-                    onClick={() => useOpen(MAP_WEB_DOMAIN.AUTHOR, postDetail?.author.userName)}
+                    className="w-6 h-6 rounded-full mr-2 cp-hover"
                 />
                 <span className="flex items-center gap-2">
                     <span className="font-inter-body-caption text-gray-900">{postDetail?.author?.displayName}</span>
