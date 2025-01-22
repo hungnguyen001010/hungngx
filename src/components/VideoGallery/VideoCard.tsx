@@ -54,6 +54,7 @@ const VideoCard = (props: IVideoCardProps) => {
                                         onClick={() => showModal(video)}
                                         className={`w-full ${isFeatured ? "h-[610px]" : "h-48"} object-cover`}
                                     />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-75"></div>
                                     <div className="absolute inset-0 flex items-center justify-center">
                                         <PlayIcon className="text-white text-6xl opacity-75 cursor-pointer " onClick={() => showModal(video)} />
                                     </div>

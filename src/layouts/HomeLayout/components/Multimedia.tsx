@@ -46,7 +46,7 @@ const Multimedia = () => {
                     </LinkHref>
                 </h2>
             </div>
-            <section className="relative w-full max-h-[51rem]">
+            <section className="relative w-full max-h-[51rem] multimedia">
                 <Slider {...settings}>
                     {featuredVideos?.length > 0 ? (
                         featuredVideos?.map((video, index) => (
@@ -61,13 +61,13 @@ const Multimedia = () => {
                 <div className="absolute top-1/2 transform -translate-y-1/2 left-4 z-10">
                     <ChevronLeftIcon
                         className="w-14 h-14 text-white rounded-full p-2 cursor-pointer"
-                        onClick={() => (document.querySelector(".slick-prev") as HTMLElement)?.click()}
+                        onClick={() => (document.querySelector(".multimedia .slick-prev") as HTMLElement)?.click()}
                     />
                 </div>
                 <div className="absolute top-1/2 transform -translate-y-1/2 right-4 z-10">
                     <ChevronRightIcon
                         className="w-14 h-14 text-white rounded-full p-2 cursor-pointer"
-                        onClick={() => (document.querySelector(".slick-next") as HTMLElement)?.click()}
+                        onClick={() => (document.querySelector(".multimedia .slick-next") as HTMLElement)?.click()}
                     />
                 </div>
             </section>

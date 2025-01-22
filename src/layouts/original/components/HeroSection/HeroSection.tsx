@@ -21,7 +21,7 @@ const HeroSection = ({ posts }: { posts: IPost[] }) => {
     };
 
     return (
-        <section className="relative h-screen w-full max-h-[51rem]">
+        <section className="relative h-screen w-full max-h-[51rem] hero-section">
             <Slider {...settings}>
                 {posts.map((post, index) => (
                     <div key={index} className="relative cp-hover" onClick={() => useOpen(MAP_WEB_DOMAIN.POST, post.slug)}>
@@ -40,13 +40,13 @@ const HeroSection = ({ posts }: { posts: IPost[] }) => {
             <div className="absolute top-1/2 transform -translate-y-1/2 left-4 z-10">
                 <ChevronLeftIcon
                     className="w-14 h-14 text-white rounded-full p-2 cursor-pointer"
-                    onClick={() => (document.querySelector(".slick-prev") as HTMLElement)?.click()}
+                    onClick={() => (document.querySelector(".hero-section .slick-prev") as HTMLElement)?.click()}
                 />
             </div>
             <div className="absolute top-1/2 transform -translate-y-1/2 right-4 z-10">
                 <ChevronRightIcon
                     className="w-14 h-14 text-white rounded-full p-2 cursor-pointer"
-                    onClick={() => (document.querySelector(".slick-next") as HTMLElement)?.click()}
+                    onClick={() => (document.querySelector(".hero-section .slick-next") as HTMLElement)?.click()}
                 />
             </div>
         </section>
