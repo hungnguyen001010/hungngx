@@ -112,7 +112,7 @@ export async function GET() {
                                     <h1>Tệp KML</h1>
 
                                                                     <p>
-                                            Tệp KML này được tạo bởi <a href="https://rankmath.com/" target="_blank">Tech SEO</a>. Nó được sử dụng để cung cấp thông tin vị trí cho Google.								</p>
+                                            Tệp KML này được tạo bởi Tech SEO. Nó được sử dụng để cung cấp thông tin vị trí cho Google.								</p>
                                     
                                     <p>
                                         Tìm hiểu thêm về <a href="https://developers.google.com/kml/documentation/" target="_blank">Tệp KML</a>.							</p>
@@ -173,7 +173,7 @@ export async function GET() {
                                     <h1>Sơ đồ trang web XML</h1>
 
                                                                     <p>
-                                            Sơ đồ trang web XML này được tạo bởi <a href="https://rankmath.com/" target="_blank">Tech SEO</a>. Đó là những gì công cụ tìm kiếm như Google sử dụng để thu thập dữ liệu và thu thập dữ liệu lại các bài viết/trang/sản phẩm/hình ảnh/lưu trữ trên trang web của bạn.								</p>
+                                            Sơ đồ trang web XML này được tạo bởi Tech SEO. Đó là những gì công cụ tìm kiếm như Google sử dụng để thu thập dữ liệu và thu thập dữ liệu lại các bài viết/trang/sản phẩm/hình ảnh/lưu trữ trên trang web của bạn.								</p>
                                     
                                     <p>
                                         Tìm hiểu thêm về <a href="http://sitemaps.org" target="_blank">Sơ đồ trang web XML</a>.							</p>
