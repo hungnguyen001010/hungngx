@@ -7,7 +7,7 @@ import { useAuth } from "@/providers/auth";
 import { usePathname } from "next/navigation";
 import { IMenu } from "@/app/interfaces/types";
 import { useState } from "react";
-import Sidebar from "./Sidebar";
+import Sidebar from "./Sidebar/Sidebar";
 
 function getPathname(url) {
     try {

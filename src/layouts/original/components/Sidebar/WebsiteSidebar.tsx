@@ -1,17 +1,75 @@
 "use client";
 
-import { MAP_WEB_DOMAIN } from "@/common/constant";
+import { LANG_COOKIE_NAME, MAP_WEB_DOMAIN } from "@/common/constant";
+import EnglishFlagIcon from "@/components/Icons/EnglishFlagIcon";
+import VietNameseFlagIcon from "@/components/Icons/VietNameseFlagIcon";
 import { useAuth } from "@/providers/auth";
 import { DownOutlined, UpOutlined, CloseOutlined } from "@ant-design/icons";
-import { BookOpenIcon, NewspaperIcon, PencilSquareIcon, QuestionMarkCircleIcon } from "@heroicons/react/24/outline";
+import { BookOpenIcon, NewspaperIcon, PencilSquareIcon, QuestionMarkCircleIcon, ChevronDownIcon } from "@heroicons/react/24/outline";
 import HomeIcon from "@heroicons/react/24/outline/HomeIcon";
 import { Affix, Col } from "antd";
+import { usePathname } from "next/navigation";
+import Cookies from "js-cookie";
 import { useState } from "react";
 
-const Sidebar = ({ isOpen, onClose }: { isOpen?: boolean; onClose?: () => void }) => {
-    const { isMobile, useOpen, getLink } = useAuth();
+type LanguageOption = {
+    icon: JSX.Element;
+    text: string;
+    value: string;
+};
+
+const WebsiteSidebar = ({ isOpen, onClose, vLang }: { isOpen?: boolean; onClose?: () => void; vLang?: string }) => {
+    const { isMobile, lang, setLang, useOpen, getLink } = useAuth();
     const [isHovered, setIsHovered] = useState<boolean>(false);
     const [isNews, setIsNews] = useState<boolean>(false);
+    const [dropdownOpen, setDropdownOpen] = useState(false);
+
+    const LANGE_OPTIONS = [
+        {
+            icon: <VietNameseFlagIcon />,
+            text: "Việt nam",
+            value: "vi",
+        },
+        {
+            icon: <EnglishFlagIcon />,
+            text: "English",
+            value: "en",
+        },
+    ];
+    const [selectedOption, setSelectedOption] = useState<LanguageOption>(LANGE_OPTIONS.find(e => e.value == vLang) || LANGE_OPTIONS[0]);
+    const pathname = usePathname();
+
+    const toggleDropdown = () => {
+        setDropdownOpen(!dropdownOpen);
+    };
+
+    const handleOptionClick = (value: LanguageOption) => {
+        let curPath = pathname;
+        if (!pathname.startsWith("/")) {
+            curPath = "/" + pathname;
+        }
+        if (curPath == "/" + lang) {
+            curPath = curPath + "/";
+        }
+        setSelectedOption(value);
+        setDropdownOpen(false);
+        Cookies.set(LANG_COOKIE_NAME, value?.value);
+        setLang(value?.value);
+
+        if (lang == value?.value) {
+            return;
+        }
+
+        if (value?.value != "vi") {
+            if (lang != "vi") {
+                window.open(pathname.replaceAll("/" + lang + "/", "/" + value?.value + "/"), "_self");
+            } else {
+                window.open("/" + value?.value + curPath, "_self");
+            }
+        } else {
+            window.open(curPath.replaceAll("/" + lang + "/", "/"), "_self");
+        }
+    };
 
     if (isMobile && !isOpen) {
         return null;
@@ -39,16 +97,57 @@ const Sidebar = ({ isOpen, onClose }: { isOpen?: boolean; onClose?: () => void }
                 >
                     <div className="first-group-icon px-6 space-y-6 finter-left">
                         {isMobile && (
-                            <a
-                                href=""
-                                className={`flex-items-center gap-2 ${isHovered ? "w-[200px]" : ""}`}
-                                onClick={e => {
-                                    e.preventDefault();
-                                    onClose();
-                                }}
-                            >
-                                <CloseOutlined className="flex-center h-6 w-6 text-[#0B0C0D] hover:text-blue-400" size={24} width={"24px"} height={"24px"} />
-                            </a>
+                            <>
+                                <a
+                                    href=""
+                                    className={`flex-items-center gap-2 ${isHovered ? "w-[200px]" : ""}`}
+                                    onClick={e => {
+                                        e.preventDefault();
+                                        onClose();
+                                    }}
+                                >
+                                    <CloseOutlined
+                                        className="flex-center h-6 w-6 text-[#0B0C0D] hover:text-blue-400"
+                                        size={24}
+                                        width={"24px"}
+                                        height={"24px"}
+                                    />
+                                </a>
+
+                                <div className="relative flex-grow-1 min-w-14">
+                                    <button
+                                        onClick={toggleDropdown}
+                                        className="px-4 py-2 rounded bg-white hover:bg-gray-200 flex items-center gap-2 w-[180px] h-10 justify-between"
+                                    >
+                                        <span className="flex-center gap-2">
+                                            {selectedOption.icon}
+                                            {selectedOption.text}
+                                        </span>
+                                        <ChevronDownIcon className="h-5 w-5 ml-2" />
+                                    </button>
+                                    {dropdownOpen && (
+                                        <div
+                                            className="absolute right-0 w-[180px] bg-white border rounded shadow-lg"
+                                            style={{
+                                                height: (LANGE_OPTIONS?.length - 1) * 41 + "px",
+                                                zIndex: 2,
+                                            }}
+                                        >
+                                            {LANGE_OPTIONS.filter(e => e.value != selectedOption.value).map((option, index) => (
+                                                <a
+                                                    key={index}
+                                                    href="#"
+                                                    className="px-4 py-2 text-gray-800 hover:bg-gray-100 flex items-center"
+                                                    onClick={() => handleOptionClick(option)}
+                                                >
+                                                    <span className="mr-4">{option.icon}</span>
+                                                    {option.text}
+                                                </a>
+                                            ))}
+                                        </div>
+                                    )}
+                                </div>
+                            </>
                         )}
                         <a href={getLink(MAP_WEB_DOMAIN.VIETNAM, "")} className={`flex-items-center gap-2 ${isHovered ? "w-[200px]" : ""}`}>
                             <HomeIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
@@ -119,4 +218,4 @@ const Sidebar = ({ isOpen, onClose }: { isOpen?: boolean; onClose?: () => void }
     );
 };
 
-export default Sidebar;
+export default WebsiteSidebar;
