@@ -20,7 +20,7 @@ const SendMailForm = ({ onChangeStep }: { onChangeStep: (id: string) => void }) 
     const [password, setPassword] = useState<string>("");
     const [repairpassword, setRepairPassword] = useState("");
     const [loading, setLoading] = useState<boolean>(false);
-    const { isMobile, gotoHome, getLink } = useAuth();
+    const { isMobile, gotoHome, getLink,t } = useAuth();
     const [error, setError] = useState<boolean>(false);
     const [msg, setMsg] = useState<string>("");
 
@@ -94,7 +94,7 @@ const SendMailForm = ({ onChangeStep }: { onChangeStep: (id: string) => void }) 
                                 <img src={getLinkStatic("images/full-logo.png")} alt="vietnam-icon" className="h-12 w-30" onClick={() => gotoHome()} />
                             </div>
                             <div className="text-center text-[#142A6C] font-bold text-2xl">
-                                <p className="mb-0 leading-35">Quên mật khẩu</p>
+                                <p className="mb-0 leading-35">{t('page.login.forget_password')}</p>
                             </div>
                         </div>
                         {error && (
@@ -169,7 +169,7 @@ const SendMailForm = ({ onChangeStep }: { onChangeStep: (id: string) => void }) 
                             <img src={getLinkStatic("images/full-logo.png")} alt="vietnam-icon" className="h-12 w-30" onClick={() => gotoHome()} />
                         </div>
                         <div className="text-center text-[#142A6C] font-bold text-2xl">
-                            <p className="mb-0 leading-35">Quên mật khẩu</p>
+                            <p className="mb-0 leading-35">{t('page.login.forget_password')}</p>
                         </div>
                     </div>
                     {error && (
@@ -179,7 +179,7 @@ const SendMailForm = ({ onChangeStep }: { onChangeStep: (id: string) => void }) 
                         </div>
                     )}
                     <div className="w-full flex-center">
-                        <p className="finter-body-2 text-[#0B0C0D]">Nhập Email để lấy lại Mật khẩu</p>
+                        <p className="finter-body-2 text-[#0B0C0D]">{t('thaonk.email_reset_pw')}</p>
                     </div>
                     <form className="bg-white rounded flex-grow">
                         <div className="mb-4">
@@ -207,10 +207,10 @@ const SendMailForm = ({ onChangeStep }: { onChangeStep: (id: string) => void }) 
                                 onClick={handleForgotPassword}
                                 className="w-full bg-primary hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
                             >
-                                {"Lấy lại mật khẩu"}
+                                {t('thaonk.reset_pw')}
                             </Button>
                             <Button color="primary" variant="filled" size="large" loading={loading} onClick={handleCancle} className="w-full text-[#142A6C]">
-                                {"Quay lại trang chủ"}
+                                {t('thaonk.back_home')}
                             </Button>
                         </div>
                     </form>

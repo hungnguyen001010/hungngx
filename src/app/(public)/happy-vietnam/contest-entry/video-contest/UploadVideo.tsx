@@ -6,10 +6,12 @@ import { postUploadResource } from "@/modules/hpvn/post-image-client";
 import { IResource } from "@/models/resource";
 import { getS3URL } from "@/utils/url-utils";
 import { ISubmissionResource, ISubmissionResourceData } from "@/models/submission";
+import { useAuth } from "@/providers/auth";
 
 const { Dragger } = Upload;
 
 const UploadVideo = ({ fileList = null, onChange = null }: { fileList?: ISubmissionResourceData[]; onChange?: any }) => {
+    const {  t} = useAuth();
     const generateThumbnail = (videoFile: File): Promise<File> => {
         return new Promise((resolve, reject) => {
             const video = document.createElement("video");
@@ -158,7 +160,7 @@ const UploadVideo = ({ fileList = null, onChange = null }: { fileList?: ISubmiss
                         <VideoCameraIcon />
                     </p>
                     <p className="ant-upload-text">
-                        <span style={{ color: "#1890ff", cursor: "pointer" }}>Tải lên một tập tin</span> hoặc kéo và thả
+                        <span style={{ color: "#1890ff", cursor: "pointer" }}>{t('thaonk.upl_file')}</span> {t('thaonk.drag_drop')}
                     </p>
                     <p className="ant-upload-hint">MP4, MOV up to 10MB</p>
                 </Dragger>

@@ -6,6 +6,7 @@ import { Content } from "antd/es/layout/layout";
 import UploadPhotoCollection from "./UploadPhotoCollection";
 import { postContestEntryClient } from "@/modules/hpvn/post-contest-entry-client";
 import { LOCATION_OPTIONS, ORG_TYPE_OPTIONS } from "@/common/options";
+import { useAuth } from "@/providers/auth";
 
 const { TextArea } = Input;
 const { Option } = Select;
@@ -21,7 +22,7 @@ interface ContestEntryLayoutProps {
 const ClientCommopment = ({}) => {
     const [form] = Form.useForm();
     const [resetPhotoCollection, setResetPhotoCollection] = React.useState(false);
-
+const {  t} = useAuth();
     const onFinish = async (values: any) => {
         console.log("Success:", values);
         if (values.resources?.length < 2 || !values.resources?.[0]?.resource || !values.resources?.[1]?.resource) {
@@ -67,7 +68,7 @@ const ClientCommopment = ({}) => {
     return (
         <Content className="p-4 w-[70%] m-auto">
             <Title level={2} style={{ color: "#142A6C", textAlign: "center" }}>
-                Dự thi cuộc thi ảnh bộ Happy Vietnam 2024
+                {t('thaonk.par_album_hp2024')}
             </Title>
             <Form
                 form={form}
@@ -86,26 +87,26 @@ const ClientCommopment = ({}) => {
                 <Form.Item name="type" initialValue="PHOTO_ALBUM" hidden>
                     <Input />
                 </Form.Item>
-                <Form.Item name="title" label={"Tên bộ ảnh"} rules={[{ required: true, message: "Vui lòng nhập tên ảnh!" }]}>
+                <Form.Item name="title" label={t('thaonk.album_title')} rules={[{ required: true, message: t('thaonk.noti_name_title') }]}>
                     <Input />
                 </Form.Item>
 
                 <div className="flex flex-col">
-                    <Form.Item name="introduction" label="Lời giới thiệu" rules={[{ required: true, message: "Vui lòng nhập lời giới thiệu!" }]}>
+                    <Form.Item name="introduction" label={t('thaonk.intro')} rules={[{ required: true, message: t('thaonk.noti_intro') }]}>
                         <TextArea rows={4} />
                     </Form.Item>
 
-                    <Text className="text-[#6B7280] mt-[-10px] mb-6">Viết vài lời giới thiệu về tác phẩm này</Text>
+                    <Text className="text-[#6B7280] mt-[-10px] mb-6">{t('thaonk.write_brief')}</Text>
                 </div>
 
-                <Form.Item name="resources" label="Ảnh dự thi" valuePropName="fileList" required>
+                <Form.Item name="resources" label={t('thaonk.photo_sub')} valuePropName="fileList" required>
                     <UploadPhotoCollection resetPhotoCollection={resetPhotoCollection}></UploadPhotoCollection>
                 </Form.Item>
 
                 <Row gutter={[16, 16]} className="mb-4">
                     <Col span={12}>
-                        <Form.Item name="unit" label="Đơn vị" rules={[{ required: true, message: "Vui lòng chọn đơn vị!" }]}>
-                            <Select placeholder="Chọn đơn vị">
+                        <Form.Item name="unit" label={t('thaonk.division')} rules={[{ required: true, message: t('thaonk.noti_division') }]}>
+                            <Select placeholder={t('thaonk.choose_division')}>
                                 {ORG_TYPE_OPTIONS.map(e => {
                                     return (
                                         <Option key={e.value} value={e.value}>
@@ -118,8 +119,8 @@ const ClientCommopment = ({}) => {
                     </Col>
 
                     <Col span={12}>
-                        <Form.Item name="location" label="Địa điểm chụp ảnh" rules={[{ required: true, message: "Vui lòng chọn địa điểm chụp!" }]}>
-                            <Select placeholder="Chọn">
+                        <Form.Item name="location" label={t('share.location')} rules={[{ required: true, message: t('thaonk.noti_shoot_loca') }]}>
+                            <Select placeholder={t('thaonk.choose')}>
                                 {LOCATION_OPTIONS.filter(e => e.value != "all").map(e => {
                                     return (
                                         <Option key={e.value} value={e.value}>
@@ -134,7 +135,7 @@ const ClientCommopment = ({}) => {
 
                 <Form.Item className="text-right">
                     <Button type="primary" htmlType="submit" className="text-white bg-primary">
-                        Gửi
+                        {t('share.submit')}
                     </Button>
                 </Form.Item>
             </Form>

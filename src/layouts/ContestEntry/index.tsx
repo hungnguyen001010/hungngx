@@ -3,6 +3,7 @@ import { Form, Input, Button, Upload, Select, Row, Typography, Col, message } fr
 import { Content } from "antd/es/layout/layout";
 import { postContestEntryClient } from "@/modules/hpvn/post-contest-entry-client";
 import { LOCATION_OPTIONS, ORG_TYPE_OPTIONS } from "@/common/options";
+import { useAuth } from "@/providers/auth";
 
 const { TextArea } = Input;
 const { Option } = Select;
@@ -16,7 +17,7 @@ interface ContestEntryLayoutProps {
 
 const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel, locationLabel, children }) => {
     const [form] = Form.useForm();
-
+const {  t} = useAuth();
     const onFinish = async (values: any) => {
         try {
             // Gửi dữ liệu lên server
@@ -62,23 +63,23 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
             </Typography.Title>
             <Form name="photo_contest" layout="vertical" form={form} onFinish={onFinish} onFinishFailed={onFinishFailed}>
                 {children}
-                <Form.Item name="title" label={imgLabel || "Tên ảnh"} rules={[{ required: true, message: "Vui lòng nhập tên ảnh!" }]}>
+                <Form.Item name="title" label={imgLabel || "Tên ảnh"} rules={[{ required: true, message: t('thaonk.noti_name_title') }]}>
                     <Input />
                 </Form.Item>
 
                 <Form.Item
                     name="introduction"
-                    label="Lời giới thiệu"
-                    rules={[{ required: true, message: "Vui lòng nhập lời giới thiệu!" }]}
-                    extra={<Typography.Text className="text-[#6B7280]">Viết vài lời giới thiệu về tác phẩm này</Typography.Text>}
+                    label={t('thaonk.intro')}
+                    rules={[{ required: true, message: t('thaonk.noti_intro') }]}
+                    extra={<Typography.Text className="text-[#6B7280]">{t('thaonk.write_brief')}</Typography.Text>}
                 >
                     <TextArea rows={4} />
                 </Form.Item>
 
                 <Row gutter={[16, 16]} className="mb-4">
                     <Col span={12}>
-                        <Form.Item name="unit" label="Đơn vị" rules={[{ required: true, message: "Vui lòng chọn đơn vị!" }]}>
-                            <Select placeholder="Chọn đơn vị">
+                        <Form.Item name="unit" label={t('thaonk.division')} rules={[{ required: true, message: t('thaonk.noti_division') }]}>
+                            <Select placeholder={t('thaonk.choose_division')}>
                                 {ORG_TYPE_OPTIONS.map(e => {
                                     return (
                                         <Option key={e.value} value={e.value}>
@@ -94,9 +95,9 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
                         <Form.Item
                             name="location"
                             label={locationLabel || "Địa điểm chụp"}
-                            rules={[{ required: true, message: "Vui lòng chọn địa điểm chụp!" }]}
+                            rules={[{ required: true, message: t('thaonk.noti_shoot_loca') }]}
                         >
-                            <Select placeholder="Chọn">
+                            <Select placeholder={t('thaonk.choose')}>
                                 {LOCATION_OPTIONS.filter(e => e.value != "all").map(e => {
                                     return (
                                         <Option key={e.value} value={e.value}>
@@ -111,7 +112,7 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
 
                 <Form.Item className="text-right">
                     <Button type="primary" htmlType="submit" className="text-white bg-primary">
-                        Gửi
+                        {t('share.submit')}
                     </Button>
                 </Form.Item>
             </Form>

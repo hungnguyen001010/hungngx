@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
 const ClientCommopment = () => {
     const [open, setOpen] = useState<boolean>(false);
     const [msg, setMsg] = useState<string>("Failed to send email");
-
+    const { t} = useAuth();
     const onFinish = async values => {
         console.log("Received values from form: ", values);
         try {
@@ -41,20 +41,20 @@ const ClientCommopment = () => {
             <Row gutter={24}>
                 <Col span={3}></Col>
                 <Col span={8}>
-                    <h2 className="font-merr-hp text-primary">Kết nối với chúng tôi</h2>
+                    <h2 className="font-merr-hp text-primary">{t('thaonk.connect_us')}</h2>
                     <Form layout="vertical" onFinish={onFinish}>
-                        <Form.Item name="name" label="Họ tên" rules={[{ required: true, message: "Nhập họ và tên" }]}>
-                            <Input placeholder="Nhập họ và tên" />
+                        <Form.Item name="name" label= {t('thaonk.full_name')} rules={[{ required: true, message: t('thaonk.enter_full_name') }]}>
+                            <Input placeholder= {t('thaonk.enter_full_name')} />
                         </Form.Item>
-                        <Form.Item name="email" label="Email" rules={[{ required: true, message: "Nhập email" }]}>
-                            <Input placeholder="Nhập email" />
+                        <Form.Item name="email" label="Email" rules={[{ required: true, message: t('thaonk.enter_email')}]}>
+                            <Input placeholder={t('thaonk.enter_email')} />
                         </Form.Item>
-                        <Form.Item name="message" label="Lời nhắn" rules={[{ required: true, message: "Nhập lời nhắn" }]}>
-                            <Input.TextArea rows={4} placeholder="Nhập lời nhắn" />
+                        <Form.Item name="message" label={t('thaonk.message')} rules={[{ required: true, message: t('thaonk.enter_message') }]}>
+                            <Input.TextArea rows={4} placeholder={t('thaonk.enter_message')} />
                         </Form.Item>
                         <Form.Item className="absolute right-3">
                             <Button type="default" className="text-[#1D4ED8] bold bg-[#DBEAFE]" htmlType="submit">
-                                Lưu
+                            {t('thaonk.save')}
                             </Button>
                         </Form.Item>
                     </Form>
@@ -63,10 +63,10 @@ const ClientCommopment = () => {
                     <div className="border-l-2 border-gray-300 h-full my-8 w-5"></div>
                 </Col>
                 <Col span={8}>
-                    <h2 className="font-merr-hp text-primary">CỤC THÔNG TIN ĐỐI NGOẠI BỘ THÔNG TIN VÀ TRUYỀN THÔNG</h2>
+                    <h2 className="font-merr-hp text-primary">{t('thaonk.dep_foreign_inf')}, {t('thaonk.MIC')}</h2>
                     <div>
                         <p>
-                            <span className="font-semibold">Điện thoại: </span> (024) 3824 5850
+                            <span className="font-semibold">{t('thaonk.phone')}: </span> (024) 3824 5850
                         </p>
                         <p>
                             <span className="font-semibold">Fax: </span> (024) 3825 3954
@@ -90,7 +90,7 @@ const ClientCommopment = () => {
                     </div>
                 </Col>
             </Row>
-            <Modal title="Chia sẻ" open={open} onClose={handleCancel} onCancel={handleCancel} footer={null}>
+            <Modal title={t('share.share')} open={open} onClose={handleCancel} onCancel={handleCancel} footer={null}>
                 <Space
                     style={{
                         display: "flex",
@@ -121,7 +121,7 @@ const ClientCommopment = () => {
                             }}
                         />
                     )}
-                    <div className="finter-6-mediun text-gray-900">{msg && msg.length > 0 ? msg : "Gửi liên hệ thành công"}</div>
+                    <div className="finter-6-mediun text-gray-900">{msg && msg.length > 0 ? msg : t('thaonk.succ_sent_contact') }</div>
                 </Space>
             </Modal>
         </div>
