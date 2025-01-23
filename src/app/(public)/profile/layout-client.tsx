@@ -16,7 +16,7 @@ export default function LayoutClient({ children }: { children: React.ReactNode }
                 {isMobile ? (
                     <NavigationProfile />
                 ) : (
-                    <div className="w-[256px]">
+                    <div className={`${isMobile ? "w-[94%]" : "w-[256px]"}`}>
                         <LeftNavBar />
                     </div>
                 )}

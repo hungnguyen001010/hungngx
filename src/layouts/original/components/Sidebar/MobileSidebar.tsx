@@ -5,7 +5,7 @@ import EnglishFlagIcon from "@/components/Icons/EnglishFlagIcon";
 import VietNameseFlagIcon from "@/components/Icons/VietNameseFlagIcon";
 import { useAuth } from "@/providers/auth";
 import { DownOutlined, UpOutlined, CloseOutlined } from "@ant-design/icons";
-import { BookOpenIcon, NewspaperIcon, PencilSquareIcon, QuestionMarkCircleIcon, ChevronDownIcon } from "@heroicons/react/24/outline";
+import { BookOpenIcon, NewspaperIcon, PencilSquareIcon, QuestionMarkCircleIcon, ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/outline";
 import HomeIcon from "@heroicons/react/24/outline/HomeIcon";
 import { Affix, Col } from "antd";
 import { usePathname } from "next/navigation";
@@ -20,8 +20,7 @@ type LanguageOption = {
 
 const MobileSidebar = ({ isOpen, onClose, vLang }: { isOpen?: boolean; onClose?: () => void; vLang?: string }) => {
     const { isMobile, lang, setLang, useOpen, getLink } = useAuth();
-    const [isHovered, setIsHovered] = useState<boolean>(false);
-    const [isNews, setIsNews] = useState<boolean>(false);
+    const [isNews, setIsNews] = useState<boolean>(true);
     const [dropdownOpen, setDropdownOpen] = useState(false);
 
     const LANGE_OPTIONS = [
@@ -80,11 +79,12 @@ const MobileSidebar = ({ isOpen, onClose, vLang }: { isOpen?: boolean; onClose?:
         <Affix style={{ fontSize: "14px" }}>
             <aside
                 className="bg-white h-full flex w-[94%]"
+                onClick={e => {e.preventDefault(); e.stopPropagation();}}
                 style={{
                     zIndex: 2,
                 }}
             >
-                <div className="h-[102vh] w-[95%]"></div>
+                <div className="h-[102vh] w-[95%]">
                 <div
                     className={`shadow-lg border absolute mb-0 overflow-x-hidden overflow-y-auto bg-white flex justify-between flex-col py-6 transition-all duration-300 w-64
                      `}
@@ -101,6 +101,7 @@ const MobileSidebar = ({ isOpen, onClose, vLang }: { isOpen?: boolean; onClose?:
                             className={`flex-items-center gap-2 w-[200px`}
                             onClick={e => {
                                 e.preventDefault();
+                                e.stopPropagation();
                                 onClose();
                             }}
                         >
@@ -110,7 +111,7 @@ const MobileSidebar = ({ isOpen, onClose, vLang }: { isOpen?: boolean; onClose?:
                         <div className="relative flex-grow-1 min-w-14">
                             <button
                                 onClick={toggleDropdown}
-                                className="py-2 rounded bg-white hover:bg-gray-200 flex items-center gap-2 w-[180px] h-10 justify-between"
+                                className="py-2 rounded bg-white hover:bg-gray-200 flex items-center gap-2 w-[95%] h-10 justify-between"
                             >
                                 <span className="flex-center gap-2">
                                     {selectedOption.icon}
@@ -120,7 +121,7 @@ const MobileSidebar = ({ isOpen, onClose, vLang }: { isOpen?: boolean; onClose?:
                             </button>
                             {dropdownOpen && (
                                 <div
-                                    className="absolute right-0 w-[180px] bg-white border rounded shadow-lg"
+                                    className="w-[180px] bg-white border rounded shadow-lg"
                                     style={{
                                         height: (LANGE_OPTIONS?.length - 1) * 41 + "px",
                                         zIndex: 2,
@@ -141,7 +142,7 @@ const MobileSidebar = ({ isOpen, onClose, vLang }: { isOpen?: boolean; onClose?:
                             )}
                         </div>
 
-                        <a href={getLink(MAP_WEB_DOMAIN.VIETNAM, "")} className={`flex-items-center gap-2 ${isHovered ? "w-[200px]" : ""}`}>
+                        <a href={getLink(MAP_WEB_DOMAIN.VIETNAM, "")} className={`flex-items-center gap-2 w-[200px]`}>
                             <HomeIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
                             <span className={`text-[#0B0C0D] hover:text-blue-400 block`}>Trang chủ</span>
                         </a>
@@ -149,7 +150,7 @@ const MobileSidebar = ({ isOpen, onClose, vLang }: { isOpen?: boolean; onClose?:
                             <BookOpenIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
                             <span className={`text-[#0B0C0D] hover:text-blue-400 block`}>Data</span>
                         </a>
-                        <div className={`cp-hover hover:text-blue-400 flex flex-col w-[200px]`}>
+                        <div className={`cp-hover hover:text-blue-400 flex flex-col w-[95%]`}>
                             <div className="flex-items-center w-full gap-2">
                                 <NewspaperIcon
                                     className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400"
@@ -165,16 +166,16 @@ const MobileSidebar = ({ isOpen, onClose, vLang }: { isOpen?: boolean; onClose?:
                                         News
                                     </span>
                                     {isNews ? (
-                                        <UpOutlined style={{ color: "#808080" }} onClick={() => setIsNews(false)} />
+                                        <ChevronUpIcon className="h-5 w-5 ml-2"  onClick={() => setIsNews(false)} />
                                     ) : (
-                                        <DownOutlined style={{ color: "#808080" }} onClick={() => setIsNews(true)} />
+                                        <ChevronDownIcon className="h-5 w-5 ml-2"  onClick={() => setIsNews(true)} />
                                     )}
                                 </div>
                             </div>
                         </div>
                         <div
                             className={`flex flex-col justify-center w-[182px] gap-2 finter-news ml-6 text-[#4B4C4E] ${
-                                isNews && isHovered ? "flex" : "hidden"
+                                isNews ? "flex" : "hidden"
                             }`}
                         >
                             <span>National Awards for External Information</span>
@@ -204,6 +205,7 @@ const MobileSidebar = ({ isOpen, onClose, vLang }: { isOpen?: boolean; onClose?:
                             </span>
                         </div>
                     </div>
+                </div>
                 </div>
             </aside>
         </Affix>
