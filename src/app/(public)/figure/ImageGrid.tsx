@@ -130,8 +130,15 @@ export const ImageHero = ({ post }: { post: IPost }) => {
 };
 
 export const CelebrityCard = ({ celebrity }: { celebrity: IAuthor }) => {
+    const { useOpen } = useAuth();
+
     return (
-        <div className="flex flex-col flex-1 shrink basis-0">
+        <div
+            className="flex flex-col flex-1 shrink basis-0"
+            onClick={() => {
+                useOpen(MAP_WEB_DOMAIN.FIGURE, celebrity?.userName, "_self");
+            }}
+        >
             <img
                 src={getS3URL(celebrity?.avatarUrl)}
                 alt={`${celebrity?.displayName}`}
