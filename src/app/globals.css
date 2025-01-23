@@ -667,7 +667,7 @@ h6 {
 }
 
 .marquee-content img {
-    height: 80px;
+    height: 72px;
     /* Chiều cao cố định */
     object-fit: contain;
     /* Giữ tỷ lệ ảnh */
