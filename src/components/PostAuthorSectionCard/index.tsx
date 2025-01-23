@@ -73,7 +73,7 @@ export const PostAuthorSectionCard = ({
                 >
                     {post.title}
                 </h3>
-                <div className="text-sm text-gray-500 flex-items-center gap-2">
+                <div className="text-sm text-gray-500 flex-items-center gap-2 mt-2">
                     <img
                         src={getS3URL(post.author?.avatarUrl)}
                         style={{ width: "24px", height: "24px", borderRadius: "200px", border: "0.96px solid #D1D5DB" }}

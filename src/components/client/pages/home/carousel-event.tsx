@@ -37,7 +37,7 @@ const EventCalendarItem = ({ event }: { event: IEvent }) => {
                 >
                     {event.title}
                 </h3>
-                <div className="text-sm text-gray-500 flex items-center gap-2 cp-hover">
+                <div className="text-sm text-gray-500 flex items-center gap-2 cp-hover mt-2">
                     <img
                         loading="lazy"
                         src={getS3URL(event.author?.avatarUrl)}
