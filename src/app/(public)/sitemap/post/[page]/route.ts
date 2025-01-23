@@ -9,8 +9,7 @@ export async function GET(req: Request, { params }: { params: { page: string } }
 
     const pages = await getPostAll(page, 500);
 
-    const xsl = `
-        <?xml-stylesheet type="text/xsl" href="/sitemap/default-sitemap.xsl"?>
+    const xsl = `<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type="text/xsl" href="/sitemap/default-sitemap.xsl"?>
         <urlset
             xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
        	    xmlns:xhtml="http://www.w3.org/1999/xhtml"
@@ -19,7 +18,7 @@ export async function GET(req: Request, { params }: { params: { page: string } }
         ${pages?.listNewsPage?.map((page) => `
             <url>
                 <loc>${PUBLIC_DOMAIN_WEB}/${page.slug}</loc>
-                <lastmod>${page.tsUpdated}</lastmod>
+                <lastmod>${new Date(page.tsUpdated).toISOString()}</lastmod>
                 <changefreq>always</changefreq>
                 <priority>1</priority>
             </url>`).join('')}
