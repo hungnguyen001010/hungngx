@@ -40,13 +40,13 @@ export default async function Page({ params: { slug = "home" } }) {
         return notFound();
     }
 
-    const avatar = getS3URL(author.avatarUrl || author.avatar);
+    const avatar = getS3URL(author.meta?.image);
 
     return (
         <LayoutMain>
             <div
                 style={{
-                    background: avatar ? `linear-gradient(rgb(255 255 255 / 30%), rgb(255 255 255 / 100%)), url(${getS3URL(avatar)})` : "",
+                    background: avatar ? `linear-gradient(rgb(255 255 255 / 30%), rgb(255 255 255 / 100%)), url(${avatar})` : "",
                     backgroundSize: "100% 900px",
                     backgroundRepeat: "no-repeat",
                     backgroundPosition: "top",

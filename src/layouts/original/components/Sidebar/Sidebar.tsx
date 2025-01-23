@@ -17,8 +17,51 @@ const Sidebar = ({ isOpen, onClose, vLang }: { isOpen?: boolean; onClose?: () =>
     if (isMobile && !isOpen) {
         return null;
     }
+    const menuAll = [
+        {
+            name: "Chính trị",
+            value: "/chinh-tri",
+        },
+        {
+            name: "Kinh tế",
+            value: "/kinh-te",
+        },
+        {
+            name: "Văn hóa - Xã hội",
+            value: "/van-hoa-xa-hoi",
+        },
+        {
+            name: "Du lịch",
+            value: "/du-lich",
+        },
+        {
+            name: "Khoa học - Công nghệ",
+            value: "/khoa-hoc-cong-nghe",
+        },
+        {
+            name: "Thể thao",
+            value: "/the-thao",
+        },
+        {
+            name: "Thế giới",
+            value: "/the-gioi",
+        },
+        {
+            name: "Video",
+            value: "/video",
+        },
+        {
+            name: "Nhân quyền",
+            value: "/nhan-quyen",
+        },
+        {
+            name: "Biên giới lãnh thổ",
+            value: "/bien-gioi-lanh-tho",
+        },
+    ];
+    
 
-    return isMobile ? <MobileSidebar isOpen={isOpen} onClose={onClose} vLang={vLang} /> : <WebsiteSidebar isOpen={isOpen} onClose={onClose} vLang={vLang} />;
+    return isMobile ? <MobileSidebar isOpen={isOpen} onClose={onClose} vLang={vLang} menuAll={menuAll} /> : <WebsiteSidebar menuAll={menuAll} isOpen={isOpen} onClose={onClose} vLang={vLang} />;
 };
 
 export default Sidebar;

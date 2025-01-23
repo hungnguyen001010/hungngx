@@ -11,6 +11,7 @@ import ModelShareLink from "../../components/client/ModelShareLink";
 import { getLang } from "@/utils/vlang";
 import { getMenu } from "@/modules/globals/get-menu";
 import { getFooter } from "@/modules/globals/get-setting";
+import ModelVideoLink from "@/components/client/ModelVideoLink";
 
 export async function LayoutMain({
     children,
@@ -44,6 +45,7 @@ export async function LayoutMain({
             </Row>
             <ModelLogin />
             <ModelShareLink />
+            <ModelVideoLink />
             <ContestEntryDetailPost />
         </div>
     );

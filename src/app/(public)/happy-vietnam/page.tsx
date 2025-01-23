@@ -26,7 +26,7 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
         running: true,
         tsEnd: 1760630400000,
         tsStart: 1729036800000,
-        categoryId: "fcbbedfc6b7146058f749460407d72d0",
+        categoryId: "fb8452b2c31543879d15c282c16bcf79",
         outstands: [],
     };
     const hpvn2023: IHpvnEvent = {
@@ -37,7 +37,7 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
         running: false,
         tsEnd: 1729036800000,
         tsStart: 1697328000000,
-        categoryId: "fcbbedfc6b7146058f749460407d72d0",
+        categoryId: "fb8452b2c31543879d15c282c16bcf79",
         outstands: [],
     };
     const outstands = await getHpvnOutstands("happy-2024", "PHOTO");

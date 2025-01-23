@@ -41,18 +41,14 @@ const Footer = ({ footerItems = [] }: { footerItems?: IMenu[] }) => {
         //     src: tuoitre,
         //     alt: "Tuổi trẻ",
         // },
-        // {
-        //     src: vietbao,
-        //     alt: "Việt bảo",
-        // },
+        {
+            src: vietbao,
+            alt: "Việt bảo",
+        },
         // {
         //     src: techity,
         //     alt: "Tecity",
         // },
-        {
-            src: vietnamnet,
-            alt: "VietNam Net",
-        },
         {
             src: vietnamplus,
             alt: "Việt Nam +",
@@ -76,8 +72,8 @@ const Footer = ({ footerItems = [] }: { footerItems?: IMenu[] }) => {
             <div className="container mx-auto">
                 <div className="marquee mt-8 mb-8">
                     <div className="marquee-content">
-                        {items.map((item, idx) => {
-                            return <Image className="h-16 min-w-32 w-auto" key={idx} src={item.src} alt={item.alt} />;
+                        {items.concat(items).concat(items).concat(items).map((item, idx) => {
+                            return <Image height={72} className="h-18 max-w-[200px] min-w-32 w-auto" key={idx} src={item.src} alt={item.alt} />;
                         })}
                     </div>
                 </div>

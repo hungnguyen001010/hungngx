@@ -10,6 +10,10 @@ interface PopupModalState {
         link: string;
         hashtag: string[];
     };
+    videoModal: {
+        open: boolean;
+        link: string;
+    };
 }
 
 const initialState: PopupModalState = {
@@ -21,6 +25,10 @@ const initialState: PopupModalState = {
         open: false,
         link: "",
         hashtag: [],
+    },
+    videoModal: {
+        open: false,
+        link: "",
     },
 };
 
@@ -37,10 +45,14 @@ const popupModalSlice = createSlice({
             state.shareLinkModal.link = action.payload?.link;
             state.shareLinkModal.hashtag = action.payload?.hashtag;
         },
+        popupVideoLink: (state, action) => {
+            state.videoModal.open = action.payload?.open;
+            state.videoModal.link = action.payload?.link;
+        },
     },
     extraReducers: builder => { },
 });
 
-export const { popupLoginSubmission, popupShareLink } = popupModalSlice.actions;
+export const { popupLoginSubmission, popupShareLink, popupVideoLink } = popupModalSlice.actions;
 
 export default popupModalSlice;

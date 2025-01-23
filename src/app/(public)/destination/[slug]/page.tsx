@@ -55,7 +55,7 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
     );
 
     return (
-        <LayoutMain customHero={<HeroSection submissions={submissions} />}>
+        <LayoutMain customHero={submissions && submissions.length > 0 ? <HeroSection submissions={submissions} /> : null}>
             <div className="w-full flex-center">
                 <div className="w-full max-w-[1192px]">
                     <ClientCommopment destination={destination.destination} category={destination.category} listGroupCategory={destination.listGroupCategory} />

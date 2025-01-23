@@ -11,4 +11,5 @@ export interface ICategory {
     description: string;
     meta: IMetaSEO;
     tsUpdated: number;
+    parent: ICategory;
 }

@@ -165,14 +165,17 @@ const CollapsePanel = ({ data }: { data: ITreeData }) => {
                                         renderItem={item => (
                                             <List.Item
                                                 className="cp-hover"
-                                                onClick={e => {
-                                                    e.preventDefault();
-                                                    handleViewDocument(item);
-                                                }}
                                                 actions={[
                                                     <Button
                                                         type="link"
-                                                        icon={<DownloadOutlined onClick={() => handleDownLoadDocument(item)} />}
+                                                        icon={
+                                                            <DownloadOutlined
+                                                                onClick={e => {
+                                                                    e.preventDefault();
+                                                                    handleDownLoadDocument(item);
+                                                                }}
+                                                            />
+                                                        }
                                                         href="#"
                                                         key="download"
                                                     />,
@@ -184,11 +187,19 @@ const CollapsePanel = ({ data }: { data: ITreeData }) => {
                                                     //	border: '1px solid #d9d9d9'
                                                 }}
                                             >
-                                                <List.Item.Meta
-                                                    avatar={getFileIconByType(item?.contentType)}
-                                                    title={item?.fileName}
-                                                    description={formatFileSize(item.size || 0)}
-                                                />
+                                                <div
+                                                    className=""
+                                                    onClick={e => {
+                                                        e.preventDefault();
+                                                        handleViewDocument(item);
+                                                    }}
+                                                >
+                                                    <List.Item.Meta
+                                                        avatar={getFileIconByType(item?.contentType)}
+                                                        title={item?.fileName}
+                                                        description={formatFileSize(item.size || 0)}
+                                                    />
+                                                </div>
                                             </List.Item>
                                         )}
                                     />
@@ -207,7 +218,20 @@ const CollapsePanel = ({ data }: { data: ITreeData }) => {
                                         e.preventDefault();
                                         handleViewDocument(item);
                                     }}
-                                    actions={[<Button type="link" icon={<DownloadOutlined onClick={() => handleDownLoadDocument(item)} />} key="download" />]}
+                                    actions={[
+                                        <Button
+                                            type="link"
+                                            icon={
+                                                <DownloadOutlined
+                                                    onClick={e => {
+                                                        e.preventDefault();
+                                                        handleDownLoadDocument(item);
+                                                    }}
+                                                />
+                                            }
+                                            key="download"
+                                        />,
+                                    ]}
                                     style={{
                                         backgroundColor: "#FFFFFF",
                                         borderRadius: "8px",

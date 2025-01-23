@@ -1,12 +1,13 @@
 "use client";
 
-import { Col, Row, Typography } from "antd";
+import { Col, Row, Select, Typography } from "antd";
 import React from "react";
 import LinkHref from "@/components/LinkHref";
 import { IAuthor } from "@/models/author";
 import { getS3URL } from "@/utils/url-utils";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { useAuth } from "@/providers/auth";
+import { LOCATION_OPTIONS } from "@/common/options";
 
 export interface IDestinationGalleryProps {
     galleyDatas: IAuthor[];
@@ -52,12 +53,24 @@ const DestinationGallery: React.FC<IDestinationGalleryProps> = ({ galleyDatas, g
     };
 
     const colSpan = getColSpan();
+    const { isMobile } = useAuth();
 
     return (
         <div className="w-full bg-white container mx-auto py-8" style={{}}>
-            <Typography.Title level={3} style={{ color: "#142A6C" }}>
-                {galleryTitle}
-            </Typography.Title>
+            <div className={`w-full ${isMobile? 'flex-col mb-4': 'flex-row flex-justify-between' }`}>
+                <Typography.Title level={3} style={{ color: "#142A6C" }}>
+                    {galleryTitle}
+                </Typography.Title>
+                <Select placeholder="Tìm kiếm địa phương..." showSearch style={{ width: isMobile ? "100%" : "240px" }} maxLength={20}>
+                    {LOCATION_OPTIONS.filter(e => e.value != "all").map(e => {
+                        return (
+                            <Select.Option key={e.value} value={e.value}>
+                                {e.label}
+                            </Select.Option>
+                        );
+                    })}
+                </Select>
+            </div>
             <Row gutter={[16, 16]}>
                 {galleyDatas?.map((galleyData, index) => {
                     return (

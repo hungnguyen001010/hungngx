@@ -6,12 +6,13 @@ import { useEffect, useState } from "react";
 import { ICategory } from "@/models/category";
 import { RootState, useAppDispatch } from "@/store/store";
 import { useSelector } from "react-redux";
-import { fetchPostsByCategoryIdAsync } from "@/action/postSlice";
+import { fetchPostsByCategoryIdAsync, fetchPostsByTagIdAsync } from "@/action/postSlice";
 import { Button } from "antd";
 import { PostAuthorSectionCard } from "@/components/PostAuthorSectionCard";
 import { useAuth } from "@/providers/auth";
+import { ITag } from "@/models/tag";
 
-const NewsInfo = ({ category }: { category: ICategory }) => {
+const NewsInfo = ({ category }: { category: ITag }) => {
     const dispatch = useAppDispatch();
     const posts = useSelector((state: RootState) => state.posts.posts);
     const page = useSelector((state: RootState) => state.posts.page);
@@ -20,11 +21,11 @@ const NewsInfo = ({ category }: { category: ICategory }) => {
     const { t } = useAuth();
 
     const handleFetchMoreItem = () => {
-        dispatch(fetchPostsByCategoryIdAsync({ categoryId: category.categoryId, page: page, pageSize, more: true }));
+        dispatch(fetchPostsByTagIdAsync({ tagId: category.tagId, page: page, pageSize, more: true }));
     };
 
     useEffect(() => {
-        dispatch(fetchPostsByCategoryIdAsync({ categoryId: category.categoryId, page: 0, pageSize: 15, more: false }));
+        dispatch(fetchPostsByTagIdAsync({ tagId: category.tagId, page: 0, pageSize: 15, more: false }));
     }, [category, dispatch]);
 
     return (

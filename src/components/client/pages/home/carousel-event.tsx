@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
 import { Col, Modal, Row } from "antd";
-import { formatDate } from "@/lib/dayutils";
 import { useAuth } from "@/providers/auth";
 import { IEvent } from "@/models/event";
 import { getS3URL } from "@/utils/url-utils";
@@ -12,13 +11,14 @@ import LinkHref from "@/components/LinkHref";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import Slider from "react-slick";
 import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
-import './carousel-event.css';
+import "./carousel-event.css";
+import { formatDate } from "@/utils/dayutils";
 
 const EventCalendarItem = ({ event }: { event: IEvent }) => {
     const { useOpen } = useAuth();
 
     return (
-        <a className="flex-shrink-0 bg-white overflow-hidden cursor-pointer groupe-event group-event-width">
+        <a className="flex-shrink-0 bg-white overflow-hidden cursor-pointer group-event group-event-width">
             <img
                 loading="lazy"
                 src={event.thumbUrl}
@@ -37,7 +37,7 @@ const EventCalendarItem = ({ event }: { event: IEvent }) => {
                 >
                     {event.title}
                 </h3>
-                <div className="text-sm text-gray-500 flex items-center gap-2 cp-hover">
+                <div className="text-sm text-gray-500 flex items-center gap-2 cp-hover mt-2">
                     <img
                         loading="lazy"
                         src={getS3URL(event.author?.avatarUrl)}
@@ -57,7 +57,7 @@ const EventCalendarItem = ({ event }: { event: IEvent }) => {
                             {event.author?.displayName}
                         </span>
                         <span className="cicon sm-hidden">•</span>
-                        <span className="font-inter-body-caption font sm-basis-full">{formatDate(event.tsEnd)}</span>
+                        <span className="font-inter-body-caption font sm-basis-full">{formatDate(event.tsStart)}</span>
                     </div>
                 </div>
             </div>
@@ -93,8 +93,8 @@ export default function CarouselEvent({ events }) {
                     ))}
                 </Swiper>
             </div> */}
-             <section className="relative w-full max-h-[51rem] event-calendar slider-container">
-                <Slider {...settings}>
+            <section className="relative w-full max-h-[51rem] event-calendar slider-container">
+                <Slider {...settings} className="event-setting">
                     {events?.length > 0 ? (
                         events?.map((event, index) => (
                             <div key={index} className="flex gap-4">

@@ -18,7 +18,17 @@ type LanguageOption = {
     value: string;
 };
 
-const WebsiteSidebar = ({ isOpen, onClose, vLang }: { isOpen?: boolean; onClose?: () => void; vLang?: string }) => {
+const WebsiteSidebar = ({
+    isOpen,
+    onClose,
+    vLang,
+    menuAll,
+}: {
+    isOpen?: boolean;
+    onClose?: () => void;
+    vLang?: string;
+    menuAll: { name: string; value: string }[];
+}) => {
     const { isMobile, lang, setLang, useOpen, getLink } = useAuth();
     const [isHovered, setIsHovered] = useState<boolean>(false);
     const [isNews, setIsNews] = useState<boolean>(false);
@@ -185,9 +195,19 @@ const WebsiteSidebar = ({ isOpen, onClose, vLang }: { isOpen?: boolean; onClose?
                                 isNews && isHovered ? "flex" : "hidden"
                             }`}
                         >
-                            <span>National Awards for External Information</span>
-                            <span>Young parliamentarians</span>
-                            <span>Grand Prix of Binh Dinh-Vietnam</span>
+                            {menuAll.map((e, idx) => {
+                                return (
+                                    <span
+                                        className="cp-hover"
+                                        key={idx}
+                                        onClick={() => {
+                                            useOpen(MAP_WEB_DOMAIN.CATEGORY, e.value, "_self");
+                                        }}
+                                    >
+                                        {e.name}
+                                    </span>
+                                );
+                            })}
                         </div>
                     </div>
                     <div className="second-group-icon items-center space-y-6">
