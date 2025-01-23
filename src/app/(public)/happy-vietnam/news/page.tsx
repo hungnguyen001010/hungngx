@@ -5,6 +5,7 @@ import { LayoutMain } from "../../layout";
 import { getMetaSeo } from "@/utils/metaseo-utils";
 import { getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
 import { getPageSEO } from "@/modules/globals/get-setting";
+import { getTagBySlug } from "@/modules/tags/get-tag";
 
 export async function generateMetadata() {
     const slug = "happy-vietnam-news";
@@ -30,7 +31,7 @@ export async function generateMetadata() {
 }
 
 export default async function Page() {
-    const category = await getCategoryBySlug("happy-vietnam");
+    const category = await getTagBySlug("happy-viet-nam-2024");
 
     if (!category) {
         return notFound();

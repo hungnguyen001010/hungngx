@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 import { RightOutlined } from "@ant-design/icons";
 import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import { IHpvnEvent } from "@/models/hpvn";
-import { fetchPostsByCategoryIdAsync } from "@/action/postSlice";
+import { fetchPostsByCategoryIdAsync, fetchPostsByTagIdAsync } from "@/action/postSlice";
 import { RootState, useAppDispatch } from "@/store/store";
 import { useSelector } from "react-redux";
 import { formatDate } from "@/utils/dayutils";
@@ -26,7 +26,7 @@ const HappyVietNamNews = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const status = useSelector((state: RootState) => state.posts.status);
     const { t, useOpen } = useAuth();
     useEffect(() => {
-        dispatch(fetchPostsByCategoryIdAsync({ categoryId: happyEvent.categoryId, page: 0, pageSize: 3, more: false }));
+        dispatch(fetchPostsByTagIdAsync({ tagId: happyEvent.categoryId, page: 0, pageSize: 3, more: false }));
     }, [dispatch, happyEvent.categoryId]);
 
     if (status == "loading" || status == "init") {
@@ -56,8 +56,13 @@ const HappyVietNamNews = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                 <Row gutter={24}>
                     {posts.map((post, index) => (
                         <Col xs={24} sm={8} md={8} lg={8} key={index} style={{ marginBottom: "12px" }}>
-                            <Card hoverable cover={<img loading="lazy" alt={post.title} src={post.thumbUrl} />}>
-                                <Meta title={post.title} description={post.description || hardCode} />
+                            <Card hoverable cover={<img loading="lazy" alt={post.title} src={post.thumbUrl} />}
+                                onClick={()=> {
+                                    useOpen(MAP_WEB_DOMAIN.POST, post?.slug, "_self");
+                                }}
+                            >
+                                <Meta title={post.title} description={post.description || hardCode} 
+                                />
                             </Card>
                         </Col>
                     ))}

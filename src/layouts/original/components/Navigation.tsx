@@ -15,7 +15,9 @@ function getPathname(url) {
             return url;
         }
         const urlObj = new URL(url);
-        if (url == "https://happy.vrviet.vn" || url == "https://happy.vrviet.vn/") {
+        if (url == "https://happy.vrviet.vn" || url == "https://happy.vrviet.vn/" || url == "https://happy.vietnam.vn" || url == "https://happy.vietnam.vn/"
+            || url == "https://beta-happy.vietnam.vn" || url == "https://beta-happy.vietnam.vn/"
+        ) {
             return "/happy-vietnam";
         }
         return urlObj.pathname;
