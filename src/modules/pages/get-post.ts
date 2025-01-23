@@ -32,19 +32,17 @@ export const getPostTopFigure = async (page: number, pageSize: number) => {
     return data.data.listNewsPage;
 };
 
-
-export const getPostByCategories = async (categories: string[], limit: number = 10) => {
+export const getPostByCategories = async (categories: string[], limit: number = 10, page: number = 0) => {
     limit = limit < 20 ? limit : 20;
-    const ids = categories.map(value => `id=${value}`).join('&');
+    const ids = categories.map(value => `id=${value}`).join("&");
 
-    const data = await getApiRequest<GetListPostResponse>(`/page/category/multi?${ids}&page=0&limit=${limit}`, { vLang: await getLang() });
+    const data = await getApiRequest<GetListPostResponse>(`/page/category/multi?${ids}&page=${page}&limit=${limit}`, { vLang: await getLang() });
 
     if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {
         return [];
     }
     return data.data.listNewsPage;
 };
-
 
 export const getPostByTag = async (tagId: string, limit: number = 10) => {
     limit = limit < 20 ? limit : 20;
@@ -58,7 +56,7 @@ export const getPostByTag = async (tagId: string, limit: number = 10) => {
 
 export const getPostByTags = async (tags: string[], limit: number = 10) => {
     limit = limit < 20 ? limit : 20;
-    const ids = tags.map(value => `id=${value}`).join('&');
+    const ids = tags.map(value => `id=${value}`).join("&");
 
     const data = await getApiRequest<GetListPostResponse>(`/page/tag/multi?${ids}&page=0&limit=${limit}`, { vLang: await getLang() });
 
@@ -103,7 +101,7 @@ export const getPostAll = async (page: number = 0, limit: number = 500) => {
     if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {
         return {
             listNewsPage: [],
-            total: 0
+            total: 0,
         };
     }
     return data.data;

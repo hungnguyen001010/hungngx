@@ -17,7 +17,7 @@ const Multimedia = () => {
     const categoryId = "0599256757e84a2b9506a0d7367f24a2";
 
     useEffect(() => {
-        dispatch(fetchPostsByCategoryIdAsync({ categoryId: categoryId, page: 0, pageSize: 6, more: false }));
+        dispatch(fetchPostsByCategoryIdAsync({ categoryId: categoryId, page: 1, pageSize: 6, more: false }));
     }, [dispatch]);
 
     const featuredVideos = posts.map(post => ({

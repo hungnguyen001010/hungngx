@@ -28,12 +28,18 @@ export async function generateMetadata() {
     };
 }
 
-async function NewsSectionTag({ slug }: { slug: string }) {
+async function NewsSectionTag({ slug, listIds }: { slug: string; listIds?: string[] }) {
     const postChinhTriCate = await getTagBySlug(slug);
     if (!postChinhTriCate) {
         return <></>;
     }
-    const postChinhTri = await getPostByTag(postChinhTriCate?.tagId, 6);
+    let postChinhTri = null;
+    if (listIds && listIds.length > 0) {
+        postChinhTri = await getPostByTags(listIds, 6);
+    } else {
+        postChinhTri = await getPostByTag(postChinhTriCate?.tagId, 6);
+    }
+
     return <NewsSectionHome type="tag" categoryInfo={postChinhTriCate} posts={postChinhTri} />;
 }
 
@@ -55,7 +61,7 @@ async function NewsSectionPage({ slug }: { slug: string }) {
     return <NewsSectionHome type="page" categoryInfo={postChinhTriCate} posts={postChinhTri} />;
 }
 
-async function NewsSection({ slug, type }: { slug: string; type: string }) {
+async function NewsSection({ slug, type, listIds }: { slug: string; type: string; listIds?: string[] }) {
     if (type == "category") {
         return <NewsSectionCategory slug={slug} />;
     }
@@ -63,7 +69,7 @@ async function NewsSection({ slug, type }: { slug: string; type: string }) {
         return <NewsSectionPage slug={slug} />;
     }
     if (type == "tag") {
-        return <NewsSectionTag slug={slug} />;
+        return <NewsSectionTag slug={slug} listIds={listIds} />;
     }
     return <></>;
 }
@@ -78,6 +84,21 @@ export default async function Home() {
             <div className="w-full flex-center flex-col gap-12">
                 <div className="w-full session-width">
                     <CarouselEvent events={events} />
+                    <NewsSection
+                        slug="tet-at-ty-nam-2025"
+                        type="tag"
+                        listIds={[
+                            "872029ded75f4ec6a868e1f211fac304",
+                            "7c9bdd04de12448286fd4b211c667b3a",
+                            "37cdbf244897499383740fdbc01da9d5",
+                            "5a5b0f28a2e14f4a8ae0235c27e6d7db",
+                            "2bf3a08ecad94319b2a162bac7f79df8",
+                            "1787860a1fcf4728897a8e80f14356db",
+                            "053ddca0149a4ae093bd40e396e28fa2",
+                            "ab92dbf912d6411183c56897d5cf34d6",
+                            "fc14db33a68d4da4bb76366ed193adc3",
+                        ]}
+                    />
                     <NewsSection slug="happy-viet-nam-2024" type="tag" />
                     <NewsSection slug="ky-nguyen-vuon-minh" type="category" />
                     <NewsSection slug="political-activities" type="page" />

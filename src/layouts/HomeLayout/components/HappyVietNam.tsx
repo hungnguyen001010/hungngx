@@ -1,6 +1,7 @@
 "use client";
 import { fetchSubmissionsHomeAsync } from "@/action/happySlice";
 import HappyHomeIcon from "@/app/(public)/_components/icon/HappyHomeIcon";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { useAuth } from "@/providers/auth";
 import { RootState, useAppDispatch } from "@/store/store";
 import { getS3URL } from "@/utils/url-utils";
@@ -13,7 +14,7 @@ const HappyVietNameSection = () => {
     const dispatch = useAppDispatch();
     const status = useSelector((state: RootState) => state.happy.home["PHOTO"])?.status;
     const submissions = useSelector((state: RootState) => state.happy.home["PHOTO"])?.submissions;
-    const { statusUser, useRedirectPermisson, isMobile } = useAuth();
+    const { statusUser, useRedirectPermisson, isMobile, useOpen } = useAuth();
 
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {
@@ -48,12 +49,7 @@ const HappyVietNameSection = () => {
 
                 {/* Main Image Section */}
                 <div className="relative">
-                    <img
-                        loading="lazy"
-                        src="/images/home-happyvn-main-img.jpg"
-                        alt="Happy VietNam"
-                        className="w-full h-[494px] opacity-80 p-2"
-                    />
+                    <img loading="lazy" src="/images/home-happyvn-main-img.jpg" alt="Happy VietNam" className="w-full h-[494px] opacity-80 p-2" />
                     {/* Articles Section */}
                     <div className="absolute bottom-0 left-0 w-full text-white p-4 pt-1">
                         <div className="py-3 px-4">
@@ -62,12 +58,28 @@ const HappyVietNameSection = () => {
                                 {submissions?.map((submission, index) => (
                                     <div key={index}>
                                         <Card
+                                            onClick={() => {
+                                                useOpen(MAP_WEB_DOMAIN.SUBMISSION, submission?.submissionId, "_blank");
+                                            }}
                                             hoverable
                                             cover={
                                                 <div className="relative">
-                                                    <img alt="" loading="lazy" src={getS3URL(submission.data?.resources?.[0]?.thumpId)} className="w-full h-32 object-cover" />
+                                                    <img
+                                                        alt=""
+                                                        loading="lazy"
+                                                        src={getS3URL(submission.data?.resources?.[0]?.thumpId)}
+                                                        className="w-full h-32 object-cover"
+                                                    />
                                                     <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-75"></div>
-                                                    <div className="absolute bottom-0 w-full text-white font-merr-body-1 p-2">{submission.title}</div>
+                                                    <div
+                                                        className="absolute bottom-0 w-full text-white font-merr-body-1 p-2"
+                                                        onClick={() => {
+                                                            console.log("asdsa", "adsa");
+                                                            useOpen(MAP_WEB_DOMAIN.SUBMISSION, submission?.submissionId, "_blank");
+                                                        }}
+                                                    >
+                                                        {submission.title}
+                                                    </div>
                                                 </div>
                                             }
                                             className="shadow-lg bg-transparent"
