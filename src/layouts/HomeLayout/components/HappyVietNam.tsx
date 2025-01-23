@@ -11,15 +11,15 @@ import Slider from "react-slick";
 
 const HappyVietNameSection = () => {
     const dispatch = useAppDispatch();
-    const status = useSelector((state: RootState) => state.happy.home["PHOTO_ALBUM"])?.status;
-    const submissions = useSelector((state: RootState) => state.happy.home["PHOTO_ALBUM"])?.submissions;
+    const status = useSelector((state: RootState) => state.happy.home["PHOTO"])?.status;
+    const submissions = useSelector((state: RootState) => state.happy.home["PHOTO"])?.submissions;
     const { statusUser, useRedirectPermisson, isMobile } = useAuth();
 
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {
             return;
         }
-        dispatch(fetchSubmissionsHomeAsync({ type: "PHOTO_ALBUM", pageSize: 3 }));
+        dispatch(fetchSubmissionsHomeAsync({ type: "PHOTO", pageSize: 3 }));
     }, [statusUser, dispatch]);
 
     const loading = !status || status == "init" || status == "loading";
