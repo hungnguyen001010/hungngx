@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
 import { Col, Modal, Row } from "antd";
-import { formatDate } from "@/lib/dayutils";
 import { useAuth } from "@/providers/auth";
 import { IEvent } from "@/models/event";
 import { getS3URL } from "@/utils/url-utils";
@@ -13,6 +12,7 @@ import { MAP_WEB_DOMAIN } from "@/common/constant";
 import Slider from "react-slick";
 import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
 import "./carousel-event.css";
+import { formatDate } from "@/utils/dayutils";
 
 const EventCalendarItem = ({ event }: { event: IEvent }) => {
     const { useOpen } = useAuth();
@@ -57,7 +57,7 @@ const EventCalendarItem = ({ event }: { event: IEvent }) => {
                             {event.author?.displayName}
                         </span>
                         <span className="cicon sm-hidden">•</span>
-                        <span className="font-inter-body-caption font sm-basis-full">{formatDate(event.tsEnd)}</span>
+                        <span className="font-inter-body-caption font sm-basis-full">{formatDate(event.tsStart)}</span>
                     </div>
                 </div>
             </div>
