@@ -19,7 +19,7 @@ export async function GET() {
                 <loc>${PUBLIC_DOMAIN_WEB}/tag/${tag.slug}</loc>
                 <lastmod>${new Date(tag.tsUpdated).toISOString()}</lastmod>
                 <changefreq>always</changefreq>
-                <priority>1</priority>
+                <priority>1.0</priority>
             </url>`).join('')}
         </urlset>
   `;

@@ -37,6 +37,7 @@ export async function GET() {
         return `
                         <sitemap>
                             <loc>${PUBLIC_DOMAIN_WEB}/sitemap/post/${index}.xml</loc>
+                            <lastmod>${date.toISOString()}</lastmod>
                         </sitemap>
                         `
     }).join("")}

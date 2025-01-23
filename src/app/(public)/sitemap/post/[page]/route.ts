@@ -1,6 +1,7 @@
 import { PUBLIC_DOMAIN_WEB } from '@/common/constant';
 import { getCategoryAll } from '@/modules/categories/get-category';
 import { getPostAll } from '@/modules/pages/get-post';
+import { getS3URL } from '@/utils/url-utils';
 import { NextApiRequest, NextApiResponse } from 'next';
 import { NextResponse } from 'next/server';
 
@@ -19,8 +20,11 @@ export async function GET(req: Request, { params }: { params: { page: string } }
             <url>
                 <loc>${PUBLIC_DOMAIN_WEB}/${page.slug}</loc>
                 <lastmod>${new Date(page.tsUpdated).toISOString()}</lastmod>
+                {<image:image>
+                    <image:loc>${getS3URL(page.thumbUrl)}</image:loc>
+                </image:image>
                 <changefreq>always</changefreq>
-                <priority>1</priority>
+                <priority>1.0</priority>
             </url>`).join('')}
         </urlset>
   `;

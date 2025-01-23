@@ -21,7 +21,7 @@ export async function GET() {
                 <loc>${PUBLIC_DOMAIN_WEB}/authors/${author.userName}</loc>
                 <lastmod>${date.toISOString()}</lastmod>
                 <changefreq>always</changefreq>
-                <priority>1</priority>
+                <priority>1.0</priority>
             </url>`,
             )
             .join("")}

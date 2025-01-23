@@ -17,7 +17,7 @@ export async function GET() {
                 <loc>${PUBLIC_DOMAIN_WEB}/category/${category.slug}</loc>
                 <lastmod>${new Date(category.tsUpdated).toISOString()}</lastmod>
                 <changefreq>always</changefreq>
-                <priority>1</priority>
+                <priority>1.0</priority>
             </url>`).join('')}
         </urlset>
   `;

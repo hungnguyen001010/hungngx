@@ -18,7 +18,7 @@ export async function GET(req: Request) {
                 <loc>${PUBLIC_DOMAIN_WEB}/${page.slug}</loc>
                 <lastmod>${new Date(page.tsUpdated).toISOString()}</lastmod>
                 <changefreq>always</changefreq>
-                <priority>1</priority>
+                <priority>1.0</priority>
             </url>`).join('')}
         </urlset>
   `;
