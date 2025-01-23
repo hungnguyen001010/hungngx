@@ -21,11 +21,11 @@ const TagInfo = ({ tag }: { tag: ITag }) => {
     const { t } = useAuth();
 
     const handleFetchMoreItem = () => {
-        dispatch(fetchPostsByTagIdAsync({ tagId: tag.tagId, page: page, pageSize, more: true }));
+        dispatch(fetchPostsByTagIdAsync({ tagId: tag.tagId, page: page, pageSize: 24, more: true }));
     };
 
     useEffect(() => {
-        dispatch(fetchPostsByTagIdAsync({ tagId: tag.tagId, page: 0, pageSize: 15, more: false }));
+        dispatch(fetchPostsByTagIdAsync({ tagId: tag.tagId, page: 0, pageSize: 24, more: false }));
     }, [tag, dispatch]);
 
     return (
