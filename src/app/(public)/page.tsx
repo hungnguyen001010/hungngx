@@ -35,7 +35,7 @@ async function NewsSectionTag({ slug, listIds }: { slug: string; listIds?: strin
     }
     let postChinhTri = null;
     if (listIds && listIds.length > 0) {
-        postChinhTri = await getPostByTags(listIds, 6);
+        postChinhTri = (await getPostByTags(listIds, 48))?.slice(0, 6);
     } else {
         postChinhTri = await getPostByTag(postChinhTriCate?.tagId, 6);
     }
