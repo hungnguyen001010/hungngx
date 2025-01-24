@@ -1,10 +1,13 @@
 import { PUBLIC_DOMAIN_WEB } from '@/common/constant';
 import { getTagAll } from '@/modules/tags/get-tag';
+import { getLinkByLang } from '@/utils/url-utils';
+import { getLang } from '@/utils/vlang';
 import { NextResponse } from 'next/server';
 
 
 export async function GET() {
     const tags = await getTagAll();
+    const vlang = getLang();
 
     const xsl = `
         <?xml-stylesheet type="text/xsl" href="/sitemap/default-sitemap.xsl"?>
@@ -15,7 +18,7 @@ export async function GET() {
         >
         ${tags?.map((tag) => `
             <url>
-                <loc>${PUBLIC_DOMAIN_WEB}/tag/${tag.slug}</loc>
+                <loc>${getLinkByLang(`/tag/${tag.slug}`, vlang)}</loc>
                 <lastmod>${new Date(tag.tsUpdated).toISOString()}</lastmod>
                 <changefreq>always</changefreq>
                 <priority>1.0</priority>

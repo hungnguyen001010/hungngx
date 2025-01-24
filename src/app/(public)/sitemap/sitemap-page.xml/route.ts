@@ -1,12 +1,15 @@
 import { PUBLIC_DOMAIN_WEB } from '@/common/constant';
 import { getCategoryAll } from '@/modules/categories/get-category';
 import { getPageAllSEO } from '@/modules/globals/get-setting';
+import { getLinkByLang } from '@/utils/url-utils';
+import { getLang } from '@/utils/vlang';
 import { NextResponse } from 'next/server';
 
 const startFist = new Date();
 
 export async function GET() {
     const pages = await getPageAllSEO();
+    const vlang = getLang();
 
     const xsl = `<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type="text/xsl" href="/sitemap/default-sitemap.xsl"?>
         <urlset
@@ -18,6 +21,7 @@ export async function GET() {
         const page = pages[pageKey];
         return `
             <url>
+                <loc>${getLinkByLang(pageKey, vlang)}</loc>
                 <loc>${PUBLIC_DOMAIN_WEB}${pageKey}</loc>
                 <lastmod>${startFist.toISOString()}</lastmod>
                 <changefreq>always</changefreq>

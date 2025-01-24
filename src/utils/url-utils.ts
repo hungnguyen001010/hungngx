@@ -27,7 +27,7 @@ export function getLinkStatic(slug: string) {
     return `${baseUrl}${slug}`;
 }
 
-export function getLinkSitemap(slug: string, lang: string = 'vi') {
+export function getLinkByLang(slug: string, lang: string = 'vi') {
     if (slug?.startsWith("http://") || slug?.startsWith("https://")) {
         return slug;
     }
@@ -47,13 +47,6 @@ export function getLoginURL(callback: string = ""): string {
         url = url + `?callback=${encodeURIComponent(callback)}`;
     }
     return url;
-}
-
-export function getLinkByLang(lang: string): string {
-    if (!lang || lang == "vi") {
-        return `https://${PUBLIC_DOMAIN_BASE}/`;
-    }
-    return `https://${lang}.${PUBLIC_DOMAIN_BASE}/`;
 }
 
 export function getHomeVietnam(): string {

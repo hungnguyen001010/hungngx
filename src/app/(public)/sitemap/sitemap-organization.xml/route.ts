@@ -1,12 +1,15 @@
 import { PUBLIC_DOMAIN_WEB } from "@/common/constant";
 import { getAuthorAllSitemap } from "@/modules/authors/get-author";
 import { getDateTimeDay } from "@/utils/dayutils";
+import { getLinkByLang } from "@/utils/url-utils";
+import { getLang } from "@/utils/vlang";
 import { NextResponse } from "next/server";
 
 export async function GET() {
     const authors = await getAuthorAllSitemap(2);
     const size = authors.total / 500;
     const date = new Date(getDateTimeDay());
+    const vlang = getLang();
 
     const xsl = `<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type="text/xsl" href="/sitemap/default-sitemap.xsl"?>
         <urlset
@@ -18,7 +21,7 @@ export async function GET() {
             ?.map(
                 author => `
             <url>
-                <loc>${PUBLIC_DOMAIN_WEB}/authors/${author.userName}</loc>
+                <loc>${getLinkByLang(`/authors/${author.userName}`, vlang)}</loc>
                 <lastmod>${date.toISOString()}</lastmod>
                 <changefreq>always</changefreq>
                 <priority>1.0</priority>
