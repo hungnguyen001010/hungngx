@@ -1,5 +1,4 @@
 import { NEXT_PUBLIC_API_LOGIN, DEFAULT_LANG, PUBLIC_DOMAIN, PUBLIC_DOMAIN_BASE, NEXT_PUBLIC_DOMAIN_ID, NEXT_PUBLIC_DOMAIN_HAPPY, PUBLIC_DOMAIN_WEB, NEXT_PUBLIC_S3_URL } from "@/common/constant";
-import { getLangClient } from "./vlang-client";
 
 export function getS3URL(url?: string): string {
     if (!url) {
@@ -28,7 +27,7 @@ export function getLinkStatic(slug: string) {
     return `${baseUrl}${slug}`;
 }
 
-export function getLinkSitemap(slug: string) {
+export function getLinkSitemap(slug: string, lang: string = 'vi') {
     if (slug?.startsWith("http://") || slug?.startsWith("https://")) {
         return slug;
     }
@@ -36,7 +35,10 @@ export function getLinkSitemap(slug: string) {
         slug = "/" + slug
     }
     const baseUrl = PUBLIC_DOMAIN_WEB;
-    return `${baseUrl}${slug}`;
+    if (!lang || lang == 'vi') {
+        return `${baseUrl}${slug}`;
+    }
+    return `${baseUrl}/${lang}${slug}`;
 }
 
 export function getLoginURL(callback: string = ""): string {
