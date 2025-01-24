@@ -23,12 +23,12 @@ interface ApiRequestOptions {
  * @returns A promise that resolves to the API response
  */
 export const makeApiRequest = async <T>(endpoint: string, options: ApiRequestOptions = {}): Promise<ApiResponse<T>> => {
-  const { method = 'GET', headers = {}, body, queryParams, vLang, cache = 'default' } = options;
+  const { method = 'GET', headers = {}, body, queryParams, vLang, cache } = options;
   let { next } = options;
 
-  if (cache == 'default' && !next) {
+  if (!cache && !next) {
     next = {
-      revalidate: 3600
+      revalidate: 1800
     }
   }
 
