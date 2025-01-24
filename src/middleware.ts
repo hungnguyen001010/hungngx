@@ -10,12 +10,12 @@ export function middleware(req: NextRequest) {
 
 
     // Kiểm tra nếu đường dẫn chứa ngôn ngữ (e.g., /en, /fr)
-    const match = pathname.match(/^\/(en|fr)(\/.*|$)/);
+    const match = pathname.match(/^\/(en|fr|de|ja|ko|ar|es|th|km)(\/.*|$)/);
     if (match) {
         const lang = match[1]; // Lấy giá trị ngôn ngữ (en hoặc fr)
 
         // Tạo URL mới không chứa ngôn ngữ
-        const newPathname = pathname.replace(/^\/(en|fr)/, '');
+        const newPathname = pathname.replace(/^\/(en|fr|de|ja|ko|ar|es|th|km)/, '');
         const url = req.nextUrl.clone();
         url.pathname = newPathname || '/'; // Đảm bảo không có đường dẫn trống
 

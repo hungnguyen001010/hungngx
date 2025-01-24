@@ -12,6 +12,15 @@ import { LANG_COOKIE_NAME, MAP_WEB_DOMAIN, PUBLIC_DOMAIN_WEB } from "@/common/co
 import Cookies from "js-cookie";
 import FrenchIcon from "@/components/Icons/FrenchIcon";
 import { getLinkStatic } from "@/utils/url-utils";
+import RussianFlagIcon from "@/components/Icons/RussianFlagIcon";
+import ArabicFlagIcon from "@/components/Icons/ArabicFlagIcon";
+import SpanishFlagIcon from "@/components/Icons/SpanishFlagIcon";
+import ThaiFlagIcon from "@/components/Icons/ThaiFlagIcon";
+import CambodianFlagIcon from "@/components/Icons/CambodianFlagIcon";
+import KoreanFlagIcon from "@/components/Icons/KoreanFlagIcon";
+import JapaneseFlagIcon from "@/components/Icons/JapaneseFlagIcon";
+import GermanFlagIcon from "@/components/Icons/GermanFlagIcon";
+import FrenchFlagIcon from "@/components/Icons/FrenchFlagIcon";
 
 interface LanguageOption {
     icon: JSX.Element;
@@ -54,7 +63,7 @@ const Header = ({ vLang }: { vLang: string }) => {
     const LANGE_OPTIONS = [
         {
             icon: <VietNameseFlagIcon />,
-            text: "Việt nam",
+            text: "Tiếng Việt",
             value: "vi",
         },
         {
@@ -62,8 +71,52 @@ const Header = ({ vLang }: { vLang: string }) => {
             text: "English",
             value: "en",
         },
+        {
+            icon: <FrenchFlagIcon />,
+            text: "Français",
+            value: "fr",
+        },
+        {
+            icon: <GermanFlagIcon />,
+            text: "Deutsch",
+            value: "de",
+        },
+        {
+            icon: <JapaneseFlagIcon />,
+            text: "日本語",
+            value: "ja",
+        },
+        {
+            icon: <KoreanFlagIcon />,
+            text: "한국어",
+            value: "ko",
+        },
+        {
+            icon: <RussianFlagIcon />,
+            text: "Русский",
+            value: "ru",
+        },
+        {
+            icon: <ArabicFlagIcon />,
+            text: "العربية",
+            value: "ar",
+        },
+        {
+            icon: <SpanishFlagIcon />,
+            text: "Español",
+            value: "es",
+        },
+        {
+            icon: <ThaiFlagIcon />,
+            text: "ไทย",
+            value: "th",
+        },
+        {
+            icon: <CambodianFlagIcon />,
+            text: "ភាសាខ្មែរ",
+            value: "km",
+        },
     ];
-
     const handleOnClick = () => {
         if (text) {
             useOpen(MAP_WEB_DOMAIN.SEARCH, ``);

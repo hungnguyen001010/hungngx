@@ -8,6 +8,7 @@ import { IEventDetail } from "@/models/event";
 import { Button, notification } from "antd";
 import { StarOutlined } from "@ant-design/icons";
 import { getFollowEventAsync, postFollowEventAsync, postUnfollowEventAsync, setEventDetails } from "@/action/eventDetailSlice";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
 
 const StatisticItem = ({ count, label }) => (
     <div className="self-stretch my-auto" role="status" aria-live="polite">
@@ -17,25 +18,18 @@ const StatisticItem = ({ count, label }) => (
 
 function IconBack(props) {
     return (
-        <svg
-            width={20}
-            height={20}
-            viewBox="0 0 20 20"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            {...props}
-        >
+        <svg width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
             <path
                 d="M12.088 2.661a.833.833 0 00-1.422.59v2.916a9.094 9.094 0 00-9 9.083v1.5a.834.834 0 001.527.462c3.183-4.775 6.235-5.116 7.473-5.016v3.054a.833.833 0 001.422.589l6-6a.833.833 0 000-1.179l-6-5.999z"
                 stroke="#6B7280"
                 strokeWidth={1.5}
             />
         </svg>
-    )
+    );
 }
 
 export default function BodyEvent({ detailEvent }: { detailEvent: IEventDetail }) {
-    const { profile, statusUser, useActionPermisson, usePopupShareLink, t } = useAuth();
+    const { profile, statusUser, useActionPermisson, usePopupShareLink, t, getLink } = useAuth();
     const dispatch = useAppDispatch();
     const eventDetail = useSelector((state: RootState) => state.eventDetail.eventDetail) || detailEvent;
     const status = useSelector((state: RootState) => state.eventDetail.status);
@@ -119,9 +113,8 @@ export default function BodyEvent({ detailEvent }: { detailEvent: IEventDetail }
                         shape="round"
                         className="flex overflow-hidden flex-1 gap-2 justify-center items-center py-2.5 px-4 bg-white border border-gray-100"
                         icon={<IconBack />}
-                        onClick={()=> usePopupShareLink(`https://vrviet.vn/events/${detailEvent.slug}`)}
-                    >
-                    </Button>
+                        onClick={() => usePopupShareLink(getLink(MAP_WEB_DOMAIN.EVENTS, detailEvent.slug))}
+                    ></Button>
                 </div>
             </div>
         </div>
