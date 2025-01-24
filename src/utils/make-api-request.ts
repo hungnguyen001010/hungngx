@@ -46,6 +46,7 @@ export const makeApiRequest = async <T>(endpoint: string, options: ApiRequestOpt
     });
   }
 
+
   if (typeof window !== 'undefined') {
     const vnToken = localStorage.getItem('vietnam-token') || '';
     if (vnToken) {

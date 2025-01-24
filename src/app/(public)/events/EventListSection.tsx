@@ -81,7 +81,7 @@ const EventListSection = () => {
                                             </div>
                                             <h3
                                                 className="text-lg font-inter-body-1-strong text-gray-900 cursor-pointer cp-hover overflow-hidden"
-                                                style={{ maxHeight: "48px" }}
+                                                style={{ maxHeight: "54px" }}
                                                 onClick={() => {
                                                     useOpen(MAP_WEB_DOMAIN.EVENTS, event.slug, "_self");
                                                 }}

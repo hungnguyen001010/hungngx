@@ -155,7 +155,11 @@ const Header = ({ vLang }: { vLang: string }) => {
 
         if (value?.value != "vi") {
             if (lang != "vi") {
-                window.open(pathname.replaceAll("/" + lang + "/", "/" + value?.value + "/"), "_self");
+                if (pathname == "/") {
+                    window.open(pathname.replaceAll("/" + lang, "/" + value?.value), "_self");
+                } else {
+                    window.open(pathname.replaceAll("/" + lang + "/", "/" + value?.value + "/"), "_self");
+                }
             } else {
                 window.open("/" + value?.value + curPath, "_self");
             }

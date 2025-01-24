@@ -11,6 +11,15 @@ import { Affix, Col } from "antd";
 import { usePathname } from "next/navigation";
 import Cookies from "js-cookie";
 import { useState } from "react";
+import RussianFlagIcon from "@/components/Icons/RussianFlagIcon";
+import ArabicFlagIcon from "@/components/Icons/ArabicFlagIcon";
+import SpanishFlagIcon from "@/components/Icons/SpanishFlagIcon";
+import ThaiFlagIcon from "@/components/Icons/ThaiFlagIcon";
+import CambodianFlagIcon from "@/components/Icons/CambodianFlagIcon";
+import KoreanFlagIcon from "@/components/Icons/KoreanFlagIcon";
+import JapaneseFlagIcon from "@/components/Icons/JapaneseFlagIcon";
+import GermanFlagIcon from "@/components/Icons/GermanFlagIcon";
+import FrenchFlagIcon from "@/components/Icons/FrenchFlagIcon";
 
 type LanguageOption = {
     icon: JSX.Element;
@@ -36,7 +45,7 @@ const MobileSidebar = ({
     const LANGE_OPTIONS = [
         {
             icon: <VietNameseFlagIcon />,
-            text: "Việt nam",
+            text: "Tiếng Việt",
             value: "vi",
         },
         {
@@ -44,7 +53,53 @@ const MobileSidebar = ({
             text: "English",
             value: "en",
         },
+        {
+            icon: <FrenchFlagIcon />,
+            text: "Français",
+            value: "fr",
+        },
+        {
+            icon: <GermanFlagIcon />,
+            text: "Deutsch",
+            value: "de",
+        },
+        {
+            icon: <JapaneseFlagIcon />,
+            text: "日本語",
+            value: "ja",
+        },
+        {
+            icon: <KoreanFlagIcon />,
+            text: "한국어",
+            value: "ko",
+        },
+        {
+            icon: <RussianFlagIcon />,
+            text: "Русский",
+            value: "ru",
+        },
+        {
+            icon: <ArabicFlagIcon />,
+            text: "العربية",
+            value: "ar",
+        },
+        {
+            icon: <SpanishFlagIcon />,
+            text: "Español",
+            value: "es",
+        },
+        {
+            icon: <ThaiFlagIcon />,
+            text: "ไทย",
+            value: "th",
+        },
+        {
+            icon: <CambodianFlagIcon />,
+            text: "ភាសាខ្មែរ",
+            value: "km",
+        },
     ];
+
     const [selectedOption, setSelectedOption] = useState<LanguageOption>(LANGE_OPTIONS.find(e => e.value == vLang) || LANGE_OPTIONS[0]);
     const pathname = usePathname();
 

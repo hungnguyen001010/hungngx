@@ -28,6 +28,17 @@ export function getLinkStatic(slug: string) {
     return `${baseUrl}${slug}`;
 }
 
+export function getLinkSitemap(slug: string) {
+    if (slug?.startsWith("http://") || slug?.startsWith("https://")) {
+        return slug;
+    }
+    if (!slug?.startsWith("/")) {
+        slug = "/" + slug
+    }
+    const baseUrl = PUBLIC_DOMAIN_WEB;
+    return `${baseUrl}${slug}`;
+}
+
 export function getLoginURL(callback: string = ""): string {
     let url = `${NEXT_PUBLIC_DOMAIN_ID}/login`;
     if (callback) {
