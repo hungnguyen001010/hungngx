@@ -100,7 +100,8 @@ const MobileSidebar = ({
         },
     ];
 
-    const [selectedOption, setSelectedOption] = useState<LanguageOption>(LANGE_OPTIONS.find(e => e.value == vLang) || LANGE_OPTIONS[0]);
+    const [selectedOption, setSelectedOption] = useState<LanguageOption>(LANGE_OPTIONS.find(e => e.value == (vLang || lang)) || LANGE_OPTIONS[0]);
+
     const pathname = usePathname();
 
     const toggleDropdown = () => {

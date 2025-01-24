@@ -27,7 +27,7 @@ const HomeVideoGallery = ({ postsVideo }: { postsVideo: IPost[] }) => {
             },
         ] as IVideo[],
         colSpan: 24,
-        galleryStyle: "",
+        galleryStyle: "mx-0",
         cardStyle: "",
         isFeatured: true,
     } as IVideoCardProps;
@@ -40,7 +40,7 @@ const HomeVideoGallery = ({ postsVideo }: { postsVideo: IPost[] }) => {
             description: post.description,
         })) as IVideo[],
         colSpan: 8,
-        galleryStyle: "mt-5",
+        galleryStyle: "mx-0 mt-5",
         cardStyle: "h-48",
     } as IVideoCardProps;
 

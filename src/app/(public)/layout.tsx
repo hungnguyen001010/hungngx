@@ -26,7 +26,7 @@ export async function LayoutMain({
 }) {
     let postHeros = null;
     if (hero) {
-        postHeros = await getPostByCategories(["0599256757e84a2b9506a0d7367f24a2", "a06d17f7097845f99f398a3072c3c1fd"], 6);
+        postHeros = (await getPostByCategories(["55a162cb88a448e896ffe3eee6d2ecdb", "966830a9d2ea440d8c6946d1e1b08c20" ,"0599256757e84a2b9506a0d7367f24a2"], 18))?.slice(0,6);
     }
 
     return (

@@ -21,6 +21,7 @@ export function middleware(req: NextRequest) {
 
         // Thêm header X-VLang
         const response = NextResponse.rewrite(url);
+        console.log('vss', lang)
         response.headers.set('X-VLang', lang);
 
         return response;

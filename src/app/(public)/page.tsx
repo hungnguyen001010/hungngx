@@ -100,7 +100,7 @@ export default async function Home() {
                         ]}
                     />
                     <NewsSection slug="happy-viet-nam-2024" type="tag" />
-                    <NewsSection slug="ky-nguyen-vuon-minh" type="category" />
+                    <NewsSection slug="ky-nguyen-vuon-minh" type="tag" />
                     <NewsSection slug="political-activities" type="page" />
                     <NewsSection slug="news" type="category" />
                 </div>
