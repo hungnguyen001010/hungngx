@@ -2,8 +2,6 @@ import { PUBLIC_DOMAIN_WEB } from '@/common/constant';
 import { getCategoryAll } from '@/modules/categories/get-category';
 import { NextResponse } from 'next/server';
 
-const date = new Date();
-
 export async function GET() {
     const categories = await getCategoryAll();
     const xsl = `<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type="text/xsl" href="/sitemap/default-sitemap.xsl"?>

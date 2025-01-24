@@ -1,15 +1,16 @@
 import { PUBLIC_DOMAIN_WEB } from '@/common/constant';
 import { getPostAll } from '@/modules/pages/get-post';
 import { getTagAll } from '@/modules/tags/get-tag';
+import { getDateTimeDay } from '@/utils/dayutils';
 import { NextResponse } from 'next/server';
 
-const date = new Date();
 
 export async function GET() {
     // <?xml version="1.0" encoding="UTF-8"?>
     // <?xml-stylesheet type="text/xsl" href="/sitemap/default-sitemap.xsl?sitemap=tag"?>
     const postTotals = await getPostAll();
     const site = postTotals.total / 500;
+    const date = new Date(getDateTimeDay());
 
     const xsl = `<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type="text/xsl" href="/sitemap/default-sitemap.xsl"?>
          <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

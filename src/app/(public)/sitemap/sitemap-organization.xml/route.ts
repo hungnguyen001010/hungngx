@@ -1,12 +1,12 @@
 import { PUBLIC_DOMAIN_WEB } from "@/common/constant";
 import { getAuthorAllSitemap } from "@/modules/authors/get-author";
+import { getDateTimeDay } from "@/utils/dayutils";
 import { NextResponse } from "next/server";
-
-const date = new Date();
 
 export async function GET() {
     const authors = await getAuthorAllSitemap(2);
     const size = authors.total / 500;
+    const date = new Date(getDateTimeDay());
 
     const xsl = `<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type="text/xsl" href="/sitemap/default-sitemap.xsl"?>
         <urlset

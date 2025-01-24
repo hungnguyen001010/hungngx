@@ -8,6 +8,7 @@ export const getMe = async (token: string) => {
     headers: {
       Authorization: `JWT ${token}`,
     },
+    cache: 'no-cache'
   });
 
   if (data == null || !data.success || !data.data) {
@@ -20,23 +21,28 @@ export const getMe = async (token: string) => {
 
 export const fetchProfile = (token: string) => {
   if (!token) {
-    return makeApiRequest<GetUserInfoResponse>("/user/me");
+    return makeApiRequest<GetUserInfoResponse>("/user/me", {
+      cache: 'no-cache'
+    });
   }
   return makeApiRequest<GetUserInfoResponse>("/user/me", {
     headers: {
       Authorization: `Bearer ${token}`,
     },
+    cache: 'no-cache'
   });
 };
 
 export const postUpdateProfile = (profile: IAuthor) => {
   return postApiRequest<GetUserInfoResponse>(`/user/profile`, {
     body: profile
+    , cache: 'no-cache'
   });
 };
 
 export const sendMailContact = (profile) => {
   return postApiRequest<GetUserInfoResponse>(`/user/send-mail`, {
     body: profile
+    , cache: 'no-cache'
   });
 };

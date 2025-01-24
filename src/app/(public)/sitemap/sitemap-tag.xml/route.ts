@@ -2,7 +2,6 @@ import { PUBLIC_DOMAIN_WEB } from '@/common/constant';
 import { getTagAll } from '@/modules/tags/get-tag';
 import { NextResponse } from 'next/server';
 
-const date = new Date();
 
 export async function GET() {
     const tags = await getTagAll();

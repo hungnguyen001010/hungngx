@@ -5,6 +5,12 @@ import "dayjs/locale/vi";
 dayjs.extend(relativeTime);
 dayjs.locale("vi");
 
+export const getDateTimeDay = () => {
+    const today = new Date(); // Lấy ngày hiện tại
+    today.setHours(0, 0, 0, 0); // Đặt giờ, phút, giây, milliseconds về 0
+    return today.getTime(); // Lấy timestamp
+};
+
 export const getFullDate = (dateString: string | number): string => {
     const date = dayjs(dateString);
     return date.format('YYYY-MM-DD HH:mm:ss');
