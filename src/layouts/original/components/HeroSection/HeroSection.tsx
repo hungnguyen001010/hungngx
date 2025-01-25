@@ -21,14 +21,14 @@ const HeroSection = ({ posts }: { posts: IPost[] }) => {
     };
 
     return (
-        <section className="relative h-screen w-full max-h-[51rem] hero-section">
+        <section className="relative h-screen w-full max-h-hero hero-section">
             <Slider {...settings}>
                 {posts.map((post, index) => (
                     <div key={index} className="relative cp-hover" onClick={() => useOpen(MAP_WEB_DOMAIN.POST, post.slug)}>
                         <img
                             src={post.thumbUrl || "https://www.vietnam.vn/wp-content/uploads/2024/10/ndo_br_f525c5123a388366da29-2410-1920x1282.jpeg"}
                             alt={post.title}
-                            className="w-full h-[51rem] object-cover"
+                            className="w-full h-hero object-cover"
                         />
                         <div className="absolute bottom-0 left-0 right-0 bg-opacity-50 text-white text-center py-4">
                             <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-75"></div>

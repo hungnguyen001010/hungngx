@@ -93,7 +93,7 @@ export default function CarouselEvent({ events }) {
                     ))}
                 </Swiper>
             </div> */}
-            <section className="relative w-full max-h-[51rem] event-calendar slider-container">
+            <section className="relative w-full max-h-hero event-calendar slider-container">
                 <Slider {...settings} className="event-setting">
                     {events?.length > 0 ? (
                         events?.map((event, index) => (

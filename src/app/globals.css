@@ -785,15 +785,15 @@ h6 {
 }
 
 .h-hero {
-    height: calc(100vh - 13 4px) !important;
+    height: calc(100vh - 134px) !important;
 }
 
 .min-h-hero {
-    height: calc(100vh - 13 4px) !important;
+    height: calc(100vh - 134px) !important;
 }
 
 .max-h-hero {
-    height: calc(100vh - 13 4px) !important;
+    height: calc(100vh - 134px) !important;
 }
 
 @media (max-width: 768px) {

@@ -32,11 +32,11 @@ export async function LayoutMain({
     return (
         <div className="w-full">
             {hero && postHeros ? (
-                <div className="min-h-[51rem] w-full max-h-[51rem] d-flex">
+                <div className="min-h-hero w-full max-h-hero d-flex">
                     <HeroSection posts={postHeros} />
                 </div>
             ) : null}
-            {customHero && <div className="min-h-[51rem] w-full max-h-[51rem] d-flex">{customHero}</div>}
+            {customHero && <div className="min-h-hero w-full max-h-hero d-flex">{customHero}</div>}
             <Row wrap={false} className="w-full">
                 {sidebar && <Sidebar />}
                 <Col flex="auto" className="w-full">

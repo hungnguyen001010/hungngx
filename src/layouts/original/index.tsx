@@ -38,7 +38,7 @@ const OriginalLayout = ({ children, isShowHeroSection = true }: OriginalLayoutPr
         <Flex vertical>
             <Header vLang="vi" />
             <Navigation />
-            {isShowHeroSection ? <div className="min-h-[51rem] w-full max-h-[51rem] d-flex">{/* <HeroSection /> */}</div> : null}
+            {isShowHeroSection ? <div className="min-h-hero w-full max-h-hero d-flex">{/* <HeroSection /> */}</div> : null}
             <Row wrap={false}>
                 <Col flex="none">
                     <Sidebar isOpen={true} onClose={() => {}} />
