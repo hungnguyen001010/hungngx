@@ -783,3 +783,27 @@ h6 {
 .listcard-mobile .ant-card-meta-avatar {
     padding-inline-end: 0px;
 }
+
+.h-hero {
+    height: calc(100vh - 13 4px) !important;
+}
+
+.min-h-hero {
+    height: calc(100vh - 13 4px) !important;
+}
+
+.max-h-hero {
+    height: calc(100vh - 13 4px) !important;
+}
+
+@media (max-width: 768px) {
+    .h-hero {
+        height: calc(100vh - 124px) !important;
+    }
+    .max-h-hero {
+        height: calc(100vh - 124px) !important;
+    }
+    .min-h-hero {
+        height: calc(100vh - 124px) !important;
+    }
+}
