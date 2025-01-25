@@ -3,6 +3,10 @@
 const nextConfig = {
   reactStrictMode: false,
   assetPrefix: process.env.NEXT_PUBLIC_CDN_STATIC ? process.env.NEXT_PUBLIC_CDN_STATIC : undefined,
+  experimental: {
+    workerThreads: true,
+    cpus: 16,
+  },
   images: {
     domains: ["zmp-community.zdn.vn"],
     remotePatterns: [

@@ -127,7 +127,11 @@ const MobileSidebar = ({
 
         if (value?.value != "vi") {
             if (lang != "vi") {
-                window.open(pathname.replaceAll("/" + lang + "/", "/" + value?.value + "/"), "_self");
+                if (pathname == "/") {
+                    window.open(pathname.replaceAll("/" + lang, "/" + value?.value), "_self");
+                } else {
+                    window.open(pathname.replaceAll("/" + lang + "/", "/" + value?.value + "/"), "_self");
+                }
             } else {
                 window.open("/" + value?.value + curPath, "_self");
             }
@@ -144,143 +148,142 @@ const MobileSidebar = ({
         <Affix style={{ fontSize: "14px" }}>
             <aside
                 className="bg-white h-full flex w-[94%]"
-                onClick={e => {e.preventDefault(); e.stopPropagation();}}
+                onClick={e => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }}
                 style={{
                     zIndex: 2,
                 }}
             >
                 <div className="h-[102vh] w-[95%]">
-                <div
-                    className={`shadow-lg border absolute mb-0 overflow-x-hidden overflow-y-auto bg-white flex justify-between flex-col py-6 transition-all duration-300 w-64
+                    <div
+                        className={`shadow-lg border absolute mb-0 overflow-x-hidden overflow-y-auto bg-white flex justify-between flex-col py-6 transition-all duration-300 w-64
                      `}
-                    // onMouseEnter={() => setIsHovered(true)}
-                    // onMouseLeave={() => setIsHovered(false)}
-                    style={{
-                        height: "102vh",
-                        zIndex: 2,
-                    }}
-                >
-                    <div className="first-group-icon px-6 space-y-6 finter-left">
-                        <a
-                            href=""
-                            className={`flex-items-center gap-2 w-[200px`}
-                            onClick={e => {
-                                e.preventDefault();
-                                e.stopPropagation();
-                                onClose();
-                            }}
-                        >
-                            <CloseOutlined className="flex-center h-6 w-6 text-[#0B0C0D] hover:text-blue-400" size={24} width={"24px"} height={"24px"} />
-                        </a>
-
-                        <div className="relative flex-grow-1 min-w-14">
-                            <button
-                                onClick={toggleDropdown}
-                                className="py-2 rounded bg-white hover:bg-gray-200 flex items-center gap-2 w-[95%] h-10 justify-between"
+                        // onMouseEnter={() => setIsHovered(true)}
+                        // onMouseLeave={() => setIsHovered(false)}
+                        style={{
+                            height: "102vh",
+                            zIndex: 2,
+                        }}
+                    >
+                        <div className="first-group-icon px-6 space-y-6 finter-left">
+                            <a
+                                href=""
+                                className={`flex-items-center gap-2 w-[200px`}
+                                onClick={e => {
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                    onClose();
+                                }}
                             >
-                                <span className="flex-center gap-2">
-                                    {selectedOption.icon}
-                                    {selectedOption.text}
-                                </span>
-                                <ChevronDownIcon className="h-5 w-5 ml-2" />
-                            </button>
-                            {dropdownOpen && (
-                                <div
-                                    className="w-[180px] bg-white border rounded shadow-lg"
-                                    style={{
-                                        height: (LANGE_OPTIONS?.length - 1) * 41 + "px",
-                                        zIndex: 2,
-                                    }}
-                                >
-                                    {LANGE_OPTIONS.filter(e => e.value != selectedOption.value).map((option, index) => (
-                                        <a
-                                            key={index}
-                                            href="#"
-                                            className="px-4 py-2 text-gray-800 hover:bg-gray-100 flex items-center"
-                                            onClick={() => handleOptionClick(option)}
-                                        >
-                                            <span className="mr-4">{option.icon}</span>
-                                            {option.text}
-                                        </a>
-                                    ))}
-                                </div>
-                            )}
-                        </div>
+                                <CloseOutlined className="flex-center h-6 w-6 text-[#0B0C0D] hover:text-blue-400" size={24} width={"24px"} height={"24px"} />
+                            </a>
 
-                        <a href={getLink(MAP_WEB_DOMAIN.VIETNAM, "")} className={`flex-items-center gap-2 w-[200px]`}>
-                            <HomeIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
-                            <span className={`text-[#0B0C0D] hover:text-blue-400 block`}>Trang chủ</span>
-                        </a>
-                        <a href={getLink(MAP_WEB_DOMAIN.CATEGORY, "news")} className="flex-items-center gap-2 w-[200px]">
-                            <BookOpenIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
-                            <span className={`text-[#0B0C0D] hover:text-blue-400 block`}>Data</span>
-                        </a>
-                        <div className={`cp-hover hover:text-blue-400 flex flex-col w-[95%]`}>
-                            <div className="flex-items-center w-full gap-2">
-                                <NewspaperIcon
-                                    className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400"
-                                    onClick={() => useOpen(MAP_WEB_DOMAIN.CATEGORY, "news")}
-                                />
-                                <div
-                                    className={`justify-between flex `}
-                                    style={{
-                                        width: "calc(100% - 32px)",
-                                    }}
+                            <div className="relative flex-grow-1 min-w-14">
+                                <button
+                                    onClick={toggleDropdown}
+                                    className="py-2 rounded bg-white hover:bg-gray-200 flex items-center gap-2 w-[95%] h-10 justify-between"
                                 >
-                                    <span className={`text-[#0B0C0D] hover:text-blue-400`} onClick={() => useOpen(MAP_WEB_DOMAIN.CATEGORY, "news")}>
-                                        News
+                                    <span className="flex-center gap-2">
+                                        {selectedOption.icon}
+                                        {selectedOption.text}
                                     </span>
-                                    {isNews ? (
-                                        <ChevronUpIcon className="h-5 w-5 ml-2"  onClick={() => setIsNews(false)} />
-                                    ) : (
-                                        <ChevronDownIcon className="h-5 w-5 ml-2"  onClick={() => setIsNews(true)} />
-                                    )}
-                                </div>
-                            </div>
-                        </div>
-                        <div
-                            className={`flex flex-col justify-center w-[182px] gap-2 finter-news ml-6 text-[#4B4C4E] ${
-                                isNews ? "flex" : "hidden"
-                            }`}
-                        >
-                            {menuAll.map((e, idx) => {
-                                return (
-                                    <span
-                                        className="cp-hover"
-                                        key={idx}
-                                        onClick={() => {
-                                            useOpen(MAP_WEB_DOMAIN.CATEGORY, e.value, "_self");
+                                    <ChevronDownIcon className="h-5 w-5 ml-2" />
+                                </button>
+                                {dropdownOpen && (
+                                    <div
+                                        className="w-[180px] bg-white border rounded shadow-lg"
+                                        style={{
+                                            height: (LANGE_OPTIONS?.length - 1) * 41 + "px",
+                                            zIndex: 2,
                                         }}
                                     >
-                                        {e.name}
-                                    </span>
-                                );
-                            })}
+                                        {LANGE_OPTIONS.filter(e => e.value != selectedOption.value).map((option, index) => (
+                                            <a
+                                                key={index}
+                                                href="#"
+                                                className="px-4 py-2 text-gray-800 hover:bg-gray-100 flex items-center"
+                                                onClick={() => handleOptionClick(option)}
+                                            >
+                                                <span className="mr-4">{option.icon}</span>
+                                                {option.text}
+                                            </a>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+
+                            <a href={getLink(MAP_WEB_DOMAIN.VIETNAM, "")} className={`flex-items-center gap-2 w-[200px]`}>
+                                <HomeIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
+                                <span className={`text-[#0B0C0D] hover:text-blue-400 block`}>Trang chủ</span>
+                            </a>
+                            <a href={getLink(MAP_WEB_DOMAIN.CATEGORY, "news")} className="flex-items-center gap-2 w-[200px]">
+                                <BookOpenIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
+                                <span className={`text-[#0B0C0D] hover:text-blue-400 block`}>Data</span>
+                            </a>
+                            <div className={`cp-hover hover:text-blue-400 flex flex-col w-[95%]`}>
+                                <div className="flex-items-center w-full gap-2">
+                                    <NewspaperIcon
+                                        className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400"
+                                        onClick={() => useOpen(MAP_WEB_DOMAIN.CATEGORY, "news")}
+                                    />
+                                    <div
+                                        className={`justify-between flex `}
+                                        style={{
+                                            width: "calc(100% - 32px)",
+                                        }}
+                                    >
+                                        <span className={`text-[#0B0C0D] hover:text-blue-400`} onClick={() => useOpen(MAP_WEB_DOMAIN.CATEGORY, "news")}>
+                                            News
+                                        </span>
+                                        {isNews ? (
+                                            <ChevronUpIcon className="h-5 w-5 ml-2" onClick={() => setIsNews(false)} />
+                                        ) : (
+                                            <ChevronDownIcon className="h-5 w-5 ml-2" onClick={() => setIsNews(true)} />
+                                        )}
+                                    </div>
+                                </div>
+                            </div>
+                            <div className={`flex flex-col justify-center w-[182px] gap-2 finter-news ml-6 text-[#4B4C4E] ${isNews ? "flex" : "hidden"}`}>
+                                {menuAll.map((e, idx) => {
+                                    return (
+                                        <span
+                                            className="cp-hover"
+                                            key={idx}
+                                            onClick={() => {
+                                                useOpen(MAP_WEB_DOMAIN.CATEGORY, e.value, "_self");
+                                            }}
+                                        >
+                                            {e.name}
+                                        </span>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                        <div className="second-group-icon items-center space-y-6">
+                            <a href="http://chat.vietnam.vn/chat" target="_blank" className={`px-6 flex-items-center gap-2 w-[240px]`}>
+                                <QuestionMarkCircleIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
+                                <span className={`text-[#0B0C0D] hover:text-blue-400 block`}>Trợ giúp</span>
+                            </a>
+                            <a href="http://chat.vietnam.vn/chat" className={`px-6 flex-items-center gap-2 w-[240px]`}>
+                                <PencilSquareIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
+                                <span className={`text-[#0B0C0D] hover:text-blue-400 block`}>Gửi ý kiến phản hồi</span>
+                            </a>
+                            <hr
+                                className={`m-1 w-[240px] `}
+                                style={{
+                                    border: "1px solid #0000001A",
+                                }}
+                            />
+                            <div className={`px-6`}>
+                                <span className="text-[#808080] font-inter-by">Powered by </span>
+                                <span className="finter-tech text-[#0B0C0D] cp-hover" onClick={() => window.open("https://techcity.cloud/", "_blank")}>
+                                    Techcity
+                                </span>
+                            </div>
                         </div>
                     </div>
-                    <div className="second-group-icon items-center space-y-6">
-                        <a href="http://chat.vietnam.vn/chat" target="_blank" className={`px-6 flex-items-center gap-2 w-[240px]`}>
-                            <QuestionMarkCircleIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
-                            <span className={`text-[#0B0C0D] hover:text-blue-400 block`}>Trợ giúp</span>
-                        </a>
-                        <a href="http://chat.vietnam.vn/chat" className={`px-6 flex-items-center gap-2 w-[240px]`}>
-                            <PencilSquareIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
-                            <span className={`text-[#0B0C0D] hover:text-blue-400 block`}>Gửi ý kiến phản hồi</span>
-                        </a>
-                        <hr
-                            className={`m-1 w-[240px] `}
-                            style={{
-                                border: "1px solid #0000001A",
-                            }}
-                        />
-                        <div className={`px-6`}>
-                            <span className="text-[#808080] font-inter-by">Powered by </span>
-                            <span className="finter-tech text-[#0B0C0D] cp-hover" onClick={() => window.open("https://techcity.cloud/", "_blank")}>
-                                Techcity
-                            </span>
-                        </div>
-                    </div>
-                </div>
                 </div>
             </aside>
         </Affix>
