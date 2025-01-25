@@ -148,12 +148,12 @@ const Header = ({ vLang }: { vLang: string }) => {
         setDropdownOpen(false);
         Cookies.set(LANG_COOKIE_NAME, value?.value);
         setLang(value?.value);
+        console.log("change lange", pathname, lang, value?.value);
 
         if (lang == value?.value) {
             return;
         }
 
-        console.log("change lange", pathname, lang, value?.value);
         if (value?.value != "vi") {
             if (lang != "vi") {
                 if (pathname == "/") {

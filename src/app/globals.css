@@ -789,11 +789,11 @@ h6 {
 }
 
 .min-h-hero {
-    height: calc(100vh - 134px) !important;
+    min-height: calc(100vh - 134px) !important;
 }
 
 .max-h-hero {
-    height: calc(100vh - 134px) !important;
+    max-height: calc(100vh - 134px) !important;
 }
 
 @media (max-width: 768px) {
@@ -801,9 +801,9 @@ h6 {
         height: calc(100vh - 124px) !important;
     }
     .max-h-hero {
-        height: calc(100vh - 124px) !important;
+        max-height: calc(100vh - 124px) !important;
     }
     .min-h-hero {
-        height: calc(100vh - 124px) !important;
+        min-height: calc(100vh - 124px) !important;
     }
 }
