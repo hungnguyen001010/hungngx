@@ -49,11 +49,11 @@ const HeroSectionEvent = ({ type }: { type: number }) => {
     const eventHeros = type == 0 ? eventHeroFulls.slice(0, limit) : eventHeroFulls.slice(size - limit, size);
 
     return (
-        <section className="relative h-screen w-full max-h-hero">
+        <section className="relative h-screen w-full max-h-[51rem]">
             <Slider {...settings}>
                 {eventHeros.map((eventHero, index) => (
                     <div key={index} className="relative">
-                        <img src={getS3URL(eventHero.thumbUrl)} alt={eventHero.thumbUrl} className="w-full h-hero object-cover" />
+                        <img src={getS3URL(eventHero.thumbUrl)} alt={eventHero.thumbUrl} className="w-full h-[51rem] object-cover" />
                         <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div> {/* Gradient overlay */}
                         <div className="absolute bottom-0 left-0 right-0 bg-opacity-50 text-white text-center py-4">
                             <div className="flex flex-col flex-items-center gap-1">
