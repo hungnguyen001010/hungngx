@@ -45,14 +45,18 @@ export default async function RootLayout({
     children: React.ReactNode;
 }>) {
     const checkIsMobile = () => {
-        let userAgent;
-        if (typeof window === "undefined" || navigator == null) {
-            userAgent = headers().get("user-agent");
-        } else {
-            userAgent = navigator.userAgent;
-        }
+        try {
+            let userAgent;
+            if (typeof window === "undefined" || navigator == null) {
+                userAgent = headers().get("user-agent");
+            } else {
+                userAgent = navigator.userAgent;
+            }
 
-        return Boolean(userAgent.match(/Android|BlackBerry|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i));
+            return Boolean(userAgent?.match(/Android|BlackBerry|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i));
+        } catch (ex) {
+            return false;
+        }
     };
 
     const isMobile = checkIsMobile();
