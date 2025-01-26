@@ -94,9 +94,17 @@ export const getPostByFigures = async (users: string, limit: number = 10) => {
     return data.data.docs;
 };
 
-export const getPostAll = async (page: number = 0, limit: number = 500) => {
+export const getPostAll = async (page: number = 0, limit: number = 500, tsFrom: number = -1, tsTo: number = -1) => {
     limit = limit < 500 ? limit : 500;
-    const data = await getApiRequest<GetListPostResponse>(`/page?page=${page}&limit=${limit}`, { vLang: await getLang() });
+    let param = `page=${page}&limit=${limit}`;
+    if (tsFrom > 0) {
+        param = `${param}&tsFrom=${tsFrom}`;
+    }
+    if (tsTo > 0) {
+        param = `${param}&tsTo=${tsTo}`;
+    }
+    console.log('aram', param, tsFrom, tsTo)
+    const data = await getApiRequest<GetListPostResponse>(`/page?${param}`, { vLang: await getLang() });
 
     if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {
         return {

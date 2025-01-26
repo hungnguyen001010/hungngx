@@ -43,6 +43,9 @@ export async function generateMetadata({ params: { slug = "" } }: { params: { sl
                 "article:modified_time": getDateSEO(postDetail?.tsUpdated),
                 "article:publisher": "https://www.facebook.com/congthongtinvietnam",
             },
+            ...postDetail?.categories?.map(e => {
+                return { "article:section": e.label };
+            })?.[0],
         },
         postDetail?.meta,
     );

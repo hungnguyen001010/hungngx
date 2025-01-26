@@ -1,14 +1,23 @@
-import { PUBLIC_DOMAIN_WEB } from '@/common/constant';
-import { getCategoryAll } from '@/modules/categories/get-category';
-import { getPostAll } from '@/modules/pages/get-post';
-import { getLinkByLang, getS3URL } from '@/utils/url-utils';
-import { getLang } from '@/utils/vlang';
-import { NextApiRequest, NextApiResponse } from 'next';
-import { NextResponse } from 'next/server';
+import { PUBLIC_DOMAIN_WEB } from "@/common/constant";
+import { getCategoryAll } from "@/modules/categories/get-category";
+import { getPostAll } from "@/modules/pages/get-post";
+import { getLinkByLang, getS3URL } from "@/utils/url-utils";
+import { getLang } from "@/utils/vlang";
+import { NextApiRequest, NextApiResponse } from "next";
+import { NextResponse } from "next/server";
 
 export async function GET(req: Request, { params }: { params: { page: string } }) {
-    const page = parseInt(params.page as string || '0', 10) || 0;
-    const pages = await getPostAll(page, 500);
+    const page = parseInt((params.page as string) || "0", 10) || 0;
+    const currentDate = new Date(((params.page as string) || "")?.split("\.xml")[0]); // Ngày bắt đầu
+
+    console.log('currentDate', currentDate, params.page )
+    const startDate = new Date(currentDate); // Ngày bắt đầu
+    startDate.setHours(0, 0, 0, 0);
+
+    const lastUpdate = new Date(currentDate);
+    lastUpdate.setHours(23, 59, 59, 999);
+
+    const pages = await getPostAll(0, 500, startDate.getTime(), lastUpdate.getTime());
     const vlang = getLang();
 
     const xsl = `<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type="text/xsl" href="/sitemap/default-sitemap.xsl"?>
@@ -17,22 +26,26 @@ export async function GET(req: Request, { params }: { params: { page: string } }
        	    xmlns:xhtml="http://www.w3.org/1999/xhtml"
 	        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
         >
-        ${pages?.listNewsPage?.map((page) => `
+        ${pages?.listNewsPage
+            ?.map(
+                page => `
             <url>
                 <loc>${getLinkByLang(page.slug, vlang)}</loc>
-                <lastmod>${new Date(page.tsUpdated).toISOString()}</lastmod>
+                <lastmod>${new Date(page.tsPublished).toISOString()}</lastmod>
                 {<image:image>
                     <image:loc>${getS3URL(page.thumbUrl)}</image:loc>
                 </image:image>
-                <changefreq>always</changefreq>
+                <changefreq>daily</changefreq>
                 <priority>1.0</priority>
-            </url>`).join('')}
+            </url>`,
+            )
+            .join("")}
         </urlset>
   `;
 
     return new NextResponse(xsl, {
         headers: {
-            'Content-Type': 'application/xml',
+            "Content-Type": "application/xml",
         },
     });
 }
