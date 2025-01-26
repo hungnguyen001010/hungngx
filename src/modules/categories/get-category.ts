@@ -1,4 +1,5 @@
 import { GetCategoryResponse, GetListCategoryResponse, GetListTreeDataResponse } from "@/app/interfaces/api-response/api-response";
+import { ICategory } from "@/models/category";
 import { getApiRequest } from "@/utils/make-api-request";
 import { getLang } from "@/utils/vlang";
 
@@ -11,6 +12,17 @@ export const getCategoryBySlug = async (slug: string) => {
         return null;
     }
     return data.data.category;
+};
+
+export const getCategoryChildByParentId = async (categoryId: string) => {
+    const lang = await getLang();
+
+    const data = await getApiRequest<ICategory[]>("/category/child?parentCategoryId=" + categoryId, { vLang: lang });
+
+    if (!data || !data.success || !data.data) {
+        return [];
+    }
+    return data.data;
 };
 
 export const getCategoryTreeData = async () => {

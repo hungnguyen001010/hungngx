@@ -35,6 +35,18 @@ export const getPostsByCategory = async (cateogryId: string, type: number, page:
     return data.data.listNewsPage;
 };
 
+export const getPostsByCategorys = async (cateogryIds: string[], type: number, page: number, pageSize: number) => {
+    const lang = getLangClient();
+    const ids = cateogryIds.map(value => `id=${value}`).join("&");
+
+    const data = await getApiRequest<GetListPostResponse>(`/page/category/multi?${ids}&type=${type}&page=${page}&limit=${pageSize}`, { vLang: lang });
+
+    if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {
+        return [];
+    }
+    return data.data.listNewsPage;
+};
+
 export const getPostByWatcher = async (type: string, page: number, pageSize: number) => {
     const data = await getApiRequest<GetListPostResponse>(`/page/me/views?type=${type}&page=${page}&limit=${pageSize}`);
     if (!data || !data.success || !data.data) {
@@ -65,7 +77,10 @@ export const getPostsByTag = async (tagId: string, page: number, pageSize: numbe
 export const getPostsBySearchText = async (search: string, time: string, category: string, page: number, pageSize: number) => {
     const lang = getLangClient();
 
-    const data = await getApiRequest<GetListPostResponse>(`/page/search/search-text?text=${encodeURIComponent(search)}&time=${time}&category=${category}&page=${page}&limit=${pageSize}`, { vLang: lang });
+    const data = await getApiRequest<GetListPostResponse>(
+        `/page/search/search-text?text=${encodeURIComponent(search)}&time=${time}&category=${category}&page=${page}&limit=${pageSize}`,
+        { vLang: lang },
+    );
 
     if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {
         return [];

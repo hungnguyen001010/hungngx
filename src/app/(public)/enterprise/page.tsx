@@ -1,4 +1,4 @@
-import { getCategoryBySlug } from "@/modules/categories/get-category";
+import { getCategoryBySlug, getCategoryChildByParentId } from "@/modules/categories/get-category";
 import { notFound } from "next/navigation";
 import CategoryInfo from "./CategoryInfo";
 import { LayoutMain } from "../layout";
@@ -33,6 +33,9 @@ export default async function Page() {
     if (!category) {
         return notFound();
     }
+    const categoryChild = await getCategoryChildByParentId(category?.categoryId);
+
+    console.log("categoryChild1", categoryChild);
 
     return (
         <LayoutMain hero={true}>
@@ -42,7 +45,7 @@ export default async function Page() {
                 }}
             >
                 <div className="w-full flex-center">
-                    <CategoryInfo category={category} />
+                    <CategoryInfo category={category} categoryChild={categoryChild} />
                 </div>
             </div>
         </LayoutMain>

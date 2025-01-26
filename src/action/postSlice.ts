@@ -1,7 +1,7 @@
 import { IPost, IPostDetail } from "@/models/post";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { IStatus } from "@/models/types";
-import { getPostsByAuthor, getPostsByCategory, getPostsBySearchText, getPostsByTag } from "@/modules/pages/get-post-client";
+import { getPostsByAuthor, getPostsByCategory, getPostsByCategorys, getPostsBySearchText, getPostsByTag } from "@/modules/pages/get-post-client";
 import { GetListPostResponse } from "@/app/interfaces/api-response/api-response";
 
 export interface SearchPostState {
@@ -31,11 +31,11 @@ const initialState: PostState = {
     more: true,
     total: 0,
     search: {
-        text: '',
-        time: '',
-        category: '',
-        type: ''
-    }
+        text: "",
+        time: "",
+        category: "",
+        type: "",
+    },
 };
 
 export const fetchPostsByCategoryIdAsync = createAsyncThunk<IPost[], { categoryId: string; page: number; pageSize: number; more: boolean }>(
@@ -43,6 +43,18 @@ export const fetchPostsByCategoryIdAsync = createAsyncThunk<IPost[], { categoryI
     async ({ categoryId, page, pageSize }, thunkApi) => {
         try {
             const data = await getPostsByCategory(categoryId, 0, page, pageSize);
+            return data;
+        } catch (err: any) {
+            return thunkApi.rejectWithValue({ error: err.data });
+        }
+    },
+);
+
+export const fetchPostsByMutilCategoryIdAsync = createAsyncThunk<IPost[], { categoryIds: string[]; page: number; pageSize: number; more: boolean }>(
+    "category/fetchPostsByMutilCategoryIdAsync",
+    async ({ categoryIds, page, pageSize }, thunkApi) => {
+        try {
+            const data = await getPostsByCategorys(categoryIds, 0, page, pageSize);
             return data;
         } catch (err: any) {
             return thunkApi.rejectWithValue({ error: err.data });
@@ -145,6 +157,25 @@ const postSlice = createSlice({
                 state.more = action.payload.length != 0 && action.payload.length == action.meta.arg.pageSize;
             })
             .addCase(fetchPostsByCategoryIdAsync.rejected, (state, action) => {
+                state.status = "failed";
+                state.error = action.error.message || null;
+            });
+        builder
+            .addCase(fetchPostsByMutilCategoryIdAsync.pending, state => {
+                state.status = "loading";
+            })
+            .addCase(fetchPostsByMutilCategoryIdAsync.fulfilled, (state, action) => {
+                state.status = "succeeded";
+                if (action.meta.arg.more) {
+                    state.posts = [...state.posts, ...action.payload];
+                    state.page += 1;
+                } else {
+                    state.posts = action.payload;
+                    state.page = action.meta.arg.page + 1;
+                }
+                state.more = action.payload.length != 0 && action.payload.length == action.meta.arg.pageSize;
+            })
+            .addCase(fetchPostsByMutilCategoryIdAsync.rejected, (state, action) => {
                 state.status = "failed";
                 state.error = action.error.message || null;
             });

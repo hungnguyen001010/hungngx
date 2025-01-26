@@ -6,13 +6,13 @@ import { useEffect, useState } from "react";
 import { ICategory } from "@/models/category";
 import { RootState, useAppDispatch } from "@/store/store";
 import { useSelector } from "react-redux";
-import { fetchPostsByCategoryIdAsync } from "@/action/postSlice";
+import { fetchPostsByCategoryIdAsync, fetchPostsByMutilCategoryIdAsync } from "@/action/postSlice";
 import { Button } from "antd";
 import { PostAuthorSectionCard } from "@/components/PostAuthorSectionCard";
 import { useAuth } from "@/providers/auth";
 import EmptyData from "@/components/EmptyData";
 
-const CategoryInfo = ({ category }: { category: ICategory }) => {
+const CategoryInfo = ({ category, categoryChild }: { category: ICategory; categoryChild: ICategory[] }) => {
     const dispatch = useAppDispatch();
     const posts = useSelector((state: RootState) => state.posts.posts);
     const page = useSelector((state: RootState) => state.posts.page);
@@ -21,11 +21,25 @@ const CategoryInfo = ({ category }: { category: ICategory }) => {
     const { t, isMobile } = useAuth();
 
     const handleFetchMoreItem = () => {
-        dispatch(fetchPostsByCategoryIdAsync({ categoryId: category.categoryId, page: page, pageSize: 18, more: true }));
+        dispatch(
+            fetchPostsByMutilCategoryIdAsync({
+                categoryIds: [category.categoryId]?.concat(categoryChild?.map(e => e.categoryId) || []),
+                page: page,
+                pageSize: 18,
+                more: true,
+            }),
+        );
     };
 
     useEffect(() => {
-        dispatch(fetchPostsByCategoryIdAsync({ categoryId: category.categoryId, page: 0, pageSize: 18, more: false }));
+        dispatch(
+            fetchPostsByMutilCategoryIdAsync({
+                categoryIds: [category.categoryId]?.concat(categoryChild?.map(e => e.categoryId) || []),
+                page: 0,
+                pageSize: 18,
+                more: false,
+            }),
+        );
     }, [category, dispatch]);
 
     if (!more && posts.length == 0) {
@@ -53,9 +67,7 @@ const CategoryInfo = ({ category }: { category: ICategory }) => {
                     borderRadius: "16px",
                 }}
             >
-                <div className="font-merr-slice text-blue-900">
-                    {t('thaonk.enterprise_intro')}
-                </div>
+                <div className="font-merr-slice text-blue-900">{t("thaonk.enterprise_intro")}</div>
                 <div
                     className="absolute inset-0 bg-[url('/images/destination-info.png')] bg-cover bg-center opacity-10"
                     style={{
@@ -78,7 +90,7 @@ const CategoryInfo = ({ category }: { category: ICategory }) => {
                     borderRadius: "16px",
                 }}
             >
-                <div className="font-merr-slice text-blue-900">{t('thaonk.enterprise_contact')}</div>
+                <div className="font-merr-slice text-blue-900">{t("thaonk.enterprise_contact")}</div>
                 <Button
                     className="bg-[#1A2672] text-white"
                     onClick={() => {
