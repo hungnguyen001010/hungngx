@@ -18,7 +18,7 @@ export async function GET() {
     const postTotals = await getPostAll(0, 10, date.getTime(), currentDate.getTime());
 
     const sitemaps: { url: string; lastUpdate: Date }[] = [];
-    let current = new Date(startDate);
+    const current = new Date(startDate);
 
     while (current <= currentDate) {
         // Format ngày dạng yyyy-MM-dd
