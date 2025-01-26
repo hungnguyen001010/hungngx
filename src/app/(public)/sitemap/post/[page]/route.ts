@@ -8,7 +8,8 @@ import { NextResponse } from "next/server";
 
 export async function GET(req: Request, { params }: { params: { page: string } }) {
     const page = parseInt((params.page as string) || "0", 10) || 0;
-    const currentDate = new Date(((params.page as string) || "")?.split("\.xml")[0]); // Ngày bắt đầu
+
+    const currentDate = new Date(((params.page as string) || "")?.split(".xml")[0]); // Ngày bắt đầu
 
     const startDate = new Date(currentDate); // Ngày bắt đầu
     startDate.setHours(0, 0, 0, 0);
