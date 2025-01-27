@@ -10,7 +10,7 @@ export async function GET(req: Request) {
     const pages = await getPostAll(0, 1000);
     const vlang = getLang();
 
-    const xsl = `<?xml version="1.0" encoding="UTF-8"?><?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type="text/xsl" href="/sitemap/default-sitemap.xsl"?>
+    const xsl = `<?xml version="1.0" encoding="UTF-8"?>
         <urlset
             xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -25,7 +25,7 @@ export async function GET(req: Request) {
                         <news:language>${vlang}</news:language>
                     </news:publication>
                     <news:publication_date>${new Date(page.tsPublished).toISOString()}</news:publication_date>
-                    <news:title>${page.title}</news:title>
+                    <news:title><![CDATA[ ${page.title} ]]></news:title>
                 </news:news>                
             </url>`).join('')}
         </urlset>

@@ -19,6 +19,7 @@ export async function GET() {
 
     const sitemaps: { url: string; lastUpdate: Date }[] = [];
     const current = new Date(startDate);
+    let lastUpdate = current;
 
     while (current <= currentDate) {
         // Format ngày dạng yyyy-MM-dd
@@ -36,8 +37,8 @@ export async function GET() {
         current.setDate(current.getDate() + 1);
     }
 
-    if(sitemaps.length > 1) {
-        sitemaps.pop()
+    if (sitemaps.length > 1) {
+        sitemaps.pop();
     }
 
     if (
@@ -51,6 +52,7 @@ export async function GET() {
             url: getLinkByLang(`/sitemap/post/${currentDate.toISOString().split("T")[0]}.xml`, vlang),
             lastUpdate: new Date(postTotals.listNewsPage[0]?.tsPublished),
         });
+        lastUpdate = new Date(postTotals.listNewsPage[0]?.tsPublished);
     }
 
     sitemaps.sort((a: { url: string; lastUpdate: Date }, b: { url: string; lastUpdate: Date }) => b.lastUpdate.getTime() - a.lastUpdate.getTime());
@@ -58,11 +60,11 @@ export async function GET() {
     const xsl = `<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type="text/xsl" href="/sitemap/default-sitemap.xsl"?>
          <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
             <sitemap>
-                <loc>${getLinkByLang("/sitemap/sitemap-author.xml", vlang)}</loc>
-                <lastmod>${date.toISOString()}</lastmod>
+                <loc>${getLinkByLang("/news-sitemap.xml", vlang)}</loc>
+                <lastmod>${lastUpdate.toISOString()}</lastmod>
             </sitemap>
             <sitemap>
-                <loc>${getLinkByLang("/sitemap/news-sitemap.xml", vlang)}</loc>
+                <loc>${getLinkByLang("/sitemap/sitemap-author.xml", vlang)}</loc>
                 <lastmod>${date.toISOString()}</lastmod>
             </sitemap>
             <sitemap>
