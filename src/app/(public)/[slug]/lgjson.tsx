@@ -70,6 +70,13 @@ const LDJson = ({ postDetail }: { postDetail: IPostDetail }) => {
                 "@type": "ListItem",
             };
         });
+
+        const BreadcrumbList = {
+            "@context": "http://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: itemListElement,
+        };
+
         return (
             <React.Fragment>
                 <link rel="canonical" href={getLink(MAP_WEB_DOMAIN.POST, postDetail.slug, "_blank")} />
@@ -82,9 +89,7 @@ const LDJson = ({ postDetail }: { postDetail: IPostDetail }) => {
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{
-                        __html: JSON.stringify({
-                            itemListElement: itemListElement,
-                        }),
+                        __html: JSON.stringify(BreadcrumbList),
                     }}
                 />
             </React.Fragment>
