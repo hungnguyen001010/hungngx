@@ -29,7 +29,7 @@ export async function GET() {
         lastUpdate.setHours(23, 59, 59, 999);
 
         sitemaps.push({
-            url: getLinkByLang(`/sitemap/post/${formattedDate}.xml`, vlang),
+            url: getLinkByLang(`/sitemap/sitemap-post/${formattedDate}.xml`, vlang),
             lastUpdate: lastUpdate,
         });
 
