@@ -80,6 +80,7 @@ export default async function RootLayout({
                 <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
                 <link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick.css" />
                 <link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick-theme.css" />
+                <meta name="robots" content="index,follow,noarchive"/>
 
                 <meta property="og:locale" content={vLang != "" && vLang != "vi" ? vLang : "vi_VN"} />
                 <script

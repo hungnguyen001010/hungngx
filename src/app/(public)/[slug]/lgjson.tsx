@@ -79,7 +79,6 @@ const LDJson = ({ postDetail }: { postDetail: IPostDetail }) => {
 
         return (
             <React.Fragment>
-                <meta name="robots" content="index,follow,noarchive"/>
                 <link rel="canonical" href={getLink(MAP_WEB_DOMAIN.POST, postDetail.slug, "_blank")} />
                 <script
                     type="application/ld+json"
