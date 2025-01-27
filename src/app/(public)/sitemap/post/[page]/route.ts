@@ -1,7 +1,7 @@
 import { PUBLIC_DOMAIN_WEB } from "@/common/constant";
 import { getCategoryAll } from "@/modules/categories/get-category";
 import { getPostAll } from "@/modules/pages/get-post";
-import { getLinkByLang, getS3URL } from "@/utils/url-utils";
+import { getLinkByLang, getS3URL, isLinkS3URL } from "@/utils/url-utils";
 import { getLang } from "@/utils/vlang";
 import { NextApiRequest, NextApiResponse } from "next";
 import { NextResponse } from "next/server";
@@ -34,16 +34,16 @@ export async function GET(req: Request, { params }: { params: { page: string } }
                 <loc>${getLinkByLang(page.slug, vlang)}</loc>
                 <lastmod>${new Date(page.tsPublished).toISOString()}</lastmod>
                 ${
-                    getS3URL(page.thumbUrl)?.length > 0
+                    isLinkS3URL(getS3URL(page.thumbUrl))
                         ? `<image:image>
                     <image:loc>${getS3URL(page.thumbUrl)}</image:loc>
                 </image:image>`
                         : ``
                 }
                 ${
-                    page.thumbType == "VIDEO" && getS3URL(page.thumbVideo)?.length > 0
+                    page.thumbType == "VIDEO" && isLinkS3URL(getS3URL(page.thumbVideo))
                         ? `<video:video>
-                    ${getS3URL(page.thumbUrl)?.length > 0 ? `<video:thumbnail_loc>${getS3URL(page.thumbUrl)}</video:thumbnail_loc>` : ``}
+                    ${isLinkS3URL(getS3URL(page.thumbUrl)) ? `<video:thumbnail_loc>${getS3URL(page.thumbUrl)}</video:thumbnail_loc>` : ``}
                     <video:title>${page.title}</video:title>
                     <video:content_loc>${getS3URL(page.thumbVideo)}</video:content_loc>
                 </video:video>`

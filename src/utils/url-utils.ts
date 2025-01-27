@@ -1,4 +1,13 @@
-import { NEXT_PUBLIC_API_LOGIN, DEFAULT_LANG, PUBLIC_DOMAIN, PUBLIC_DOMAIN_BASE, NEXT_PUBLIC_DOMAIN_ID, NEXT_PUBLIC_DOMAIN_HAPPY, PUBLIC_DOMAIN_WEB, NEXT_PUBLIC_S3_URL } from "@/common/constant";
+import {
+    NEXT_PUBLIC_API_LOGIN,
+    DEFAULT_LANG,
+    PUBLIC_DOMAIN,
+    PUBLIC_DOMAIN_BASE,
+    NEXT_PUBLIC_DOMAIN_ID,
+    NEXT_PUBLIC_DOMAIN_HAPPY,
+    PUBLIC_DOMAIN_WEB,
+    NEXT_PUBLIC_S3_URL,
+} from "@/common/constant";
 
 export function getS3URL(url?: string): string {
     if (!url) {
@@ -16,26 +25,33 @@ export function getS3URL(url?: string): string {
     return NEXT_PUBLIC_S3_URL + "" + url;
 }
 
+export function isLinkS3URL(url?: string): boolean {
+    if (!url || url.length <= 0) {
+        return false;
+    }
+    return url.startsWith(NEXT_PUBLIC_S3_URL);
+}
+
 export function getLinkStatic(slug: string) {
     if (slug?.startsWith("http://") || slug?.startsWith("https://")) {
         return slug;
     }
     if (!slug?.startsWith("/")) {
-        slug = "/" + slug
+        slug = "/" + slug;
     }
     const baseUrl = PUBLIC_DOMAIN_WEB;
     return `${baseUrl}${slug}`;
 }
 
-export function getLinkByLang(slug: string, lang: string = 'vi') {
+export function getLinkByLang(slug: string, lang: string = "vi") {
     if (slug?.startsWith("http://") || slug?.startsWith("https://")) {
         return slug;
     }
     if (!slug?.startsWith("/")) {
-        slug = "/" + slug
+        slug = "/" + slug;
     }
     const baseUrl = PUBLIC_DOMAIN_WEB;
-    if (!lang || lang == 'vi') {
+    if (!lang || lang == "vi") {
         return `${baseUrl}${slug}`;
     }
     return `${baseUrl}/${lang}${slug}`;
@@ -51,16 +67,16 @@ export function getLoginURL(callback: string = ""): string {
 
 export function getHomeVietnam(): string {
     if (window.location.origin.startsWith("http://103.")) {
-        return window.location.origin + "/"
+        return window.location.origin + "/";
     }
-    return PUBLIC_DOMAIN_WEB + "/"
+    return PUBLIC_DOMAIN_WEB + "/";
 }
 
 export function getLinkProfileVietnam(): string {
     if (window.location.origin.startsWith("http://103.")) {
-        return origin + "/profile"
+        return origin + "/profile";
     }
-    return PUBLIC_DOMAIN_WEB + "/profile"
+    return PUBLIC_DOMAIN_WEB + "/profile";
 }
 
 export function getLinkLoginGoogle(callback?: string): string {
@@ -68,11 +84,11 @@ export function getLinkLoginGoogle(callback?: string): string {
 }
 
 export function getLinkTag(slug: string): string {
-    return `${PUBLIC_DOMAIN_WEB}/tag/${slug}`
+    return `${PUBLIC_DOMAIN_WEB}/tag/${slug}`;
 }
 
 export function getLinkPost(slug: string): string {
-    return `${PUBLIC_DOMAIN_WEB}/${slug}`
+    return `${PUBLIC_DOMAIN_WEB}/${slug}`;
 }
 
 export function getLinkAuthor(slug: string): string {
@@ -84,11 +100,11 @@ export function getLinkOrganization(slug: string): string {
 }
 
 export function getLinkVietnamPage(slug: string): string {
-    return `${PUBLIC_DOMAIN_WEB}/${slug}`
+    return `${PUBLIC_DOMAIN_WEB}/${slug}`;
 }
 
 export function getLinkEvents(slug: string): string {
-    return `${PUBLIC_DOMAIN_WEB}/events/${slug}`
+    return `${PUBLIC_DOMAIN_WEB}/events/${slug}`;
 }
 
 export function getLinkSearch(text: string): string {
@@ -101,34 +117,34 @@ export function getLinkDestination(slug: string): string {
 
 export function getLinkHpvnVote(): string {
     if (window.location.origin.startsWith("http://103.")) {
-        return window.location.origin + `/happy-vietnam/vote`
+        return window.location.origin + `/happy-vietnam/vote`;
     }
-    return `${NEXT_PUBLIC_DOMAIN_HAPPY}/vote`
+    return `${NEXT_PUBLIC_DOMAIN_HAPPY}/vote`;
 }
 
 export function getLinkHpvnEnry(type: string): string {
     if (window.location.origin.startsWith("http://103.")) {
-        return window.location.origin + `/happy-vietnam/contest-entry/${type}`
+        return window.location.origin + `/happy-vietnam/contest-entry/${type}`;
     }
-    return `${NEXT_PUBLIC_DOMAIN_HAPPY}/contest-entry/${type}`
+    return `${NEXT_PUBLIC_DOMAIN_HAPPY}/contest-entry/${type}`;
 }
 
 export function getLinkSubmissionDetail(submissionId?: string): string {
     if (!submissionId) {
-        return ""
+        return "";
     }
     if (window.location.origin.startsWith("http://103.")) {
-        return window.location.origin + `/happy-vietnam/contest-entry-detail/${submissionId}`
+        return window.location.origin + `/happy-vietnam/contest-entry-detail/${submissionId}`;
     }
-    return `${NEXT_PUBLIC_DOMAIN_HAPPY}/contest-entry-detail/${submissionId}`
+    return `${NEXT_PUBLIC_DOMAIN_HAPPY}/contest-entry-detail/${submissionId}`;
 }
 
 export function getLinkDetail(slug: string, type: string): string {
     if (type == "SUBMISSION") {
-        return getLinkSubmissionDetail(slug)
+        return getLinkSubmissionDetail(slug);
     }
     if (type == "EVENT") {
-        return getLinkEvents(slug)
+        return getLinkEvents(slug);
     }
-    return getLinkPost(slug)
+    return getLinkPost(slug);
 }
