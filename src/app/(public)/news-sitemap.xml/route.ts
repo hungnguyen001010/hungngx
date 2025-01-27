@@ -1,14 +1,16 @@
-import { MAP_WEB_DOMAIN, PUBLIC_DOMAIN_BASE, PUBLIC_DOMAIN_WEB } from '@/common/constant';
-import { getCategoryAll } from '@/modules/categories/get-category';
-import { getPostAll } from '@/modules/pages/get-post';
-import { getLinkByLang } from '@/utils/url-utils';
-import { getLang } from '@/utils/vlang';
-import { NextApiRequest, NextApiResponse } from 'next';
-import { NextResponse } from 'next/server';
+import { MAP_WEB_DOMAIN, PUBLIC_DOMAIN_BASE, PUBLIC_DOMAIN_WEB } from "@/common/constant";
+import { getCategoryAll } from "@/modules/categories/get-category";
+import { getPostAll } from "@/modules/pages/get-post";
+import { getLinkByLang } from "@/utils/url-utils";
+import { getLang } from "@/utils/vlang";
+import { NextApiRequest, NextApiResponse } from "next";
+import { NextResponse } from "next/server";
 
 export async function GET(req: Request) {
-    const pages = await getPostAll(0, 1000);
+    const pages = await getPostAll(0, 1000, -1, -1, true);
     const vlang = getLang();
+
+    console.log("v", pages);
 
     const xsl = `<?xml version="1.0" encoding="UTF-8"?>
         <urlset
@@ -16,7 +18,9 @@ export async function GET(req: Request) {
             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
             xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"
             xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd"
-        >${pages?.listNewsPage?.map((page) => `
+        >${pages?.listNewsPage
+            ?.map(
+                page => `
             <url>
                 <loc>${getLinkByLang(page.slug, vlang)}</loc>
                 <news:news>
@@ -27,13 +31,15 @@ export async function GET(req: Request) {
                     <news:publication_date>${new Date(page.tsPublished).toISOString()}</news:publication_date>
                     <news:title><![CDATA[ ${page.title} ]]></news:title>
                 </news:news>                
-            </url>`).join('')}
+            </url>`,
+            )
+            .join("")}
         </urlset>
   `;
 
     return new NextResponse(xsl, {
         headers: {
-            'Content-Type': 'application/xml',
+            "Content-Type": "application/xml",
         },
     });
 }
