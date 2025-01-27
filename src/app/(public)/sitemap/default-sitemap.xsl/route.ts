@@ -226,7 +226,8 @@ export async function GET() {
                                             <thead>
                                                 <tr>
                                                     <th width="75%">URL</th>
-                                                    <th width="5%">Hình ảnh</th>											<th title="Last Modification Time" width="20%">Sửa đổi lần cuối.</th>
+                                                    <th width="5%">Hình ảnh</th>
+                                                    <th title="Last Modification Time" width="20%">Sửa đổi lần cuối.</th>
                                                 </tr>
                                             </thead>
 
