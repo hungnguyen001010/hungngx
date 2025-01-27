@@ -61,7 +61,7 @@ export async function GET() {
          <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
             <sitemap>
                 <loc>${getLinkByLang("/news-sitemap.xml", vlang)}</loc>
-                <lastmod>${lastUpdate.toISOString()}</lastmod>
+                <lastmod>${currentDate.toISOString()}</lastmod>
             </sitemap>
             <sitemap>
                 <loc>${getLinkByLang("/sitemap/sitemap-author.xml", vlang)}</loc>
