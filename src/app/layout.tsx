@@ -9,7 +9,7 @@ import "./globals.css";
 import ThemeProvider from "./ThemeProvider";
 import { AuthProvider } from "@/providers/auth";
 import { headers, cookies } from "next/headers";
-import { DEFAULT_LANG, LANG_COOKIE_NAME, MAP_WEB_DOMAIN, META_DATA } from "@/common/constant";
+import { DEFAULT_LANG, LANG_COOKIE_NAME, MAP_WEB_DOMAIN, META_DATA, NEXT_PUBLIC_S3_URL } from "@/common/constant";
 import { SettingsProvider } from "@/providers/setting";
 import { getWebsetting as getWebSettings } from "@/modules/globals/get-setting";
 import { getLang } from "@/utils/vlang";
@@ -74,8 +74,10 @@ export default async function RootLayout({
                 <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
                 <link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick.css" />
                 <link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick-theme.css" />
+                <link rel="dns-prefetch" href="https://www.facebook.com"/>
+                <link rel="dns-prefetch" href={NEXT_PUBLIC_S3_URL} />
+
                 <meta name="robots" content="index, follow, noarchive" />
-                <link rel="canonical" href={MAP_WEB_DOMAIN.VIETNAM.domain} />
                 <meta property="og:locale" content={vLang != "" && vLang != "vi" ? vLang : "vi_VN"} />
                 <script
                     type="application/ld+json"

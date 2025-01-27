@@ -20,6 +20,8 @@ import { getEvents } from "@/modules/events/get-event";
 import { getCategoryBySlug } from "@/modules/categories/get-category";
 import "./page.css";
 import { getTagBySlug } from "@/modules/tags/get-tag";
+import { META_DATA, PUBLIC_DOMAIN_BASE } from "@/common/constant";
+import LDJson from "./lgjson";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
     if (!slug) {
@@ -37,6 +39,7 @@ export async function generateMetadata({ params: { slug = "" } }: { params: { sl
             description: postDetail?.description,
             image: postDetail?.thumbUrl,
             url: getLinkVietnamPage(slug),
+            keywords: postDetail?.tags?.map(e => e.label).join(","),
             type: "article",
             other: {
                 "article:published_time": getDateSEO(postDetail?.tsPublished),
@@ -48,6 +51,11 @@ export async function generateMetadata({ params: { slug = "" } }: { params: { sl
             })?.[0],
         },
         postDetail?.meta,
+        {
+            authors: {
+                name: postDetail.tsUpdated != postDetail.tsCreated ? PUBLIC_DOMAIN_BASE : postDetail?.author?.displayName,
+            },
+        },
     );
 
     return {
@@ -79,6 +87,7 @@ export default async function Page({ params: { slug = "" } }: { params: { slug: 
 
     return (
         <LayoutMain sidebar={false}>
+            <LDJson postDetail={postDetail} />
             <div className="w-full">
                 <div style={{ maxWidth: "760px", margin: "0px auto" }}>
                     <Layout

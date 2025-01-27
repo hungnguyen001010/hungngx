@@ -31,6 +31,7 @@ export interface IPostDetail {
     author: IAuthor;
     created_at: string;
     tsPublished: number;
+    tsCreated: number;
     tsUpdated: number;
     description: string;
     commentCounter: number;

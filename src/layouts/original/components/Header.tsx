@@ -119,9 +119,9 @@ const Header = ({ vLang }: { vLang: string }) => {
     ];
     const handleOnClick = () => {
         if (text) {
-            useOpen(MAP_WEB_DOMAIN.SEARCH, ``);
-        } else {
             useOpen(MAP_WEB_DOMAIN.SEARCH, `?text=${encodeURIComponent(text)}`);
+        } else {
+            useOpen(MAP_WEB_DOMAIN.SEARCH, ``);
         }
     };
 
