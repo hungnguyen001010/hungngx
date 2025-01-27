@@ -95,7 +95,7 @@ export const AuthProvider: React.FC<{
     );
 
     const getLink = useCallback(
-        (type: WebDomainType, url: string) => {
+        (type: WebDomainType, url: string, target: TargetOpen = "_self") => {
             if (url.startsWith("http://") || url.startsWith("https://")) {
                 return url;
             } else {
@@ -112,13 +112,12 @@ export const AuthProvider: React.FC<{
                 }
 
                 if (typeof window !== "undefined" && window.location.hostname.endsWith(".vn")) {
-                    if(window.location.origin != type.domain) {
+                    if (target == "_blank" || window.location.origin != type.domain) {
                         url = type.domain + url;
                     }
                 }
 
                 return url;
-
             }
         },
         [lang],

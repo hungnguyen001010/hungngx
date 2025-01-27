@@ -24,7 +24,7 @@ const LDJson = ({ postDetail }: { postDetail: IPostDetail }) => {
             mainEntityOfPage: {
                 "@context": "http://schema.org",
                 "@type": "WebPage",
-                "@id": getLink(MAP_WEB_DOMAIN.POST, postDetail.slug),
+                "@id": getLink(MAP_WEB_DOMAIN.POST, postDetail.slug, "_blank"),
             },
             headline: postDetail.title,
             image: {
@@ -65,14 +65,14 @@ const LDJson = ({ postDetail }: { postDetail: IPostDetail }) => {
                 position: idx + 1,
                 item: {
                     name: e.label,
-                    "@id": getLink(MAP_WEB_DOMAIN.CATEGORY, e.slug),
+                    "@id": getLink(MAP_WEB_DOMAIN.CATEGORY, e.slug, "_blank"),
                 },
                 "@type": "ListItem",
             };
         });
         return (
             <React.Fragment>
-                <link rel="canonical" href={getLink(MAP_WEB_DOMAIN.POST, postDetail.slug)} />
+                <link rel="canonical" href={getLink(MAP_WEB_DOMAIN.POST, postDetail.slug, "_blank")} />
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{

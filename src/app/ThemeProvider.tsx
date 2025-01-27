@@ -13,14 +13,14 @@ export default function ThemeProvider({ children }: { children: React.ReactNode 
     const isServer = typeof window === 'undefined';
 
     // innsert cache style on the server
-    useServerInsertedHTML(() => {
-        if (styleInserted.current || !isServer) {
-            return null;
-        }
-        styleInserted.current = true;
-        return (<style id="antd" dangerouslySetInnerHTML={{ __html: extractStyle(cache, true) }}></style>
-        )
-    });
+    // useServerInsertedHTML(() => {
+    //     if (styleInserted.current || !isServer) {
+    //         return null;
+    //     }
+    //     styleInserted.current = true;
+    //     return (<style id="antd" dangerouslySetInnerHTML={{ __html: extractStyle(cache, true) }}></style>
+    //     )
+    // });
 
     return (
         <ConfigProvider theme={{ hashed: false }}>
