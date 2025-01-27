@@ -1,4 +1,4 @@
-import { PUBLIC_DOMAIN_WEB } from '@/common/constant';
+import { MAP_WEB_DOMAIN, PUBLIC_DOMAIN_BASE, PUBLIC_DOMAIN_WEB } from '@/common/constant';
 import { getCategoryAll } from '@/modules/categories/get-category';
 import { getPostAll } from '@/modules/pages/get-post';
 import { getLinkByLang } from '@/utils/url-utils';
@@ -7,21 +7,26 @@ import { NextApiRequest, NextApiResponse } from 'next';
 import { NextResponse } from 'next/server';
 
 export async function GET(req: Request) {
-    const pages = await getPostAll(0, 500);
+    const pages = await getPostAll(0, 1000);
     const vlang = getLang();
 
-    const xsl = `<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type="text/xsl" href="/sitemap/default-sitemap.xsl"?>
+    const xsl = `<?xml version="1.0" encoding="UTF-8"?><?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type="text/xsl" href="/sitemap/default-sitemap.xsl"?>
         <urlset
             xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-       	    xmlns:xhtml="http://www.w3.org/1999/xhtml"
-	        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
-        >
-        ${pages?.listNewsPage?.map((page) => `
+            xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"
+            xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd"
+        >${pages?.listNewsPage?.map((page) => `
             <url>
                 <loc>${getLinkByLang(page.slug, vlang)}</loc>
-                <lastmod>${new Date(page.tsUpdated).toISOString()}</lastmod>
-                <changefreq>always</changefreq>
-                <priority>1.0</priority>
+                <news:news>
+                    <news:publication>
+                        <news:name>${PUBLIC_DOMAIN_BASE}</news:name>
+                        <news:language>${vlang}</news:language>
+                    </news:publication>
+                    <news:publication_date>${new Date(page.tsPublished).toISOString()}</news:publication_date>
+                    <news:title>${page.title}</news:title>
+                </news:news>                
             </url>`).join('')}
         </urlset>
   `;

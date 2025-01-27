@@ -62,6 +62,10 @@ export async function GET() {
                 <lastmod>${date.toISOString()}</lastmod>
             </sitemap>
             <sitemap>
+                <loc>${getLinkByLang("/sitemap/news-sitemap.xml", vlang)}</loc>
+                <lastmod>${date.toISOString()}</lastmod>
+            </sitemap>
+            <sitemap>
                 <loc>${getLinkByLang("/sitemap/sitemap-organization.xml", vlang)}</loc>
                 <lastmod>${date.toISOString()}</lastmod>
             </sitemap>

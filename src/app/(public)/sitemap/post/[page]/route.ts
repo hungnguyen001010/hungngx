@@ -17,7 +17,7 @@ export async function GET(req: Request, { params }: { params: { page: string } }
     const lastUpdate = new Date(currentDate);
     lastUpdate.setHours(23, 59, 59, 999);
 
-    const pages = await getPostAll(0, 500, startDate.getTime(), lastUpdate.getTime());
+    const pages = await getPostAll(0, 5000, startDate.getTime(), lastUpdate.getTime());
     const vlang = getLang();
 
     const xsl = `<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type="text/xsl" href="/sitemap/default-sitemap.xsl"?>
@@ -25,6 +25,7 @@ export async function GET(req: Request, { params }: { params: { page: string } }
             xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
        	    xmlns:xhtml="http://www.w3.org/1999/xhtml"
 	        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+            xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"
         >
         ${pages?.listNewsPage
             ?.map(
@@ -32,11 +33,18 @@ export async function GET(req: Request, { params }: { params: { page: string } }
             <url>
                 <loc>${getLinkByLang(page.slug, vlang)}</loc>
                 <lastmod>${new Date(page.tsPublished).toISOString()}</lastmod>
-                {<image:image>
+                ${getS3URL(page.thumbUrl)?.length > 0
+                        ? `<image:image>
                     <image:loc>${getS3URL(page.thumbUrl)}</image:loc>
-                </image:image>
-                <changefreq>daily</changefreq>
-                <priority>1.0</priority>
+                </image:image>`
+                        : ``}
+                ${page.thumbType == "VIDEO" && getS3URL(page.thumbVideo)?.length > 0
+                        ? `<video:video>
+                    ${getS3URL(page.thumbUrl)?.length > 0 ? `<video:thumbnail_loc>${getS3URL(page.thumbUrl)}</video:thumbnail_loc>` : ``}
+                    <video:title>${page.title}</video:title>
+                    <video:content_loc>${getS3URL(page.thumbVideo)}</video:content_loc>
+                </video:video>`
+                        : ``}
             </url>`,
             )
             .join("")}
