@@ -111,12 +111,13 @@ export const AuthProvider: React.FC<{
                     url = type.path + url;
                 }
 
-                if (typeof window !== "undefined" && window.location.hostname.endsWith(".vn")) {
-                    if (target == "_blank" || window.location.origin != type.domain) {
+                if (target == "_blank") {
+                    url = type.domain + url;
+                } else if (typeof window !== "undefined" && window.location.hostname.endsWith(".vn")) {
+                    if (window.location.origin != type.domain) {
                         url = type.domain + url;
                     }
                 }
-
                 return url;
             }
         },
