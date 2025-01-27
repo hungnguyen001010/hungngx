@@ -1,0 +1,61 @@
+import { PUBLIC_DOMAIN_WEB } from "@/common/constant";
+import { getCategoryAll } from "@/modules/categories/get-category";
+import { getPostAll } from "@/modules/pages/get-post";
+import { getLinkByLang, getS3URL, isLinkS3URL } from "@/utils/url-utils";
+import { getLang } from "@/utils/vlang";
+import { NextApiRequest, NextApiResponse } from "next";
+import { NextResponse } from "next/server";
+
+export async function GET(req: Request, { params }: { params: { page: string } }) {
+    const currentDate = new Date(((params.page as string) || "")?.split(".xml")[0]); // Ngày bắt đầu
+
+    const startDate = new Date(currentDate); // Ngày bắt đầu
+    startDate.setHours(0, 0, 0, 0);
+
+    const lastUpdate = new Date(currentDate);
+    lastUpdate.setHours(23, 59, 59, 999);
+
+    const pages = await getPostAll(0, 5000, startDate.getTime(), lastUpdate.getTime(), true);
+    const vlang = getLang();
+
+    const xsl = `<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type="text/xsl" href="/sitemap/default-sitemap.xsl"?>
+        <urlset
+            xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+       	    xmlns:xhtml="http://www.w3.org/1999/xhtml"
+	        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+            xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"
+        >
+        ${pages?.listNewsPage
+            ?.map(
+                page => `
+            <url>
+                <loc>${getLinkByLang(page.slug, vlang)}</loc>
+                <lastmod>${new Date(page.tsPublished).toISOString()}</lastmod>
+                ${
+                    isLinkS3URL(getS3URL(page.thumbUrl))
+                        ? `<image:image>
+                    <image:loc>${getS3URL(page.thumbUrl)}</image:loc>
+                </image:image>`
+                        : ``
+                }
+                ${
+                    page.thumbType == "VIDEO" && isLinkS3URL(getS3URL(page.thumbVideo))
+                        ? `<video:video>
+                    ${isLinkS3URL(getS3URL(page.thumbUrl)) ? `<video:thumbnail_loc>${getS3URL(page.thumbUrl)}</video:thumbnail_loc>` : ``}
+                    <video:title>${page.title}</video:title>
+                    <video:content_loc>${getS3URL(page.thumbVideo)}</video:content_loc>
+                </video:video>`
+                        : ``
+                }
+            </url>`,
+            )
+            .join("")}
+        </urlset>
+  `;
+
+    return new NextResponse(xsl, {
+        headers: {
+            "Content-Type": "application/xml",
+        },
+    });
+}

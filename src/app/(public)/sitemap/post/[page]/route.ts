@@ -9,15 +9,7 @@ import { NextResponse } from "next/server";
 export async function GET(req: Request, { params }: { params: { page: string } }) {
     const page = parseInt((params.page as string) || "0", 10) || 0;
 
-    const currentDate = new Date(((params.page as string) || "")?.split(".xml")[0]); // Ngày bắt đầu
-
-    const startDate = new Date(currentDate); // Ngày bắt đầu
-    startDate.setHours(0, 0, 0, 0);
-
-    const lastUpdate = new Date(currentDate);
-    lastUpdate.setHours(23, 59, 59, 999);
-
-    const pages = await getPostAll(0, 5000, startDate.getTime(), lastUpdate.getTime(), true);
+    const pages = await getPostAll(page, 500, -1, -1, true);
     const vlang = getLang();
 
     const xsl = `<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type="text/xsl" href="/sitemap/default-sitemap.xsl"?>

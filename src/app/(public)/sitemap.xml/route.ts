@@ -49,7 +49,7 @@ export async function GET() {
         postTotals.listNewsPage[0]?.tsPublished <= currentDate.getTime()
     ) {
         sitemaps.push({
-            url: getLinkByLang(`/sitemap/post/${currentDate.toISOString().split("T")[0]}.xml`, vlang),
+            url: getLinkByLang(`/sitemap/sitemap-post/${currentDate.toISOString().split("T")[0]}.xml`, vlang),
             lastUpdate: new Date(postTotals.listNewsPage[0]?.tsPublished),
         });
         lastUpdate = new Date(postTotals.listNewsPage[0]?.tsPublished);
