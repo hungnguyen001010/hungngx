@@ -30,7 +30,7 @@ export async function GET() {
                     return `<item>
                     <guid><![CDATA[${getLinkByLang(page.slug, vlang)}]]></guid>
                     <link><![CDATA[${getLinkByLang(page.slug, vlang)}]]></link>
-                    <title>${page.title}</title>
+                    <title><![CDATA[ ${page.title} ]]></title>
                     <pubDate><![CDATA[${new Date(page.tsPublished).toUTCString()}]]></pubDate>
                 </item>`;
                 })
