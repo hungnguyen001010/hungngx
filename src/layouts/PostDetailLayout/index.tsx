@@ -12,7 +12,7 @@ function PostDetailLayout({ children }: { children: ReactNode }) {
             <Header vLang="vi" />
             <Navigation />
             {children}
-            <div className="min-h-[51rem] w-full max-h-[51rem] d-flex">{/* <HeroSection posts={posts} /> */}</div>
+            <div className="min-h-hero w-full max-h-hero d-flex">{/* <HeroSection posts={posts} /> */}</div>
             <div className="flex flex-1 min-h-screen">
                 <Sidebar />
                 <div className="flex-1">

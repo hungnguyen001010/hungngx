@@ -120,7 +120,7 @@ export default async function Page({ params: { slug = "" } }: { params: { slug: 
                 {/* {page.layout.content.map((content) => {
                     return (<NewsSection key={content.id} blockLayout={content} tags={page.tags} categories={page.categories} users={page.authors} />)
                 })} */}
-                <div className="min-h-[51rem] w-full max-h-[51rem] d-flex">
+                <div className="min-h-hero w-full max-h-hero d-flex">
                     <HeroSection posts={postHeros} />
                 </div>
                 <div className="w-full flex-center flex-col gap-12">

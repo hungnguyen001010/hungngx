@@ -46,7 +46,7 @@ const Multimedia = () => {
                     </LinkHref>
                 </h2>
             </div>
-            <section className="relative w-full max-h-[51rem] multimedia">
+            <section className="relative w-full max-h-hero multimedia">
                 <Slider {...settings}>
                     {featuredVideos?.length > 0 ? (
                         featuredVideos?.map((video, index) => (

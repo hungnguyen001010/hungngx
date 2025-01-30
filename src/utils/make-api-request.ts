@@ -28,7 +28,7 @@ export const makeApiRequest = async <T>(endpoint: string, options: ApiRequestOpt
 
   if (!cache && !next) {
     next = {
-      revalidate: 1800
+      revalidate: 300
     }
   }
 

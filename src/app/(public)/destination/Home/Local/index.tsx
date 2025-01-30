@@ -7,7 +7,6 @@ import { RootState, useAppDispatch } from "@/store/store";
 // import { fetchCategoryBySlugAsync } from "../../../Category/categorySlice";
 // import { fetchPostsByCategoryIdAsync, reSetPosts } from "../../../Post/postSlice";
 import PostInfo, { IPostInfoProps } from "@/components/PostInfo";
-import OriginalLayout from "@/layouts/original";
 import { IPost } from "@/models/post";
 import LoadingData from "@/components/LoadingData";
 import EmptyData from "@/components/EmptyData";
