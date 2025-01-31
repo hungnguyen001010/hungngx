@@ -53,9 +53,8 @@ const HeroSectionEvent = ({ type }: { type: number }) => {
         <section className="relative h-screen w-full max-h-hero">
             <Slider {...settings}>
                 {eventHeros.map((eventHero, index) => (
-                    <div className="w-full h-full">
+                    <div key={index} className="w-full h-full">
                         <div
-                            key={index}
                             className="relative h-hero"
                             style={{
                                 backgroundImage: eventHero?.thumbUrl
