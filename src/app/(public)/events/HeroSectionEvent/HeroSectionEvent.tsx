@@ -15,6 +15,7 @@ import { useAuth } from "@/providers/auth";
 import { getLinkEvents, getS3URL } from "@/utils/url-utils";
 import { StarIcon } from "@heroicons/react/24/outline";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
+import { getLabelLocation } from "@/common/options";
 
 const HeroSectionEvent = ({ type }: { type: number }) => {
     const settings = {
@@ -62,7 +63,7 @@ const HeroSectionEvent = ({ type }: { type: number }) => {
                                     <BackItemIcon style={{ width: "24px" }} onClick={() => handleShareLink(eventHero.slug)} />
                                 </div>
                                 <h2
-                                    className={`font-merr-slice text-white max-w-[300px] max-h-[130px] text-multi-line text-center max-w-[600px]}`}
+                                    className={`font-merr-slice text-white max-w-[300px] max-h-[140px] text-multi-line text-center max-w-[600px]}`}
                                     style={{
                                         WebkitLineClamp: 4,
                                     }}
@@ -70,7 +71,7 @@ const HeroSectionEvent = ({ type }: { type: number }) => {
                                     {eventHero.title}
                                 </h2>
                                 <TimeEvent tsStart={eventHero.tsStart} tsEnd={eventHero.tsEnd} />
-                                <p className="font-inter-body-2 text-[#D1D5DB]">{eventHero.location}</p>
+                                <p className="font-inter-body-2 text-[#D1D5DB]">{getLabelLocation(eventHero.location)}</p>
                             </div>
                             <div className="text-sm text-gray-500 flex-center mb-4 gap-2">
                                 <img src={getS3URL(eventHero.author?.avatarUrl)} alt={""} className="w-6 h-6 rounded-full" />
