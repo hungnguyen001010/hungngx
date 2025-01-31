@@ -64,7 +64,7 @@ const HeroSectionEvent = ({ type }: { type: number }) => {
                                     <BackItemIcon
                                         style={{ width: "24px" }}
                                         type="default"
-                                        onClick={() => usePopupShareLink(getLink(MAP_WEB_DOMAIN.EVENTS, eventHero.slug))}
+                                        onClick={() => usePopupShareLink(getLink(MAP_WEB_DOMAIN.EVENTS, eventHero.slug, "_blank"))}
                                     />
                                 </div>
                                 <div className="flex flex-col flex-items-center my-4 gap-1">
