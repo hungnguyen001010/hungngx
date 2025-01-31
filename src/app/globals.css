@@ -784,6 +784,26 @@ h6 {
     padding-inline-end: 0px;
 }
 
+.v-icon-default {
+    color: white;
+}
+
+.v-icon {
+    cursor: pointer;
+}
+
+.v-icon:hover {
+    color: #4096ff;
+}
+
+.v-icon-primary {
+    color: #0958d9;
+}
+
+.v-icon:not(:disabled):not(.v-icon-disabled):active{
+    color: #0958d9;
+}
+
 .h-hero {
     height: calc(100vh - 134px) !important;
     background-size: 100% auto;

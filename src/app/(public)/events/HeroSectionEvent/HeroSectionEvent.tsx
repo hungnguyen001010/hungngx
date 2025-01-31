@@ -30,7 +30,7 @@ const HeroSectionEvent = ({ type }: { type: number }) => {
 
     const dispatch = useAppDispatch();
     const eventHeroFulls = useSelector((state: RootState) => state.eventHeros.events);
-    const { isMobile, statusUser, useRedirectPermisson, t } = useAuth();
+    const { isMobile, statusUser, usePopupShareLink, t, getLink } = useAuth();
 
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {
@@ -39,10 +39,6 @@ const HeroSectionEvent = ({ type }: { type: number }) => {
         dispatch(reSetHeroEvents());
         dispatch(fetchHeroEventsByDateAsync({ date: 0, page: 0, pageSize: 12 }));
     }, [statusUser, dispatch]);
-
-    const handleShareLink = (slug: string) => {
-        useRedirectPermisson(MAP_WEB_DOMAIN.EVENTS, slug);
-    };
 
     const size = eventHeroFulls.length;
     const limit = Math.min(size, 6);
@@ -65,7 +61,11 @@ const HeroSectionEvent = ({ type }: { type: number }) => {
                             <div className="absolute bottom-0 left-0 right-0 bg-opacity-50 text-white text-center py-4">
                                 <div className="flex flex-justify-center gap-4">
                                     <StarIcon style={{ width: "24px" }} />
-                                    <BackItemIcon style={{ width: "24px" }} onClick={() => handleShareLink(eventHero.slug)} />
+                                    <BackItemIcon
+                                        style={{ width: "24px" }}
+                                        type="default"
+                                        onClick={() => usePopupShareLink(getLink(MAP_WEB_DOMAIN.EVENTS, eventHero.slug))}
+                                    />
                                 </div>
                                 <div className="flex flex-col flex-items-center my-4 gap-1">
                                     <h2
