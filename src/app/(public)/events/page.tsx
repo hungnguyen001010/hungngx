@@ -48,10 +48,14 @@ export default async function Page() {
                         <OrganizerSection topOrganization={topOrganization} />
                     </div>
                 </div>
-                <div className="min-h-hero w-full max-h-hero d-flex mt-10">
+                <div className="min-h-hero w-full max-h-hero d-flex mt-6 md:mt-10">
                     <HeroSectionEvent type={1} />
                 </div>
-                <EventTopSection />
+                <div className="v-container mt-6 md:mt-10">
+                    <div className="w-full px-[7px] py-4 md:py-10">
+                        <EventTopSection />
+                    </div>
+                </div>
             </div>
         </LayoutMain>
     );

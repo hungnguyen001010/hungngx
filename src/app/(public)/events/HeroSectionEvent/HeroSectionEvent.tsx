@@ -26,7 +26,7 @@ const HeroSectionEvent = ({ type }: { type: number }) => {
         slidesToShow: 1,
         slidesToScroll: 1,
         autoplay: true,
-        autoplaySpeed: 100000,
+        autoplaySpeed: 10000,
     };
 
     const dispatch = useAppDispatch();
@@ -47,7 +47,7 @@ const HeroSectionEvent = ({ type }: { type: number }) => {
     const eventHeros = type == 0 ? eventHeroFulls.slice(0, limit) : eventHeroFulls.slice(size - limit, size);
 
     return (
-        <section className="relative h-screen w-full max-h-hero">
+        <section className={`relative h-screen w-full max-h-hero hero-event-${type}`}>
             <Slider {...settings}>
                 {eventHeros.map((eventHero, index) => (
                     <div key={index} className="w-full h-full">
@@ -92,13 +92,13 @@ const HeroSectionEvent = ({ type }: { type: number }) => {
             </Slider>
             <div
                 className="absolute top-1/2 transform -translate-y-1/2 left-4 z-10"
-                onClick={() => (document.querySelector(".slick-prev") as HTMLElement)?.click()}
+                onClick={() => (document.querySelector(`.hero-event-${type} .slick-prev`) as HTMLElement)?.click()}
             >
                 <ChevronLeftIcon className={`text-white rounded-full cursor-pointer ${isMobile ? "w-6 h-6" : "w-10 h-10"}`} />
             </div>
             <div
                 className="absolute top-1/2 transform -translate-y-1/2 right-4 z-10"
-                onClick={() => (document.querySelector(".slick-next") as HTMLElement)?.click()}
+                onClick={() => (document.querySelector(`.hero-event-${type} .slick-next`) as HTMLElement)?.click()}
             >
                 <ChevronRightIcon className={`text-white rounded-full cursor-pointer ${isMobile ? "w-6 h-6" : "w-10 h-10"}`} />
             </div>
