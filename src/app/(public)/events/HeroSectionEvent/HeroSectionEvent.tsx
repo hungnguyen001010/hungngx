@@ -16,6 +16,7 @@ import { getLinkEvents, getS3URL } from "@/utils/url-utils";
 import { StarIcon } from "@heroicons/react/24/outline";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { getLabelLocation } from "@/common/options";
+import OrganizationInfo from "../OrganizationInfo";
 
 const HeroSectionEvent = ({ type }: { type: number }) => {
     const settings = {
@@ -33,7 +34,7 @@ const HeroSectionEvent = ({ type }: { type: number }) => {
     const { isMobile, statusUser, usePopupShareLink, t, getLink } = useAuth();
 
     useEffect(() => {
-        if (statusUser == "init" || statusUser == "loading") {
+        if (statusUser == "init" || statusUser == "loading" || type == 1) {
             return;
         }
         dispatch(reSetHeroEvents());
@@ -74,23 +75,15 @@ const HeroSectionEvent = ({ type }: { type: number }) => {
                                             WebkitLineClamp: 3,
                                         }}
                                     >
-                                        {eventHero.title}
+                                        <a className="v-link" href={getLink(MAP_WEB_DOMAIN.EVENTS, eventHero.slug)}>
+                                            {eventHero.title}
+                                        </a>
                                     </h2>
                                     <TimeEvent tsStart={eventHero.tsStart} tsEnd={eventHero.tsEnd} />
                                     <p className="font-inter-body-2 text-[#D1D5DB] mb-0">{getLabelLocation(eventHero.location)}</p>
                                 </div>
-                                <div className="text-sm text-gray-500 flex-center my-4 gap-2">
-                                    <img src={getS3URL(eventHero.author?.avatarUrl)} alt={""} className="w-6 h-6 rounded-full" />
-                                    <div className={`flex-center gap-event`}>
-                                        <span className="font-inter-body-2 text-[#D1D5DB] sm-basis-full">{eventHero.author.displayName}</span>
-                                        <span className="sm-hidden text-[#D9D9D9]">•</span>
-                                        <span className="font-inter-body-2 font sm-basis-full text-[#D1D5DB] flex gap-1">
-                                            <UserIcon />
-                                            <div className="lowercase">
-                                                {eventHero.followerCount} {t("layout.event.follower")}
-                                            </div>
-                                        </span>
-                                    </div>
+                                <div className="flex-center my-4 w-full px-6">
+                                    <OrganizationInfo author={eventHero?.author} followerCount={eventHero.followerCount} />
                                 </div>
                             </div>
                         </div>
