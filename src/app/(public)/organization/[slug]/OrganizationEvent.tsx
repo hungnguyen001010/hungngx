@@ -40,10 +40,10 @@ const ShowDetailEvent = ({ events, active, name }) => {
         );
     }
     return (
-        <div className={`grid-cols-1 md:grid-cols-3 gap-4 ${active === true ? "grid" : "hidden"}`}>
-            {events.map((event, idx) => {
-                return <SectionCard3 key={idx} event={event} />;
-            })}
+        <div className={`grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 ${active === true ? "grid" : "hidden"}`}>
+            {events.map((event, idx) => (
+                <SectionCard3 key={idx} event={event} />
+            ))}
         </div>
     );
 };
@@ -81,7 +81,6 @@ function DetailPost() {
 
 function DetailEvent({ events }: { events: IEvent[] }) {
     const [active, setActive] = useState<string>("all");
-    const listaActive = ["all", "running", "prev", "post"];
 
     // Chuyển chuỗi thành ngày và lọc danh sách
     const eventsPrev = events.filter(event => getTimeStatus(event.tsStart, event.tsEnd).type == 0);
@@ -95,29 +94,33 @@ function DetailEvent({ events }: { events: IEvent[] }) {
             <div className="flex gap-4 font-inter-text-xs-leading-4-font-medium text-blue-900">
                 <div
                     onClick={() => setActive("all")}
-                    className={`shadow border p-[7px_13px] rounded-[15px] shadow-[0px_1px_2px_0px_#0000000D] cp-hover ${active == "all" ? "event-org-active" : "event-org"
-                        } `}
+                    className={`shadow border p-[7px_13px] rounded-[15px] shadow-[0px_1px_2px_0px_#0000000D] cp-hover ${
+                        active == "all" ? "event-org-active" : "event-org"
+                    } `}
                 >
                     Tất cả ({events.length})
                 </div>
                 <div
                     onClick={() => setActive("running")}
-                    className={`shadow border p-[7px_13px] rounded-[15px] shadow-[0px_1px_2px_0px_#0000000D] cp-hover ${active == "running" ? "event-org-active" : "event-org"
-                        } `}
+                    className={`shadow border p-[7px_13px] rounded-[15px] shadow-[0px_1px_2px_0px_#0000000D] cp-hover ${
+                        active == "running" ? "event-org-active" : "event-org"
+                    } `}
                 >
                     Đang diễn ra ({eventsRunning.length})
                 </div>
                 <div
                     onClick={() => setActive("prev")}
-                    className={`shadow border p-[7px_13px] rounded-[15px] shadow-[0px_1px_2px_0px_#0000000D] cp-hover ${active == "prev" ? "event-org-active" : "event-org"
-                        } `}
+                    className={`shadow border p-[7px_13px] rounded-[15px] shadow-[0px_1px_2px_0px_#0000000D] cp-hover ${
+                        active == "prev" ? "event-org-active" : "event-org"
+                    } `}
                 >
                     Sắp diễn ra ({eventsPrev.length})
                 </div>
                 <div
                     onClick={() => setActive("post")}
-                    className={`shadow border p-[7px_13px] rounded-[15px] shadow-[0px_1px_2px_0px_#0000000D] cp-hover ${active == "post" ? "event-org-active" : "event-org"
-                        } `}
+                    className={`shadow border p-[7px_13px] rounded-[15px] shadow-[0px_1px_2px_0px_#0000000D] cp-hover ${
+                        active == "post" ? "event-org-active" : "event-org"
+                    } `}
                 >
                     Đã diễn ra ({eventsPost.length})
                 </div>

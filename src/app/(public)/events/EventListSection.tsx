@@ -68,7 +68,7 @@ const EventListSection = () => {
                                     <div className="flex flex-col gap-3">
                                         <div className="flex flex-col gap-1">
                                             <OrganizationAccount author={event?.author} className="gap-1 text-gray-500" />
-                                            <h3 className="text-lg font-inter-body-1-strong v-link-title overflow-hidden mb-0" style={{ maxHeight: "54px" }}>
+                                            <h3 className="text-left font-inter-body-1-strong v-link-title overflow-hidden mb-0" style={{ maxHeight: "44px" }}>
                                                 <a className="v-link-title" href={getLink(MAP_WEB_DOMAIN.EVENTS, event.slug)} title={event.title}>
                                                     {event.title}
                                                 </a>

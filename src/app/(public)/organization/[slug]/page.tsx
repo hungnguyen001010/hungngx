@@ -45,9 +45,12 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
 
     return (
         <LayoutMain>
-            <div className="w-full flex-center">
-                <OrganizationTitle author={author} />
-                {/* <FooterSile /> */}
+            <div className="v-page">
+                <div className="v-container">
+                    <div className="w-full px-4">
+                        <OrganizationTitle author={author} />
+                    </div>
+                </div>
             </div>
         </LayoutMain>
     );

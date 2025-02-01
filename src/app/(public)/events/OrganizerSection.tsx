@@ -34,18 +34,6 @@ const OrganizerItem = ({ organizer }: { organizer: IAuthor }) => {
         <div className="w-full min-w-[192px] md:min-w-[216px] max-w-[192px] md:max-w-[216px]">
             <div
                 className="flex flex-col flex-items-center justify-between bg-white rounded-[12px] px-4 py-6 gap-3"
-                // style={{
-                //     // width:'216px',
-                //     display: "flex",
-                //     flexDirection: "column",
-                //     justifyContent: "space-between",
-                //     alignItems: "center",
-                //     height: "100%",
-                //     backgroundColor: "#fff",
-                //     borderRadius: "8px",
-                //     padding: "16px",
-                //     boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)",
-                // }}
             >
                 <picture>
                     <source srcSet={getS3URL(organizer.avatarUrl)} />

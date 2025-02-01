@@ -12,6 +12,7 @@ import { fetchEventsByAuthorAsync } from "@/action/eventAuthorSlice";
 import { fetchPostsByAuthorAsync } from "@/action/postAuthorSlice";
 import { IAuthor } from "@/models/author";
 import { getS3URL } from "@/utils/url-utils";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
 
 export default function OrganizationTitle({ author }: { author: IAuthor }) {
     const dispatch = useAppDispatch();
@@ -19,7 +20,7 @@ export default function OrganizationTitle({ author }: { author: IAuthor }) {
     const { events, status: statusEventAuthor } = useSelector((state: RootState) => state.eventAuthor);
     const { total: totalPost } = useSelector((state: RootState) => state.postAuthor);
 
-    const { statusUser, isLogin, t, useActionPermisson } = useAuth();
+    const { statusUser, isLogin, t, isMobile, useOpen, useActionPermisson } = useAuth();
     const userId = author?.userId;
 
     useEffect(() => {
@@ -39,28 +40,26 @@ export default function OrganizationTitle({ author }: { author: IAuthor }) {
     const is_theodoi = relation?.followed;
 
     return (
-        <div className="flex flex-col justify-between gap-10 w-full session-width">
-            <div
-                className="flex flex-col justify-between items-center container mx-auto gap-3 w-[400px]"
-                style={{
-                    padding: "24px 16px 24px 16px",
-                }}
-            >
-                <img
-                    src={getS3URL(author.avatarUrl)}
-                    alt={author.displayName}
-                    className="rounded-full w-[120px] h-[120px]"
-                    style={{ border: "1px solid #EBEBEB" }}
-                />
-                <h1 className="font-inter-h1-strong text-[#0B0C0D]">{author.displayName}</h1>
-                <div className="w-full flex justify-between">
+        <div className="w-full flex-col-center">
+            <div className="flex-items-center flex-col justify-between gap-3 w-full md:max-w-[368px] py-6">
+                <picture>
+                    <source srcSet={getS3URL(author.avatarUrl)} />
+                    <img
+                        src={getS3URL(author.avatarUrl)}
+                        alt={author.displayName}
+                        className="v-link bg-white border-[#EBEBEB] rounded-[120px] w-[120px] h-[120px] border-[1px]"
+                    />
+                </picture>
+                <h1 className={`text-[#0B0C0D] mb-0 ${isMobile ? "font-inter-body-1-strong" : "font-inter-h1-strong"}`}>{author.displayName}</h1>
+                <div className="w-full flex justify-between gap-4">
                     {isLogin && is_theodoi ? (
                         <Button
-                            type="default"
+                            color="primary"
+                            variant="outlined"
                             disabled={statusRelationAuthor == "init"}
                             loading={statusRelationAuthor == "loading"}
-                            style={{ width: "40%" }}
                             size="large"
+                            className="font-inter-button v-btn"
                             onClick={() => {
                                 useActionPermisson("", () => {
                                     dispatch(postRelationUnfollowByAuthorIdAsync({ id: userId })).then(action => {
@@ -78,10 +77,11 @@ export default function OrganizationTitle({ author }: { author: IAuthor }) {
                         </Button>
                     ) : (
                         <Button
-                            type="primary"
-                            style={{ width: "40%" }}
+                            color="primary"
+                            variant="solid"
                             disabled={statusRelationAuthor == "init"}
                             loading={statusRelationAuthor == "loading"}
+                            className="font-inter-button v-btn"
                             size="large"
                             onClick={() => {
                                 useActionPermisson("", () => {
@@ -99,22 +99,22 @@ export default function OrganizationTitle({ author }: { author: IAuthor }) {
                             {t("share.follow")}
                         </Button>
                     )}
-                    <Button type="default" style={{ width: "40%" }} size="large">
+                    <Button color="primary" variant="filled" size="large" className="font-inter-button v-btn">
                         {t("share.contact")}
                     </Button>
                 </div>
                 <div className="w-full grid grid-cols-3 gap-0.5">
                     <div className="text-center border-r border-[#ebebeb]">
-                        <h2 className="font-inter-h1-strong">{relation?.followerCount || 0}</h2>
-                        <p className="font-inter-body-2 text-gray-500 lowercase">{t("layout.event.follower")}</p>
+                        <p className="font-inter-h1-strong mb-0">{relation?.followerCount || 0}</p>
+                        <p className="font-inter-body-2 text-gray-500 lowercase mb-0">{t("layout.event.follower")}</p>
                     </div>
                     <div className="text-center">
-                        <h2 className="font-inter-h1-strong">{events.length}</h2>
-                        <p className="font-inter-body-2 text-gray-500 lowercase">{t("share.events")}</p>
+                        <p className="font-inter-h1-strong mb-0">{events.length}</p>
+                        <p className="font-inter-body-2 text-gray-500 lowercase mb-0">{t("share.events")}</p>
                     </div>
                     <div className="text-center border-l border-[#ebebeb]">
-                        <h2 className="font-inter-h1-strong">{totalPost}</h2>
-                        <p className="font-inter-body-2 text-gray-500 lowercase">{t("share.postnews")}</p>
+                        <p className="font-inter-h1-strong mb-0">{totalPost}</p>
+                        <p className="font-inter-body-2 text-gray-500 lowercase mb-0">{t("share.postnews")}</p>
                     </div>
                 </div>
             </div>
