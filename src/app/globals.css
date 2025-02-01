@@ -817,19 +817,19 @@ h6 {
     color: #0958d9 !important;
 }
 
-.v-link-card {
+.v-link-title {
     color: #111827;
 }
 
-.v-link-card:hover {
+.v-link-title:hover {
     color: #4096ff !important;
 }
 
-.v-link-card:not(:disabled):not(.v-link-card-disabled):active{
+.v-link-title:not(:disabled):not(.v-link-title-disabled):active{
     color: #0958d9 !important;
 }
 
-.v-link-card a:hover {
+.v-link-title a:hover {
     color: #4096ff !important;
 }
 

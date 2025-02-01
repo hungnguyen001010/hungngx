@@ -1,0 +1,25 @@
+.organizer-calendar .slick-slide {
+    max-width: 232px !important;
+    width: 232px !important;
+}
+
+.organizer-calendar .slick-slide:last-child {
+    max-width: 216px !important;
+    width: 216px !important;
+}
+
+.organizer-calendar .slick-track {
+    width: 1144px !important;
+}
+
+@media (max-width: 768px) {
+    .organizer-calendar .slick-slide {
+        max-width: 208px !important;
+        width: 208px !important;
+    }
+    .organizer-calendar .slick-slide:last-child {
+        max-width: 192px !important;
+        width: 192px !important;
+    }
+}
+

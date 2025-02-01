@@ -2,17 +2,20 @@
 
 import { fetchRelationAuthorEventAsync, postRelationFollowByAuthorIdAsync, postRelationUnfollowByAuthorIdAsync } from "@/action/relationAuthorSlice";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
+import EmptyData from "@/components/EmptyData";
 import LoadingData from "@/components/LoadingData";
 import { IAuthor, IRelation } from "@/models/author";
 import { useAuth } from "@/providers/auth";
 import { RootState, useAppDispatch } from "@/store/store";
-import { getS3URL } from "@/utils/url-utils";
+import { getLinkAuthor, getS3URL } from "@/utils/url-utils";
+import { UserIcon } from "@heroicons/react/24/solid";
 import { Row, Col, Button, Flex, notification } from "antd";
 import { useEffect } from "react";
 import { useSelector } from "react-redux";
+import Slider from "react-slick";
 
 const OrganizerItem = ({ organizer }: { organizer: IAuthor }) => {
-    const { profile, statusUser, t, useOpen } = useAuth();
+    const { profile, statusUser, t, useOpen, getLink } = useAuth();
     const dispatch = useAppDispatch();
 
     const { relations, status: statusRelationAuthor } = useSelector((state: RootState) => state.relation);
@@ -28,59 +31,42 @@ const OrganizerItem = ({ organizer }: { organizer: IAuthor }) => {
     const relation: IRelation = relations[organizer?.userId] || { followerCount: 0, followingCount: 0, followed: false };
 
     return (
-        <div className="w-full">
+        <div className="w-full min-w-[192px] md:min-w-[216px] max-w-[192px] md:max-w-[216px]">
             <div
-                style={{
-                    // width:'216px',
-                    display: "flex",
-                    flexDirection: "column",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    height: "100%",
-                    backgroundColor: "#fff",
-                    borderRadius: "8px",
-                    padding: "16px",
-                    boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)",
-                }}
+                className="flex flex-col flex-items-center justify-between bg-white rounded-[12px] px-4 py-6 gap-3"
+                // style={{
+                //     // width:'216px',
+                //     display: "flex",
+                //     flexDirection: "column",
+                //     justifyContent: "space-between",
+                //     alignItems: "center",
+                //     height: "100%",
+                //     backgroundColor: "#fff",
+                //     borderRadius: "8px",
+                //     padding: "16px",
+                //     boxShadow: "0 2px 8px rgba(0, 0, 0, 0.1)",
+                // }}
             >
-                <img
-                    src={getS3URL(organizer.avatarUrl)}
-                    alt={organizer.displayName}
-                    style={{
-                        width: "80px",
-                        height: "80px",
-                        marginBottom: "12px",
-                        borderRadius: "50%",
-                        backgroundColor: "#fff",
-                        padding: "8px",
-                    }}
-                    className="cp-hover"
-                    onClick={() => {
-                        useOpen(MAP_WEB_DOMAIN.ORGANIZATION, organizer?.userName, "_self");
-                    }}
-                />
-                <div style={{ textAlign: "center", flex: "1" }}>
-                    <h4
-                        style={{ margin: "0 0 8px", fontSize: "16px" }}
-                        className="cp-hover"
+                <picture>
+                    <source srcSet={getS3URL(organizer.avatarUrl)} />
+                    <img
+                        src={getS3URL(organizer.avatarUrl)}
+                        alt={organizer.displayName}
+                        className="v-link bg-white border-[#EBEBEB] rounded-[88px] md:rounded-[120px] w-[88px] h-[88px] md:w-[120px] md:h-[120px] border-[0.73px] md:border-[1px]"
                         onClick={() => {
                             useOpen(MAP_WEB_DOMAIN.ORGANIZATION, organizer?.userName, "_self");
                         }}
-                    >
-                        {organizer.displayName}
+                    />
+                </picture>
+                <div className="flex flex-col gap-[2px] flex-items-center text-center">
+                    <h4 className="v-link-title font-inter-body-2-trong">
+                        <a className="v-link-title" title={organizer.displayName} href={getLink(MAP_WEB_DOMAIN.ORGANIZATION, organizer?.userName)}>
+                            {organizer.displayName}
+                        </a>
                     </h4>
-                    <div className="text-sm text-gray-500 mt-3 flex-center gap-1">
-                        <svg width={17} height={17} viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path
-                                d="M8.4999 7.27131C9.82539 7.27131 10.8999 6.1968 10.8999 4.87131C10.8999 3.54583 9.82539 2.47131 8.4999 2.47131C7.17442 2.47131 6.0999 3.54583 6.0999 4.87131C6.0999 6.1968 7.17442 7.27131 8.4999 7.27131Z"
-                                fill="#6B7280"
-                            />
-                            <path
-                                d="M2.8999 14.4713C2.8999 11.3785 5.40711 8.87131 8.4999 8.87131C11.5927 8.87131 14.0999 11.3785 14.0999 14.4713H2.8999Z"
-                                fill="#6B7280"
-                            />
-                        </svg>
-                        <div className="flex-center lowercase">
+                    <div className="font-inter-body-2 flex-items-center gap-1 text-gray-500" style={{ display: "flex", alignItems: "center" }}>
+                        <UserIcon className="w-4 h-4 min-w-4 min-h-4 text-gray-500" />
+                        <div className="lowercase">
                             {relation?.followerCount} {t("layout.event.follower")}
                         </div>
                     </div>
@@ -105,7 +91,7 @@ const OrganizerItem = ({ organizer }: { organizer: IAuthor }) => {
                             });
                         }}
                     >
-                        {t('thaonk.following')}
+                        {t("thaonk.following")}
                     </Button>
                 ) : (
                     <Button
@@ -133,7 +119,7 @@ const OrganizerItem = ({ organizer }: { organizer: IAuthor }) => {
                             });
                         }}
                     >
-                        {t('share.follow')} 
+                        {t("share.follow")}
                     </Button>
                 )}
             </div>
@@ -142,26 +128,41 @@ const OrganizerItem = ({ organizer }: { organizer: IAuthor }) => {
 };
 
 const OrganizerSection = ({ topOrganization }: { topOrganization: IAuthor[] }) => {
-    const { profile, statusUser, t } = useAuth();
+    const { t, isMobile } = useAuth();
+    const settings = {
+        dots: false,
+        infinite: false,
+        speed: 500,
+        slidesToShow: isMobile ? 1 : 5,
+        slidesToScroll: isMobile ? 1 : 5,
+        autoplay: false,
+        autoplaySpeed: 10000,
+    };
+
     return (
         <Flex
             justify="space-between"
             style={{ backgroundColor: "#f8faff", borderRadius: "16px" }}
-            className="max-w-[1188px] w-full p-4 bg-custom-light-blue flex-col "
+            className="max-w-[1188px] w-full p-4 md:p-6 bg-custom-light-blue flex-col "
         >
-            <div style={{ textAlign: "left", marginBottom: "16px" }}>
-                <h3 style={{ margin: "0 0 8px", color: "#142A6C" }} className="font-merr-H2">
-                    {t('thaonk.notable_org')}
-                </h3>
-                <p style={{ color: "#888" }} className="finter-body2">
-                {t('thaonk.ev_follow')}
+            <div style={{ textAlign: "left" }} className="flex flex-col gap-1 mb-6">
+                <h3 className="font-merr-title text-blue-900 mb-0">{t("thaonk.notable_org")}</h3>
+                <p style={{ color: "#888" }} className="finter-body-2 mb-0">
+                    {t("thaonk.ev_follow")}
                 </p>
             </div>
-            <div className="w-full grid grid-cols-1 md:grid-cols-5 gap-4" style={{ width: "100%", margin: "0 auto" }}>
-                {topOrganization.map((organizer, index) => (
+            <section className="w-full organizer-calendar slider-container">
+                <Slider {...settings} className="event-setting">
+                    {topOrganization?.length > 0 ? (
+                        topOrganization?.map((organizer, index) => <OrganizerItem organizer={organizer} key={index} />)
+                    ) : (
+                       <EmptyData text=""/>
+                    )}
+                </Slider>
+            </section>
+            {/* {topOrganization.map((organizer, index) => (
                     <OrganizerItem organizer={organizer} key={index} />
-                ))}
-            </div>
+                ))} */}
         </Flex>
     );
 };

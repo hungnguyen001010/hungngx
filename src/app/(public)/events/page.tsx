@@ -11,6 +11,7 @@ import { getTopOrganization } from "@/modules/authors/get-author";
 import { getPageSEO } from "@/modules/globals/get-setting";
 import { getMetaSeo } from "@/utils/metaseo-utils";
 import { getLinkVietnamPage } from "@/utils/url-utils";
+import "./page.css";
 
 export async function generateMetadata() {
     const slug = "events";
