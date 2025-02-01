@@ -9,32 +9,35 @@ import PlayIcon from "../Icons/PlayIcon";
 import React from "react";
 import { popupVideoLink } from "@/action/popupModalSlice";
 import { useAppDispatch } from "@/store/store";
+import OrganizationAccount from "../AvatarAccount/OrganizationAccount";
+import { cn } from "@/lib/utils";
 
 export const PostAuthorSectionCard = ({
     post,
-    type = 0,
+    className = null,
     isDisplayDestination = false,
     destination = null,
 }: {
     post: IPost;
     type?: number;
+    className?: string | undefined;
     isDisplayDestination?: boolean;
     destination?: ICategory;
 }) => {
-    const { isMobile, useOpen, t } = useAuth();
+    const { isMobile, useOpen, t, getLink } = useAuth();
     const dispatch = useAppDispatch();
 
     if (!post) {
         return <></>;
     }
     return (
-        <div className="rounded overflow-hidden mb-4">
-            <div className="relative w-full">
+        <div className="rounded-[8px] overflow-hidden flex-col flex gap-3">
+            <div className="relative w-full overflow-hidden rounded-[8px]">
                 <img
                     src={getS3URL(post.thumbUrl)}
                     alt={post.title}
                     loading="lazy"
-                    className={` w-full object-cover cursor-pointer rounded-md ${type == 0 ? "h-[198px] sm:h-[222px]" : "h-[135px] sm:h-[135px]"} `}
+                    className={cn(`w-full object-cover cursor-pointer v-img rounded-[8px] h-[202px] md:h-[226px]`, className)}
                     style={{
                         height: "",
                     }}
@@ -54,7 +57,7 @@ export const PostAuthorSectionCard = ({
                     </React.Fragment>
                 )}
             </div>
-            <div className="mt-4">
+            <div className="w-full flex-col flex gap-2">
                 {destination && destination.label && (
                     <button
                         type="button"
@@ -64,37 +67,15 @@ export const PostAuthorSectionCard = ({
                         {destination.label}
                     </button>
                 )}
-                <h3
-                    className="font-inter-body cursor-pointer cp-hover overflow-hidden"
-                    style={{ maxHeight: "60px" }}
-                    onClick={() => {
-                        useOpen(MAP_WEB_DOMAIN.POST, post.slug, "_self");
-                    }}
-                >
-                    {post.title}
+                <h3 className="font-inter-body-2-trong cursor-pointer v-link-title overflow-hidden mb-0" style={{ maxHeight: "44px" }}>
+                    <a className="v-link-title" title={post.slug} href={getLink(MAP_WEB_DOMAIN.POST, post.slug)}>
+                        {post.title}
+                    </a>
                 </h3>
-                <div className="text-sm text-gray-500 flex-items-center gap-2 mt-2">
-                    <img
-                        src={getS3URL(post.author?.avatarUrl)}
-                        style={{ width: "24px", height: "24px", borderRadius: "200px", border: "0.96px solid #D1D5DB" }}
-                        alt={post.author?.displayName}
-                        loading="lazy"
-                        className="h-[24px] w-[24px] object-cover cp-hover"
-                        onClick={() => {
-                            useOpen(MAP_WEB_DOMAIN.AUTHOR, post.author?.userName, "_self");
-                        }}
-                    />
-                    <div
-                        className="font-inter-body-caption cursor-pointer cp-hover max-w-[150px]"
-                        style={{ color: "#0B0C0D" }}
-                        onClick={() => {
-                            useOpen(MAP_WEB_DOMAIN.AUTHOR, post.author?.userName, "_self");
-                        }}
-                    >
-                        {post.author?.displayName}
-                    </div>
-                    <span className="cicon sm-hidden">•</span>
-                    <div className="font-inter-time min-w-[80px]">{formatDate(post.tsPublished)}</div>
+                <div className="w-full flex-items-center gap-2">
+                    <OrganizationAccount author={post?.author} className="gap-2 text-gray-900" />
+                    <span className="cicon">•</span>
+                    <span className="font-inter-time min-w-[80px]">{formatDate(post.tsPublished)}</span>
                 </div>
             </div>
         </div>

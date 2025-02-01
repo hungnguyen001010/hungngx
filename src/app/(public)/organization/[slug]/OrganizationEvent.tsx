@@ -9,6 +9,7 @@ import { IPost } from "@/models/post";
 import { useSelector } from "react-redux";
 import { RootState } from "@/store/store";
 import { PostAuthorSectionCard } from "@/components/PostAuthorSectionCard";
+import { useAuth } from "@/providers/auth";
 
 function ItemEmpty(props) {
     return (
@@ -60,7 +61,7 @@ const ShowDetailPost = () => {
         );
     }
     return (
-        <div className={"grid grid-cols-1 md:grid-cols-3 gap-4"}>
+        <div className={"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"}>
             {posts.map((post, idx) => {
                 return <PostAuthorSectionCard key={idx} post={post} />;
             })}
@@ -69,9 +70,11 @@ const ShowDetailPost = () => {
 };
 
 function DetailPost() {
+    const { t } = useAuth();
+
     return (
         <div className="flex flex-col gap-[15px] w-full">
-            <div className="font-merr-slice text-[#142A6C]">Tin tức</div>
+            <div className="font-merr-slice text-[#142A6C]">{t("share.postnews")}</div>
             <section className="container mx-auto">
                 <ShowDetailPost />
             </section>
@@ -81,6 +84,7 @@ function DetailPost() {
 
 function DetailEvent({ events }: { events: IEvent[] }) {
     const [active, setActive] = useState<string>("all");
+    const { t } = useAuth();
 
     // Chuyển chuỗi thành ngày và lọc danh sách
     const eventsPrev = events.filter(event => getTimeStatus(event.tsStart, event.tsEnd).type == 0);
@@ -98,7 +102,7 @@ function DetailEvent({ events }: { events: IEvent[] }) {
                         active == "all" ? "event-org-active" : "event-org"
                     } `}
                 >
-                    Tất cả ({events.length})
+                    {t("share.all")} ({events.length})
                 </div>
                 <div
                     onClick={() => setActive("running")}
@@ -106,7 +110,7 @@ function DetailEvent({ events }: { events: IEvent[] }) {
                         active == "running" ? "event-org-active" : "event-org"
                     } `}
                 >
-                    Đang diễn ra ({eventsRunning.length})
+                    {t("new.in_progress")} ({eventsRunning.length})
                 </div>
                 <div
                     onClick={() => setActive("prev")}
@@ -114,7 +118,7 @@ function DetailEvent({ events }: { events: IEvent[] }) {
                         active == "prev" ? "event-org-active" : "event-org"
                     } `}
                 >
-                    Sắp diễn ra ({eventsPrev.length})
+                    {t("new.upcoming")} ({eventsPrev.length})
                 </div>
                 <div
                     onClick={() => setActive("post")}
@@ -122,7 +126,7 @@ function DetailEvent({ events }: { events: IEvent[] }) {
                         active == "post" ? "event-org-active" : "event-org"
                     } `}
                 >
-                    Đã diễn ra ({eventsPost.length})
+                    {t("new.has_taken_place")} ({eventsPost.length})
                 </div>
             </div>
             <section className="container mx-auto">
@@ -136,15 +140,17 @@ function DetailEvent({ events }: { events: IEvent[] }) {
 }
 
 export default function OrganizationEvent({ events }) {
+    const { t } = useAuth();
+
     const items: TabsProps["items"] = [
         {
             key: "1",
-            label: "Sự kiên",
+            label: t("new.event"),
             children: <DetailEvent events={events} />,
         },
         {
             key: "2",
-            label: "Tin tức",
+            label: t("share.postnews"),
             children: <DetailPost />,
         },
     ];

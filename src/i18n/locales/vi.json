@@ -404,6 +404,12 @@
         "add_des": "Thêm mô tả",
         "last": ""
     },
+    "new": {
+        "event": "Sự kiên",
+        "in_progress":"Đang diễn ra",
+        "upcoming":"Sắp diễn ra",
+        "has_taken_place":"Đã diễn ra"
+    },
     "options": {
         "orgType": {
             "INDIVIDUAL": "Cá nhân",
