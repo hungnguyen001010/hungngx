@@ -880,22 +880,17 @@ h6 {
     }
 }
 
-.v-container {
-    max-width: 1220px;
+.v-page {
     width: 100%;
-    padding-left: 16px;
-    padding-right: 16px;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
 }
 
-.v-container-card {
+.v-container {
     max-width: 1220px;
     width: 100%;
-    padding-left: 7px;
-    padding-right: 7px;
     display: flex;
     flex-direction: column;
     justify-content: center;

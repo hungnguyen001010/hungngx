@@ -32,24 +32,25 @@ export default async function Page() {
 
     return (
         <LayoutMain>
-            <div className="w-full">
-                <Flex vertical className="w-full items-center" justify="center">
-                    <div className="min-h-hero w-full max-h-hero d-flex">
-                        <HeroSectionEvent type={0} />
-                    </div>
-                    <div className="v-container mt-6 md:mt-10">
+            <div className="v-page">
+                <div className="min-h-hero w-full max-h-hero d-flex">
+                    <HeroSectionEvent type={0} />
+                </div>
+                <div className="v-container mt-6 md:mt-10">
+                    <div className="w-full px-4">
                         <HeaderSection />
                     </div>
-                    <div className="v-container-card py-4 md:py-10">
+                    <div className="w-full px-[7px] py-4 md:py-10">
                         <EventListSection />
                     </div>
-
-                    <OrganizerSection topOrganization={topOrganization} />
-                    <div className="min-h-hero w-full max-h-hero d-flex mt-10">
-                        <HeroSectionEvent type={1} />
+                    <div className="w-full px-4">
+                        <OrganizerSection topOrganization={topOrganization} />
                     </div>
-                    <EventTopSection />
-                </Flex>
+                </div>
+                <div className="min-h-hero w-full max-h-hero d-flex mt-10">
+                    <HeroSectionEvent type={1} />
+                </div>
+                <EventTopSection />
             </div>
         </LayoutMain>
     );
