@@ -25,11 +25,15 @@ const HeroSection = ({ posts }: { posts: IPost[] }) => {
         <section className="relative h-screen w-full max-h-hero hero-section">
             <Slider {...settings}>
                 {posts.map((post, index) => (
-                    <div key={index} className="relative cp-hover" onClick={() => useOpen(MAP_WEB_DOMAIN.POST, post.slug)}>
+                    <div key={index} className="relative">
                         <img src={post.thumbUrl} alt={post.title} className="w-full h-hero object-cover" />
                         <div className="absolute bottom-0 left-0 right-0 bg-opacity-50 text-white text-center py-4">
                             <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-75"></div>
-                            <h2 className="relative text-lg md:text-2xl font-semibold">{post.title}</h2>
+                            <h2 className="relative text-lg md:text-2xl font-semibold text-white v-link">
+                                <a className="v-link" href={getLink(MAP_WEB_DOMAIN.POST, post.slug)} title={post.title}>
+                                    {post.title}
+                                </a>
+                            </h2>
                         </div>
                     </div>
                 ))}

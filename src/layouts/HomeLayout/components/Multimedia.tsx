@@ -10,11 +10,13 @@ import { useSelector } from "react-redux";
 import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
 import LinkHref from "@/components/LinkHref";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
+import { useAuth } from "@/providers/auth";
 
 const Multimedia = () => {
     const dispatch = useAppDispatch();
     const posts = useSelector((state: RootState) => state.posts.posts);
     const categoryId = "0599256757e84a2b9506a0d7367f24a2";
+    const { t, useOpen } = useAuth();
 
     useEffect(() => {
         dispatch(fetchPostsByCategoryIdAsync({ categoryId: categoryId, page: 1, pageSize: 6, more: false }));
@@ -24,6 +26,7 @@ const Multimedia = () => {
         thumbUrl: post.thumbUrl,
         thumbVideo: getS3URL(post.thumbVideo),
         title: post.title,
+        slug: post.slug,
         description: post.description,
     })) as IVideo[];
 
@@ -51,7 +54,7 @@ const Multimedia = () => {
                     {featuredVideos?.length > 0 ? (
                         featuredVideos?.map((video, index) => (
                             <div key={index}>
-                                <VideoCard videos={[video]} isFeatured={true} colSpan={24} />
+                                <VideoCard videos={[video]} isFeatured={true} colSpan={24} onClick={() => useOpen(MAP_WEB_DOMAIN.POST, video.slug)} />
                             </div>
                         ))
                     ) : (

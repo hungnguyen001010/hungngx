@@ -594,8 +594,8 @@ h6 {
 }
 
 .text-event {
-    max-height: 38px;
-    height: 38px;
+    max-height: 44px;
+    height: 44px;
     -webkit-line-clamp: 2;
 }
 

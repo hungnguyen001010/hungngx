@@ -13,6 +13,7 @@ export interface IVideo {
     thumbVideo: string;
     thumbUrl: string;
     title: string;
+    slug?: string;
     description: string;
 }
 
@@ -22,14 +23,22 @@ export interface IVideoCardProps {
     colSpan: number;
     cardStyle?: string;
     isFeatured?: boolean;
+    onClick?: () => void;
 }
 
 const VideoCard = (props: IVideoCardProps) => {
-    const { videos, galleryStyle, colSpan, cardStyle, isFeatured = false } = props;
+    const { videos, galleryStyle, colSpan, cardStyle, isFeatured = false, onClick = null } = props;
     const { isMobile } = useAuth();
     const dispatch = useAppDispatch();
 
     const titleFontSize = isFeatured ? (isMobile ? "font-merr-body-1" : "font-merr-hp") : isMobile ? "font-merr-slice-10px" : "font-merr-body-2";
+
+    const handleClick = e => {
+        e.preventDefault();
+        if (onClick) {
+            onClick();
+        }
+    };
 
     return (
         <>
@@ -53,7 +62,9 @@ const VideoCard = (props: IVideoCardProps) => {
                                             onClick={() => dispatch(popupVideoLink({ open: true, link: getS3URL(video.thumbVideo) }))}
                                         />
                                     </div>
-                                    <div className={`absolute bottom-0 w-full text-white text-center ${titleFontSize} bg-opacity-50 p-2`}>{video.title}</div>
+                                    <div className={`absolute bottom-0 w-full v-link text-white text-center ${titleFontSize} bg-opacity-50 p-2`} onClick={handleClick}>
+                                        {video.title}
+                                    </div>
                                 </div>
                             }
                             className="shadow-lg bg-transparent"

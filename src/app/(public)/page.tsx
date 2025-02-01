@@ -81,8 +81,8 @@ export default async function Home() {
 
     return (
         <LayoutMain hero={true}>
-            <div className="w-full flex-center flex-col gap-12">
-                <div className="w-full session-width">
+            <div className="v-page">
+                <div className="v-container">
                     <CarouselEvent events={events} />
                     <NewsSection
                         slug="tet-at-ty-nam-2025"
@@ -104,7 +104,7 @@ export default async function Home() {
                     <NewsSection slug="political-activities" type="page" />
                     <NewsSection slug="news" type="category" />
                 </div>
-                <div className="w-full ">
+                <div className="w-full">
                     <HappyVietNameSection></HappyVietNameSection>
                 </div>
                 <div className="w-full session-width">

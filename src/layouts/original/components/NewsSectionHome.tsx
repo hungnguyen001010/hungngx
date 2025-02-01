@@ -38,7 +38,7 @@ const NewsSectionHome = ({
                     </LinkHref>
                 )}
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-y-10 md:gap-x-3">
                 {posts.map((post, index) => (
                     <PostAuthorSectionCard key={index} post={post} />
                 ))}

@@ -1,3 +1,23 @@
+.event-calendar .slick-dots {
+    margin-top: 18px !important;
+    bottom: inherit;
+}
+
 .event-calendar .slick-slide {
-    max-width: 300px !important;
+    max-width: 299px !important;
+}
+
+.event-calendar .slick-slide:last-child {
+    max-width: 283px !important;
+}
+
+@media (max-width: 768px) {
+    .event-calendar .slick-slide {
+        max-width: 174px !important;
+        width: 174px !important;
+    }
+    .event-calendar .slick-slide:last-child {
+        max-width: 166px !important;
+        width: 166px !important;
+    }
 }
