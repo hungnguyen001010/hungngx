@@ -4,12 +4,17 @@ import { useAuth } from "@/providers/auth";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { IAuthor } from "@/models/author";
 import { getS3URL } from "@/utils/url-utils";
+import { cn } from "@/lib/utils";
 
-export default function OrganizationAccount({ author }: { author: IAuthor }) {
+export default function OrganizationAccount({ author, className }: { author: IAuthor; className?: string }) {
     const { getLink } = useAuth();
 
     return (
-        <a href={getLink(MAP_WEB_DOMAIN.ORGANIZATION, author?.userName)} className="flex-items-center gap-2 v-link text-[#D1D5DB]">
+        <a
+            href={getLink(MAP_WEB_DOMAIN.ORGANIZATION, author?.userName)}
+            title={author?.displayName}
+            className={cn("flex-items-center gap-2 v-link", className)}
+        >
             <picture>
                 <source srcSet={getS3URL(author?.avatarUrl)} />
                 <img

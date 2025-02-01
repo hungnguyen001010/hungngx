@@ -37,8 +37,10 @@ export default async function Page() {
                     <div className="min-h-hero w-full max-h-hero d-flex">
                         <HeroSectionEvent type={0} />
                     </div>
-                    <div className="w-full p-4 flex-col flex-center">
+                    <div className="v-container mt-6 md:mt-10">
                         <HeaderSection />
+                    </div>
+                    <div className="v-container-card py-4 md:py-10">
                         <EventListSection />
                     </div>
 

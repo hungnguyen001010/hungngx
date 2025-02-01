@@ -10,10 +10,10 @@ export default function OrganizationInfo({ author, followerCount }: { author: IA
 
     return (
         <div className="flex-center gap-2 w-full max-w-[600px]">
-            <OrganizationAccount author={author} />
+            <OrganizationAccount author={author} className="gap-2 text-gray-300" />
             <span className="text-[#D9D9D9]">•</span>
             <div className="font-inter-body-2 font text-[#D1D5DB] flex-items-center gap-1">
-                <UserIcon className="w-4 h-4 min-w-4 min-h-4" />
+                <UserIcon className="w-4 h-4 min-w-4 min-h-4 text-gray-300" />
                 <span className="lowercase">
                     {followerCount} {t("layout.event.follower")}
                 </span>

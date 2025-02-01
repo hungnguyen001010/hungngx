@@ -1,18 +1,13 @@
-import { Typography, Button, Flex } from 'antd';
-import DatePickerDrawer from './DatePickerDrawer';
+import { Flex } from "antd";
+import DatePickerDrawer from "./DatePickerDrawer";
 
 const HeaderSection = () => {
-  return (
-    <Flex
-      justify="space-between"
-      className='max-w-[1188px] w-full m-4'
-    >
-      <div className="font-merr-slice text-[#142A6C]" >
-        Events
-      </div>
-      <DatePickerDrawer />
-    </Flex>
-  );
+    return (
+        <Flex justify="space-between" className="w-full">
+            <div className="font-merr-slice text-[#142A6C]">Events</div>
+            <DatePickerDrawer />
+        </Flex>
+    );
 };
 
 export default HeaderSection;
