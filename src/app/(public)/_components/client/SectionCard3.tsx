@@ -17,16 +17,18 @@ export const SectionCard3 = ({ event }: { event: IEvent }) => {
     }
 
     return (
-        <div className="bg-white overflow-hidden">
-            <img
-                loading="lazy"
-                src={event.thumbUrl}
-                alt={event.title}
-                className={`h-[198px] md:h-[226px] w-full object-cover cursor-pointer rounded-lg`}
-                onClick={() => {
-                    useOpen(MAP_WEB_DOMAIN.EVENTS, event.slug, "_self");
-                }}
-            />
+        <div className="bg-white overflow-hidden v-card rounded-[8px]">
+            <div className="h-[198px] md:h-[226px] w-full overflow-hidden rounded-[8px]">
+                <img
+                    loading="lazy"
+                    src={event.thumbUrl}
+                    alt={event.title}
+                    className={`h-[198px] md:h-[226px] w-full object-cover cursor-pointer v-img`}
+                    onClick={() => {
+                        useOpen(MAP_WEB_DOMAIN.EVENTS, event.slug, "_self");
+                    }}
+                />
+            </div>
             <div className="p-3 flex flex-col gap-3">
                 <div className="flex flex-col gap-1">
                     <OrganizationAccount author={event?.author} className="gap-1 text-gray-500" />
