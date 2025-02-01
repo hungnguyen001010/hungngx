@@ -32,6 +32,13 @@ export const PostAuthorSectionCard = ({
     }
     return (
         <div className="rounded-[8px] overflow-hidden flex-col flex gap-3">
+            {destination && destination.label && (
+                <h3 className="mb-0 text-blue-700">
+                    <a className="finter-body-2 v-link" href={getLink(MAP_WEB_DOMAIN.DESTINATION, destination.slug, "_self")} title={destination.label}>
+                        {destination.label}
+                    </a>
+                </h3>
+            )}
             <div className="relative w-full overflow-hidden rounded-[8px]">
                 <img
                     src={getS3URL(post.thumbUrl)}
@@ -58,15 +65,6 @@ export const PostAuthorSectionCard = ({
                 )}
             </div>
             <div className="w-full flex-col flex gap-2">
-                {destination && destination.label && (
-                    <button
-                        type="button"
-                        onClick={() => useOpen(MAP_WEB_DOMAIN.DESTINATION, destination.slug, "_self")}
-                        className="bg-blue-50 font-inter-body-2-trong px-4 mb-2 py-2 rounded-lg text-[#1D4ED8]"
-                    >
-                        {destination.label}
-                    </button>
-                )}
                 <h3 className="font-inter-body-2-trong cursor-pointer v-link-title overflow-hidden mb-0" style={{ maxHeight: "44px" }}>
                     <a className="v-link-title" title={post.slug} href={getLink(MAP_WEB_DOMAIN.POST, post.slug)}>
                         {post.title}
@@ -74,8 +72,8 @@ export const PostAuthorSectionCard = ({
                 </h3>
                 <div className="w-full flex-items-center gap-2">
                     <OrganizationAccount author={post?.author} className="gap-2 text-gray-900" />
-                    <span className="cicon">•</span>
-                    <span className="font-inter-time min-w-[80px]">{formatDate(post.tsPublished)}</span>
+                    <div className="bg-gray-400 rounded-[4px] w-1 min-w-1 h-1 min-h-1"></div>
+                    <span className="font-inter-time min-w-[80px] text-[#000000B2">{formatDate(post.tsPublished)}</span>
                 </div>
             </div>
         </div>

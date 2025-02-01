@@ -13,6 +13,7 @@ interface PostAuthorState {
     errorMore?: string | null;
     page: number;
     pageSize: number;
+    more: boolean;
     total: number;
 }
 
@@ -22,22 +23,22 @@ const initialState: PostAuthorState = {
     statusMore: "init",
     errorMore: null,
     error: null,
+    more: true,
     page: 0,
     pageSize: 6,
     total: 0,
 };
 
-
 export const fetchPostsByFigureAsync = createAsyncThunk<GetListPostResponse, { userId: number; page: number; pageSize: number }>(
     "posts/fetchPostsByFigureAsync",
     async ({ userId, page, pageSize }, thunkApi) => {
         try {
-            const data = await getPostsByFigure(userId , page, pageSize);
+            const data = await getPostsByFigure(userId, page, pageSize);
             if (data == null) {
                 return {
                     listNewsPage: [],
-                    total: 0
-                }
+                    total: 0,
+                };
             }
             return data;
         } catch (err: any) {
@@ -54,8 +55,8 @@ export const fetchMorePostsByFigureAsync = createAsyncThunk<GetListPostResponse,
             if (data == null) {
                 return {
                     listNewsPage: [],
-                    total: 0
-                }
+                    total: 0,
+                };
             }
             return data;
         } catch (err: any) {
@@ -72,8 +73,8 @@ export const fetchPostsByAuthorAsync = createAsyncThunk<GetListPostResponse, { a
             if (data == null) {
                 return {
                     listNewsPage: [],
-                    total: 0
-                }
+                    total: 0,
+                };
             }
             return data;
         } catch (err: any) {
@@ -90,8 +91,8 @@ export const fetchMorePostsByAuthorAsync = createAsyncThunk<GetListPostResponse,
             if (data == null) {
                 return {
                     listNewsPage: [],
-                    total: 0
-                }
+                    total: 0,
+                };
             }
             return data;
         } catch (err: any) {
@@ -119,10 +120,12 @@ const postAuthorSlice = createSlice({
                 state.posts = action.payload?.listNewsPage || [];
                 state.page = 1;
                 state.total = action.payload?.total;
+                state.statusMore = "succeeded";
             })
             .addCase(fetchPostsByAuthorAsync.rejected, (state, action) => {
                 state.status = "failed";
                 state.error = action.error.message || null;
+                state.statusMore = "succeeded";
             });
         builder
             .addCase(fetchMorePostsByAuthorAsync.pending, state => {
@@ -134,11 +137,12 @@ const postAuthorSlice = createSlice({
                     const listNewsPage = action.payload?.listNewsPage || [];
                     state.posts = [...state.posts, ...listNewsPage];
                     state.page += 1;
+                } else {
+                    state.more = false;
                 }
-
             })
             .addCase(fetchMorePostsByAuthorAsync.rejected, (state, action) => {
-                state.statusMore = "failed";
+                state.statusMore = "succeeded";
                 state.errorMore = action.error.message || null;
             });
 
@@ -167,13 +171,14 @@ const postAuthorSlice = createSlice({
                     const listNewsPage = action.payload?.listNewsPage || [];
                     state.posts = [...state.posts, ...listNewsPage];
                     state.page += 1;
+                } else {
+                    state.more = false;
                 }
             })
             .addCase(fetchMorePostsByFigureAsync.rejected, (state, action) => {
                 state.statusMore = "failed";
                 state.errorMore = action.error.message || null;
             });
-
     },
 });
 

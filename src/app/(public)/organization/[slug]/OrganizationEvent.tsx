@@ -1,15 +1,17 @@
 "use client";
 
-import { Tabs, TabsProps } from "antd";
+import { Button, Tabs, TabsProps } from "antd";
 import { useState } from "react";
 import { SectionCard3 } from "../../_components/client/SectionCard3";
 import { getTimeStatus } from "@/utils/dayutils";
 import { IEvent } from "@/models/event";
 import { IPost } from "@/models/post";
 import { useSelector } from "react-redux";
-import { RootState } from "@/store/store";
+import { RootState, useAppDispatch } from "@/store/store";
 import { PostAuthorSectionCard } from "@/components/PostAuthorSectionCard";
 import { useAuth } from "@/providers/auth";
+import { fetchMorePostsByAuthorAsync, fetchPostsByAuthorAsync } from "@/action/postAuthorSlice";
+import { IAuthor } from "@/models/author";
 
 function ItemEmpty(props) {
     return (
@@ -49,35 +51,55 @@ const ShowDetailEvent = ({ events, active, name }) => {
     );
 };
 
-const ShowDetailPost = () => {
-    const { posts } = useSelector((state: RootState) => state.postAuthor);
+const ShowDetailPost = ({ author }: { author: IAuthor }) => {
+    const { t } = useAuth();
+    const dispatch = useAppDispatch();
+    const { posts, more, page, statusMore } = useSelector((state: RootState) => state.postAuthor);
 
     if (!posts || posts.length == 0) {
         return (
-            <div className={`flex-col flex-items-center gap-6 mt-10 flex`}>
-                <ItemEmpty />
-                <div className="finter-l4-normal color-[#808080]">Hiện tại không có tin tức nào để hiển thị</div>
-            </div>
+            <section className="container mx-auto">
+                <div className={`flex-col flex-items-center gap-6 mt-10 flex`}>
+                    <ItemEmpty />
+                    <div className="finter-l4-normal color-[#808080]">Hiện tại không có tin tức nào để hiển thị</div>
+                </div>
+            </section>
         );
     }
+
+    const handleFetchMoreItem = () => {
+        dispatch(fetchMorePostsByAuthorAsync({ authorName: author?.userName, page: page, pageSize: 18 }));
+    };
+
     return (
-        <div className={"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"}>
-            {posts.map((post, idx) => {
-                return <PostAuthorSectionCard key={idx} post={post} />;
-            })}
-        </div>
+        <section className="flex flex-col w-full gap-[15px] md:gap-y-10 md:gap-x-3">
+            <div className={"grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-y-10 md:gap-x-3"}>
+                {posts.map((post, idx) => {
+                    return <PostAuthorSectionCard key={idx} post={post} />;
+                })}
+            </div>
+            {more && statusMore != "init" && (
+                <Button
+                    color="primary"
+                    variant="filled"
+                    loading={statusMore == "loading"}
+                    className="px-4 py-2 rounded-md flex mx-auto justify-center font-inter-button"
+                    onClick={handleFetchMoreItem}
+                >
+                    {t("share.seen_more")}
+                </Button>
+            )}
+        </section>
     );
 };
 
-function DetailPost() {
+function DetailPost({ author }: { author: IAuthor }) {
     const { t } = useAuth();
 
     return (
         <div className="flex flex-col gap-[15px] w-full">
             <div className="font-merr-slice text-[#142A6C]">{t("share.postnews")}</div>
-            <section className="container mx-auto">
-                <ShowDetailPost />
-            </section>
+            <ShowDetailPost author={author} />
         </div>
     );
 }
@@ -139,7 +161,7 @@ function DetailEvent({ events }: { events: IEvent[] }) {
     );
 }
 
-export default function OrganizationEvent({ events }) {
+export default function OrganizationEvent({ events, author }: { events: IEvent[]; author: IAuthor }) {
     const { t } = useAuth();
 
     const items: TabsProps["items"] = [
@@ -151,7 +173,7 @@ export default function OrganizationEvent({ events }) {
         {
             key: "2",
             label: t("share.postnews"),
-            children: <DetailPost />,
+            children: <DetailPost author={author} />,
         },
     ];
     return <Tabs defaultActiveKey="1" items={items} size="large" className="w-full" />;

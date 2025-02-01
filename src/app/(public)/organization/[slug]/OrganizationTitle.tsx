@@ -47,7 +47,7 @@ export default function OrganizationTitle({ author }: { author: IAuthor }) {
                     <img
                         src={getS3URL(author.avatarUrl)}
                         alt={author.displayName}
-                        className="v-link bg-white border-[#EBEBEB] rounded-[120px] w-[120px] h-[120px] border-[1px]"
+                        className="cp-hover bg-white border-[#EBEBEB] rounded-[120px] w-[120px] h-[120px] border-[1px]"
                     />
                 </picture>
                 <h1 className={`text-[#0B0C0D] mb-0 ${isMobile ? "font-inter-body-1-strong" : "font-inter-h1-strong"}`}>{author.displayName}</h1>
@@ -119,7 +119,7 @@ export default function OrganizationTitle({ author }: { author: IAuthor }) {
                 </div>
             </div>
             <div className="w-full flex justify-between items-center">
-                <OrganizationEvent events={events} />
+                <OrganizationEvent events={events} author={author} />
             </div>
         </div>
     );

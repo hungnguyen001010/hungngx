@@ -820,7 +820,7 @@ h6 {
 
 .v-link {
     cursor: pointer;
-    color: white;
+    color: inherit;
 }
 
 .v-link:hover {

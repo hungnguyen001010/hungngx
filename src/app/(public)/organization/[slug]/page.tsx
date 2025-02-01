@@ -39,7 +39,7 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
 
     const author = await getAuthorByUsername(slug);
 
-    if (!author) {
+    if (!author || !author?.userId || author.userId <= 0) {
         return notFound();
     }
 

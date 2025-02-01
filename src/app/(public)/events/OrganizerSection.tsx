@@ -40,7 +40,7 @@ const OrganizerItem = ({ organizer }: { organizer: IAuthor }) => {
                     <img
                         src={getS3URL(organizer.avatarUrl)}
                         alt={organizer.displayName}
-                        className="v-link bg-white border-[#EBEBEB] rounded-[88px] md:rounded-[120px] w-[88px] h-[88px] md:w-[120px] md:h-[120px] border-[0.73px] md:border-[1px]"
+                        className="cp-hover bg-white border-[#EBEBEB] rounded-[88px] md:rounded-[120px] w-[88px] h-[88px] md:w-[120px] md:h-[120px] border-[0.73px] md:border-[1px]"
                         onClick={() => {
                             useOpen(MAP_WEB_DOMAIN.ORGANIZATION, organizer?.userName, "_self");
                         }}
