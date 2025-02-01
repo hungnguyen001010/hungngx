@@ -15,7 +15,7 @@ import { useSelector } from "react-redux";
 import Slider from "react-slick";
 
 const OrganizerItem = ({ organizer }: { organizer: IAuthor }) => {
-    const { profile, statusUser, t, useOpen, getLink } = useAuth();
+    const { profile, statusUser, t, useOpen, getLink, useActionPermisson } = useAuth();
     const dispatch = useAppDispatch();
 
     const { relations, status: statusRelationAuthor } = useSelector((state: RootState) => state.relation);
@@ -81,14 +81,16 @@ const OrganizerItem = ({ organizer }: { organizer: IAuthor }) => {
                         size="middle"
                         className="mt-3"
                         onClick={() => {
-                            dispatch(postRelationUnfollowByAuthorIdAsync({ id: organizer?.userId })).then(action => {
-                                if (!postRelationUnfollowByAuthorIdAsync.fulfilled.match(action)) {
-                                    notification.error({
-                                        message: "Error",
-                                        description: `Theo dõi thất bại. Vui lòng thử lại`,
-                                    });
-                                }
-                            });
+                            useActionPermisson("", () =>
+                                dispatch(postRelationUnfollowByAuthorIdAsync({ id: organizer?.userId })).then(action => {
+                                    if (!postRelationUnfollowByAuthorIdAsync.fulfilled.match(action)) {
+                                        notification.error({
+                                            message: "Error",
+                                            description: `Theo dõi thất bại. Vui lòng thử lại`,
+                                        });
+                                    }
+                                }),
+                            );
                         }}
                     >
                         {t("thaonk.following")}
@@ -102,21 +104,16 @@ const OrganizerItem = ({ organizer }: { organizer: IAuthor }) => {
                         size="middle"
                         className="mt-3"
                         onClick={() => {
-                            if (!profile || !profile.displayName) {
-                                notification.error({
-                                    message: "Error",
-                                    description: `Vui lòng đăng nhập`,
-                                });
-                                return;
-                            }
-                            dispatch(postRelationFollowByAuthorIdAsync({ id: organizer?.userId })).then(action => {
-                                if (!postRelationFollowByAuthorIdAsync.fulfilled.match(action)) {
-                                    notification.error({
-                                        message: "Error",
-                                        description: `Theo dõi thất bại. Vui lòng thử lại`,
-                                    });
-                                }
-                            });
+                            useActionPermisson("", () =>
+                                dispatch(postRelationFollowByAuthorIdAsync({ id: organizer?.userId })).then(action => {
+                                    if (!postRelationFollowByAuthorIdAsync.fulfilled.match(action)) {
+                                        notification.error({
+                                            message: "Error",
+                                            description: `Theo dõi thất bại. Vui lòng thử lại`,
+                                        });
+                                    }
+                                }),
+                            );
                         }}
                     >
                         {t("share.follow")}
@@ -156,13 +153,10 @@ const OrganizerSection = ({ topOrganization }: { topOrganization: IAuthor[] }) =
                     {topOrganization?.length > 0 ? (
                         topOrganization?.map((organizer, index) => <OrganizerItem organizer={organizer} key={index} />)
                     ) : (
-                       <EmptyData text=""/>
+                        <EmptyData text="" />
                     )}
                 </Slider>
             </section>
-            {/* {topOrganization.map((organizer, index) => (
-                    <OrganizerItem organizer={organizer} key={index} />
-                ))} */}
         </Flex>
     );
 };
