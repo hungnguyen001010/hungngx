@@ -41,9 +41,9 @@ const EventTopSection = () => {
 
     return (
         <Fragment>
-            <Row gutter={[18, 16]} style={{ margin: 0 }} className="w-full v-card">
+            <Row gutter={[18, 16]} style={{ margin: 0 }} className="w-full">
                 {events.map((event, index) => (
-                    <Col key={index} xs={24} sm={12} lg={8} className="">
+                    <Col key={index} xs={24} sm={12} lg={8} className="v-card">
                         <Card
                             bordered={false}
                             cover={
