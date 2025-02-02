@@ -17,7 +17,7 @@ export const SectionCard3 = ({ event }: { event: IEvent }) => {
     }
 
     return (
-        <div className="bg-white overflow-hidden v-card rounded-[8px]">
+        <div className="bg-white overflow-hidden v-card-new rounded-[8px]">
             <div className="h-[198px] md:h-[226px] w-full overflow-hidden rounded-[8px]">
                 <img
                     loading="lazy"

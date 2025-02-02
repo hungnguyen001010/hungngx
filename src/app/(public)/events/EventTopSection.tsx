@@ -58,7 +58,7 @@ const EventTopSection = () => {
                             }
                             classNames={{
                                 body: "p-4",
-                                cover: "overflow-hidden",
+                                cover: "overflow-hidden rounded-md",
                             }}
                             hoverable={true}
                         >
