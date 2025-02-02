@@ -96,7 +96,7 @@ export const AuthProvider: React.FC<{
 
     const getLink = useCallback(
         (type: WebDomainType, url: string, target: TargetOpen = "_self") => {
-            if (url.startsWith("http://") || url.startsWith("https://")) {
+            if (url?.startsWith("http://") || url?.startsWith("https://")) {
                 return url;
             } else {
                 if (!url) {

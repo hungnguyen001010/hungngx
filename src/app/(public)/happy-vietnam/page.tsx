@@ -43,7 +43,7 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
     const outstands = await getHpvnOutstands("happy-2024", "PHOTO");
     hpvn2024.outstands = outstands;
     hpvn2023.outstands = outstands;
-    const hpvnEvents = [hpvn2024, hpvn2023];
+    const hpvnEvents = [hpvn2024];
 
     return (
         <LayoutHappy>
