@@ -38,7 +38,7 @@ export default async function Page() {
     }
 
     return (
-        <LayoutMain hero={false}>
+        <LayoutMain>
             <div
                 style={{
                     background: category?.thumbUrl

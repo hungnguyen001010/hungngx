@@ -3,7 +3,7 @@
 import React from "react";
 import { Button, Tooltip } from "antd";
 import { IPostDetail } from "@/models/post";
-import { formatDate } from "@/lib/dayutils";
+import { formatDate } from "@/utils/dayutils";
 import { getS3URL } from "@/utils/url-utils";
 import { useAuth } from "@/providers/auth";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
@@ -23,7 +23,7 @@ const AuthorPost = ({ postDetail }: { postDetail: IPostDetail }) => {
                 <span className="flex items-center gap-2">
                     <span className="font-inter-body-caption text-gray-900">{postDetail?.author?.displayName}</span>
                     <span className="finter-caption text-gray-500">•</span>
-                    <span className="font-inter-body-caption text-gray-500">{formatDate(postDetail?.tsPublished, true)}</span>
+                    <span className="font-inter-body-caption text-gray-500">{formatDate(postDetail?.tsPublished, "", true)}</span>
                 </span>
             </div>
         </div>

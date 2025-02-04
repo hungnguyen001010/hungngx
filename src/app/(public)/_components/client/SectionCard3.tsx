@@ -1,5 +1,4 @@
 "use client";
-import { formatDate } from "@/lib/dayutils";
 import { IEvent } from "@/models/event";
 import { useAuth } from "@/providers/auth";
 import { getS3URL } from "@/utils/url-utils";

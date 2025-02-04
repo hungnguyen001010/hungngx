@@ -324,7 +324,6 @@
     },
     "hpvn": {
         "news": "News",
-       
         "tlct": "Contest category",
         "search": "Search...",
         "contest": "Contest"
@@ -403,10 +402,17 @@
         "par_video_hp2024": "Participate in the Happy Vietnam 2024 Video Contest",
         "video_sub": "Video Submission",
         "video_title": "Video Title",
-        "par_album_hp2024":"Participate in the Happy Vietnam 2024 Photo Collection Contest",
+        "par_album_hp2024": "Participate in the Happy Vietnam 2024 Photo Collection Contest",
         "album_title": "Photo Collection Title",
         "add_des": "Add a description",
         "last": ""
+    },
+    "new": {
+        "home": "Home",
+        "event": "Event",
+        "in_progress": "In progerss",
+        "upcoming": "Upcoming",
+        "has_taken_place": "Has taken place"
     },
     "options": {
         "orgType": {

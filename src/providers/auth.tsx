@@ -12,6 +12,8 @@ import { popupLoginSubmission, popupShareLink } from "@/action/popupModalSlice";
 import { translateText } from "@/utils/translate-utils";
 import { LANG_COOKIE_NAME, MAP_WEB_DOMAIN } from "@/common/constant";
 import Cookies from "js-cookie";
+import dayjs from "dayjs";
+import { setLocale } from "@/utils/dayutils";
 
 const Context = createContext({} as AuthContext);
 
@@ -45,6 +47,7 @@ export const AuthProvider: React.FC<{
         if (typeof window !== "undefined" && document != null) {
             Cookies.set(LANG_COOKIE_NAME, lang);
         }
+        setLocale(lang)
     }, [lang]);
 
     useEffect(() => {

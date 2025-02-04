@@ -4,7 +4,7 @@ import Layout, { Content } from "antd/es/layout/layout";
 import { Header as AntdHeader } from "antd/lib/layout/layout";
 import BreadcrumbNavigation from "@/components/BreadcrumbNavigation/BreadcrumbNavigation";
 import TagSection from "./TagSection";
-import { formatDate, getDateSEO } from "@/utils/dayutils";
+import { getDateSEO } from "@/utils/dayutils";
 import { getMetaSeo } from "@/utils/metaseo-utils";
 import { LayoutMain } from "../layout";
 import AuthorPost from "./AuthorPost";

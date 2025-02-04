@@ -1,9 +1,16 @@
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
 import "dayjs/locale/vi";
+import "dayjs/locale/en";
+import "dayjs/locale/fr";
+
 // Mở rộng plugin relativeTime cho dayjs
 dayjs.extend(relativeTime);
 dayjs.locale("vi");
+
+export const setLocale = lang => {
+    dayjs.locale(lang);
+};
 
 export const getDateTimeDay = () => {
     const today = new Date(); // Lấy ngày hiện tại
@@ -13,22 +20,25 @@ export const getDateTimeDay = () => {
 
 export const getFullDate = (dateString: string | number): string => {
     const date = dayjs(dateString);
-    return date.format('YYYY-MM-DD HH:mm:ss');
+    return date.format("YYYY-MM-DD HH:mm:ss");
 };
 
 export const getDateSEO = (dateString: string | number): string => {
     // Chuyển đổi timestamp (timespan) thành ngày theo định dạng ISO với timezone UTC
-    return dayjs(dateString).format('YYYY-MM-DDTHH:mm:ssZ');
+    return dayjs(dateString).format("YYYY-MM-DDTHH:mm:ssZ");
 };
 
-export const formatDate = (dateString: string | number, format: string = "DD/MM/YYYY", forceDay: boolean = false): string => {
+export const formatDate = (dateString: string | number, format: string = "", forceDay: boolean = false): string => {
     const date = dayjs(dateString);
     const now = dayjs();
     const differenceInHours = now.diff(date, "hour");
 
     // Nếu quá 24 giờ, hiển thị định dạng ngày
     if (forceDay || differenceInHours > 24) {
-        return date.format(format);
+        if (format && format.length > 0) {
+            return date.format(format);
+        }
+        return date.format("DD/MM/YYYY");
     }
 
     // Nếu dưới 24 giờ, hiển thị dạng thời gian tương đối

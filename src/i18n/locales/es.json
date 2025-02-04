@@ -407,6 +407,13 @@
       "add_des": "Fügen Sie eine Beschreibung hinzu",
       "last": ""
     },
+    "new": {
+      "home": "Trang chủ",
+      "event": "Sự kiên",
+      "in_progress":"Đang diễn ra",
+      "upcoming":"Sắp diễn ra",
+      "has_taken_place":"Đã diễn ra"
+    },
     "options": {
       "orgType": {
         "INDIVIDUAL": "Person",

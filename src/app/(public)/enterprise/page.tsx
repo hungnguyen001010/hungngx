@@ -35,10 +35,10 @@ export default async function Page() {
     }
     const categoryChild = await getCategoryChildByParentId(category?.categoryId);
 
-    console.log("categoryChild1", categoryChild);
+    const hero = [category?.categoryId].concat(categoryChild.map(e => e.categoryId) || []);
 
     return (
-        <LayoutMain hero={true}>
+        <LayoutMain hero={hero} sidebarMenu={categoryChild?.map(c => ({ name: c.label, value: c.slug }))}>
             <div
                 style={{
                     minHeight: "900px",

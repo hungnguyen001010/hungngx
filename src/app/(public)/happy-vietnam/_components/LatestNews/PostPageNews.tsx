@@ -47,7 +47,7 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
                         title={
                             <div>
                                 <Text className="font-bold">{submission?.author?.displayName}</Text>
-                                <p className="font-normal text-[#808080]">{formatDate(submission?.tsPublished, "DD/MM/YYYY")}</p>
+                                <p className="font-normal text-[#808080]">{formatDate(submission?.tsPublished)}</p>
                             </div>
                         }
                     ></Meta>

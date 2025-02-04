@@ -16,29 +16,31 @@ import ModelVideoLink from "@/components/client/ModelVideoLink";
 export async function LayoutMain({
     children,
     customHero = null,
-    hero = false,
+    hero = [],
     sidebar = true,
+    sidebarMenu = null,
 }: {
     children?: React.ReactNode;
-    hero?: boolean;
+    hero?: string[];
     sidebar?: boolean;
     customHero?: React.ReactNode;
+    sidebarMenu?: { name: string; value: string }[];
 }) {
     let postHeros = null;
-    if (hero) {
-        postHeros = (await getPostByCategories(["55a162cb88a448e896ffe3eee6d2ecdb", "966830a9d2ea440d8c6946d1e1b08c20" ,"0599256757e84a2b9506a0d7367f24a2"], 18))?.slice(0,6);
+    if (hero && hero.length > 0) {
+        postHeros = (await getPostByCategories(hero, 18))?.slice(0, 6);
     }
 
     return (
         <div className="w-full">
-            {hero && postHeros ? (
+            {hero && hero.length > 0 && postHeros ? (
                 <div className="min-h-hero w-full max-h-hero d-flex">
                     <HeroSection posts={postHeros} />
                 </div>
             ) : null}
             {customHero && <div className="min-h-hero w-full max-h-hero d-flex">{customHero}</div>}
             <Row wrap={false} className="w-full">
-                {sidebar && <Sidebar />}
+                {sidebar && <Sidebar menu={sidebarMenu} />}
                 <Col flex="auto" className="w-full">
                     {children}
                 </Col>

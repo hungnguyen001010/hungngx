@@ -6,7 +6,6 @@ import { RootState, useAppDispatch } from "@/store/store";
 import { useEffect } from "react";
 import { fetchEventsByDateAsync, reSetEvents } from "@/action/eventSlice";
 import { useSelector } from "react-redux";
-import { formatDate, getTimeStatus } from "@/utils/dayutils";
 import TimeEvent from "./TimeEvent";
 import { getS3URL } from "@/utils/url-utils";
 import EmptyData from "@/components/EmptyData";

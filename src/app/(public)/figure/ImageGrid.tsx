@@ -4,7 +4,6 @@ import { IPost } from "@/models/post";
 import { IAuthor } from "@/models/author";
 import { getS3URL } from "@/utils/url-utils";
 import { getLabelJob } from "@/common/options";
-import { formatDate } from "@/utils/dayutils";
 import TimeText from "@/components/TimeText";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { useAuth } from "@/providers/auth";

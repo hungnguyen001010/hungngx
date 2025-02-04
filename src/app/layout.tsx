@@ -14,6 +14,7 @@ import { SettingsProvider } from "@/providers/setting";
 import { getWebsetting as getWebSettings } from "@/modules/globals/get-setting";
 import { getLang } from "@/utils/vlang";
 import { getS3URL } from "@/utils/url-utils";
+import { setLocale } from "@/utils/dayutils";
 
 const geistSans = localFont({
     src: "./fonts/GeistVF.woff",
@@ -62,6 +63,7 @@ export default async function RootLayout({
 
     const isMobile = checkIsMobile();
     const vLang = getLang();
+    setLocale(vLang);
 
     const settings = await getWebSettings();
 
@@ -80,7 +82,7 @@ export default async function RootLayout({
                 <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
                 <link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick.css" />
                 <link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick-theme.css" />
-                <meta name="robots" content="index,follow,noarchive"/>
+                <meta name="robots" content="index,follow,noarchive" />
 
                 <meta property="og:locale" content={vLang != "" && vLang != "vi" ? vLang : "vi_VN"} />
                 <script

@@ -1,7 +1,6 @@
 "use client";
 
 import { IPost } from "@/models/post";
-import { formatDate } from "@/utils/dayutils";
 import { useEffect, useState } from "react";
 import { ICategory } from "@/models/category";
 import { RootState, useAppDispatch } from "@/store/store";

@@ -1,4 +1,4 @@
-import { getCategoryBySlug } from "@/modules/categories/get-category";
+import { getCategoryBySlug, getCategoryChildByParentId } from "@/modules/categories/get-category";
 import { notFound } from "next/navigation";
 import CategoryInfo from "./CategoryInfo";
 import { LayoutMain } from "../../layout";
@@ -41,8 +41,10 @@ export default async function Page({ params: { slug = "home" } }) {
         return notFound();
     }
 
+    const categoryChild = await getCategoryChildByParentId(category?.categoryId);
+
     return (
-        <LayoutMain>
+        <LayoutMain sidebarMenu={categoryChild?.map(c => ({ name: c.label, value: c.slug }))}>
             <div
                 style={{
                     background: category?.thumbUrl

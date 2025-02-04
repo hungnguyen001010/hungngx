@@ -3,7 +3,7 @@ import ClientCommopment from "./client";
 
 export default async function Page() {
     return (
-        <LayoutMain hero={false}>
+        <LayoutMain>
             <ClientCommopment />
         </LayoutMain>
     );

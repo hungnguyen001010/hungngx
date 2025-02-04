@@ -1,6 +1,8 @@
 "use client";
 import { Breadcrumb } from "antd";
 import { ICategory } from "@/models/category";
+import { useAuth } from "@/providers/auth";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
 
 interface IBreadcrumbNavigationProps {
     category: ICategory;
@@ -15,6 +17,8 @@ function RightIcon() {
 }
 
 const BreadcrumbNavigation = ({ category }: { category: ICategory }) => {
+    const { t, getLink } = useAuth();
+
     return (
         <Breadcrumb
             separator={
@@ -23,17 +27,16 @@ const BreadcrumbNavigation = ({ category }: { category: ICategory }) => {
                 </div>
             }
         >
-            <Breadcrumb.Item href="/">
-                <span className="font-inter-body-2 text-[#142A6C]">Trang chủ</span>
+            <Breadcrumb.Item href={getLink(MAP_WEB_DOMAIN.VIETNAM, "/")}>
+                <span className="font-inter-body-2 text-[#142A6C]">{t("new.home")}</span>
             </Breadcrumb.Item>
             {category && category.parent && (
-                <Breadcrumb.Item href={`/category/${category.parent.slug}`}>
+                <Breadcrumb.Item href={getLink(MAP_WEB_DOMAIN.CATEGORY, category.parent.slug)}>
                     <span className="font-inter-body-2 text-[#142A6C]">{category.parent.label}</span>
                 </Breadcrumb.Item>
             )}
             {category && (
-                <Breadcrumb.Item href={`/category/${category.slug}`}>
-                    {" "}
+                <Breadcrumb.Item href={getLink(MAP_WEB_DOMAIN.CATEGORY, category.slug)}>
                     <span className="font-inter-body-2 text-[#142A6C]">{category.label}</span>
                 </Breadcrumb.Item>
             )}

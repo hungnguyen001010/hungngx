@@ -45,7 +45,7 @@ const HappyVietNamNews = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                     Happy Vietnam news
                 </Title>
                 <div className="flex justify-between">
-                    <Paragraph className="flex">Thời hạn nộp tác phẩm: {formatDate(happyEvent.tsEnd, "DD/MM/YYYY", true)}</Paragraph>
+                    <Paragraph className="flex">Thời hạn nộp tác phẩm: {formatDate(happyEvent.tsEnd, "", true)}</Paragraph>
                     <Button className="text-primary bg-[#EFF6FF] flex border-none" onClick={() => useOpen(MAP_WEB_DOMAIN.HAPPY_NEW, "", "_blank")}>
                         {t("share.seen_more")}
                         <RightOutlined className="w-5 h-5" />

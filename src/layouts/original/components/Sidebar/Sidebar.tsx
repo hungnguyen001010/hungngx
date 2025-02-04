@@ -5,19 +5,13 @@ import { useState } from "react";
 import WebsiteSidebar from "./WebsiteSidebar";
 import MobileSidebar from "./MobileSidebar";
 
-type LanguageOption = {
-    icon: JSX.Element;
-    text: string;
-    value: string;
-};
-
-const Sidebar = ({ isOpen, onClose, vLang }: { isOpen?: boolean; onClose?: () => void; vLang?: string }) => {
+const Sidebar = ({ menu, isOpen, onClose, vLang }: { menu?: { name: string; value: string }[]; isOpen?: boolean; onClose?: () => void; vLang?: string }) => {
     const { isMobile, lang, setLang, useOpen, getLink } = useAuth();
 
     if (isMobile && !isOpen) {
         return null;
     }
-    const menuAll = [
+    const menuAll = menu ||  [
         {
             name: "Chính trị",
             value: "/chinh-tri",
@@ -59,9 +53,12 @@ const Sidebar = ({ isOpen, onClose, vLang }: { isOpen?: boolean; onClose?: () =>
             value: "/bien-gioi-lanh-tho",
         },
     ];
-    
 
-    return isMobile ? <MobileSidebar isOpen={isOpen} onClose={onClose} vLang={vLang} menuAll={menuAll} /> : <WebsiteSidebar menuAll={menuAll} isOpen={isOpen} onClose={onClose} vLang={vLang} />;
+    return isMobile ? (
+        <MobileSidebar isOpen={isOpen} onClose={onClose} vLang={vLang} menuAll={menuAll} />
+    ) : (
+        <WebsiteSidebar menuAll={menuAll} isOpen={isOpen} onClose={onClose} vLang={vLang} />
+    );
 };
 
 export default Sidebar;

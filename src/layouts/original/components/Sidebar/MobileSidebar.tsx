@@ -38,7 +38,7 @@ const MobileSidebar = ({
     vLang?: string;
     menuAll: { name: string; value: string }[];
 }) => {
-    const { isMobile, lang, setLang, useOpen, getLink } = useAuth();
+    const { isMobile, lang, setLang, useOpen, getLink, t } = useAuth();
     const [isNews, setIsNews] = useState<boolean>(true);
     const [dropdownOpen, setDropdownOpen] = useState(false);
 
@@ -216,7 +216,7 @@ const MobileSidebar = ({
 
                             <a href={getLink(MAP_WEB_DOMAIN.VIETNAM, "")} className={`flex-items-center gap-2 w-[200px]`}>
                                 <HomeIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
-                                <span className={`text-[#0B0C0D] hover:text-blue-400 block`}>Trang chủ</span>
+                                <span className={`text-[#0B0C0D] hover:text-blue-400 block`}>{t("new.home")}</span>
                             </a>
                             <a href={getLink(MAP_WEB_DOMAIN.CATEGORY, "news")} className="flex-items-center gap-2 w-[200px]">
                                 <BookOpenIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />

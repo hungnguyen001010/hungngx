@@ -1,6 +1,6 @@
 "use client";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
-import { formatDate } from "@/lib/dayutils";
+import { formatDate } from "@/utils/dayutils";
 import { ICategory } from "@/models/category";
 import { IPost } from "@/models/post";
 import { useAuth } from "@/providers/auth";

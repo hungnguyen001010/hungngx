@@ -26,8 +26,11 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
     if (!topDestination) {
         return notFound();
     }
+
+    const hero = ["8f5303a8073b467786b98979a699e512"];
+
     return (
-        <LayoutMain hero={true}>
+        <LayoutMain hero={hero}>
             <ClientCommopment topDestination={topDestination} />
         </LayoutMain>
     );
