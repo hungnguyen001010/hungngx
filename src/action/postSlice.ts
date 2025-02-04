@@ -167,7 +167,7 @@ const postSlice = createSlice({
             .addCase(fetchPostsByMutilCategoryIdAsync.fulfilled, (state, action) => {
                 state.status = "succeeded";
                 if (action.meta.arg.more) {
-                    state.posts = [...state.posts, ...action.payload];
+                    state.posts = [...state.posts, ...action.payload.sort((c1,c2) => c2.tsPublished - c1.tsPublished)];
                     state.page += 1;
                 } else {
                     state.posts = action.payload;
