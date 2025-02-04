@@ -127,7 +127,7 @@ const MobileSidebar = ({
 
         if (value?.value != "vi") {
             if (lang != "vi") {
-                if (pathname == "/") {
+                if (pathname == "/" || pathname == "/" + lang) {
                     window.open(pathname.replaceAll("/" + lang, "/" + value?.value), "_self");
                 } else {
                     window.open(pathname.replaceAll("/" + lang + "/", "/" + value?.value + "/"), "_self");

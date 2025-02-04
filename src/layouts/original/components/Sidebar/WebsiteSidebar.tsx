@@ -120,7 +120,6 @@ const WebsiteSidebar = ({
         setDropdownOpen(false);
         Cookies.set(LANG_COOKIE_NAME, value?.value);
         setLang(value?.value);
-        console.log("change lange", pathname, lang, value?.value);
 
         if (lang == value?.value) {
             return;
@@ -128,8 +127,7 @@ const WebsiteSidebar = ({
 
         if (value?.value != "vi") {
             if (lang != "vi") {
-                if (pathname == "/") {
-                    console.log("replace hom", pathname, lang, value?.value, pathname.replaceAll("/" + lang, "/" + value?.value));
+                if (pathname == "/" || pathname == "/" + lang) {
                     window.open(pathname.replaceAll("/" + lang, "/" + value?.value), "_self");
                 } else {
                     window.open(pathname.replaceAll("/" + lang + "/", "/" + value?.value + "/"), "_self");
