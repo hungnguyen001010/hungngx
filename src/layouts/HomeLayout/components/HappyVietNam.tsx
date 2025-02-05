@@ -4,7 +4,7 @@ import HappyHomeIcon from "@/app/(public)/_components/icon/HappyHomeIcon";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { useAuth } from "@/providers/auth";
 import { RootState, useAppDispatch } from "@/store/store";
-import { getS3URL } from "@/utils/url-utils";
+import { getLinkAuthor, getS3URL } from "@/utils/url-utils";
 import { Card, Col, Row, Typography } from "antd";
 import { useEffect } from "react";
 import { useSelector } from "react-redux";
@@ -14,18 +14,18 @@ const HappyVietNameSection = () => {
     const dispatch = useAppDispatch();
     const status = useSelector((state: RootState) => state.happy.home["PHOTO"])?.status;
     const submissions = useSelector((state: RootState) => state.happy.home["PHOTO"])?.submissions;
-    const { statusUser, useRedirectPermisson, isMobile, useOpen } = useAuth();
+    const { statusUser, useRedirectPermisson, isMobile, useOpen, getLink } = useAuth();
 
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {
             return;
         }
-        dispatch(fetchSubmissionsHomeAsync({ type: "PHOTO", pageSize: 3 }));
+        dispatch(fetchSubmissionsHomeAsync({ type: "PHOTO", pageSize: 4 }));
     }, [statusUser, dispatch]);
 
     const loading = !status || status == "init" || status == "loading";
 
-    if (!loading && !submissions) {
+    if (loading || !submissions) {
         return <div className="w-full h-[200px]"></div>;
     }
 
@@ -35,7 +35,7 @@ const HappyVietNameSection = () => {
         speed: 500,
         slidesToShow: 1,
         slidesToScroll: 1,
-        autoplay: true,
+        autoplay: false,
         autoplaySpeed: 10000,
     };
 
@@ -49,18 +49,24 @@ const HappyVietNameSection = () => {
 
                 {/* Main Image Section */}
                 <div className="relative">
-                    <img loading="lazy" src="/images/home-happyvn-main-img.jpg" alt="Happy VietNam" className="w-full h-[494px] opacity-80 p-2" />
+                    <img
+                        loading="lazy"
+                        src={getS3URL(submissions?.[0]?.data?.resources?.[0]?.thumpId)}
+                        alt={submissions?.[0]?.title}
+                        className="w-full h-[494px] opacity-80 p-2"
+                    />
                     {/* Articles Section */}
                     <div className="absolute bottom-0 left-0 w-full text-white p-4 pt-1">
                         <div className="py-3 px-4">
-                            <h3 className="text-center font-merr-slice text-white font-bold mb-2 p-2">Tác phẩm Ngày hè</h3>
+                            <h3 className="text-center font-merr-slice font-bold mb-2 p-2">
+                                <a className="v-link" href={getLink(MAP_WEB_DOMAIN.SUBMISSION, submissions?.[0]?.submissionId, "_blank")}>
+                                    {submissions?.[0]?.title}
+                                </a>
+                            </h3>
                             <Slider {...settings}>
-                                {submissions?.map((submission, index) => (
+                                {submissions?.slice(1).map((submission, index) => (
                                     <div key={index}>
                                         <Card
-                                            onClick={() => {
-                                                useOpen(MAP_WEB_DOMAIN.SUBMISSION, submission?.submissionId, "_blank");
-                                            }}
                                             hoverable
                                             cover={
                                                 <div className="relative">
@@ -71,15 +77,15 @@ const HappyVietNameSection = () => {
                                                         className="w-full h-32 object-cover"
                                                     />
                                                     <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-75"></div>
-                                                    <div
-                                                        className="absolute bottom-0 w-full text-white font-merr-body-1 p-2"
-                                                        onClick={() => {
-                                                            console.log("asdsa", "adsa");
-                                                            useOpen(MAP_WEB_DOMAIN.SUBMISSION, submission?.submissionId, "_blank");
-                                                        }}
-                                                    >
-                                                        {submission.title}
-                                                    </div>
+                                                    <h3 className="absolute bottom-0 w-full text-white font-merr-body-1 p-2">
+                                                        <a
+                                                            className="v-link"
+                                                            href={getLink(MAP_WEB_DOMAIN.SUBMISSION, submission?.submissionId, "_blank")}
+                                                            target="_blank"
+                                                        >
+                                                            {submission.title}
+                                                        </a>
+                                                    </h3>
                                                 </div>
                                             }
                                             className="shadow-lg bg-transparent"
@@ -105,16 +111,20 @@ const HappyVietNameSection = () => {
             <div className="relative">
                 <img
                     loading="lazy"
-                    src="/images/home-happyvn-main-img.jpg" // Replace with your background image URL
-                    alt="Happy VietNam"
+                    src={getS3URL(submissions?.[0]?.data?.resources?.[0]?.thumpId)}
+                    alt={submissions?.[0]?.title}
                     className="w-full h-auto opacity-80 p-2 flex-center"
                 />
                 {/* Articles Section */}
                 <div className="absolute bottom-0 left-0 w-full text-white p-4 pt-1 flex-center">
                     <div className="py-3 px-4 max-w-[1032px] w-[1032px]">
-                        <h3 className="text-center text-white font-merr-slice font-bold mb-2 p-2">Tác phẩm Ngày hè</h3>
+                        <h3 className="text-center text-white font-merr-slice font-bold mb-2 p-2">
+                            <a className="v-link" href={getLink(MAP_WEB_DOMAIN.SUBMISSION, submissions?.[0]?.submissionId, "_blank")}>
+                                {submissions?.[0]?.title}
+                            </a>
+                        </h3>
                         <Row gutter={[16, 16]}>
-                            {submissions.map((submission, index) => (
+                            {submissions?.slice(1).map((submission, index) => (
                                 <Col key={index} xs={24} sm={12} md={8}>
                                     <Card
                                         hoverable
@@ -122,7 +132,15 @@ const HappyVietNameSection = () => {
                                             <div className="relative">
                                                 <img alt="" src={getS3URL(submission.data?.resources?.[0]?.thumpId)} className="w-full h-32 object-cover" />
                                                 <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-75"></div>
-                                                <div className="absolute bottom-0 w-full text-white font-merr-body-1 p-2">{submission.title}</div>
+                                                <h3 className="absolute bottom-0 w-full font-merr-body-1 p-2">
+                                                    <a
+                                                        className="text-white"
+                                                        href={getLink(MAP_WEB_DOMAIN.SUBMISSION, submission?.submissionId, "_blank")}
+                                                        target="_blank"
+                                                    >
+                                                        {submission.title}
+                                                    </a>
+                                                </h3>
                                             </div>
                                         }
                                         className="shadow-lg bg-transparent"

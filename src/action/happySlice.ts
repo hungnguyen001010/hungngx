@@ -82,6 +82,7 @@ const initialState: SubmissionState = {
         sort: "day",
         order: "desc",
         text: "",
+        random: 0,
     },
     submissionModel: {
         open: false,
@@ -111,9 +112,10 @@ export const fetchSubmissionsHomeAsync = createAsyncThunk<ISubmission[], { type:
             const search: ISubmissionSearch = {
                 type: type == "NEW" ? "PHOTO" : type,
                 location: "",
-                sort: "day",
+                sort: "random",
                 order: "desc",
                 text: "",
+                random: new Date().getTime() % 10000
             };
             const data = await getSubmissions(search, 0, pageSize);
             return data;
@@ -184,6 +186,11 @@ const happySlice = createSlice({
             state.submissions = [];
             state.page = 0;
             state.search = { ...action.payload };
+            if (state.search.sort == 'random') {
+                state.search.random = new Date().getTime() % 10000;
+            } else {
+                state.search.random = 0;
+            }
         },
         setPopupSubmission: (state, action) => {
             state.submissionModel.open = action.payload?.open;

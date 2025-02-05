@@ -20,9 +20,8 @@ export const postContestEntryClient = async (body: ISubmissionAdd) => {
 export const getSubmissions = async (search: ISubmissionSearch, page: number, pageSize: number) => {
     const lang = getLangClient();
 
-    console.log("search", search);
     const data = await getApiRequest<GetListSubmissionResponse>(
-        `/happy/happy-2024/submission/list?type=${search.type}&location=${search.location}&sort=${search.sort}&order=${search.order}&page=${page}&limit=${pageSize}&text=${encodeURIComponent(search.text)}`,
+        `/happy/happy-2024/submission/list?type=${search.type}&location=${search.location}&sort=${search.sort}&order=${search.order}&random=${search.random}&page=${page}&limit=${pageSize}&text=${encodeURIComponent(search.text)}`,
         {
             vLang: lang,
         },

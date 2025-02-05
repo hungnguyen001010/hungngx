@@ -24,7 +24,7 @@ const filterGroupOptions = [
         label: "Sắp xếp",
         options: [
             // { label: "Feature", value: "feature", icon: "" },
-            // { label: "Random", value: "random", icon: "" },
+            { label: "Random", value: "random", icon: "" },
             { label: "Ngày", value: "day", icon: "" },
             // { label: "Lượt xem", value: "view", icon: "" },
             // { label: "Lượt vote", value: "vote", icon: "" },
@@ -103,7 +103,6 @@ const ClientCommopment = () => {
         if (value.length < 3) {
             return;
         }
-        console.log("value", value);
         if (value[2] == "asc" || value[2] == "desc") {
             dispatch(reSetSubmissions({ ...search, order: value[2] }));
         } else {
