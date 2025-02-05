@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useMemo, useState } from "react";
 import { Card, Collapse, List, Button } from "antd";
 import { MinusOutlined, PlusOutlined, DownloadOutlined, FilePdfOutlined, FileWordOutlined } from "@ant-design/icons";
 import { ITreeData } from "@/models/treeData";
@@ -29,7 +29,7 @@ interface IDocument {
     type: string;
 }
 
-const CollapsePanel = ({ data }: { data: ITreeData }) => {
+const CollapsePanel = ({ data: treeData }: { data: ITreeData }) => {
     const dispatch = useAppDispatch();
     const category = useSelector((state: RootState) => state.docViewer.category);
     const search = useSelector((state: RootState) => state.docViewer.search);
@@ -63,7 +63,6 @@ const CollapsePanel = ({ data }: { data: ITreeData }) => {
         [category, search],
     );
 
-    const panels = data.children || [];
     const [activeKey, setActiveKey] = useState<string | string[]>([]);
     const [activeKeyChild, setActiveKeyChild] = useState<string | string[]>([]);
     const [activeKeyChild1, setActiveKeyChild1] = useState<string | string[]>([]);
@@ -136,7 +135,49 @@ const CollapsePanel = ({ data }: { data: ITreeData }) => {
         }
     };
 
-    const isChild = checkValue(data);
+    const data = useMemo(() => {
+        function traverse(obj: ITreeData, isSubCate: boolean) {
+            if (Array.isArray(obj.children)) {
+                let hasChild = false;
+                let childrenNew = [];
+                let filesNew = [];
+                for (let i = 0; i < obj.children.length; i++) {
+                    let objChild = traverse(obj.children[i], isSubCate || obj.category.slug == category);
+                    if (objChild) {
+                        hasChild = true;
+                        childrenNew.push(objChild);
+                    }
+                }
+
+                if (category && !hasChild && !isSubCate && obj.category.slug != category) {
+                    return null;
+                }
+
+                for (const f of obj.files) {
+                    if (textIncludes(f.fileName, search)) {
+                        hasChild = true;
+                        filesNew.push(f);
+                    }
+                }
+
+                if (!hasChild) {
+                    return null;
+                }
+
+                const objNew: ITreeData = {
+                    category: obj.category,
+                    children: childrenNew,
+                    files: filesNew,
+                };
+
+                return objNew;
+            }
+        }
+
+        return traverse(treeData, treeData.category.slug == category);
+    }, [treeData, category, search]);
+
+    const panels = data?.children || [];
 
     return (
         <Collapse
@@ -152,7 +193,7 @@ const CollapsePanel = ({ data }: { data: ITreeData }) => {
                     key={idx.toString()}
                     style={{ borderBottom: idx !== panels.length - 1 ? "solid 1px #ebebeb" : "", display: "block", padding: "4px 0px" }}
                 >
-                    {isChild && panel?.children?.length != 0 && (
+                    {panel?.children?.length != 0 && (
                         <Collapse
                             activeKey={activeKeyChild}
                             onChange={handleCollapseChangeChild}
@@ -365,7 +406,7 @@ const CollapsePanel = ({ data }: { data: ITreeData }) => {
                             ))}
                         </Collapse>
                     )}
-                    {isChild && (panel?.children?.length == 0 || panel?.files?.length != 0) && (
+                    {(panel?.children?.length == 0 || panel?.files?.length != 0) && (
                         <List
                             itemLayout="horizontal"
                             dataSource={panel?.files}
