@@ -143,8 +143,12 @@ const CollapsePanel = ({ data }: { data: ITreeData }) => {
             expandIconPosition="right"
             ghost
         >
-            {panels.map((panel, index) => (
-                <Panel header={panel?.category?.label} key={index.toString()} style={{ borderBottom: index !== panels.length - 1 ? "solid 1px #ebebeb" : "" }}>
+            {panels.map((panel, idx) => (
+                <Panel
+                    header={panel?.category?.label}
+                    key={idx.toString()}
+                    style={{ borderBottom: idx !== panels.length - 1 ? "solid 1px #ebebeb" : "", display: "block" }}
+                >
                     {isChild && panel?.children?.length != 0 && (
                         <Collapse
                             activeKey={activeKeyChild}
@@ -155,12 +159,13 @@ const CollapsePanel = ({ data }: { data: ITreeData }) => {
                             expandIconPosition="right"
                             ghost
                         >
-                            {panel?.children?.map((panelChild, index) => (
+                            {panel?.children?.map((panelChild, jdx) => (
                                 <Panel
                                     header={panelChild?.category?.label}
-                                    key={index.toString()}
+                                    key={idx.toString() + "_" + jdx.toString()}
                                     style={{
-                                        borderBottom: index !== panelChild?.children?.length - 1 ? "solid 1px #ebebeb" : "",
+                                        borderBottom: jdx !== panelChild?.children?.length - 1 ? "solid 1px #ebebeb" : "",
+                                        display: "block",
                                         backgroundColor: "#FFFFFF",
                                     }}
                                 >
@@ -173,12 +178,13 @@ const CollapsePanel = ({ data }: { data: ITreeData }) => {
                                         expandIconPosition="right"
                                         ghost
                                     >
-                                        {panelChild?.children?.map((panelChild1, index) => (
+                                        {panelChild?.children?.map((panelChild1, kdx) => (
                                             <Panel
                                                 header={panelChild1?.category?.label}
-                                                key={index.toString()}
+                                                key={idx.toString() + "_" + jdx.toString() + "_" + kdx.toString()}
                                                 style={{
-                                                    borderBottom: index !== panelChild1?.children?.length - 1 ? "solid 1px #ebebeb" : "",
+                                                    borderBottom: kdx !== panelChild1?.children?.length - 1 ? "solid 1px #ebebeb" : "",
+                                                    display: "block",
                                                     backgroundColor: "#FFFFFF",
                                                 }}
                                             >
@@ -229,50 +235,52 @@ const CollapsePanel = ({ data }: { data: ITreeData }) => {
                                             </Panel>
                                         ))}
                                     </Collapse>
-                                    <List
-                                        itemLayout="horizontal"
-                                        dataSource={panelChild?.files}
-                                        renderItem={item => (
-                                            <List.Item
-                                                className="cp-hover"
-                                                actions={[
-                                                    <Button
-                                                        type="link"
-                                                        icon={
-                                                            <DownloadOutlined
-                                                                onClick={e => {
-                                                                    e.preventDefault();
-                                                                    handleDownLoadDocument(item);
-                                                                }}
-                                                            />
-                                                        }
-                                                        href="#"
-                                                        key="download"
-                                                    />,
-                                                ]}
-                                                style={{
-                                                    backgroundColor: "#FFFFFF",
-                                                    borderRadius: "8px",
-                                                    marginBottom: "8px",
-                                                    //	border: '1px solid #d9d9d9'
-                                                }}
-                                            >
-                                                <div
-                                                    className="w-full"
-                                                    onClick={e => {
-                                                        e.preventDefault();
-                                                        handleViewDocument(item);
+                                    {(panelChild?.children?.length == 0 || panelChild?.files.length > 0) && (
+                                        <List
+                                            itemLayout="horizontal"
+                                            dataSource={panelChild?.files}
+                                            renderItem={item => (
+                                                <List.Item
+                                                    className="cp-hover"
+                                                    actions={[
+                                                        <Button
+                                                            type="link"
+                                                            icon={
+                                                                <DownloadOutlined
+                                                                    onClick={e => {
+                                                                        e.preventDefault();
+                                                                        handleDownLoadDocument(item);
+                                                                    }}
+                                                                />
+                                                            }
+                                                            href="#"
+                                                            key="download"
+                                                        />,
+                                                    ]}
+                                                    style={{
+                                                        backgroundColor: "#FFFFFF",
+                                                        borderRadius: "8px",
+                                                        marginBottom: "8px",
+                                                        //	border: '1px solid #d9d9d9'
                                                     }}
                                                 >
-                                                    <List.Item.Meta
-                                                        avatar={getFileIconByType(item?.contentType)}
-                                                        title={item?.fileName}
-                                                        description={formatFileSize(item.size || 0)}
-                                                    />
-                                                </div>
-                                            </List.Item>
-                                        )}
-                                    />
+                                                    <div
+                                                        className="w-full"
+                                                        onClick={e => {
+                                                            e.preventDefault();
+                                                            handleViewDocument(item);
+                                                        }}
+                                                    >
+                                                        <List.Item.Meta
+                                                            avatar={getFileIconByType(item?.contentType)}
+                                                            title={item?.fileName}
+                                                            description={formatFileSize(item.size || 0)}
+                                                        />
+                                                    </div>
+                                                </List.Item>
+                                            )}
+                                        />
+                                    )}
                                 </Panel>
                             ))}
                         </Collapse>
@@ -320,7 +328,7 @@ const CollapsePanel = ({ data }: { data: ITreeData }) => {
                     )}
                 </Panel>
             ))}
-            {/* {(panels?.length == 0 || data?.files?.length != 0) && (
+            {(panels?.length == 0 || data?.files?.length != 0) && (
                 <List
                     itemLayout="horizontal"
                     dataSource={data?.files}
@@ -338,7 +346,7 @@ const CollapsePanel = ({ data }: { data: ITreeData }) => {
                         </List.Item>
                     )}
                 />
-            )} */}
+            )}
         </Collapse>
     );
 };

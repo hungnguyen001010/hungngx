@@ -26,9 +26,11 @@ export const makeApiRequest = async <T>(endpoint: string, options: ApiRequestOpt
   const { method = 'GET', headers = {}, body, queryParams, vLang, cache } = options;
   let { next } = options;
 
-  if (!cache && !next) {
-    next = {
-      revalidate: 300
+  if (process.env.NODE_ENV !== 'development') {
+    if (!cache && !next) {
+      next = {
+        revalidate: 300
+      }
     }
   }
 
