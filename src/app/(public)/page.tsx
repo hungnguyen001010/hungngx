@@ -86,7 +86,7 @@ export default async function Home() {
                 <div className="v-container">
                     <CarouselEvent events={events} />
                     <NewsSection
-                        slug="tet-at-ty-nam-2025"
+                        slug="tet-at-ty-2025"
                         type="tag"
                         listIds={[
                             "872029ded75f4ec6a868e1f211fac304",
