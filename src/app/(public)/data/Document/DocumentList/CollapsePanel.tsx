@@ -67,6 +67,7 @@ const CollapsePanel = ({ data }: { data: ITreeData }) => {
     const [activeKey, setActiveKey] = useState<string | string[]>([]);
     const [activeKeyChild, setActiveKeyChild] = useState<string | string[]>([]);
     const [activeKeyChild1, setActiveKeyChild1] = useState<string | string[]>([]);
+    const [activeKeyChild2, setActiveKeyChild2] = useState<string | string[]>([]);
 
     const handleCollapseChange = (key: string | string[]) => {
         setActiveKey(key);
@@ -74,9 +75,11 @@ const CollapsePanel = ({ data }: { data: ITreeData }) => {
     const handleCollapseChangeChild = (key: string | string[]) => {
         setActiveKeyChild(key);
     };
-
     const handleCollapseChangeChild1 = (key: string | string[]) => {
         setActiveKeyChild1(key);
+    };
+    const handleCollapseChangeChild2 = (key: string | string[]) => {
+        setActiveKeyChild2(key);
     };
 
     const handleDownLoadDocument = (item: IResource) => {
@@ -147,7 +150,7 @@ const CollapsePanel = ({ data }: { data: ITreeData }) => {
                 <Panel
                     header={panel?.category?.label}
                     key={idx.toString()}
-                    style={{ borderBottom: idx !== panels.length - 1 ? "solid 1px #ebebeb" : "", display: "block" }}
+                    style={{ borderBottom: idx !== panels.length - 1 ? "solid 1px #ebebeb" : "", display: "block", padding: "4px 0px" }}
                 >
                     {isChild && panel?.children?.length != 0 && (
                         <Collapse
@@ -188,50 +191,124 @@ const CollapsePanel = ({ data }: { data: ITreeData }) => {
                                                     backgroundColor: "#FFFFFF",
                                                 }}
                                             >
-                                                <List
-                                                    itemLayout="horizontal"
-                                                    dataSource={panelChild1?.files}
-                                                    renderItem={item => (
-                                                        <List.Item
-                                                            className="cp-hover"
-                                                            actions={[
-                                                                <Button
-                                                                    type="link"
-                                                                    icon={
-                                                                        <DownloadOutlined
-                                                                            onClick={e => {
-                                                                                e.preventDefault();
-                                                                                handleDownLoadDocument(item);
-                                                                            }}
-                                                                        />
-                                                                    }
-                                                                    href="#"
-                                                                    key="download"
-                                                                />,
-                                                            ]}
+                                                <Collapse
+                                                    activeKey={activeKeyChild2}
+                                                    onChange={handleCollapseChangeChild2}
+                                                    expandIcon={({ isActive }) =>
+                                                        isActive ? <MinusOutlined style={{ color: "black" }} /> : <PlusOutlined style={{ color: "black" }} />
+                                                    }
+                                                    expandIconPosition="right"
+                                                    ghost
+                                                >
+                                                    {panelChild1?.children?.map((panelChild2, hdx) => (
+                                                        <Panel
+                                                            header={panelChild2?.category?.label}
+                                                            key={idx.toString() + "_" + jdx.toString() + "_" + kdx.toString() + "_" + hdx.toString()}
                                                             style={{
+                                                                borderBottom: kdx !== panelChild2?.children?.length - 1 ? "solid 1px #ebebeb" : "",
+                                                                display: "block",
                                                                 backgroundColor: "#FFFFFF",
-                                                                borderRadius: "8px",
-                                                                marginBottom: "8px",
-                                                                //	border: '1px solid #d9d9d9'
                                                             }}
                                                         >
-                                                            <div
-                                                                className="w-full"
-                                                                onClick={e => {
-                                                                    e.preventDefault();
-                                                                    handleViewDocument(item);
+                                                            <List
+                                                                itemLayout="horizontal"
+                                                                dataSource={panelChild2?.files}
+                                                                renderItem={item => (
+                                                                    <List.Item
+                                                                        className="cp-hover pl-2"
+                                                                        actions={[
+                                                                            <Button
+                                                                                type="link"
+                                                                                icon={
+                                                                                    <DownloadOutlined
+                                                                                        onClick={e => {
+                                                                                            e.preventDefault();
+                                                                                            handleDownLoadDocument(item);
+                                                                                        }}
+                                                                                    />
+                                                                                }
+                                                                                href="#"
+                                                                                key="download"
+                                                                            />,
+                                                                        ]}
+                                                                        style={{
+                                                                            backgroundColor: "#FFFFFF",
+                                                                            borderRadius: "8px",
+                                                                            marginBottom: "8px",
+                                                                            //	border: '1px solid #d9d9d9'
+                                                                        }}
+                                                                    >
+                                                                        <div
+                                                                            className="w-full"
+                                                                            onClick={e => {
+                                                                                e.preventDefault();
+                                                                                handleViewDocument(item);
+                                                                            }}
+                                                                        >
+                                                                            <List.Item.Meta
+                                                                                style={{
+                                                                                    alignItems: "center",
+                                                                                }}
+                                                                                avatar={getFileIconByType(item?.contentType)}
+                                                                                title={item?.fileName}
+                                                                                description={formatFileSize(item.size || 0)}
+                                                                            />
+                                                                        </div>
+                                                                    </List.Item>
+                                                                )}
+                                                            />
+                                                        </Panel>
+                                                    ))}
+                                                </Collapse>
+                                                {(panelChild1?.children?.length == 0 || panelChild1?.files.length > 0) && (
+                                                    <List
+                                                        itemLayout="horizontal"
+                                                        dataSource={panelChild1?.files}
+                                                        renderItem={item => (
+                                                            <List.Item
+                                                                className="cp-hover pl-2"
+                                                                actions={[
+                                                                    <Button
+                                                                        type="link"
+                                                                        icon={
+                                                                            <DownloadOutlined
+                                                                                onClick={e => {
+                                                                                    e.preventDefault();
+                                                                                    handleDownLoadDocument(item);
+                                                                                }}
+                                                                            />
+                                                                        }
+                                                                        href="#"
+                                                                        key="download"
+                                                                    />,
+                                                                ]}
+                                                                style={{
+                                                                    backgroundColor: "#FFFFFF",
+                                                                    borderRadius: "8px",
+                                                                    marginBottom: "8px",
+                                                                    //	border: '1px solid #d9d9d9'
                                                                 }}
                                                             >
-                                                                <List.Item.Meta
-                                                                    avatar={getFileIconByType(item?.contentType)}
-                                                                    title={item?.fileName}
-                                                                    description={formatFileSize(item.size || 0)}
-                                                                />
-                                                            </div>
-                                                        </List.Item>
-                                                    )}
-                                                />
+                                                                <div
+                                                                    className="w-full"
+                                                                    onClick={e => {
+                                                                        e.preventDefault();
+                                                                        handleViewDocument(item);
+                                                                    }}
+                                                                >
+                                                                    <List.Item.Meta
+                                                                        style={{
+                                                                            alignItems: "center",
+                                                                        }}
+                                                                        avatar={getFileIconByType(item?.contentType)}
+                                                                        title={item?.fileName}
+                                                                        description={formatFileSize(item.size || 0)}
+                                                                    />
+                                                                </div>
+                                                            </List.Item>
+                                                        )}
+                                                    />
+                                                )}
                                             </Panel>
                                         ))}
                                     </Collapse>
@@ -272,6 +349,9 @@ const CollapsePanel = ({ data }: { data: ITreeData }) => {
                                                         }}
                                                     >
                                                         <List.Item.Meta
+                                                            style={{
+                                                                alignItems: "center",
+                                                            }}
                                                             avatar={getFileIconByType(item?.contentType)}
                                                             title={item?.fileName}
                                                             description={formatFileSize(item.size || 0)}
@@ -291,7 +371,7 @@ const CollapsePanel = ({ data }: { data: ITreeData }) => {
                             dataSource={panel?.files}
                             renderItem={item => (
                                 <List.Item
-                                    className="cp-hover"
+                                    className="cp-hover pl-2"
                                     onClick={e => {
                                         e.preventDefault();
                                         handleViewDocument(item);
@@ -318,6 +398,9 @@ const CollapsePanel = ({ data }: { data: ITreeData }) => {
                                     }}
                                 >
                                     <List.Item.Meta
+                                        style={{
+                                            alignItems: "center",
+                                        }}
                                         avatar={getFileIconByType(item?.contentType)}
                                         title={item?.fileName}
                                         description={formatFileSize(item.size || 0)}
@@ -329,23 +412,46 @@ const CollapsePanel = ({ data }: { data: ITreeData }) => {
                 </Panel>
             ))}
             {(panels?.length == 0 || data?.files?.length != 0) && (
-                <List
-                    itemLayout="horizontal"
-                    dataSource={data?.files}
-                    renderItem={item => (
-                        <List.Item
-                            actions={[<Button type="link" icon={<DownloadOutlined onClick={() => handleDownLoadDocument(item)} />} key="download" />]}
-                            style={{
-                                backgroundColor: "#FFFFFF",
-                                borderRadius: "8px",
-                                marginBottom: "8px",
-                                //	border: '1px solid #d9d9d9'
-                            }}
-                        >
-                            <List.Item.Meta avatar={getFileIconByType(item?.contentType)} title={item?.fileName} description={formatFileSize(item.size || 0)} />
-                        </List.Item>
-                    )}
-                />
+                <ul className="ant-list">
+                    <List
+                        itemLayout="horizontal"
+                        dataSource={data?.files}
+                        renderItem={item => (
+                            <List.Item
+                                className="cp-hover pl-2"
+                                actions={[
+                                    <Button
+                                        type="link"
+                                        icon={
+                                            <DownloadOutlined
+                                                onClick={e => {
+                                                    e.preventDefault();
+                                                    handleDownLoadDocument(item);
+                                                }}
+                                            />
+                                        }
+                                        key="download"
+                                    />,
+                                ]}
+                                style={{
+                                    backgroundColor: "#FFFFFF",
+                                    borderRadius: "8px",
+                                    marginBottom: "8px",
+                                    //	border: '1px solid #d9d9d9'
+                                }}
+                            >
+                                <List.Item.Meta
+                                    style={{
+                                        alignItems: "center",
+                                    }}
+                                    avatar={getFileIconByType(item?.contentType)}
+                                    title={item?.fileName}
+                                    description={formatFileSize(item.size || 0)}
+                                />
+                            </List.Item>
+                        )}
+                    />
+                </ul>
             )}
         </Collapse>
     );

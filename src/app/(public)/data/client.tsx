@@ -10,8 +10,9 @@ import { ITreeData } from "@/models/treeData";
 import ModelViewer from "./ModelViewer";
 
 const ClientCommopment = ({ listData }: { listData: ITreeData[] }) => {
-    const listColorTitle = ["bg-[#D5F1E1]", "bg-[#d1dff0]", "bg-[#dacff0]", "bg-[#D5F1E1]", "bg-[#fff3d1]", "bg-[#EEEEEE]", "bg-[#d1dff0]"];
+    const listColorTitle = ["#D5F1E1", "#d1dff0", "#dacff0", "#D5F1E1", "#fff3d1", "#EEEEEE", "#d1dff0"];
     const listColorBody = ["#f7fffb", "#f6faff", "#f9f6fe", "#f7fffb", "#fffaec", "#ffffff", "#f6faff"];
+    const listColorBoder = ["#D5F1E1", "#D1DFF0", "#D1DFF0", "#D5F1E1", "#FFF3D1", "#E2E2E2", "#f6faff"];
 
     return (
         <div className="w-full flex-center">
@@ -39,6 +40,7 @@ const ClientCommopment = ({ listData }: { listData: ITreeData[] }) => {
                             <Col key={idx} xs={24} sm={12} md={12}>
                                 <DocCard
                                     data={e}
+                                    bgBoder={listColorBoder[idx % listColorBody.length]}
                                     bgPanel={listColorBody[idx % listColorBody.length]}
                                     bgTitle={listColorTitle[idx % listColorTitle.length]}
                                 ></DocCard>

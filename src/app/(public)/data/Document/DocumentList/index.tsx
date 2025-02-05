@@ -10,7 +10,6 @@ import ProgramCard from "./ProgramCard";
 import ExpertiseCard from "./ExpertiseCard";
 import SectorDataCard from "./SectorDataCard";
 import OrganizationCard from "./OrganizationCard";
-import DocCard from "./DocCard";
 
 const { Content } = Layout;
 const { Panel } = Collapse;

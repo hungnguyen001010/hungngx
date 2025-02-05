@@ -298,6 +298,13 @@ h6 {
     line-height: 57.2px;
 }
 
+.finter-700-data {
+    font-family: Inter;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 21px;
+}
+
 .font-inter-28px {
     font-family: Inter;
     font-size: 28px;
