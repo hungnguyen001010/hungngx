@@ -70,8 +70,8 @@ export default function ClientCommopment({ author }: { author: IAuthor }) {
       return;
     }
     dispatch(fetchRelationAuthorEventAsync({ id: userId }));
-    dispatch(fetchPostsByFigureAsync({ userId: author?.userId, page: 0, pageSize: 18 }));
-  }, [statusUser, dispatch]);
+    dispatch(fetchPostsByFigureAsync({ userId: userId, page: 0, pageSize: 18 }));
+  }, [userId, statusUser, dispatch]);
 
   if (!userId) {
     return (

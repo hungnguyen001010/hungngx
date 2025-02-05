@@ -43,7 +43,7 @@ const ActionBar = ({
             return;
         }
         dispatch(fetchBookmarkAsync({ id: postId, type: type }));
-    }, [postId, type, statusUser, dispatch]);
+    }, [postId, fetchData, type, statusUser, dispatch]);
 
     const handleShareLink = () => {
         usePopupShareLink(link, hashtag);

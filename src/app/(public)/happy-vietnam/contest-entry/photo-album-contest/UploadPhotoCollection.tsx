@@ -29,7 +29,7 @@ const UploadPhotoCollection: React.FC<IUploadPhotoCollectionProps> = ({
         if (resetPhotoCollection) {
             onChange(null);
         }
-    }, [resetPhotoCollection]);
+    }, [onChange, resetPhotoCollection]);
     const {  t} = useAuth();
     const generateThumbnailFromImage = (imageFile: File): Promise<File> => {
         return new Promise((resolve, reject) => {

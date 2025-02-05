@@ -39,7 +39,7 @@ const CategoryInfo = ({ category, categoryChild }: { category: ICategory; catego
                 more: false,
             }),
         );
-    }, [category, dispatch]);
+    }, [category.categoryId, categoryChild, dispatch]);
 
     if (!more && posts.length == 0) {
         return (

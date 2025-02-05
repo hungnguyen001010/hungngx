@@ -39,7 +39,7 @@ const HeroSectionEvent = ({ type }: { type: number }) => {
         }
         dispatch(reSetHeroEvents());
         dispatch(fetchHeroEventsByDateAsync({ date: 0, page: 0, pageSize: 12 }));
-    }, [statusUser, dispatch]);
+    }, [type, statusUser, dispatch]);
 
     const size = eventHeroFulls.length;
     const limit = Math.min(size, 6);

@@ -24,7 +24,7 @@ const CategoryInfo = ({ category }: { category: ICategory }) => {
 
     useEffect(() => {
         dispatch(fetchPostsByCategoryIdAsync({ categoryId: category.categoryId, page: 0, pageSize: 24, more: false }));
-    }, [category, dispatch]);
+    }, [category.categoryId, dispatch]);
 
     return (
         <div className="w-full max-w-[1192px]">
