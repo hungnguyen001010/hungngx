@@ -16,7 +16,7 @@ import HappyVietNameSection from "@/layouts/HomeLayout/components/HappyVietNam";
 import Multimedia from "@/layouts/HomeLayout/components/Multimedia";
 import HomeVideoGallery from "@/layouts/HomeLayout/components/HomeVideoGallery";
 import NewsSectionHome from "@/layouts/original/components/NewsSectionHome";
-import { getEvents } from "@/modules/events/get-event";
+import { getEvents, getEventTops } from "@/modules/events/get-event";
 import { getCategoryBySlug } from "@/modules/categories/get-category";
 import "./page.css";
 import { getTagBySlug } from "@/modules/tags/get-tag";
@@ -75,7 +75,7 @@ export default async function Page({ params: { slug = "" } }: { params: { slug: 
     }
 
     const postHeros = await getPostByCategories(["0599256757e84a2b9506a0d7367f24a2", "a06d17f7097845f99f398a3072c3c1fd"], 6);
-    const events = await getEvents();
+    const events = await getEventTops();
 
     const postsFigure = await getPostByCategory("301f71262c72446aa4b29878e421ab4b", 6);
     const postsFigureCate = await getCategoryBySlug("figure");

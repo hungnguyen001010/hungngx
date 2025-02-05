@@ -34,7 +34,7 @@ const docViewerSlice = createSlice({
         openDoc: (state, action) => {
             let url = action.payload?.url
             if (action.payload?.type?.includes("pdf")) {
-                url = "https://www.vietnam.vn/wp-viewer-pdf.php?url=" + encodeURIComponent(url);
+                url = "https://archive.vietnam.vn/wp-viewer-pdf.php?url=" + encodeURIComponent(url);
                 state.type = "PDF";
             } else {
                 url = "https://view.officeapps.live.com/op/embed.aspx?src=" + encodeURIComponent(url);

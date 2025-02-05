@@ -78,6 +78,10 @@ export interface GetPostDetailResponse {
     newspage: IPostDetail;
 }
 
+export interface GetTopEventResponse {
+    topEvent: IEvent[];
+}
+
 export interface GetListEventResponse {
     listEvent: IEvent[];
 }

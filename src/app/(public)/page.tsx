@@ -3,7 +3,7 @@ import { getPostByCategory, getPostByTag, getPostByTags } from "@/modules/pages/
 import React from "react";
 import { LayoutMain } from "./layout";
 import CarouselEvent from "@/components/client/pages/home/carousel-event";
-import { getEvents } from "@/modules/events/get-event";
+import { getEvents, getEventTops } from "@/modules/events/get-event";
 import { getCategoryBySlug } from "@/modules/categories/get-category";
 import HappyVietNameSection from "@/layouts/HomeLayout/components/HappyVietNam";
 import HomeVideoGallery from "@/layouts/HomeLayout/components/HomeVideoGallery";
@@ -75,7 +75,7 @@ async function NewsSection({ slug, type, listIds }: { slug: string; type: string
 }
 
 export default async function Home() {
-    const events = await getEvents();
+    const events = await getEventTops();
 
     const postsVideo = await getPostByCategory("7d11554a79a34e10a4fa77bb2bdc7204", 4);
     const hero = ["55a162cb88a448e896ffe3eee6d2ecdb", "966830a9d2ea440d8c6946d1e1b08c20", "0599256757e84a2b9506a0d7367f24a2"];

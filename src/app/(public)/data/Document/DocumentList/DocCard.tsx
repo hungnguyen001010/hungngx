@@ -7,6 +7,7 @@ import { ITreeData } from "@/models/treeData";
 import CollapsePanel from "./CollapsePanel";
 
 export default function DocCard({ data, bgPanel, bgTitle }: { data: ITreeData; bgPanel: string; bgTitle: string }) {
+    console.log('data', data)
     return (
         <Card
             title={data?.category?.label}
