@@ -48,7 +48,7 @@ export default async function Page() {
                 }}
             >
                 <div className="w-full flex-center">
-                    <CategoryInfo category={category} />
+                    <CategoryInfo category={category} categoryChild={categoryChild} />
                 </div>
             </div>
         </LayoutMain>

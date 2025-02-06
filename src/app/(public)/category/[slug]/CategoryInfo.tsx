@@ -5,12 +5,12 @@ import { useEffect, useState } from "react";
 import { ICategory } from "@/models/category";
 import { RootState, useAppDispatch } from "@/store/store";
 import { useSelector } from "react-redux";
-import { fetchPostsByCategoryIdAsync } from "@/action/postSlice";
+import { fetchPostsByCategoryIdAsync, fetchPostsByMutilCategoryIdAsync } from "@/action/postSlice";
 import { Button } from "antd";
 import { PostAuthorSectionCard } from "@/components/PostAuthorSectionCard";
 import { useAuth } from "@/providers/auth";
 
-const CategoryInfo = ({ category }: { category: ICategory }) => {
+const CategoryInfo = ({ category, categoryChild }: { category: ICategory ; categoryChild: ICategory[]}) => {
     const dispatch = useAppDispatch();
     const posts = useSelector((state: RootState) => state.posts.posts);
     const page = useSelector((state: RootState) => state.posts.page);
@@ -19,12 +19,26 @@ const CategoryInfo = ({ category }: { category: ICategory }) => {
     const { t } = useAuth();
 
     const handleFetchMoreItem = () => {
-        dispatch(fetchPostsByCategoryIdAsync({ categoryId: category.categoryId, page: page, pageSize: 24, more: true }));
+        dispatch(
+            fetchPostsByMutilCategoryIdAsync({
+                categoryIds: [category.categoryId]?.concat(categoryChild?.map(e => e.categoryId) || []),
+                page: page,
+                pageSize: 24,
+                more: true,
+            }),
+        );
     };
 
     useEffect(() => {
-        dispatch(fetchPostsByCategoryIdAsync({ categoryId: category.categoryId, page: 0, pageSize: 24, more: false }));
-    }, [category.categoryId, dispatch]);
+        dispatch(
+            fetchPostsByMutilCategoryIdAsync({
+                categoryIds: [category.categoryId]?.concat(categoryChild?.map(e => e.categoryId) || []),
+                page: 0,
+                pageSize: 24,
+                more: false,
+            }),
+        );
+    }, [category.categoryId, categoryChild, dispatch]);
 
     return (
         <div className="w-full max-w-[1192px]">

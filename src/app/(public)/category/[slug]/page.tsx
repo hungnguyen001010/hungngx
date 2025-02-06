@@ -57,7 +57,7 @@ export default async function Page({ params: { slug = "home" } }) {
                 }}
             >
                 <div className="w-full flex-center">
-                    <CategoryInfo category={category} />
+                    <CategoryInfo category={category} categoryChild={categoryChild} />
                 </div>
             </div>
         </LayoutMain>
