@@ -19,7 +19,7 @@ const ListItem = ({ post, type, isShowBottomIcon = true, newTab = false }: { pos
     const { isMobile, useOpen } = useAuth();
     const dispatch = useAppDispatch();
 
-    const { usePopupShareLink } = useAuth();
+    const { usePopupShareLink, getLink } = useAuth();
     const handleBookmark = () => {
         if (post.bookmark) {
             dispatch(postDeleteBookmarkAsync({ id: post.id, type }));
@@ -76,7 +76,7 @@ const ListItem = ({ post, type, isShowBottomIcon = true, newTab = false }: { pos
                                     ) : (
                                         <OutlineBookmarkIcon className="w-5 h-5 cursor-pointer" onClick={handleBookmark} />
                                     )}
-                                    <ShareIcon className="w-5 h-5 cp-hover" onClick={() => usePopupShareLink(getLinkPost(post.slug))} />
+                                    <ShareIcon className="w-5 h-5 cp-hover" onClick={() => usePopupShareLink(getLink(MAP_WEB_DOMAIN.POST, post.slug, '_blank'))} />
                                 </div>
                             )}
                         </div>

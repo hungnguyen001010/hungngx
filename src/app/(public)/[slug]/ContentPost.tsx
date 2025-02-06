@@ -12,19 +12,20 @@ import { useSelector } from "react-redux";
 import { useAuth } from "@/providers/auth";
 import { getPostAsync } from "@/action/postDetailSlice";
 import { useServerInsertedHTML } from "next/navigation";
-import { META_DATA } from "@/common/constant";
+import { MAP_WEB_DOMAIN, META_DATA } from "@/common/constant";
 
 const ContentPost = ({ postDetail }: { postDetail: IPostDetail }) => {
     const records = useSelector((state: RootState) => state.comment.records);
     const commentCount = records[postDetail?.id]?.commentCounter || 0;
 
     const hashtag = postDetail.tags?.map(e => e.label);
-    const link = getLinkPost(postDetail?.slug);
 
     // const postDetail = await getPostBySlug(slug);
     const dispatch = useAppDispatch();
 
-    const { statusUser, profile, useActionPermisson } = useAuth();
+    const { statusUser, profile, useActionPermisson, getLink } = useAuth();
+
+    const link = getLink(MAP_WEB_DOMAIN.POST, postDetail?.slug, '_blank');
 
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {

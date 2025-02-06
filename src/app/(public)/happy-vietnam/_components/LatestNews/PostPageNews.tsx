@@ -11,6 +11,7 @@ import { useAppDispatch } from "@/store/store";
 import { postShareLinkSubmissionAsync, postVoteSubmissionAsync, setPopupSubmission } from "@/action/happySlice";
 import { useAuth } from "@/providers/auth";
 import { useRouter } from "next/navigation";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
 
 const { Header, Content } = Layout;
 const { Title, Paragraph, Text, Link } = Typography;
@@ -20,7 +21,7 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
     const dispatch = useAppDispatch();
     // const pageSize = useSelector((state: RootState) => state.happy.pageSize);
     // const search = useSelector((state: RootState) => state.happy.search);
-    const { useActionPermisson, usePopupShareLink, t } = useAuth();
+    const { useActionPermisson, usePopupShareLink, getLink,  t } = useAuth();
     const router = useRouter();
 
     const handleVoteClick = (vote: boolean) => {
@@ -35,7 +36,8 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
         navigator.clipboard.writeText(url);
     };
 
-    const linkDetail = getLinkSubmissionDetail(submission?.submissionId);
+    const linkDetail = getLink(MAP_WEB_DOMAIN.SUBMISSION, submission?.submissionId, '_blank');
+
     const authorUrl = getS3URL(submission?.author?.avatarUrl);
 
     return (

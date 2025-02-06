@@ -15,6 +15,7 @@ import { popupShareLink } from "@/action/popupModalSlice";
 import { getLinkSubmissionDetail, getS3URL } from "@/utils/url-utils";
 import { Button, Typography } from "antd";
 import PostComment from "@/components/PostComment/PostComment";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
 const { Title, Paragraph, Text, Link } = Typography;
 
 const AuthorPost = ({ submission }: { submission: ISubmission }) => {
@@ -85,7 +86,7 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
     const records = useSelector((state: RootState) => state.comment.records);
     const submission = useSelector((state: RootState) => state.happy.submissionModel.submission) || submissionServer;
     const commentCount = records[submissionServer?.submissionId]?.commentCounter || 0;
-    const { statusUser, t } = useAuth();
+    const { statusUser, t, getLink } = useAuth();
 
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {
@@ -98,7 +99,7 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
         dispatch(postShareLinkSubmissionAsync({ id: submission.submissionId }));
     };
 
-    const linkDetail = getLinkSubmissionDetail(submission?.submissionId);
+    const linkDetail = getLink(MAP_WEB_DOMAIN.SUBMISSION, submission?.submissionId, '_blank');
 
     return (
         <div className="w-full">

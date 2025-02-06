@@ -24,7 +24,7 @@ const ListItem = ({ event, type }: { event: IEvent; type: string }) => {
     const { isMobile, useOpen } = useAuth();
     const dispatch = useAppDispatch();
 
-    const { usePopupShareLink } = useAuth();
+    const { usePopupShareLink , getLink} = useAuth();
     const handleBookmark = () => {
         // if (event.followed) {
         //     dispatch(postDeleteBookmarkAsync({ id: event.eventId, type }));
@@ -70,7 +70,7 @@ const ListItem = ({ event, type }: { event: IEvent; type: string }) => {
                                 ) : (
                                     <StarIcon className="w-5 h-5 cursor-pointer" onClick={handleBookmark} />
                                 )}
-                                <ShareIcon className="w-5 h-5 cp-hover" onClick={() => usePopupShareLink(getLinkEvents(event.slug))} />
+                                <ShareIcon className="w-5 h-5 cp-hover" onClick={() => usePopupShareLink(getLink(MAP_WEB_DOMAIN.EVENTS, event.slug, '_blank'))} />
                             </div>
                         </div>
                     }

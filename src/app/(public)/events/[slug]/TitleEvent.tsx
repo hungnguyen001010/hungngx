@@ -113,7 +113,7 @@ export default function BodyEvent({ detailEvent }: { detailEvent: IEventDetail }
                         shape="round"
                         className="flex overflow-hidden flex-1 gap-2 justify-center items-center py-2.5 px-4 bg-white border border-gray-100"
                         icon={<IconBack />}
-                        onClick={() => usePopupShareLink(getLink(MAP_WEB_DOMAIN.EVENTS, detailEvent.slug))}
+                        onClick={() => usePopupShareLink(getLink(MAP_WEB_DOMAIN.EVENTS, detailEvent.slug, "_blank"))}
                     ></Button>
                 </div>
             </div>
