@@ -11,7 +11,7 @@ export const getCommentByMe = async (page: number, pageSize: number) => {
 };
 
 export const getCommentByPostId = async (postId: string, type: string) => {
-    const data = await getApiRequest<ListCommentResponse>(`/comment/list?postId=${postId}&type=${type}`);
+    const data = await getApiRequest<ListCommentResponse>(`/comment/list?postId=${postId}&type=${type}&status=APPROVE`);
 
     if (!data || !data.success || !data.data) {
         return null;
