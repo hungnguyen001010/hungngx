@@ -72,7 +72,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
                 author={<a>{reply.author?.displayName}</a>}
                 avatar={<Avatar src={getS3URL(reply.author?.avatar || reply.author?.avatarUrl)} alt={reply.author?.displayName} />}
                 content={reply.textComment}
-                datetime={<Tooltip title={getFullDate(reply.tsUpdated)}>{formatDate(reply.tsUpdated)}</Tooltip>}
+                datetime={<Tooltip title={getFullDate(reply.tsCreated)}>{formatDate(reply.tsCreated)}</Tooltip>}
                 actions={[
                     <span
                         key={"1"}
@@ -143,7 +143,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
         // if (key === "1") {
         //     setSortedByLikes([...comments].sort((a, b) => b.likeCount - a.likeCount));
         // } else if (key === "2") {
-        //     setSortedByDate([...comments].sort((a, b) => new Date(b.tsUpdated).getTime() - new Date(a.tsUpdated).getTime()));
+        //     setSortedByDate([...comments].sort((a, b) => new Date(b.tsCreated).getTime() - new Date(a.tsCreated).getTime()));
         // }
     };
 
@@ -180,8 +180,8 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
                                 avatar={<Avatar src={getS3URL(comment.author?.avatar || comment.author?.avatarUrl)} alt={comment.author?.displayName} />}
                                 content={comment.textComment}
                                 datetime={
-                                    <Tooltip title={getFullDate(comment.tsUpdated)}>
-                                        <span>{formatDate(comment.tsUpdated)}</span>
+                                    <Tooltip title={getFullDate(comment.tsCreated)}>
+                                        <span>{formatDate(comment.tsCreated)}</span>
                                     </Tooltip>
                                 }
                                 actions={[
@@ -238,7 +238,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
                     <List
                         className="comment-list"
                         itemLayout="horizontal"
-                        dataSource={[...comments].sort((a, b) => moment(b.tsUpdated).toDate().getTime() - moment(a.tsUpdated).toDate().getTime())}
+                        dataSource={[...comments].sort((a, b) => moment(b.tsCreated).toDate().getTime() - moment(a.tsCreated).toDate().getTime())}
                         renderItem={comment => (
                             <Comment
                                 key={comment.commentId}
@@ -246,8 +246,8 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
                                 avatar={<Avatar src={getS3URL(comment.author?.avatar || comment.author?.avatarUrl)} alt={comment.author?.displayName} />}
                                 content={comment.textComment}
                                 datetime={
-                                    <Tooltip title={getFullDate(comment.tsUpdated)}>
-                                        <span>{formatDate(comment.tsUpdated)}</span>
+                                    <Tooltip title={getFullDate(comment.tsCreated)}>
+                                        <span>{formatDate(comment.tsCreated)}</span>
                                     </Tooltip>
                                 }
                                 actions={[

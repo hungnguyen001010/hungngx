@@ -45,8 +45,11 @@ const CommentActivity = () => {
                                 borderBlockEnd: "1px solid rgba(5, 5, 5, 0.06)",
                             }}
                         >
-                            <Tooltip title={getFullDate(comment.tsUpdated)}>
-                                <Typography.Text className="text-gray-400">{formatDate(comment.tsUpdated)}</Typography.Text>
+                            <Tooltip title={getFullDate(comment.tsCreated)}>
+                                <Typography.Text className={comment.status == "REJECT" ? "text-red-400" : "text-gray-400"}>
+                                    {formatDate(comment.tsCreated)}{" "}
+                                    {comment.status == "WATING" ? "(Chờ xác nhận)" : comment.status == "REJECT" ? "(Từ chối)" : ""}
+                                </Typography.Text>
                             </Tooltip>
 
                             {comment?.parent && (
@@ -55,6 +58,8 @@ const CommentActivity = () => {
                                     <Typography.Text className="text-gray-400">
                                         {" "}
                                         Trả lời {comment?.parent?.author?.userId == profile.userId ? "chính bạn" : comment?.parent?.author?.displayName}
+                                        {" "}
+                                        {comment.status == "WATING" ? "(Chờ xác nhận)" : comment.status == "REJECT" ? "(Từ chối)" : ""}
                                     </Typography.Text>
                                 </div>
                             )}
