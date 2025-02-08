@@ -96,12 +96,7 @@ const LoginForm: React.FC = () => {
                     <div className="w-full max-w-md h-full flex flex-col justify-center bg-white">
                         <div className="flex flex-col items-center mt-4 px-8  gap-[12px]">
                             <div className="flex items-center">
-                                <img
-                                    src={getLinkStatic("images/full-logo.png")}
-                                    alt="vietnam-icon"
-                                    className="h-12 w-30"
-                                    onClick={() => gotoHome()}
-                                />
+                                <img src={getLinkStatic("images/full-logo.png")} alt="vietnam-icon" className="h-12 w-30" onClick={() => gotoHome()} />
                             </div>
                             <div className="text-center text-[#142A6C] font-bold text-2xl">
                                 <p className="mb-0 leading-35">{t("share.login")}</p>
@@ -206,11 +201,11 @@ const LoginForm: React.FC = () => {
                             <div className="mt-4 flex items-center">
                                 <label className="text-sm text-gray-700" htmlFor="acceptTerms">
                                     Bạn đăng nhập là đồng ý với{" "}
-                                    <a href={getLinkVietnamPage("/docx/chinh_sac_bao_mat.docx")} className="text-primary hover:text-blue-700 underline">
+                                    <a href={getLink(MAP_WEB_DOMAIN.POST, "/terms-of-use", "_blank")} className="text-primary hover:text-blue-700 underline">
                                         điều khoản sử dụng{" "}
                                     </a>
                                     và
-                                    <a href={getLinkVietnamPage("/docx/chinh_sac_bao_mat.docx")} className="text-primary hover:text-blue-700 underline">
+                                    <a href={getLink(MAP_WEB_DOMAIN.POST, "/privacy-policy", "_blank")} className="text-primary hover:text-blue-700 underline">
                                         {" "}
                                         chính sách bảo mật{" "}
                                     </a>
@@ -335,7 +330,7 @@ const LoginForm: React.FC = () => {
                         <div className="mt-4 text-center">
                             <p className="text-sm text-gray-700">
                                 {t("page.login.no_account_yet")}{" "}
-                                <LinkHref href="signup"  type={MAP_WEB_DOMAIN.ID} target="_self" className="text-primary hover:text-blue-700 font-bold">
+                                <LinkHref href="signup" type={MAP_WEB_DOMAIN.ID} target="_self" className="text-primary hover:text-blue-700 font-bold">
                                     {t("share.register")}
                                 </LinkHref>
                             </p>
@@ -343,11 +338,11 @@ const LoginForm: React.FC = () => {
                         <div className="mt-4 flex items-center">
                             <label className="text-sm text-gray-700" htmlFor="acceptTerms">
                                 Bạn đăng nhập là đồng ý với{" "}
-                                <a href={getLinkVietnamPage("/docx/chinh_sac_bao_mat.docx")} className="text-primary hover:text-blue-700 underline">
+                                <a href={getLink(MAP_WEB_DOMAIN.POST, "/terms-of-use", "_blank")} className="text-primary hover:text-blue-700 underline">
                                     điều khoản sử dụng{" "}
                                 </a>
                                 và
-                                <a href={getLinkVietnamPage("/docx/chinh_sac_bao_mat.docx")} className="text-primary hover:text-blue-700 underline">
+                                <a href={getLink(MAP_WEB_DOMAIN.POST, "/privacy-policy", "_blank")} className="text-primary hover:text-blue-700 underline">
                                     {" "}
                                     chính sách bảo mật{" "}
                                 </a>

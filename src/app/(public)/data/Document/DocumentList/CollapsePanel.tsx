@@ -139,10 +139,10 @@ const CollapsePanel = ({ data: treeData }: { data: ITreeData }) => {
         function traverse(obj: ITreeData, isSubCate: boolean) {
             if (Array.isArray(obj.children)) {
                 let hasChild = false;
-                let childrenNew = [];
-                let filesNew = [];
+                const childrenNew = [];
+                const filesNew = [];
                 for (let i = 0; i < obj.children.length; i++) {
-                    let objChild = traverse(obj.children[i], isSubCate || obj.category.slug == category);
+                    const objChild = traverse(obj.children[i], isSubCate || obj.category.slug == category);
                     if (objChild) {
                         hasChild = true;
                         childrenNew.push(objChild);

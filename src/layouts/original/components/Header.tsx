@@ -21,6 +21,7 @@ import KoreanFlagIcon from "@/components/Icons/KoreanFlagIcon";
 import JapaneseFlagIcon from "@/components/Icons/JapaneseFlagIcon";
 import GermanFlagIcon from "@/components/Icons/GermanFlagIcon";
 import FrenchFlagIcon from "@/components/Icons/FrenchFlagIcon";
+import { Button } from "antd";
 
 interface LanguageOption {
     icon: JSX.Element;
@@ -30,7 +31,7 @@ interface LanguageOption {
 
 const AuthenTitle = () => {
     const { profile } = useAuth();
-    const { t, getLink } = useAuth();
+    const { t, getLink, isMobile } = useAuth();
     const pathname = usePathname();
 
     if (
@@ -47,9 +48,9 @@ const AuthenTitle = () => {
             url = url + "?callback=" + encodeURIComponent(window.location.href);
         }
         return (
-            <ButtonLink className="bg-[#1A2672] w-[115px]" href={url}>
+            <Button type="primary" onClick={() => {}} className="w-[115px] h-[40px]">
                 {t("share.login")}
-            </ButtonLink>
+            </Button>
         );
     }
     return <UserInfo profile={profile} />;

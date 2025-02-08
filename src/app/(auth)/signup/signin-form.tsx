@@ -212,11 +212,11 @@ const SigninForm: React.FC = () => {
                             <div className="mt-4 flex items-center">
                                 <label className="text-sm text-gray-700" htmlFor="acceptTerms">
                                     Bạn đăng ký là đồng ý với{" "}
-                                    <a href={getLinkVietnamPage("/docx/chinh_sac_bao_mat.docx")} className="text-primary hover:text-blue-700 underline">
+                                    <a href={getLink(MAP_WEB_DOMAIN.POST, "/terms-of-use", "_blank")} className="text-primary hover:text-blue-700 underline">
                                         điều khoản sử dụng{" "}
                                     </a>
                                     và
-                                    <a href={getLinkVietnamPage("/docx/chinh_sac_bao_mat.docx")} className="text-primary hover:text-blue-700 underline">
+                                    <a href={getLink(MAP_WEB_DOMAIN.POST, "/privacy-policy", "_blank")} className="text-primary hover:text-blue-700 underline">
                                         {" "}
                                         chính sách bảo mật{" "}
                                     </a>
@@ -347,11 +347,11 @@ const SigninForm: React.FC = () => {
                         <div className="mt-4 flex items-center">
                             <label className="text-sm text-gray-700" htmlFor="acceptTerms">
                                 Bạn đăng ký là đồng ý với{" "}
-                                <a href={getLinkVietnamPage("/docx/chinh_sac_bao_mat.docx")} className="text-primary hover:text-blue-700 underline">
+                                <a href={getLink(MAP_WEB_DOMAIN.POST, "/terms-of-use", "_blank")} className="text-primary hover:text-blue-700 underline">
                                     điều khoản sử dụng{" "}
                                 </a>
                                 và
-                                <a href={getLinkVietnamPage("/docx/chinh_sac_bao_mat.docx")} className="text-primary hover:text-blue-700 underline">
+                                <a href={getLink(MAP_WEB_DOMAIN.POST, "/privacy-policy", "_blank")} className="text-primary hover:text-blue-700 underline">
                                     {" "}
                                     chính sách bảo mật{" "}
                                 </a>
