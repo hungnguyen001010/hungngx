@@ -61,7 +61,7 @@ const CommentActivity = () => {
                                     <ArrowTurnDownRightIcon className="w-5 h-5 text-gray-400" />
                                     <Typography.Text className="text-gray-400">
                                         {" "}
-                                        {t("share.replay")}{" "}
+                                        {t("share.relay")}{" "}
                                         {comment?.parent?.author?.userId == profile.userId ? t("new.is_you") : comment?.parent?.author?.displayName}{" "}
                                         {comment.status == "WATING"
                                             ? "(" + t("new.wating_approve") + ")"
