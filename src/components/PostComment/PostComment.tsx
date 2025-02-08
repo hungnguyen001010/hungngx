@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { List, Avatar, Tooltip, Tabs, Button, Typography } from "antd";
-import { LikeOutlined, SendOutlined } from "@ant-design/icons";
+import { List, Avatar, Tooltip, Tabs, Button, Typography, Modal, Space } from "antd";
+import { CheckCircleFilled, LikeOutlined, SendOutlined } from "@ant-design/icons";
 import moment from "moment";
 import { Comment } from "@ant-design/compatible";
 import TextArea from "antd/es/input/TextArea";
@@ -14,6 +14,7 @@ import { useSelector } from "react-redux";
 import { RootState, useAppDispatch } from "@/store/store";
 import { useAuth } from "@/providers/auth";
 import { fetchCommentSubmissionAsync, postCommentSubmissionAsync, postLikeCommentSubmissionAsync } from "@/action/commentSlice";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
 
 const { TabPane } = Tabs;
 
@@ -31,11 +32,12 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
     // const [sortedByLikes, setSortedByLikes] = useState<IComment[]>([]);
     // const [sortedByDate, setSortedByDate] = useState<IComment[]>([]);
     const [commenting, setCommenting] = useState<boolean>(false);
+    const [openModal, setOpenModal] = useState<boolean>(false);
 
     const dispatch = useAppDispatch();
 
     const records = useSelector((state: RootState) => state.comment.records);
-    const { statusUser, useActionPermisson, t } = useAuth();
+    const { statusUser, useActionPermisson, t, useOpen, isMobile } = useAuth();
 
     const comments = records[postId]?.comments || [];
     const commentCount = records[postId]?.commentCounter || 0;
@@ -52,6 +54,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
             dispatch(postCommentSubmissionAsync({ id: postId, type: type, textComment: comment, parentId: parentId })).then(action => {
                 if (postCommentSubmissionAsync.fulfilled.match(action)) {
                     resolve(true);
+                    setOpenModal(true);
                 } else {
                     resolve(false);
                 }
@@ -314,6 +317,60 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
                     </div>
                 </>
             )}
+
+            <Modal
+                title={null}
+                open={openModal}
+                onClose={() => setOpenModal(false)}
+                onCancel={() => setOpenModal(false)}
+                closeIcon={null}
+                footer={
+                    <div className={`w-full flex justify-between gap-3 ${isMobile ? "flex-col" : "flex-row"}`}>
+                        <Button
+                            type="default"
+                            className="w-full h-[38px]"
+                            onClick={() => {
+                                setOpenModal(false);
+                            }}
+                        >
+                            Xác nhận
+                        </Button>
+                        <Button
+                            type="primary"
+                            className="w-full h-[38px]"
+                            onClick={() => {
+                                useOpen(MAP_WEB_DOMAIN.VIETNAM, "profile/comment-activity", "_blank");
+                            }}
+                        >
+                            Theo dõi bình luận của bạn
+                        </Button>
+                    </div>
+                }
+            >
+                <Space
+                    style={{
+                        display: "flex",
+                        justifyContent: "center",
+                        marginBottom: 16,
+                        flexDirection: "column",
+                        gap: "20px",
+                    }}
+                    wrap
+                >
+                    <CheckCircleFilled
+                        width={48}
+                        height={48}
+                        style={{
+                            fontSize: "48px",
+                            color: "#D1FAE5",
+                        }}
+                    />
+                    <div className="flex-center flex-col gap-2">
+                        <span className="finter-6-mediun text-gray-900">Gửi bình luận thành công</span>
+                        <span className="finter-tech text-gray-500">Bình luận của bạn đã được gửi, đang chờ phê duyệt</span>
+                    </div>
+                </Space>
+            </Modal>
         </div>
     );
 };

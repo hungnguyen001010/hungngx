@@ -37,6 +37,10 @@
     height: 600px;
 }
 
+.post-detail-body img {
+    margin-bottom: 1rem;
+}
+
 @media (max-width: 768px) {
     .ql-video {
         width: 100%;
