@@ -48,7 +48,7 @@ const CommentActivity = () => {
                             <Tooltip title={getFullDate(comment.tsCreated)}>
                                 <Typography.Text className={comment.status == "REJECT" ? "text-red-400" : "text-gray-400"}>
                                     {formatDate(comment.tsCreated)}{" "}
-                                    {comment.status == "WATING"
+                                    {comment.status == "WAITING"
                                         ? "(" + t("new.wating_approve") + ")"
                                         : comment.status == "REJECT"
                                         ? "(" + t("share.no") + ")"
@@ -63,7 +63,7 @@ const CommentActivity = () => {
                                         {" "}
                                         {t("share.relay")}{" "}
                                         {comment?.parent?.author?.userId == profile.userId ? t("new.is_you") : comment?.parent?.author?.displayName}{" "}
-                                        {comment.status == "WATING"
+                                        {comment.status == "WAITING"
                                             ? "(" + t("new.wating_approve") + ")"
                                             : comment.status == "REJECT"
                                             ? "(" + t("share.no") + ")"
