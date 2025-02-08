@@ -186,7 +186,7 @@ const happySlice = createSlice({
             state.submissions = [];
             state.page = 0;
             state.search = { ...action.payload };
-            if (state.search.sort == 'random') {
+            if (state.search?.sort == 'random') {
                 state.search.random = new Date().getTime() % 10000;
             } else {
                 state.search.random = 0;
