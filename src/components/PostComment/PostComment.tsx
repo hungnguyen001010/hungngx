@@ -193,7 +193,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
                                         style={{ color: comment.liked ? "#142A6C" : "inherit", cursor: "pointer" }}
                                         onClick={() => handleLike(comment.commentId, "", comment.liked ? false : true)}
                                     >
-                                        Thích{" "}
+                                        {t("share.like")}
                                     </span>,
                                     <span key={"2"} className="dot">
                                         {" "}
@@ -203,7 +203,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
                                         <LikeOutlined style={{ color: comment.liked ? "#142A6C" : "inherit", cursor: "pointer" }} /> {comment.likeCount}
                                     </span>,
                                     <span key="reply" onClick={() => handleReply(comment.commentId)}>
-                                        Trả lời
+                                        {t("new.relay")}
                                     </span>,
                                 ]}
                             >
@@ -214,10 +214,10 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
                                             rows={2}
                                             value={replyContent}
                                             onChange={e => setReplyContent(e.target.value)}
-                                            placeholder="Chia sẻ ý kiến của bạn..."
+                                            placeholder="Write your comment..."
                                         />
                                         <Button type="primary" onClick={() => handleReplySubmit(comment.commentId)} style={{ marginTop: 8 }}>
-                                            Reply
+                                            {t("new.relay")}
                                         </Button>
                                     </div>
                                 )}
@@ -259,7 +259,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
                                         style={{ color: comment.liked ? "#142A6C" : "inherit", cursor: "pointer" }}
                                         onClick={() => handleLike(comment.commentId, "", comment.liked ? false : true)}
                                     >
-                                        Thích{" "}
+                                        {t("share.like")}
                                     </span>,
                                     <span key={"2"} className="dot">
                                         {" "}
@@ -269,7 +269,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
                                         <LikeOutlined style={{ color: comment.liked ? "#142A6C" : "inherit", cursor: "pointer" }} /> {comment.likeCount}
                                     </span>,
                                     <span key="reply" onClick={() => handleReply(comment.commentId)}>
-                                        Trả lời
+                                        {t("new.relay")}
                                     </span>,
                                 ]}
                             >
@@ -283,7 +283,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
                                             placeholder="Write your reply..."
                                         />
                                         <Button type="primary" onClick={() => handleReplySubmit(comment.commentId)} style={{ marginTop: 8 }}>
-                                            Reply
+                                            {t("new.relay")}
                                         </Button>
                                     </div>
                                 )}
@@ -333,7 +333,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
                                 setOpenModal(false);
                             }}
                         >
-                            Xác nhận
+                            {t("new.confirm")}
                         </Button>
                         <Button
                             type="primary"
@@ -342,7 +342,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
                                 useOpen(MAP_WEB_DOMAIN.VIETNAM, "profile/comment-activity", "_blank");
                             }}
                         >
-                            Theo dõi bình luận của bạn
+                            {t("new.view_comment")}
                         </Button>
                     </div>
                 }
@@ -366,8 +366,8 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
                         }}
                     />
                     <div className="flex-center flex-col gap-2">
-                        <span className="finter-6-mediun text-gray-900">Gửi bình luận thành công</span>
-                        <span className="finter-tech text-gray-500">Bình luận của bạn đã được gửi, đang chờ phê duyệt</span>
+                        <span className="finter-6-mediun text-gray-900">{t("new.send_comment")}</span>
+                        <span className="finter-tech text-gray-500">{t("new.send_waiting_comment")}</span>
                     </div>
                 </Space>
             </Modal>

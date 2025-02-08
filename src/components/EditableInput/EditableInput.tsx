@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Input, Button, Form, DatePicker, Radio } from "antd";
 import moment from "moment";
 import dayjs from "@/utils/dayutils";
+import { useAuth } from "@/providers/auth";
 
 interface EditableInputProps {
     label: string;
@@ -20,6 +21,7 @@ const EditableInput: React.FC<EditableInputProps> = ({ label, value, icon, type 
     const [inputValue, setInputValue] = useState(value);
     const [tempValue, setTempValue] = useState(value);
     const [error, setError] = useState<string>("");
+    const { t } = useAuth();
 
     const handleEditClick = () => {
         setTempValue(inputValue);
@@ -112,7 +114,7 @@ const EditableInput: React.FC<EditableInputProps> = ({ label, value, icon, type 
                     )}
                     {!isEditable && (
                         <Button type="default" onClick={handleEditClick} className="ml-2">
-                            Chỉnh sửa
+                            {t('share.edit')}
                         </Button>
                     )}
                 </div>
@@ -129,10 +131,10 @@ const EditableInput: React.FC<EditableInputProps> = ({ label, value, icon, type 
                 {isEditable && (
                     <div className="flex justify-end gap-2 mt-2">
                         <Button color="primary" variant="filled" className="text-primary" onClick={handleCancelClick}>
-                            Huỷ bỏ
+                            {t('share.cancel')}
                         </Button>
                         <Button color="primary" variant="solid" className="bg-primary" onClick={handleConfirmClick}>
-                            Xác nhận
+                            {t('new.confirm')}
                         </Button>
                     </div>
                 )}

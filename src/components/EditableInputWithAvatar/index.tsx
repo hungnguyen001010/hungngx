@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Form, Input, Button, Avatar } from "antd";
 import "./editableInputWithAvatar.css";
 import { UserOutlined } from "@ant-design/icons";
+import { useAuth } from "@/providers/auth";
 
 interface EditableInputWithAvatarProps {
     value: string;
@@ -16,6 +17,7 @@ const EditableInputWithAvatar: React.FC<EditableInputWithAvatarProps> = ({ value
     const [isEditable, setIsEditable] = useState(false);
     const [inputValue, setInputValue] = useState(value);
     const [tempValue, setTempValue] = useState(value);
+    const { t } = useAuth();
 
     const handleEditClick = () => {
         setTempValue(inputValue);
@@ -62,13 +64,13 @@ const EditableInputWithAvatar: React.FC<EditableInputWithAvatarProps> = ({ value
                     <Input
                         value={tempValue}
                         readOnly={!isEditable}
-                        placeholder="Chưa có thông tin"
+                        placeholder={t("new.no_info")}
                         onChange={handleChange}
                         className={`h-7 ${isEditable ? "" : "h-7 pointer-events-none bg-transparent border-none"}`}
                     />
                     {!isEditable && (
                         <Button type="default" onClick={handleEditClick} className="ml-2">
-                            Chỉnh sửa
+                            {t("share.edit")}
                         </Button>
                     )}
                 </div>
@@ -76,10 +78,10 @@ const EditableInputWithAvatar: React.FC<EditableInputWithAvatarProps> = ({ value
             {isEditable && (
                 <div className="flex justify-end gap-2 mt-2">
                     <Button type="default" onClick={handleCancelClick}>
-                        Huỷ bỏ
+                        {t("share.cancel")}
                     </Button>
                     <Button type="primary" onClick={handleConfirmClick}>
-                        Xác nhận
+                        {t("new.confirm")}
                     </Button>
                 </div>
             )}

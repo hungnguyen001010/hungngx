@@ -19,7 +19,7 @@ const CommentActivity = () => {
     const comments = useSelector((state: RootState) => state.comment.comments) || [];
     const status = useSelector((state: RootState) => state.comment.status);
 
-    const { profile, useOpen, statusUser } = useAuth();
+    const { profile, useOpen, statusUser, t } = useAuth();
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {
             return;
@@ -48,7 +48,11 @@ const CommentActivity = () => {
                             <Tooltip title={getFullDate(comment.tsCreated)}>
                                 <Typography.Text className={comment.status == "REJECT" ? "text-red-400" : "text-gray-400"}>
                                     {formatDate(comment.tsCreated)}{" "}
-                                    {comment.status == "WATING" ? "(Chờ xác nhận)" : comment.status == "REJECT" ? "(Từ chối)" : ""}
+                                    {comment.status == "WATING"
+                                        ? "(" + t("new.wating_approve") + ")"
+                                        : comment.status == "REJECT"
+                                        ? "(" + t("share.no") + ")"
+                                        : ""}
                                 </Typography.Text>
                             </Tooltip>
 
@@ -57,9 +61,13 @@ const CommentActivity = () => {
                                     <ArrowTurnDownRightIcon className="w-5 h-5 text-gray-400" />
                                     <Typography.Text className="text-gray-400">
                                         {" "}
-                                        Trả lời {comment?.parent?.author?.userId == profile.userId ? "chính bạn" : comment?.parent?.author?.displayName}
-                                        {" "}
-                                        {comment.status == "WATING" ? "(Chờ xác nhận)" : comment.status == "REJECT" ? "(Từ chối)" : ""}
+                                        {t("share.replay")}{" "}
+                                        {comment?.parent?.author?.userId == profile.userId ? t("new.is_you") : comment?.parent?.author?.displayName}{" "}
+                                        {comment.status == "WATING"
+                                            ? "(" + t("new.wating_approve") + ")"
+                                            : comment.status == "REJECT"
+                                            ? "(" + t("share.no") + ")"
+                                            : ""}
                                     </Typography.Text>
                                 </div>
                             )}
@@ -79,7 +87,7 @@ const CommentActivity = () => {
                                     }}
                                     className="finter-body-2"
                                 >
-                                    Xem bài viết
+                                    {t("new.send_post")}
                                 </a>
                                 <ChevronRightIcon className="w-5 h-5" />
                             </div>
