@@ -114,7 +114,7 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
                         <div className="mt-5 ml-5 mr-5 container mx-auto w-[760px] max-w-[760px]">
                             <AntdHeader className="bg-white mt-4 pl-0 h-full">
                                 <div className="container mx-auto">
-                                    <h1 className="text-3xl text-gray-900 font-bold mb-4 font-merr-H1">{submission.title}</h1>
+                                    <h1 className="text-3xl text-gray-900 font-bold mb-4 font-merr-h1">{submission.title}</h1>
                                     <AuthorPost submission={submission} />
                                 </div>
                             </AntdHeader>

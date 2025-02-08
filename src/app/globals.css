@@ -358,6 +358,14 @@ h6 {
     letter-spacing: 0.25px;
 }
 
+.font-merr-h3 {
+    font-family: Merriweather;
+    font-size: 19px;
+    font-weight: 400;
+    line-height: 29px;
+    letter-spacing: 0.15000000596046448px;
+}
+
 .font-merr-body-1 {
     font-family: Merriweather;
     font-size: 15px;
