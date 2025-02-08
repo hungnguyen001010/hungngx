@@ -408,12 +408,21 @@
     "last": ""
   },
   "new": {
+    "send_post": "Xem bài viết",
+    "is_you": "chính bạn",
+    "relay": "Trả lời",
+    "no_info": "Chưa có thông tin",
+    "send_waiting_comment": "Bình luận của bạn đã được gửi, đang chờ phê duyệt",
+    "send_comment": "Gửi bình luận thành công",
+    "view_comment": "Theo dõi bình luận của bạn",
+    "wating_approve": "Chờ phê duyệt",
+    "confirm": "Xác nhận",
     "home": "Trang chủ",
     "event": "Sự kiên",
-    "in_progress":"Đang diễn ra",
-    "upcoming":"Sắp diễn ra",
-    "has_taken_place":"Đã diễn ra"
-},
+    "in_progress": "Đang diễn ra",
+    "upcoming": "Sắp diễn ra",
+    "has_taken_place": "Đã diễn ra"
+  },
   "options": {
     "orgType": {
       "INDIVIDUAL": "Individual",

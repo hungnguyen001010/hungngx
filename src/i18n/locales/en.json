@@ -408,6 +408,15 @@
         "last": ""
     },
     "new": {
+        "send_post": "View post",
+        "is_you": "yourself",
+        "relay": "Relay",
+        "no_info": "No information yet",
+        "send_waiting_comment": "Your comment has been submitted, awaiting approval.",
+        "send_comment": "Comment sent successfully",
+        "view_comment": "Theo dõi bình luận của bạn",
+        "wating_approve": "Waiting Approve",
+        "confirm": "Confirm",
         "home": "Home",
         "event": "Event",
         "in_progress": "In progerss",
