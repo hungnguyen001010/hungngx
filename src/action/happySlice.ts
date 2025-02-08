@@ -186,11 +186,14 @@ const happySlice = createSlice({
             state.submissions = [];
             state.page = 0;
             state.search = { ...action.payload };
-            if (state.search?.sort == 'random') {
-                state.search.random = new Date().getTime() % 10000;
-            } else {
-                state.search.random = 0;
+            if(state.search) {
+                if (state.search?.sort == 'random') {
+                    state.search.random = new Date().getTime() % 10000;
+                } else {
+                    state.search.random = 0;
+                }
             }
+ 
         },
         setPopupSubmission: (state, action) => {
             state.submissionModel.open = action.payload?.open;

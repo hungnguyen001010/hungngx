@@ -7,7 +7,7 @@ export interface ISubmissionSearch {
     sort: string;
     order: string;
     text: string;
-    random: number;
+    random?: number;
 }
 export interface ISubmissionResourceData {
     resource?: IResource;
