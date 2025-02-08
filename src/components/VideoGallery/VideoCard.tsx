@@ -62,13 +62,20 @@ const VideoCard = (props: IVideoCardProps) => {
                                             onClick={() => dispatch(popupVideoLink({ open: true, link: getS3URL(video.thumbVideo) }))}
                                         />
                                     </div>
-                                    <div className={`absolute bottom-0 w-full v-link text-white text-center ${titleFontSize} bg-opacity-50 p-2`} onClick={handleClick}>
+                                    <div
+                                        className={`absolute bottom-0 w-full v-link text-white text-center ${titleFontSize} bg-opacity-50 p-2`}
+                                        onClick={handleClick}
+                                    >
                                         {video.title}
                                     </div>
                                 </div>
                             }
                             className="shadow-lg bg-transparent"
-                            bodyStyle={{ padding: 0 }}
+                            styles={{
+                                body: {
+                                    padding: 0,
+                                },
+                            }}
                         ></Card>
                     </Col>
                 ))}

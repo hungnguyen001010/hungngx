@@ -89,7 +89,11 @@ const HappyVietNameSection = () => {
                                                 </div>
                                             }
                                             className="shadow-lg bg-transparent"
-                                            bodyStyle={{ padding: 0 }}
+                                            styles={{
+                                                body: {
+                                                    padding: 0,
+                                                },
+                                            }}
                                         />
                                     </div>
                                 ))}
@@ -152,7 +156,11 @@ const HappyVietNameSection = () => {
                                             </div>
                                         }
                                         className="shadow-lg bg-transparent"
-                                        bodyStyle={{ padding: 0 }}
+                                        styles={{
+                                            body: {
+                                                padding: 0,
+                                            },
+                                        }}
                                     />
                                 </Col>
                             ))}

@@ -37,7 +37,11 @@ const HighlightPhotosSection = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                             hoverable
                             cover={<img alt={outstands?.[0]?.title} src={getS3URL(outstands?.[0]?.data?.resources?.[0]?.thumpId)} />}
                             className="shadow-lg bg-transparent"
-                            bodyStyle={{ padding: 0 }}
+                            styles={{
+                                body: {
+                                    padding: 0,
+                                },
+                            }}
                         >
                             <Button className="absolute top-0 m-5 text-primary text-xl bg-opacity-50 p-5 bg-white">{"🥇 Giải Nhất"}</Button>
                         </Card>
@@ -49,7 +53,11 @@ const HighlightPhotosSection = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                             hoverable
                             cover={<img alt="Giải Nhì" src={getS3URL(outstands?.[1]?.data?.resources?.[0]?.thumpId)} />}
                             className="shadow-lg bg-transparent"
-                            bodyStyle={{ padding: 0 }}
+                            styles={{
+                                body: {
+                                    padding: 0,
+                                },
+                            }}
                         >
                             <Button className="absolute top-0 m-5 ml-1 text-primary text-xl bg-opacity-50 p-5 bg-white">{"🥈 Giải Nhì"}</Button>
                         </Card>
@@ -61,7 +69,11 @@ const HighlightPhotosSection = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                                     hoverable
                                     cover={<img alt={outstands?.[2]?.title} src={getS3URL(outstands?.[2]?.data?.resources?.[0]?.thumpId)} />}
                                     className="shadow-lg bg-transparent"
-                                    bodyStyle={{ padding: 0 }}
+                                    styles={{
+                                        body: {
+                                            padding: 0,
+                                        },
+                                    }}
                                 >
                                     <Button className="absolute top-0 m-5 text-primary text-xl bg-opacity-50 p-5 bg-white">{"🥉 Giải Ba"}</Button>
                                 </Card>
@@ -72,7 +84,11 @@ const HighlightPhotosSection = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                                         hoverable
                                         cover={<img alt={outstand.title} src={getS3URL(outstand.data?.resources?.[0]?.thumpId)} />}
                                         className="shadow-lg bg-transparent"
-                                        bodyStyle={{ padding: 0 }}
+                                        styles={{
+                                            body: {
+                                                padding: 0,
+                                            },
+                                        }}
                                     ></Card>
                                 </Col>
                             ))}
