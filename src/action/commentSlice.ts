@@ -144,22 +144,22 @@ const commentSlice = createSlice({
                 };
             });
         builder.addCase(postCommentSubmissionAsync.fulfilled, (state, action) => {
-            if (!action.payload.data || state.records[action.meta.arg.id]?.status != "succeeded") {
-                return;
-            }
+            // if (!action.payload.data || state.records[action.meta.arg.id]?.status != "succeeded") {
+            //     return;
+            // }
 
-            if (action.meta.arg.parentId) {
-                const sb = state.records[action.meta.arg.id]?.comments?.find(e => e.commentId == action.meta.arg.parentId);
-                if (sb) {
-                    if (!sb.comments) {
-                        sb.comments = [];
-                    }
-                    sb.comments.push(action.payload.data);
-                }
-            } else {
-                state.records[action.meta.arg.id].comments.push(action.payload.data);
-            }
-            state.records[action.meta.arg.id].commentCounter++;
+            // if (action.meta.arg.parentId) {
+            //     const sb = state.records[action.meta.arg.id]?.comments?.find(e => e.commentId == action.meta.arg.parentId);
+            //     if (sb) {
+            //         if (!sb.comments) {
+            //             sb.comments = [];
+            //         }
+            //         sb.comments.push(action.payload.data);
+            //     }
+            // } else {
+            //     state.records[action.meta.arg.id].comments.push(action.payload.data);
+            // }
+            // state.records[action.meta.arg.id].commentCounter++;
         });
 
         builder.addCase(postLikeCommentSubmissionAsync.fulfilled, (state, action) => {
