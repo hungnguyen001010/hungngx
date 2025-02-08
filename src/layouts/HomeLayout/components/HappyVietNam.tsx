@@ -108,12 +108,20 @@ const HappyVietNameSection = () => {
             </div>
 
             {/* Main Image Section */}
-            <div className="relative">
+            <div
+                className="relative w-full"
+                style={{
+                    height: "calc(100vh - 142px)",
+                }}
+            >
                 <img
                     loading="lazy"
                     src={getS3URL(submissions?.[0]?.data?.resources?.[0]?.thumpId)}
                     alt={submissions?.[0]?.title}
-                    className="w-full h-auto opacity-80 p-2 flex-center"
+                    className="w-full h-full opacity-80 p-2 flex-center"
+                    style={{
+                        objectFit: "cover",
+                    }}
                 />
                 {/* Articles Section */}
                 <div className="absolute bottom-0 left-0 w-full text-white p-4 pt-1 flex-center">

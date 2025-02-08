@@ -106,6 +106,7 @@
 
 .text-content p {
     margin-bottom: 1em;
+    word-break: break-word;
 }
 
 .content-auth-www-mpi-gov-vn img {
