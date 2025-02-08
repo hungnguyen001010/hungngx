@@ -19,7 +19,7 @@ const CommentActivity = () => {
     const comments = useSelector((state: RootState) => state.comment.comments) || [];
     const status = useSelector((state: RootState) => state.comment.status);
 
-    const { profile, useOpen, statusUser, t } = useAuth();
+    const { profile, useOpen, getLink, statusUser, t } = useAuth();
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {
             return;
@@ -74,23 +74,63 @@ const CommentActivity = () => {
                             <div>
                                 <Typography.Text>{comment.textComment}</Typography.Text>
                             </div>
-                            <div
-                                className="flex-items-center flex-row text-blue-600 gap-2 cursor-pointer"
-                                onClick={() => {
-                                    useOpen(MAP_WEB_DOMAIN.POST, comment?.post?.slug, "_blank");
-                                }}
-                            >
-                                <a
-                                    href={getLinkPost(comment?.post?.slug)}
-                                    onClick={e => {
-                                        e.preventDefault();
+                            {comment.type == "POST" && (
+                                <h3
+                                    className="flex-items-center flex-row text-blue-600 gap-2 cursor-pointer"
+                                    onClick={() => {
+                                        useOpen(MAP_WEB_DOMAIN.POST, comment?.post?.slug, "_blank");
                                     }}
-                                    className="finter-body-2"
                                 >
-                                    {t("new.send_post")}
-                                </a>
-                                <ChevronRightIcon className="w-5 h-5" />
-                            </div>
+                                    <a
+                                        href={getLink(MAP_WEB_DOMAIN.POST, comment?.post?.slug, "_blank")}
+                                        onClick={e => {
+                                            e.preventDefault();
+                                        }}
+                                        className="finter-body-2"
+                                    >
+                                        {t("new.send_post")}
+                                    </a>
+                                    <ChevronRightIcon className="w-5 h-5" />
+                                </h3>
+                            )}
+                            {comment.type == "EVENT" && (
+                                <h3
+                                    className="flex-items-center flex-row text-blue-600 gap-2 cursor-pointer"
+                                    onClick={() => {
+                                        useOpen(MAP_WEB_DOMAIN.EVENTS, comment?.event?.slug, "_blank");
+                                    }}
+                                >
+                                    <a
+                                        href={getLink(MAP_WEB_DOMAIN.EVENTS, comment?.event?.slug, "_blank")}
+                                        onClick={e => {
+                                            e.preventDefault();
+                                        }}
+                                        className="finter-body-2"
+                                    >
+                                        {t("new.send_post")}
+                                    </a>
+                                    <ChevronRightIcon className="w-5 h-5" />
+                                </h3>
+                            )}
+                            {comment.type == "SUBMISSION" && (
+                                <h3
+                                    className="flex-items-center flex-row text-blue-600 gap-2 cursor-pointer"
+                                    onClick={() => {
+                                        useOpen(MAP_WEB_DOMAIN.SUBMISSION, comment?.submission?.submissionId, "_blank");
+                                    }}
+                                >
+                                    <a
+                                        href={getLink(MAP_WEB_DOMAIN.SUBMISSION, comment?.submission?.submissionId, "_blank")}
+                                        onClick={e => {
+                                            e.preventDefault();
+                                        }}
+                                        className="finter-body-2"
+                                    >
+                                        {t("new.send_post")}
+                                    </a>
+                                    <ChevronRightIcon className="w-5 h-5" />
+                                </h3>
+                            )}
                         </div>
                     ))}
             </div>
