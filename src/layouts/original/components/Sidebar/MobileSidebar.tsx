@@ -220,7 +220,7 @@ const MobileSidebar = ({
                             </a>
                             <a href={getLink(MAP_WEB_DOMAIN.CATEGORY, "news")} className="flex-items-center gap-2 w-[200px]">
                                 <BookOpenIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
-                                <span className={`text-[#0B0C0D] hover:text-blue-400 block`}>Data</span>
+                                <span className={`text-[#0B0C0D] hover:text-blue-400 block`}>Dữ liệu</span>
                             </a>
                             <div className={`cp-hover hover:text-blue-400 flex flex-col w-[95%]`}>
                                 <div className="flex-items-center w-full gap-2">
@@ -262,11 +262,11 @@ const MobileSidebar = ({
                             </div>
                         </div>
                         <div className="second-group-icon items-center space-y-6">
-                            <a href="http://chat.vietnam.vn/chat" target="_blank" className={`px-6 flex-items-center gap-2 w-[240px]`}>
+                            <a href="tel:+84961280546" target="_blank" className={`px-6 flex-items-center gap-2 w-[240px]`}>
                                 <QuestionMarkCircleIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
                                 <span className={`text-[#0B0C0D] hover:text-blue-400 block`}>Trợ giúp</span>
                             </a>
-                            <a href="http://chat.vietnam.vn/chat" className={`px-6 flex-items-center gap-2 w-[240px]`}>
+                            <a href="https://www.vietnam.vn/contact-us" className={`px-6 flex-items-center gap-2 w-[240px]`}>
                                 <PencilSquareIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
                                 <span className={`text-[#0B0C0D] hover:text-blue-400 block`}>Gửi ý kiến phản hồi</span>
                             </a>
