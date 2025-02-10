@@ -262,7 +262,7 @@ const MobileSidebar = ({
                             </div>
                         </div>
                         <div className="second-group-icon items-center space-y-6">
-                            <a href="tel:+842438245630" target="_blank" className={`px-6 flex-items-center gap-2 w-[240px]`}>
+                            <a href="tel:+842438245630" className={`px-6 flex-items-center gap-2 w-[240px]`}>
                                 <QuestionMarkCircleIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
                                 <span className={`text-[#0B0C0D] hover:text-blue-400 block`}>Trợ giúp</span>
                             </a>
