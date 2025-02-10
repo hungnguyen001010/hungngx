@@ -274,7 +274,7 @@ const WebsiteSidebar = ({
                             <QuestionMarkCircleIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
                             <span className={`text-[#0B0C0D] hover:text-blue-400 ${isHovered ? "block" : "hidden"}`}>Trợ giúp</span>
                         </a>
-                        <a href="https://www.vietnam.vn/contact-us" className={`px-6 flex-items-center gap-2 ${isHovered ? "w-[240px]" : ""}`}>
+                        <a href="https://www.vietnam.vn/contact-us" target="_blank" className={`px-6 flex-items-center gap-2 ${isHovered ? "w-[240px]" : ""}`}>
                             <PencilSquareIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
                             <span className={`text-[#0B0C0D] hover:text-blue-400 ${isHovered ? "block" : "hidden"}`}>Gửi ý kiến phản hồi</span>
                         </a>
