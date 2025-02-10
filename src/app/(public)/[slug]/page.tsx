@@ -99,8 +99,8 @@ export default async function Page({ params: { slug = "" } }: { params: { slug: 
                         <div className="w-full flex-center">
                             <div className="container post-detail-container">
                                 <BreadcrumbNavigation category={postDetail.categories?.[0]} />
-                                <AntdHeader className="bg-white mt-4 pl-0 h-full">
-                                    <div className="container mx-auto">
+                                <AntdHeader className="bg-white mt-4 px-0 h-full">
+                                    <div className="w-full">
                                         <h1 className="text-gray-900 mb-4 font-merr-h1 post-detail-title">{postDetail.title}</h1>
                                         {postDetail.description ? (
                                             <h3 className="text-gray-800 mb-4 font-merr-h3">{postDetail.description}</h3>
