@@ -184,6 +184,7 @@ export const AuthProvider: React.FC<{
                 lang: lang,
                 setLang,
                 t: useTranslate,
+                useTranslate: useTranslate,
                 useRedirectPermisson: useRedirectPermisson,
                 useActionPermisson: useActionPermisson,
                 usePopupShareLink: usePopupShareLink,

@@ -26,6 +26,7 @@ export interface AuthContext {
     isLogin: boolean;
     setLang: (lang: string | null) => void;
     t: (key: string, def?: string) => string;
+    useTranslate: (key: string, def?: string) => string;
     useRedirectPermisson: (type: WebDomainType, url: string, target?: TargetOpen) => void;
     useActionPermisson: (url: string, callback?: () => any) => void;
     usePopupShareLink: (url: string, hashtag?: string[]) => void;
