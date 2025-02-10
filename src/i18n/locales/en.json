@@ -408,6 +408,9 @@
         "last": ""
     },
     "new": {
+        "same_category":"Same category",
+        "same_tag":"Same tag",
+        "same_author":"Same author",
         "send_post": "View post",
         "is_you": "yourself",
         "relay": "Relay",

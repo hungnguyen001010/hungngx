@@ -414,6 +414,9 @@
     "write_brief": "Write a brief introduction about this artwork"
   },
   "new": {
+    "same_category":"Cùng chuyên mục",
+    "same_tag":"Cùng chủ đề",
+    "same_author":"Cùng tác giả",
     "send_post": "Xem bài viết",
     "is_you": "chính bạn",
     "relay": "Trả lời",

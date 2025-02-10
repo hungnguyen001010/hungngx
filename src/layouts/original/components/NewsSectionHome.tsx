@@ -5,6 +5,7 @@ import { PostAuthorSectionCard } from "@/components/PostAuthorSectionCard";
 import { ICategory } from "@/models/category";
 import { IPost } from "@/models/post";
 import { ITag } from "@/models/tag";
+import { useAuth } from "@/providers/auth";
 
 const NewsSectionHome = ({
     categoryInfo,
@@ -17,6 +18,8 @@ const NewsSectionHome = ({
     type: string;
     customName?: string;
 }) => {
+    const { t } = useAuth();
+
     if (!categoryInfo && !customName) {
         return <></>;
     }
@@ -25,7 +28,7 @@ const NewsSectionHome = ({
             <h2 className="font-merr-title mb-4">
                 {customName ? (
                     <LinkHref href={""} className="text-primary">
-                        {customName}
+                        {t(customName)}
                     </LinkHref>
                 ) : (
                     <LinkHref
