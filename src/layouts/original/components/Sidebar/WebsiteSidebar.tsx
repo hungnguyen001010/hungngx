@@ -222,7 +222,7 @@ const WebsiteSidebar = ({
                             <HomeIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
                             <span className={`text-[#0B0C0D] hover:text-blue-400 ${isHovered ? "block" : "hidden"}`}>{t("new.home")}</span>
                         </a>
-                        <a href={getLink(MAP_WEB_DOMAIN.CATEGORY, "news")} className={`flex-items-center gap-2 ${isHovered ? "w-[200px]" : ""}`}>
+                        <a href="https://www.vietnam.vn/data" className={`flex-items-center gap-2 ${isHovered ? "w-[200px]" : ""}`}>
                             <BookOpenIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
                             <span className={`text-[#0B0C0D] hover:text-blue-400 ${isHovered ? "block" : "hidden"}`}>Dữ liệu</span>
                         </a>
