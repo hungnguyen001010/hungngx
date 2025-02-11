@@ -206,11 +206,14 @@
             "update": "Cập nhập thành viên",
             "delete_msg": "Bạn có chắc là muốn xóa thành viên này không",
             "loading": "Đang tải thông tin thành viên",
+
             "loading_error": "Chưa có thành viên nào",
             "error": "Có lỗi trong quá trình tải danh sách thành viên"
         },
         "manager_glossary": {
             "key": "Glossary",
+            "source_content": "Nội dung nguồn",
+            "target_content": "Nội dung đích",
             "add": "Tạo mới glossary",
             "update": "Cập nhập glossary",
             "delete_msg": "Bạn có chắc là muốn xóa glossary này không",
@@ -396,6 +399,7 @@
         "noti_shoot_loca": "Vui lòng chọn địa điểm chụp!",
         "upl_file": "Tải lên một tập tin",
         "drag_drop": "hoặc kéo và thả",
+        "par_video_hp2024": "Dự thi cuộc thi video Happy Vietnam 2024",
         "video_sub": "Video dự thi",
         "video_title": "Tiêu đề video",
         "par_album_hp2024": "Dự thi cuộc thi ảnh bộ Happy Vietnam 2024",
@@ -403,10 +407,15 @@
         "add_des": "Thêm mô tả",
         "last": ""
     },
+    "tund": {
+        "data": "Dữ liệu",
+        "help": "Trợ giúp",
+        "send_feedback": "Gửi ý kiến phản hồi"
+    },
     "new": {
-        "same_category":"Cùng chuyên mục",
-        "same_tag":"Cùng chủ đề",
-        "same_author":"Cùng tác giả",
+        "same_category": "Cùng chuyên mục",
+        "same_tag": "Cùng chủ đề",
+        "same_author": "Cùng tác giả",
         "send_post": "Xem bài viết",
         "is_you": "chính bạn",
         "relay": "Trả lời",

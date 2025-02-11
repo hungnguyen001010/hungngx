@@ -224,7 +224,7 @@ const WebsiteSidebar = ({
                         </a>
                         <a href="https://www.vietnam.vn/data" className={`flex-items-center gap-2 ${isHovered ? "w-[200px]" : ""}`}>
                             <BookOpenIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
-                            <span className={`text-[#0B0C0D] hover:text-blue-400 ${isHovered ? "block" : "hidden"}`}>Dữ liệu</span>
+                            <span className={`text-[#0B0C0D] hover:text-blue-400 ${isHovered ? "block" : "hidden"}`}>{t("tund.data")}</span>
                         </a>
                         <div className={`cp-hover hover:text-blue-400 flex flex-col ${isHovered ? "w-[200px]" : ""}`}>
                             <div className="flex-items-center w-full gap-2">
@@ -272,11 +272,11 @@ const WebsiteSidebar = ({
                     <div className="second-group-icon items-center space-y-6">
                         <a href="https://www.vietnam.vn/contact-us" target="_blank" className={`px-6 flex-items-center gap-2 ${isHovered ? "w-[240px]" : ""}`}>
                             <QuestionMarkCircleIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
-                            <span className={`text-[#0B0C0D] hover:text-blue-400 ${isHovered ? "block" : "hidden"}`}>Trợ giúp</span>
+                            <span className={`text-[#0B0C0D] hover:text-blue-400 ${isHovered ? "block" : "hidden"}`}>{t("tund.help")}</span>
                         </a>
                         <a href="https://www.vietnam.vn/contact-us" target="_blank" className={`px-6 flex-items-center gap-2 ${isHovered ? "w-[240px]" : ""}`}>
                             <PencilSquareIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
-                            <span className={`text-[#0B0C0D] hover:text-blue-400 ${isHovered ? "block" : "hidden"}`}>Gửi ý kiến phản hồi</span>
+                            <span className={`text-[#0B0C0D] hover:text-blue-400 ${isHovered ? "block" : "hidden"}`}>{t("tund.send_feedback")}</span>
                         </a>
                         <hr
                             className={`mx-6 ${isHovered ? "w-[240px]" : "w-[24px]"} `}

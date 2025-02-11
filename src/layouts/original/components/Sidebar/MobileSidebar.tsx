@@ -220,7 +220,7 @@ const MobileSidebar = ({
                             </a>
                             <a href="https://www.vietnam.vn/data" className="flex-items-center gap-2 w-[200px]">
                                 <BookOpenIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
-                                <span className={`text-[#0B0C0D] hover:text-blue-400 block`}>Dữ liệu</span>
+                                <span className={`text-[#0B0C0D] hover:text-blue-400 block`}>{t("tund.data")}</span>
                             </a>
                             <div className={`cp-hover hover:text-blue-400 flex flex-col w-[95%]`}>
                                 <div className="flex-items-center w-full gap-2">
@@ -264,11 +264,11 @@ const MobileSidebar = ({
                         <div className="second-group-icon items-center space-y-6">
                             <a href="tel:+842438245630" className={`px-6 flex-items-center gap-2 w-[240px]`}>
                                 <QuestionMarkCircleIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
-                                <span className={`text-[#0B0C0D] hover:text-blue-400 block`}>Trợ giúp</span>
+                                <span className={`text-[#0B0C0D] hover:text-blue-400 block`}>{t("tund.help")}</span>
                             </a>
                             <a href="https://www.vietnam.vn/contact-us" className={`px-6 flex-items-center gap-2 w-[240px]`}>
                                 <PencilSquareIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
-                                <span className={`text-[#0B0C0D] hover:text-blue-400 block`}>Gửi ý kiến phản hồi</span>
+                                <span className={`text-[#0B0C0D] hover:text-blue-400 block`}>{t("tund.send_feedback")}</span>
                             </a>
                             <hr
                                 className={`m-1 w-[240px] `}
