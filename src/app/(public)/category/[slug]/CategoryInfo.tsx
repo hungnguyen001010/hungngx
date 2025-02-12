@@ -30,6 +30,7 @@ const CategoryInfo = ({ category, categoryChild }: { category: ICategory ; categ
     };
 
     useEffect(() => {
+        console.log('vao de de tao category', category.categoryId, categoryChild);
         dispatch(
             fetchPostsByMutilCategoryIdAsync({
                 categoryIds: [category.categoryId]?.concat(categoryChild?.map(e => e.categoryId) || []),

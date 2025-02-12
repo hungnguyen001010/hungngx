@@ -48,7 +48,13 @@ const AuthenTitle = () => {
             url = url + "?callback=" + encodeURIComponent(window.location.href);
         }
         return (
-            <Button type="primary" onClick={() => {}} className="w-[115px] h-[40px]">
+            <Button
+                type="primary"
+                onClick={() => {
+                    window.open(url, "_self");
+                }}
+                className="w-[115px] h-[40px]"
+            >
                 {t("share.login")}
             </Button>
         );

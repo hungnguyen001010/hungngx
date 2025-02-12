@@ -214,7 +214,7 @@ const MobileSidebar = ({
                                 )}
                             </div>
 
-                            <a href={getLink(MAP_WEB_DOMAIN.VIETNAM, "")} className={`flex-items-center gap-2 w-[200px]`}>
+                            <a href={getLink(MAP_WEB_DOMAIN.VIETNAM, "")} className={`flex-items-center gap-2 w-[200px] hover:text-blue-400`}>
                                 <HomeIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
                                 <span className={`text-[#0B0C0D] hover:text-blue-400 block`}>{t("new.home")}</span>
                             </a>
