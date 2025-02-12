@@ -96,7 +96,7 @@ export default async function Home() {
                     <NewsSection slug="destination" type="page" />
                     <NewsSection slug="enteprise" type="page" />
                     <NewsSection slug="data" type="category" />
-                    <NewsSection slug="figure" type="page" />
+                    <NewsSection slug="figure" type="category" />
                     <HomeVideoGallery postsVideo={postsVideo}></HomeVideoGallery>
                 </div>
                 <div className="w-full ">
