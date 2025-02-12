@@ -1,5 +1,5 @@
 {
-    "greeting": "สวัสดี, {{name}}-",
+    "greeting": "สวัสดี, {{name}}!",
     "share": {
         "name": "ชื่อ",
         "name_user": "ชื่อ",
@@ -430,9 +430,7 @@
         "in_progress": "กำลังดำเนินการ",
         "upcoming": "กำลังจะมาถึง",
         "has_taken_place": "จัดขึ้นแล้ว"
-    }
-}
-,
+    },
     "options": {
         "orgType": {
             "INDIVIDUAL": "รายบุคคล",
