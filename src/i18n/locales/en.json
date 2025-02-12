@@ -408,8 +408,8 @@
         "last": ""
     },
     "tund": {
-        "data": "Dữ liệu",
-        "help": "Trợ giúp",
+        "data": "Data",
+        "help": "Help",
         "send_feedback": "Send feedback"
     },
     "new": {
