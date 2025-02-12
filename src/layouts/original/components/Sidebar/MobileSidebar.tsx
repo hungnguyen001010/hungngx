@@ -148,10 +148,10 @@ const MobileSidebar = ({
         <Affix style={{ fontSize: "14px" }}>
             <aside
                 className="bg-white h-full flex w-[94%]"
-                onClick={e => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                }}
+                // onClick={e => {
+                //     e.preventDefault();
+                //     e.stopPropagation();
+                // }}
                 style={{
                     zIndex: 2,
                 }}
@@ -218,7 +218,7 @@ const MobileSidebar = ({
                                 <HomeIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
                                 <span className={`text-[#0B0C0D] hover:text-blue-400 block`}>{t("new.home")}</span>
                             </a>
-                            <a href="https://www.vietnam.vn/data" className="flex-items-center gap-2 w-[200px]">
+                            <a href={getLink(MAP_WEB_DOMAIN.VIETNAM, "data")} className="flex-items-center gap-2 w-[200px]">
                                 <BookOpenIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
                                 <span className={`text-[#0B0C0D] hover:text-blue-400 block`}>{t("tund.data")}</span>
                             </a>
@@ -266,7 +266,7 @@ const MobileSidebar = ({
                                 <QuestionMarkCircleIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
                                 <span className={`text-[#0B0C0D] hover:text-blue-400 block`}>{t("tund.help")}</span>
                             </a>
-                            <a href="https://www.vietnam.vn/contact-us" className={`px-6 flex-items-center gap-2 w-[240px]`}>
+                            <a href={getLink(MAP_WEB_DOMAIN.VIETNAM, "/contact-us")} className={`px-6 flex-items-center gap-2 w-[240px]`}>
                                 <PencilSquareIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
                                 <span className={`text-[#0B0C0D] hover:text-blue-400 block`}>{t("tund.send_feedback")}</span>
                             </a>

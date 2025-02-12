@@ -1,3 +1,5 @@
+import { Data } from "@react-google-maps/api";
+
 export const TOKEN_COOKIE_NAME = "vietnam-token";
 export const LANG_COOKIE_NAME = "vLang";
 export const DEFAULT_LANG = "vi";
@@ -104,5 +106,13 @@ export const MAP_WEB_DOMAIN = {
     LOGIN: {
         domain: NEXT_PUBLIC_DOMAIN_ID,
         path: "/login",
+    },
+    DATA: {
+        domain: PUBLIC_DOMAIN_WEB,
+        path: "/data",
+    },
+    CONTACT: {
+        domain: PUBLIC_DOMAIN_WEB,
+        path: "/contact-us",
     },
 } as const;
