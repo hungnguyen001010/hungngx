@@ -222,7 +222,7 @@ const WebsiteSidebar = ({
                             <HomeIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
                             <span className={`text-[#0B0C0D] hover:text-blue-400 ${isHovered ? "block" : "hidden"}`}>{t("new.home")}</span>
                         </a>
-                        <a href="https://www.vietnam.vn/data" className={`flex-items-center gap-2 ${isHovered ? "w-[200px]" : ""}`}>
+                        <a href={getLink(MAP_WEB_DOMAIN.VIETNAM, "data")} className={`flex-items-center gap-2 ${isHovered ? "w-[200px]" : ""}`}>
                             <BookOpenIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
                             <span className={`text-[#0B0C0D] hover:text-blue-400 ${isHovered ? "block" : "hidden"}`}>{t("tund.data")}</span>
                         </a>
@@ -270,11 +270,15 @@ const WebsiteSidebar = ({
                         </div>
                     </div>
                     <div className="second-group-icon items-center space-y-6">
-                        <a href="https://www.vietnam.vn/contact-us" target="_blank" className={`px-6 flex-items-center gap-2 ${isHovered ? "w-[240px]" : ""}`}>
+                        <a href="tel:+842438245630" target="_blank" className={`px-6 flex-items-center gap-2 ${isHovered ? "w-[240px]" : ""}`}>
                             <QuestionMarkCircleIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
                             <span className={`text-[#0B0C0D] hover:text-blue-400 ${isHovered ? "block" : "hidden"}`}>{t("tund.help")}</span>
                         </a>
-                        <a href="https://www.vietnam.vn/contact-us" target="_blank" className={`px-6 flex-items-center gap-2 ${isHovered ? "w-[240px]" : ""}`}>
+                        <a
+                            href={getLink(MAP_WEB_DOMAIN.VIETNAM, "/contact-us")}
+                            target="_blank"
+                            className={`px-6 flex-items-center gap-2 ${isHovered ? "w-[240px]" : ""}`}
+                        >
                             <PencilSquareIcon className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400" />
                             <span className={`text-[#0B0C0D] hover:text-blue-400 ${isHovered ? "block" : "hidden"}`}>{t("tund.send_feedback")}</span>
                         </a>
