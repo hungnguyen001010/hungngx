@@ -14,6 +14,9 @@ export const getPostBySlug = async (slug: string) => {
 };
 
 export const getPostByCategory = async (cateogryId: string, limit: number = 500) => {
+    if (!cateogryId) {
+        return [];
+    }
     limit = limit < 500 ? limit : 500;
     const data = await getApiRequest<GetListPostResponse>(`/page/category/${cateogryId}?limit=${limit}`, { vLang: await getLang() });
 
@@ -45,6 +48,9 @@ export const getPostByCategories = async (categories: string[], limit: number = 
 };
 
 export const getPostByTag = async (tagId: string, limit: number = 10) => {
+    if (!tagId) {
+        return [];
+    }
     limit = limit < 20 ? limit : 20;
     const data = await getApiRequest<GetListPostResponse>(`/page/tag/${tagId}?limit=${limit}`, { vLang: await getLang() });
 

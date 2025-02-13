@@ -27,7 +27,7 @@ export const makeApiRequest = async <T>(
 
   // Construct the full URL with query parameters
   const baseUrl = API_BASE_URL || "";
-  // console.log("baseUrl", baseUrl);
+  console.log("baseUrl", baseUrl);
   const url = new URL(endpoint, baseUrl);
 
   if (queryParams) {

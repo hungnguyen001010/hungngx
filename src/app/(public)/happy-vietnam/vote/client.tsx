@@ -164,7 +164,7 @@ const ClientCommopment = () => {
                                 <span>Sắp xếp</span>
                             </div>
                         )} // Ghi đè label thành "Sắp xếp"
-                        dropdownRender={menu => <>{menu}</>}
+                        dropdownRender={menu => <React.Fragment>{menu}</React.Fragment>}
                         allowClear={false}
                         mode="multiple"
                         showSearch={false}

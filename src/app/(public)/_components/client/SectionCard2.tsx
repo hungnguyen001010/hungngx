@@ -6,12 +6,13 @@ import TimeEvent from "../../events/TimeEvent";
 import { getLabelLocation } from "@/common/options";
 import { useAuth } from "@/providers/auth";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
+import React from "react";
 
 export const SectionCard2 = ({ event, height = 96 }: { event: IEvent; height?: number }) => {
     const { isMobile, useOpen, t } = useAuth();
 
     if (!event) {
-        return <></>;
+        return <React.Fragment></React.Fragment>;
     }
     return (
         <div className="bg-white shadow rounded overflow-hidden mb-4">

@@ -41,7 +41,7 @@ const VideoCard = (props: IVideoCardProps) => {
     };
 
     return (
-        <>
+        <React.Fragment>
             <Row gutter={[16, 16]} className={galleryStyle}>
                 {videos.map((video, index) => (
                     <Col span={colSpan} key={index}>
@@ -80,7 +80,7 @@ const VideoCard = (props: IVideoCardProps) => {
                     </Col>
                 ))}
             </Row>
-        </>
+        </React.Fragment>
     );
 };
 

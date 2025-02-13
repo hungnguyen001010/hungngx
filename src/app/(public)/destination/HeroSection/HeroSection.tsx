@@ -8,6 +8,7 @@ import { getLinkSubmissionDetail, getS3URL } from "@/utils/url-utils";
 import { getLabelLocation } from "@/common/options";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { useAuth } from "@/providers/auth";
+import React from "react";
 
 function FlagIcon(props) {
     return (
@@ -34,7 +35,7 @@ const HeroSection = ({ submissions }: { submissions: ISubmission[] }) => {
     };
 
     if (submissions == null) {
-        return <></>;
+        return <React.Fragment></React.Fragment>;
     }
 
     return (

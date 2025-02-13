@@ -18,7 +18,7 @@ export default function ModelVideoLink() {
     };
 
     if (!videoModal.open) {
-        return <></>;
+        return <React.Fragment></React.Fragment>;
     }
 
     return (

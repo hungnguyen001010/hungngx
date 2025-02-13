@@ -8,6 +8,7 @@ import { usePathname } from "next/navigation";
 import { IMenu } from "@/app/interfaces/types";
 import { useState } from "react";
 import Sidebar from "./Sidebar/Sidebar";
+import React from "react";
 
 function getPathname(url) {
     try {
@@ -44,7 +45,7 @@ const Navigation = ({ menuItems = [] }: { menuItems?: IMenu[] }) => {
     }
 
     return (
-        <>
+        <React.Fragment>
             <Affix offsetTop={0} style={{ fontSize: "14px" }}>
                 <nav className={`bg-white shadow-sm flex-items-center`} style={{ width: "100%", overflowX: "auto", whiteSpace: "nowrap" }}>
                     {isMobile && (
@@ -66,7 +67,7 @@ const Navigation = ({ menuItems = [] }: { menuItems?: IMenu[] }) => {
                     <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
                 </div>
             )}
-        </>
+        </React.Fragment>
     );
 };
 

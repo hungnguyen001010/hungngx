@@ -22,6 +22,7 @@ import JapaneseFlagIcon from "@/components/Icons/JapaneseFlagIcon";
 import GermanFlagIcon from "@/components/Icons/GermanFlagIcon";
 import FrenchFlagIcon from "@/components/Icons/FrenchFlagIcon";
 import { Button } from "antd";
+import React from "react";
 
 interface LanguageOption {
     icon: JSX.Element;
@@ -183,7 +184,7 @@ const Header = ({ vLang }: { vLang: string }) => {
             pathname.startsWith("/signin") ||
             pathname.startsWith("/signup"))
     ) {
-        return <></>;
+        return <React.Fragment></React.Fragment>;
     }
 
     if (isMobile) {

@@ -153,7 +153,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
     return (
         <div id={commentName}>
             {showTop && (
-                <>
+                <React.Fragment>
                     <Typography.Title className="font-inter-23px " level={4}>
                         {t("thaonk.comment")} ({commentCount || 0})
                     </Typography.Title>
@@ -166,7 +166,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
                             } cursor-pointer`}
                         />
                     </div>
-                </>
+                </React.Fragment>
             )}
 
             <Tabs defaultActiveKey="1" onChange={handleTabChange}>
@@ -305,7 +305,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
                 </TabPane>
             </Tabs>
             {!showTop && (
-                <>
+                <React.Fragment>
                     <div className="relative flex items-center mt-4">
                         <TextArea rows={1} value={newCommentContent} onChange={e => setNewCommentContent(e.target.value)} placeholder="Write your comment..." />
                         <PaperAirplaneIcon
@@ -315,7 +315,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
                             } cursor-pointer`}
                         />
                     </div>
-                </>
+                </React.Fragment>
             )}
 
             <Modal
