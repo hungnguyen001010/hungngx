@@ -7,6 +7,7 @@ const nextConfig = {
     workerThreads: true,
     cpus: 16,
   },
+  swcMinify: false,
   // eslint: {
   //   ignoreDuringBuilds: true,
   // },
