@@ -49,10 +49,12 @@ export const makeApiRequest = async <T>(endpoint: string, options: ApiRequestOpt
   }
 
 
-  if (typeof window !== 'undefined' && window) {
-    const vnToken = localStorage.getItem('vietnam-token') || '';
-    if (vnToken) {
-      headers['Authorization'] = 'Bearer ' + vnToken;
+  if (process.env.NODE_ENV === 'development') {
+    if (typeof window !== 'undefined' && window) {
+      const vnToken = localStorage.getItem('vietnam-token') || '';
+      if (vnToken) {
+        headers['Authorization'] = 'Bearer ' + vnToken;
+      }
     }
   }
 
