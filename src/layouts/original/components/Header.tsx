@@ -44,14 +44,15 @@ const AuthenTitle = () => {
         pathname.startsWith("/signin") ||
         pathname.startsWith("/signup")
     ) {
-        let url = getLink(MAP_WEB_DOMAIN.ID, "login");
-        if (typeof window !== "undefined") {
-            url = url + "?callback=" + encodeURIComponent(window.location.href);
-        }
+        
         return (
             <Button
                 type="primary"
                 onClick={() => {
+                    let url = getLink(MAP_WEB_DOMAIN.ID, "login");
+                    if (typeof window !== "undefined") {
+                        url = url + "?callback=" + encodeURIComponent(window.location.href);
+                    }
                     window.open(url, "_self");
                 }}
                 className="w-[115px] h-[40px]"
