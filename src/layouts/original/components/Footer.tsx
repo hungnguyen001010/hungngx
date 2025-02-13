@@ -22,12 +22,13 @@ import { useRouter } from "next/navigation";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 
 const Footer = ({ footerItems = [] }: { footerItems?: IMenu[] }) => {
-    const { isMobile, useOpen , t} = useAuth();
+    const { isMobile, useOpen, t } = useAuth();
     const footerList = subListTwo(footerItems);
     const items = [
         {
             src: vietnamnet,
             alt: "VietNam Net",
+            link: "https://vietnamnet.vn",
         },
         // {
         //     src: techity,
@@ -44,6 +45,7 @@ const Footer = ({ footerItems = [] }: { footerItems?: IMenu[] }) => {
         {
             src: vietbao,
             alt: "Việt bảo",
+            link: "https://vietbao.vn",
         },
         // {
         //     src: techity,
@@ -52,6 +54,7 @@ const Footer = ({ footerItems = [] }: { footerItems?: IMenu[] }) => {
         {
             src: vietnamplus,
             alt: "Việt Nam +",
+            link: "https://vietnamnet.vn",
         },
     ];
 
@@ -68,13 +71,26 @@ const Footer = ({ footerItems = [] }: { footerItems?: IMenu[] }) => {
     };
 
     return (
-        <footer className={`bg-white w-full text-sm ${!isMobile? "flex-center pl-[80px]": ""}`}>
+        <footer className={`bg-white w-full text-sm ${!isMobile ? "flex-center pl-[80px]" : ""}`}>
             <div className="container mx-auto">
                 <div className="marquee mt-8 mb-8">
                     <div className="marquee-content">
-                        {items.concat(items).concat(items).concat(items).map((item, idx) => {
-                            return <Image height={72} className="h-18 max-w-[200px] min-w-32 w-auto" key={idx} src={item.src} alt={item.alt} />;
-                        })}
+                        {items
+                            .concat(items)
+                            .concat(items)
+                            .concat(items)
+                            .map((item, idx) => {
+                                return (
+                                    <Image
+                                        height={72}
+                                        className="h-18 max-w-[200px] min-w-32 w-auto"
+                                        key={idx}
+                                        src={item.src}
+                                        alt={item.alt}
+                                        onClick={() => window.open(item.link, "_blank")}
+                                    />
+                                );
+                            })}
                     </div>
                 </div>
 
@@ -86,20 +102,18 @@ const Footer = ({ footerItems = [] }: { footerItems?: IMenu[] }) => {
                             <VietNamIcon className="h-16 mb-4" />
                             <div className="flex flex-col gap-2">
                                 <div className="text-sm font-semibold">
-                                    <p>{t('thaonk.dep_foreign_inf')}</p>
-                                    <p>{t('thaonk.MIC')}</p>
+                                    <p>{t("thaonk.dep_foreign_inf")}</p>
+                                    <p>{t("thaonk.MIC")}</p>
                                 </div>
                                 <div className="text-sm">
-                                    <p className="font-semibold">{t('thaonk.res_content')}:</p>
-                                    <p className="finter-body-2 text-[#808080]">{t('thaonk.name_res_content')}</p>
+                                    <p className="font-semibold">{t("thaonk.res_content")}:</p>
+                                    <p className="finter-body-2 text-[#808080]">{t("thaonk.name_res_content")}</p>
                                 </div>
                                 <div className="text-sm">
-                                    <p className="font-semibold">{t('thaonk.head_office')}:</p>
+                                    <p className="font-semibold">{t("thaonk.head_office")}:</p>
                                     <div className="text-sm mt-2 flex">
                                         <MapPinIcon className="h-6 w-6 mr-2" />
-                                        <span className="finter-body-2 text-[#808080]">
-                                            {t('thaonk.bus_addr')}
-                                        </span>
+                                        <span className="finter-body-2 text-[#808080]">{t("thaonk.bus_addr")}</span>
                                     </div>
                                     <div className="text-sm mt-2 flex items-center">
                                         <PhoneIcon className="h-4 w-4 mr-2" />
@@ -140,16 +154,16 @@ const Footer = ({ footerItems = [] }: { footerItems?: IMenu[] }) => {
 
                         {/* Support Section */}
                         <div>
-                            <h4 className="text-sm font-semibold mb-2">{t('thaonk.support')}</h4>
+                            <h4 className="text-sm font-semibold mb-2">{t("thaonk.support")}</h4>
                             <ul className="flex flex-col gap-[9px]">
                                 <li>
                                     <a href="http://chat.vietnam.vn/chat" className="text-[#808080] text-sm hover:text-blue-600">
-                                        {t('thaonk.help_center')}
+                                        {t("thaonk.help_center")}
                                     </a>
                                 </li>
                                 <li>
                                     <a href="#" className="text-[#808080] text-sm hover:text-blue-600">
-                                    {t('thaonk.send_fb')}
+                                        {t("thaonk.send_fb")}
                                     </a>
                                 </li>
                             </ul>
@@ -162,12 +176,10 @@ const Footer = ({ footerItems = [] }: { footerItems?: IMenu[] }) => {
                             isMobile ? "flex flex-col justify-center items-center w-[85%] mx-auto" : ""
                         }`}
                     >
-                        <span className={`text-sm text-gray-900 ${isMobile ? "text-center" : ""}`}>
-                            {t('thaonk.bus_license')}
-                        </span>
+                        <span className={`text-sm text-gray-900 ${isMobile ? "text-center" : ""}`}>{t("thaonk.bus_license")}</span>
                         <div className={`flex ${isMobile ? "flex-col space-y-4" : "space-x-4"}`}>
                             <span className="finter-tech text-gray-400">
-                                {t('share.follow')} <span className="font-bold font-inter-body-2-trong text-blue-900">Vietnam.vn</span> {t('thaonk.on')}
+                                {t("share.follow")} <span className="font-bold font-inter-body-2-trong text-blue-900">Vietnam.vn</span> {t("thaonk.on")}
                             </span>
                             <span className={`flex flex-row gap-3 ${isMobile ? "flex-row" : ""}`}>
                                 <a href="https://www.facebook.com/congthongtinvietnam" target="_blank" rel="noopener noreferrer">
