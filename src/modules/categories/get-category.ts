@@ -4,6 +4,9 @@ import { getApiRequest } from "@/utils/make-api-request";
 import { getLang } from "@/utils/vlang";
 
 export const getCategoryBySlug = async (slug: string) => {
+    if (!slug) {
+        return null;
+    }
     const lang = await getLang();
 
     const data = await getApiRequest<GetCategoryResponse>("/category/" + slug, { vLang: lang });
@@ -46,4 +49,3 @@ export const getCategoryAll = async () => {
     }
     return data.data.listCategory;
 };
-

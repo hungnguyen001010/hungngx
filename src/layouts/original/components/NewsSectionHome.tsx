@@ -6,6 +6,7 @@ import { ICategory } from "@/models/category";
 import { IPost } from "@/models/post";
 import { ITag } from "@/models/tag";
 import { useAuth } from "@/providers/auth";
+import React from "react";
 
 const NewsSectionHome = ({
     categoryInfo,
@@ -21,7 +22,7 @@ const NewsSectionHome = ({
     const { t } = useAuth();
 
     if (!categoryInfo && !customName) {
-        return <></>;
+        return <React.Fragment></React.Fragment>;
     }
     return (
         <section className="container mx-auto p-4">

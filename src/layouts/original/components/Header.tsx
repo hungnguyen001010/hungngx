@@ -22,6 +22,7 @@ import JapaneseFlagIcon from "@/components/Icons/JapaneseFlagIcon";
 import GermanFlagIcon from "@/components/Icons/GermanFlagIcon";
 import FrenchFlagIcon from "@/components/Icons/FrenchFlagIcon";
 import { Button } from "antd";
+import React from "react";
 
 interface LanguageOption {
     icon: JSX.Element;
@@ -43,14 +44,15 @@ const AuthenTitle = () => {
         pathname.startsWith("/signin") ||
         pathname.startsWith("/signup")
     ) {
-        let url = getLink(MAP_WEB_DOMAIN.ID, "login");
-        if (typeof window !== "undefined") {
-            url = url + "?callback=" + encodeURIComponent(window.location.href);
-        }
+        
         return (
             <Button
                 type="primary"
                 onClick={() => {
+                    let url = getLink(MAP_WEB_DOMAIN.ID, "login");
+                    if (typeof window !== "undefined") {
+                        url = url + "?callback=" + encodeURIComponent(window.location.href);
+                    }
                     window.open(url, "_self");
                 }}
                 className="w-[115px] h-[40px]"
@@ -183,7 +185,7 @@ const Header = ({ vLang }: { vLang: string }) => {
             pathname.startsWith("/signin") ||
             pathname.startsWith("/signup"))
     ) {
-        return <></>;
+        return <React.Fragment></React.Fragment>;
     }
 
     if (isMobile) {

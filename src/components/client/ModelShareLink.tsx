@@ -111,7 +111,7 @@ export default function ModelShareLink() {
     };
 
     if (!shareLinkModal.open) {
-        return <></>;
+        return <React.Fragment></React.Fragment>;
     }
 
     return (

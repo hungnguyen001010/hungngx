@@ -7,12 +7,13 @@ import { getLabelLocation } from "@/common/options";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import OrganizationAccount from "@/components/AvatarAccount/OrganizationAccount";
 import { UserIcon } from "@heroicons/react/24/solid";
+import React from "react";
 
 export const SectionCard3 = ({ event }: { event: IEvent }) => {
     const { isMobile, useOpen, t, getLink } = useAuth();
 
     if (!event) {
-        return <></>;
+        return <React.Fragment></React.Fragment>;
     }
 
     return (

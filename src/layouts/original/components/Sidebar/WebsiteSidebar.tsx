@@ -20,6 +20,7 @@ import KoreanFlagIcon from "@/components/Icons/KoreanFlagIcon";
 import JapaneseFlagIcon from "@/components/Icons/JapaneseFlagIcon";
 import GermanFlagIcon from "@/components/Icons/GermanFlagIcon";
 import FrenchFlagIcon from "@/components/Icons/FrenchFlagIcon";
+import React from "react";
 
 type LanguageOption = {
     icon: JSX.Element;
@@ -166,7 +167,7 @@ const WebsiteSidebar = ({
                 >
                     <div className="first-group-icon px-6 space-y-6 finter-left">
                         {isMobile && (
-                            <>
+                            <React.Fragment>
                                 <a
                                     href=""
                                     className={`flex-items-center gap-2 ${isHovered ? "w-[200px]" : ""}`}
@@ -216,7 +217,7 @@ const WebsiteSidebar = ({
                                         </div>
                                     )}
                                 </div>
-                            </>
+                            </React.Fragment>
                         )}
                         <a href={getLink(MAP_WEB_DOMAIN.VIETNAM, "")} className={`flex-items-center gap-2 text-[#0B0C0D] hover:text-blue-400 ${isHovered ? "w-[200px]" : ""}`}>
                             <HomeIcon className="h-6 w-6" />

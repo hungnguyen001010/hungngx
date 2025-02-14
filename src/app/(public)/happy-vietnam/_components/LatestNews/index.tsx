@@ -19,14 +19,14 @@ import PhotoNewHappy from "./PhotoNewHappy";
 
 const LatestNews = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     return (
-        <>
+        <React.Fragment>
             <HighlightPhotosSection happyEvent={happyEvent} />
             <HappyVietNamNews happyEvent={happyEvent}></HappyVietNamNews>
             <PhotoNewHappy happyEvent={happyEvent} />
             <PhotoCollectionHappyVNContest name={happyEvent.name}></PhotoCollectionHappyVNContest>
             <PhotoHappyVietNamContest name={happyEvent.name}></PhotoHappyVietNamContest>
             <VideoHappyVietNamContest name={happyEvent.name}></VideoHappyVietNamContest>
-        </>
+        </React.Fragment>
     );
 };
 

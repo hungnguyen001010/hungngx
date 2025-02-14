@@ -3,11 +3,9 @@ import { notFound } from "next/navigation";
 import Layout, { Content } from "antd/es/layout/layout";
 import { Header as AntdHeader } from "antd/lib/layout/layout";
 import BreadcrumbNavigation from "@/components/BreadcrumbNavigation/BreadcrumbNavigation";
-import TagSection from "./TagSection";
 import { getDateSEO } from "@/utils/dayutils";
 import { getMetaSeo } from "@/utils/metaseo-utils";
 import { LayoutMain } from "../layout";
-import AuthorPost from "./AuthorPost";
 import ContentPost from "./ContentPost";
 import { getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
 import HeroSection from "@/layouts/original/components/HeroSection/HeroSection";
@@ -16,12 +14,12 @@ import HappyVietNameSection from "@/layouts/HomeLayout/components/HappyVietNam";
 import Multimedia from "@/layouts/HomeLayout/components/Multimedia";
 import HomeVideoGallery from "@/layouts/HomeLayout/components/HomeVideoGallery";
 import NewsSectionHome from "@/layouts/original/components/NewsSectionHome";
-import { getEvents, getEventTops } from "@/modules/events/get-event";
+import { getEventTops } from "@/modules/events/get-event";
 import { getCategoryBySlug } from "@/modules/categories/get-category";
 import "./page.css";
-import { getTagBySlug } from "@/modules/tags/get-tag";
-import { META_DATA, PUBLIC_DOMAIN_BASE } from "@/common/constant";
+import { PUBLIC_DOMAIN_BASE } from "@/common/constant";
 import LDJson from "./lgjson";
+import TitlePost from "./TitlePost";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
     if (!slug) {
@@ -100,15 +98,7 @@ export default async function Page({ params: { slug = "" } }: { params: { slug: 
                             <div className="container post-detail-container">
                                 <BreadcrumbNavigation category={postDetail.categories?.[0]} />
                                 <AntdHeader className="bg-white mt-4 px-0 h-full">
-                                    <div className="w-full">
-                                        <h1 className="text-gray-900 mb-4 font-merr-h1 post-detail-title">{postDetail.title}</h1>
-                                        {postDetail.description ? (
-                                            <h3 className="text-gray-800 mb-4 font-merr-h3">{postDetail.description}</h3>
-                                        ) : (
-                                            <></>
-                                        )}
-                                        <AuthorPost postDetail={postDetail} />
-                                    </div>
+                                    <TitlePost postDetail={postDetail} />
                                 </AntdHeader>
                                 <Content>
                                     <ContentPost postDetail={postDetail} />

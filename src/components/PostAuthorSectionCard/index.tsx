@@ -28,7 +28,7 @@ export const PostAuthorSectionCard = ({
     const dispatch = useAppDispatch();
 
     if (!post) {
-        return <></>;
+        return <React.Fragment></React.Fragment>;
     }
     return (
         <div className="rounded-[8px] overflow-hidden flex-col flex gap-3">

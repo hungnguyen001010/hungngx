@@ -6,6 +6,7 @@ import { useState } from "react";
 import { IEventDetail } from "@/models/event";
 import { useAuth } from "@/providers/auth";
 import { getLabelLocation } from "@/common/options";
+import React from "react";
 function MapIcon() {
     return (
         <svg width={20} height={20} viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -81,15 +82,15 @@ export const LocationEvent = ({ event }: { event: IEventDetail }) => {
                         }}
                     >
                         {show ? (
-                            <>
+                            <React.Fragment>
                                 <div className="w-[86px]">Hide map</div>
                                 <HiddenIcon />
-                            </>
+                            </React.Fragment>
                         ) : (
-                            <>
+                            <React.Fragment>
                                 <div className="w-[86px]">Show map</div>
                                 <DropwonIcon />
-                            </>
+                            </React.Fragment>
                         )}
                     </div>
                 </div>

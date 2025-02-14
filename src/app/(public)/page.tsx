@@ -30,9 +30,6 @@ export async function generateMetadata() {
 
 async function NewsSectionTag({ slug, listIds }: { slug: string; listIds?: string[] }) {
     const postChinhTriCate = await getTagBySlug(slug);
-    if (!postChinhTriCate) {
-        return <></>;
-    }
     let postChinhTri = null;
     if (listIds && listIds.length > 0) {
         postChinhTri = (await getPostByTags(listIds, 48))?.slice(0, 6);
@@ -45,18 +42,12 @@ async function NewsSectionTag({ slug, listIds }: { slug: string; listIds?: strin
 
 async function NewsSectionCategory({ slug }: { slug: string }) {
     const postChinhTriCate = await getCategoryBySlug(slug);
-    if (!postChinhTriCate) {
-        return <></>;
-    }
     const postChinhTri = await getPostByCategory(postChinhTriCate?.categoryId, 6);
     return <NewsSectionHome type="category" categoryInfo={postChinhTriCate} posts={postChinhTri} />;
 }
 
 async function NewsSectionPage({ slug }: { slug: string }) {
     const postChinhTriCate = await getCategoryBySlug(slug);
-    if (!postChinhTriCate) {
-        return <></>;
-    }
     const postChinhTri = await getPostByCategory(postChinhTriCate?.categoryId, 6);
     return <NewsSectionHome type="page" categoryInfo={postChinhTriCate} posts={postChinhTri} />;
 }
@@ -71,7 +62,7 @@ async function NewsSection({ slug, type, listIds }: { slug: string; type: string
     if (type == "tag") {
         return <NewsSectionTag slug={slug} listIds={listIds} />;
     }
-    return <></>;
+    return <div></div>;
 }
 
 export default async function Home() {

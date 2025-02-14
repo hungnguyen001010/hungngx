@@ -116,27 +116,27 @@ function DetailEvent({ events }: { events: IEvent[] }) {
                     {t("new.in_progress")} ({eventsRunning.length})
                 </div>
                 <div
-                    onClick={() => setActive("prev")}
-                    className={`shadow border p-[7px_13px] rounded-[15px] shadow-[0px_1px_2px_0px_#0000000D] cp-hover ${
-                        active == "prev" ? "event-org-active" : "event-org"
-                    } `}
-                >
-                    {t("new.upcoming")} ({eventsPrev.length})
-                </div>
-                <div
                     onClick={() => setActive("post")}
                     className={`shadow border p-[7px_13px] rounded-[15px] shadow-[0px_1px_2px_0px_#0000000D] cp-hover ${
                         active == "post" ? "event-org-active" : "event-org"
                     } `}
                 >
-                    {t("new.has_taken_place")} ({eventsPost.length})
+                    {t("new.upcoming")} ({eventsPost.length})
+                </div>
+                <div
+                    onClick={() => setActive("prev")}
+                    className={`shadow border p-[7px_13px] rounded-[15px] shadow-[0px_1px_2px_0px_#0000000D] cp-hover ${
+                        active == "prev" ? "event-org-active" : "event-org"
+                    } `}
+                >
+                    {t("new.has_taken_place")} ({eventsPrev.length})
                 </div>
             </div>
             <div className="w-full flex flex-col">
                 <ShowDetailEvent events={events} name={"all"} active={active == "all"} />
                 <ShowDetailEvent events={eventsRunning} name={"running"} active={active == "running"} />
-                <ShowDetailEvent events={eventsPrev} name={"prev"} active={active == "prev"} />
                 <ShowDetailEvent events={eventsPost} name={"post"} active={active == "post"} />
+                <ShowDetailEvent events={eventsPrev} name={"prev"} active={active == "prev"} />
             </div>
         </div>
     );

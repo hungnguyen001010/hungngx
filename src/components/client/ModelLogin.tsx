@@ -22,7 +22,7 @@ export default function ModelLogin() {
     };
 
     if (!loginModal.open) {
-        return <></>;
+        return <React.Fragment></React.Fragment>;
     }
 
     return (
