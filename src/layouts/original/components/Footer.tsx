@@ -54,7 +54,7 @@ const Footer = ({ footerItems = [] }: { footerItems?: IMenu[] }) => {
         {
             src: vietnamplus,
             alt: "Việt Nam +",
-            link: "https://vietnamnet.vn",
+            link: "https://vietnamplus.vn",
         },
     ];
 
