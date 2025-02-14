@@ -7,6 +7,7 @@ import {
     NEXT_PUBLIC_DOMAIN_HAPPY,
     PUBLIC_DOMAIN_WEB,
     NEXT_PUBLIC_S3_URL,
+    NEXT_PUBLIC_CDN_STATIC,
 } from "@/common/constant";
 
 export function getS3URL(url?: string): string {
@@ -39,7 +40,7 @@ export function getLinkStatic(slug: string) {
     if (!slug?.startsWith("/")) {
         slug = "/" + slug;
     }
-    const baseUrl = PUBLIC_DOMAIN_WEB;
+    const baseUrl = NEXT_PUBLIC_CDN_STATIC || PUBLIC_DOMAIN_WEB;
     return `${baseUrl}${slug}`;
 }
 

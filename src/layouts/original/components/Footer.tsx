@@ -1,58 +1,35 @@
 "use client";
 
 import { EnvelopeIcon, MapIcon, MapPinIcon, PhoneIcon } from "@heroicons/react/24/outline";
-import Image from "next/image";
 import FacebookIcon from "../../../components/Icons/FacebookIcon";
 import ZaloIcon from "../../../components/Icons/ZaloIcon";
 import InstagramIcon from "../../../components/Icons/InstagramIcon";
 import TiktokIcon from "../../../components/Icons/TiktokIcon";
 import YoutubeIcon from "../../../components/Icons/YoutubeIcon";
 import VietNamIcon from "../../../components/Icons/VietNamIcon";
-
-import vietnamnet from "@/assests/images/authors/vietnamnet.png";
-// import techity from "@/assests/images/authors/techity.png";
-// import toquoc from "@/assests/images/authors/toquoc.png";
-// import tuoitre from "@/assests/images/authors/tuoitre.png";
-import vietbao from "@/assests/images/authors/vietbao.png";
-import vietnamplus from "@/assests/images/authors/vietnamplus.png";
 import { useAuth } from "@/providers/auth";
 import { IMenu } from "@/app/interfaces/types";
 import { subListTwo } from "@/utils/common-utils";
 import { useRouter } from "next/navigation";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
+import { getLinkStatic } from "@/utils/url-utils";
 
 const Footer = ({ footerItems = [] }: { footerItems?: IMenu[] }) => {
     const { isMobile, useOpen, t } = useAuth();
     const footerList = subListTwo(footerItems);
     const items = [
         {
-            src: vietnamnet,
+            src: "/assests/images/authors/vietbao.png",
             alt: "VietNam Net",
             link: "https://vietnamnet.vn",
         },
-        // {
-        //     src: techity,
-        //     alt: "Tecity",
-        // },
-        // {
-        //     src: toquoc,
-        //     alt: "Tổ Quốc",
-        // },
-        // {
-        //     src: tuoitre,
-        //     alt: "Tuổi trẻ",
-        // },
         {
-            src: vietbao,
+            src: "/assests/images/authors/vietbao.png",
             alt: "Việt bảo",
             link: "https://vietbao.vn",
         },
-        // {
-        //     src: techity,
-        //     alt: "Tecity",
-        // },
         {
-            src: vietnamplus,
+            src: "/assests/images/authors/vietnamplus.png",
             alt: "Việt Nam +",
             link: "https://vietnamplus.vn",
         },
@@ -81,12 +58,12 @@ const Footer = ({ footerItems = [] }: { footerItems?: IMenu[] }) => {
                             .concat(items)
                             .map((item, idx) => {
                                 return (
-                                    <Image
+                                    <img
                                         loading="lazy"
                                         height={72}
                                         className="h-18 max-w-[200px] min-w-32 w-auto"
                                         key={idx}
-                                        src={item.src}
+                                        src={getLinkStatic(item.src)}
                                         alt={item.alt}
                                         onClick={() => window.open(item.link, "_blank")}
                                     />

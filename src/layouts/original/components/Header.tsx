@@ -196,7 +196,7 @@ const Header = ({ vLang }: { vLang: string }) => {
                         <img
                             className="h-10 w-22 cp-hover"
                             alt=""
-                            src={getLinkStatic("images/full-logo.png")}
+                            src={getLinkStatic("/assets/images/full-logo.png")}
                             onClick={() => {
                                 gotoHome();
                             }}
@@ -223,7 +223,7 @@ const Header = ({ vLang }: { vLang: string }) => {
                     <img
                         className="h-12 w-34 cp-hover"
                         alt=""
-                        src={getLinkStatic("images/full-logo.png")}
+                        src={getLinkStatic("/assets/images/full-logo.png")}
                         onClick={() => {
                             gotoHome();
                         }}
