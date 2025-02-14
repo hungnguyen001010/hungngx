@@ -68,7 +68,7 @@ const CategoryInfo = ({ category, categoryChild }: { category: ICategory; catego
             >
                 <div className="font-merr-slice text-blue-900">{t("thaonk.enterprise_intro")}</div>
                 <div
-                    className="absolute inset-0 bg-[url('/images/destination-info.png')] bg-cover bg-center opacity-10"
+                    className="absolute inset-0 bg-[url('/assets/images/destination-info.png')] bg-cover bg-center opacity-10"
                     style={{
                         zIndex: -1,
                     }}
@@ -99,7 +99,7 @@ const CategoryInfo = ({ category, categoryChild }: { category: ICategory; catego
                     Contact us
                 </Button>
                 <div
-                    className="absolute inset-0 bg-[url('/images/destination-info.png')] bg-cover bg-center opacity-10"
+                    className="absolute inset-0 bg-[url('/assets/images/destination-info.png')] bg-cover bg-center opacity-10"
                     style={{
                         zIndex: -1,
                     }}
