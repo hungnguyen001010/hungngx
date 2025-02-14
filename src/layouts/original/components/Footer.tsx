@@ -19,17 +19,17 @@ const Footer = ({ footerItems = [] }: { footerItems?: IMenu[] }) => {
     const footerList = subListTwo(footerItems);
     const items = [
         {
-            src: "/assests/images/authors/vietbao.png",
+            src: "/assets/images/authors/vietbao.png",
             alt: "VietNam Net",
             link: "https://vietnamnet.vn",
         },
         {
-            src: "/assests/images/authors/vietbao.png",
+            src: "/assets/images/authors/vietbao.png",
             alt: "Việt bảo",
             link: "https://viet-bao.de",
         },
         {
-            src: "/assests/images/authors/vietnamplus.png",
+            src: "/assets/images/authors/vietnamplus.png",
             alt: "Việt Nam +",
             link: "https://vietnamplus.vn",
         },
