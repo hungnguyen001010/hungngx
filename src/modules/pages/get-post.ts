@@ -51,7 +51,7 @@ export const getPostByTag = async (tagId: string, limit: number = 10) => {
     if (!tagId) {
         return [];
     }
-    limit = limit < 20 ? limit : 20;
+    limit = limit < 48 ? limit : 48;
     const data = await getApiRequest<GetListPostResponse>(`/page/tag/${tagId}?limit=${limit}`, { vLang: await getLang() });
 
     if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {
@@ -61,7 +61,7 @@ export const getPostByTag = async (tagId: string, limit: number = 10) => {
 };
 
 export const getPostByTags = async (tags: string[], limit: number = 10) => {
-    limit = limit < 20 ? limit : 20;
+    limit = limit < 48 ? limit : 48;
     const ids = tags.map(value => `id=${value}`).join("&");
 
     const data = await getApiRequest<GetListPostResponse>(`/page/tag/multi?${ids}&page=0&limit=${limit}`, { vLang: await getLang() });
@@ -72,7 +72,7 @@ export const getPostByTags = async (tags: string[], limit: number = 10) => {
     return data.data.listNewsPage;
 };
 export const getPostByAuthor = async (author: string, limit: number = 10) => {
-    limit = limit < 20 ? limit : 20;
+    limit = limit < 48 ? limit : 48;
     const data = await getApiRequest<GetListPostResponse>(`/page/author/${author}?page=0&limit=${limit}`, { vLang: await getLang() });
 
     if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {
