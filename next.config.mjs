@@ -7,16 +7,16 @@ const nextConfig = {
     workerThreads: true,
     cpus: 16,
   },
-  swcMinify: false,
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
-  typescript: {
-    ignoreBuildErrors: true,
-  },
-  experimental: {
-    runtimeJS: true,
-  },
+  // swcMinify: false,
+  // eslint: {
+  //   ignoreDuringBuilds: true,
+  // },
+  // typescript: {
+  //   ignoreBuildErrors: true,
+  // },
+  // experimental: {
+  //   runtimeJS: true,
+  // },
   images: {
     domains: ["zmp-community.zdn.vn"],
     remotePatterns: [
