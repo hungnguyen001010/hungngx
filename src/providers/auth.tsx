@@ -62,6 +62,8 @@ export const AuthProvider: React.FC<{
         });
     }, [dispatch]);
 
+    console.log('init profile')
+
     const profile = useSelector((state: RootState) => state.user.profile);
     const status = useSelector((state: RootState) => state.user.status);
 
