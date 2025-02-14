@@ -82,6 +82,7 @@ const Footer = ({ footerItems = [] }: { footerItems?: IMenu[] }) => {
                             .map((item, idx) => {
                                 return (
                                     <Image
+                                        loading="lazy"
                                         height={72}
                                         className="h-18 max-w-[200px] min-w-32 w-auto"
                                         key={idx}
