@@ -27,6 +27,7 @@ const initialState: EventDetailState = {
 		linkGoogleMap: '',
 		address: '',
 		followerCount: 0,
+		description: '',
 		followed: false
 	},
 	status: 'init',
