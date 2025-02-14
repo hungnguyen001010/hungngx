@@ -39,10 +39,12 @@ const ProfileInfo = () => {
         return <LoadingData className="h-[400px]" />;
     }
 
-    // if (!profile || !profile.displayName) {
-    //     window.open(getLoginURL(), "_self");
-    //     return;
-    // }
+    if (typeof window !== 'undefined') {
+        if (!profile || !profile.displayName) {
+            window.open(getLoginURL(), "_self");
+            return;
+        }
+    }
 
     return (
         <div style={{ margin: "16px", marginLeft: isMobile ? "16px" : "-240px" }} className="max-w-[760px] w-full">
@@ -118,7 +120,7 @@ const ProfileInfo = () => {
                         value={profile?.info?.fullname}
                         onChange={e => {
                             useActionPermisson("", () => {
-                                postProfileInfoAsync({
+                                return postProfileInfoAsync({
                                     profile: {
                                         ...profile,
                                         info: {
@@ -147,7 +149,7 @@ const ProfileInfo = () => {
                         }}
                         onChange={e => {
                             useActionPermisson("", () => {
-                                postProfileInfoAsync({
+                                return postProfileInfoAsync({
                                     profile: {
                                         ...profile,
                                         info: {
@@ -180,7 +182,7 @@ const ProfileInfo = () => {
                         }}
                         onChange={e => {
                             useActionPermisson("", () => {
-                                postProfileInfoAsync({
+                                return postProfileInfoAsync({
                                     profile: {
                                         ...profile,
                                         info: {
@@ -208,7 +210,7 @@ const ProfileInfo = () => {
                         }}
                         onChange={e => {
                             useActionPermisson("", () => {
-                                postProfileInfoAsync({
+                                return postProfileInfoAsync({
                                     profile: {
                                         ...profile,
                                         info: {
@@ -236,7 +238,7 @@ const ProfileInfo = () => {
                         }}
                         onChange={e => {
                             useActionPermisson("", () => {
-                                postProfileInfoAsync({
+                                return postProfileInfoAsync({
                                     profile: {
                                         ...profile,
                                         info: {
@@ -258,7 +260,7 @@ const ProfileInfo = () => {
                         }}
                         onChange={e => {
                             useActionPermisson("", () => {
-                                postProfileInfoAsync({
+                                return postProfileInfoAsync({
                                     profile: {
                                         ...profile,
                                         info: {
