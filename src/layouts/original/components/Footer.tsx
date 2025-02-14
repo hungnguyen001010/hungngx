@@ -26,7 +26,7 @@ const Footer = ({ footerItems = [] }: { footerItems?: IMenu[] }) => {
         {
             src: "/assests/images/authors/vietbao.png",
             alt: "Việt bảo",
-            link: "https://vietbao.vn",
+            link: "https://viet-bao.de",
         },
         {
             src: "/assests/images/authors/vietnamplus.png",
