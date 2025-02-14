@@ -14,6 +14,9 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  experimental: {
+    runtimeJS: true,
+  },
   images: {
     domains: ["zmp-community.zdn.vn"],
     remotePatterns: [
