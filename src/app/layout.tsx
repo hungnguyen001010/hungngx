@@ -69,6 +69,8 @@ export default async function RootLayout({
 
     const GA_TRACKING_ID = "UA-168378997-1";
 
+    const timeRequest = new Date();
+
     return (
         <html lang={vLang != "" ? vLang : DEFAULT_LANG}>
             <head>
@@ -79,12 +81,13 @@ export default async function RootLayout({
                 {NEXT_PUBLIC_CDN_STATIC && <link rel="dns-prefetch" href={NEXT_PUBLIC_CDN_STATIC} />}
 
                 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-                <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet" /> 
+                <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
                 <link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick.css" />
                 <link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick-theme.css" />
                 <meta name="robots" content="index,follow,noarchive" />
 
                 <meta property="og:locale" content={vLang != "" && vLang != "vi" ? vLang : "vi_VN"} />
+                <meta property="og:time" content={timeRequest.toISOString()} />
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{
