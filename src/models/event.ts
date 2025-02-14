@@ -30,6 +30,7 @@ export interface IEventDetail {
   tsUpdated: number;
   tsStart: number;
   tsEnd: number;
+  description: string;
   location: string;
   address: string;
   linkGoogleMap: string;

@@ -22,19 +22,22 @@ export async function generateMetadata({ params: { slug = "" } }: { params: { sl
         return getMetaSeo();
     }
 
-    const metaSeo = getMetaSeo({
-        title: detailEvent?.meta?.title || detailEvent.title,
-        description: detailEvent?.meta?.description || detailEvent?.title,
-        image: getS3URL(detailEvent?.meta?.image || detailEvent?.thumbUrl),
-        type: "article",
-        other: {
-            "article:start_time": getDateSEO(detailEvent?.tsStart),
-            "article:end_time": getDateSEO(detailEvent?.tsEnd),
-            "article:published_time": getDateSEO(detailEvent?.tsPublished),
-            "article:modified_time": getDateSEO(detailEvent?.tsUpdated),
-            "article:publisher": "https://www.facebook.com/congthongtinvietnam",
+    const metaSeo = getMetaSeo(
+        {
+            title: detailEvent.title,
+            description: detailEvent?.description || detailEvent?.content?.slice(0, 200) || detailEvent?.title,
+            image: getS3URL(detailEvent?.thumbUrl),
+            type: "article",
+            other: {
+                "article:start_time": getDateSEO(detailEvent?.tsStart),
+                "article:end_time": getDateSEO(detailEvent?.tsEnd),
+                "article:published_time": getDateSEO(detailEvent?.tsPublished),
+                "article:modified_time": getDateSEO(detailEvent?.tsUpdated),
+                "article:publisher": "https://www.facebook.com/congthongtinvietnam",
+            },
         },
-    });
+        detailEvent?.meta,
+    );
 
     return {
         ...metaSeo,
