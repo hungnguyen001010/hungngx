@@ -34,13 +34,11 @@ const MobileSidebar = ({
     onClose,
     vLang,
     menu,
-    menuAll,
 }: {
     isOpen?: boolean;
     onClose?: () => void;
     vLang?: string;
     menu?: IMenuSidebar;
-    menuAll: { name: string; value: string }[];
 }) => {
     const { isMobile, lang, setLang, useOpen, getLink, t } = useAuth();
     const [isNews, setIsNews] = useState<boolean>(true);

@@ -5,6 +5,8 @@ import { LayoutMain } from "../layout";
 import { getMetaSeo } from "@/utils/metaseo-utils";
 import { getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
 import { getPostByCategories } from "@/modules/pages/get-post";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
+import { IMenuSidebar } from "@/models/types";
 
 export async function generateMetadata() {
     const category = await getCategoryBySlug("news");
@@ -45,8 +47,14 @@ export default async function Page() {
 
     const posts = await getPostByCategories(categoryIds, 24);
 
+    const menuSidebar: IMenuSidebar = {
+        name: "News",
+        value: "/news",
+        domain: MAP_WEB_DOMAIN.VIETNAM,
+        children: categoryChild?.map(c => ({ domain: MAP_WEB_DOMAIN.CATEGORY, name: c.label, value: c.slug })),
+    };
     return (
-        <LayoutMain sidebarMenu={categoryChild?.map(c => ({ name: c.label, value: c.slug }))}>
+        <LayoutMain menuSidebar={menuSidebar}>
             <div
                 style={{
                     background: category?.thumbUrl

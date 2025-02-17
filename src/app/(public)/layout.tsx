@@ -13,29 +13,32 @@ import { getMenu } from "@/modules/globals/get-menu";
 import { getFooter } from "@/modules/globals/get-setting";
 import ModelVideoLink from "@/components/client/ModelVideoLink";
 import { IMenuSidebar } from "@/models/types";
+import Navigation from "@/layouts/original/components/Navigation";
 
 export async function LayoutMain({
     children,
     customHero = null,
     hero = [],
     sidebar = true,
-    sidebarMenu = null,
     menuSidebar = null,
 }: {
     children?: React.ReactNode;
     hero?: string[];
     sidebar?: boolean;
     customHero?: React.ReactNode;
-    sidebarMenu?: { name: string; value: string }[];
     menuSidebar?: IMenuSidebar;
 }) {
     let postHeros = null;
     if (hero && hero.length > 0) {
         postHeros = (await getPostByCategories(hero, 18))?.slice(0, 6);
     }
+    const menuItems = await getMenu();
 
     return (
         <div className="w-full">
+            <div className="w-full">
+                <Navigation menuItems={menuItems} menuSidebar={menuSidebar} />
+            </div>
             {hero && hero.length > 0 && postHeros ? (
                 <div className="min-h-hero w-full max-h-hero d-flex">
                     <HeroSection posts={postHeros} />
@@ -43,7 +46,7 @@ export async function LayoutMain({
             ) : null}
             {customHero && <div className="min-h-hero w-full max-h-hero d-flex">{customHero}</div>}
             <Row wrap={false} className="w-full">
-                {sidebar && <Sidebar menu={sidebarMenu} menuSidebar={menuSidebar} />}
+                {sidebar && <Sidebar menuSidebar={menuSidebar} />}
                 <Col flex="auto" className="w-full">
                     {children}
                 </Col>
@@ -63,9 +66,6 @@ export default async function LandingLayout({ children }: { children: React.Reac
     return (
         <main className="flex min-h-screen flex-col items-center">
             <Header vLang={vLang} />
-            <div className="w-full">
-                <Menu />
-            </div>
             {children}
             <Footer footerItems={footerItems} />
         </main>
