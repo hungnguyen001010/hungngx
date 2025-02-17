@@ -6,6 +6,7 @@ import { getMetaSeo } from "@/utils/metaseo-utils";
 import { getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
 import { getAuthorByUsername } from "@/modules/authors/get-author";
 import { getDateSEO } from "@/utils/dayutils";
+import { getPostByAuthor } from "@/modules/pages/get-post";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
     if (!slug) {
@@ -42,6 +43,8 @@ export default async function Page({ params: { slug = "home" } }) {
 
     const avatar = getS3URL(author.meta?.image);
 
+    const posts = await getPostByAuthor(author?.userName, 24);
+
     return (
         <LayoutMain>
             <div
@@ -54,7 +57,7 @@ export default async function Page({ params: { slug = "home" } }) {
                 }}
             >
                 <div className="w-full flex-center">
-                    <AuthorInfo author={author} />
+                    <AuthorInfo author={author} posts={posts} />
                 </div>
             </div>
         </LayoutMain>

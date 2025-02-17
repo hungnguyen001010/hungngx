@@ -133,6 +133,13 @@ const postSlice = createSlice({
             state.posts = [];
             state.page = 0;
         },
+        updatePosts: (state, action) => {
+            state.status = "succeeded";
+            state.posts = [];
+            state.page = action.payload?.page || 1;
+            state.pageSize = action.payload?.pageSize || 6;
+            state.more = action.payload?.more || true;
+        },
         changeSearch: (state, action) => {
             state.search = action.payload;
             state.posts = [];
@@ -142,8 +149,12 @@ const postSlice = createSlice({
     },
     extraReducers: builder => {
         builder
-            .addCase(fetchPostsByCategoryIdAsync.pending, state => {
-                state.status = "loading";
+            .addCase(fetchPostsByCategoryIdAsync.pending, (state, action) => {
+                if (action.meta.arg.more) {
+                    state.status = "loading";
+                } else {
+                    state.status = "moreloading";
+                }
             })
             .addCase(fetchPostsByCategoryIdAsync.fulfilled, (state, action) => {
                 state.status = "succeeded";
@@ -267,5 +278,5 @@ const postSlice = createSlice({
     },
 });
 
-export const { reSetPosts, changeSearch } = postSlice.actions;
+export const { reSetPosts, changeSearch, updatePosts } = postSlice.actions;
 export default postSlice;
