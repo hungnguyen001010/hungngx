@@ -4,6 +4,8 @@ import LayoutHappy from "./layout-happy";
 import ClientCommopment from "./client";
 import { IHpvnEvent } from "@/models/hpvn";
 import { getHpvnOutstands } from "@/modules/hpvn/get-hpvn";
+import { IMenuSidebar } from "@/models/types";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
     const metaSeo = getMetaSeo({

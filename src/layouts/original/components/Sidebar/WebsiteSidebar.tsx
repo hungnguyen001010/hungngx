@@ -236,7 +236,11 @@ const WebsiteSidebar = ({
                             <BookOpenIcon className="h-6 w-6" />
                             <span className={`${isHovered ? "block" : "hidden"}`}>{t("tund.data")}</span>
                         </a>
-                        <div className={`cp-hover text-[#0B0C0D] hover:text-blue-400 flex flex-col ${isHovered ? "w-[200px]" : ""}`}>
+                        <div
+                            className={`cp-hover text-[#0B0C0D] hover:text-blue-400 flex flex-col ${isHovered ? "w-[200px]" : ""}`}
+                            onMouseEnter={() => setIsNews(true)}
+                            onMouseLeave={() => setIsNews(false)}
+                        >
                             <div className="flex-items-center w-full gap-2">
                                 <NewspaperIcon
                                     className="h-6 w-6"
@@ -250,7 +254,7 @@ const WebsiteSidebar = ({
                                 >
                                     <span onClick={() => useOpen(menu?.domain || MAP_WEB_DOMAIN.CATEGORY, menu?.value)}>{menu?.name}</span>
                                     {isNews ? (
-                                        <UpOutlined style={{ color: "#808080" }} onClick={() => setIsNews(false)} />
+                                        <UpOutlined style={{ color: "#808080" }} />
                                     ) : (
                                         <DownOutlined style={{ color: "#808080" }} onClick={() => setIsNews(true)} />
                                     )}
