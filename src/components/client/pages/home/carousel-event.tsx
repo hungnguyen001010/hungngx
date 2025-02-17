@@ -67,7 +67,7 @@ const EventCalendarItem = ({ event }: { event: IEvent }) => {
 };
 
 export default function CarouselEvent({ events }) {
-    const { isMobile } = useAuth();
+    const { isMobile, t } = useAuth();
     const settings = {
         dots: true,
         infinite: false,
@@ -82,7 +82,7 @@ export default function CarouselEvent({ events }) {
         <div className="w-full flex flex-col gap-3 md:gap-4 px-4 pt-6 pb-12 md:pb-[64px]">
             <h2 className="font-merr-title text-[#142A6C] mb-0">
                 <LinkHref className="v-link" type={MAP_WEB_DOMAIN.EVENTS} href={"/"} target="_blank">
-                    Event Calendar
+                    {t("tund.ev_calendar")}
                 </LinkHref>
             </h2>
             <section className="relative w-full max-h-hero event-calendar slider-container">
