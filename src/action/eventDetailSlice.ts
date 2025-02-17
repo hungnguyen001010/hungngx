@@ -41,7 +41,6 @@ export const getFollowEventAsync = createAsyncThunk<IResponseState<IEventDetail>
 	async ({ slug }, thunkApi) => {
 		try {
 			const response = await getEventBySlug(slug);
-			console.log('response', response);
 			if (response.error == -9) {
 				return { status: 'notfound', error: 'Not found' }
 			}

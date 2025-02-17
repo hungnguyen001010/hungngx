@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { Flex } from "antd";
-import { getEvents } from "@/modules/events/get-event";
+import { getEvents, getEventTops } from "@/modules/events/get-event";
 import HeroSectionEvent from "./HeroSectionEvent/HeroSectionEvent";
 import HeaderSection from "./HeaderSection";
 import EventListSection from "./EventListSection";
@@ -30,12 +30,13 @@ export async function generateMetadata() {
 
 export default async function Page() {
     const topOrganization = await getTopOrganization();
+    const events = (await getEventTops())?.slice(0, 12) || [];
 
     return (
         <LayoutMain>
             <div className="v-page">
                 <div className="min-h-hero w-full max-h-hero d-flex">
-                    <HeroSectionEvent type={0} />
+                    <HeroSectionEvent type={0} events={events} />
                 </div>
                 <div className="v-container mt-6 md:mt-10">
                     <div className="w-full px-4">
@@ -49,7 +50,7 @@ export default async function Page() {
                     </div>
                 </div>
                 <div className="min-h-hero w-full max-h-hero d-flex mt-6 md:mt-10">
-                    <HeroSectionEvent type={1} />
+                    <HeroSectionEvent type={1} events={events} />
                 </div>
                 <div className="v-container mt-6 md:mt-10">
                     <div className="w-full px-[7px] py-4 md:py-10">

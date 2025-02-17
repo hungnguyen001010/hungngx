@@ -1,5 +1,5 @@
 import { IEvent, IEventDetail } from "@/models/event";
-import { getEventsByDate } from "@/modules/events/get-event-client";
+import { getEventsByDate, getEventTops } from "@/modules/events/get-event-client";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
 interface EventState {
@@ -18,17 +18,14 @@ const initialState: EventState = {
     pageSize: 6,
 };
 
-export const fetchHeroEventsByDateAsync = createAsyncThunk<IEvent[], { date: number; page: number; pageSize: number }>(
-    "events/fetchHeroEventsByDateAsync",
-    async ({ date, page, pageSize }, thunkApi) => {
-        try {
-            const data = await getEventsByDate(date, 0, '', page, pageSize);
-            return data;
-        } catch (err: any) {
-            return thunkApi.rejectWithValue({ error: err.data });
-        }
-    },
-);
+export const fetchHeroEventsByDateAsync = createAsyncThunk<IEvent[], {}>("events/fetchHeroEventsByDateAsync", async ({}, thunkApi) => {
+    try {
+        const data = await getEventTops();
+        return data?.slice(0, 12);
+    } catch (err: any) {
+        return thunkApi.rejectWithValue({ error: err.data });
+    }
+});
 
 const eventHeroSlice = createSlice({
     name: "events",
