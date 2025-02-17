@@ -142,7 +142,7 @@ const WebsiteSidebar = ({
     };
 
     if (isMobile && !isOpen) {
-        return null;
+        return <React.Fragment />;
     }
 
     return (
@@ -219,29 +219,30 @@ const WebsiteSidebar = ({
                                 </div>
                             </React.Fragment>
                         )}
-                        <a href={getLink(MAP_WEB_DOMAIN.VIETNAM, "")} className={`flex-items-center gap-2 text-[#0B0C0D] hover:text-blue-400 ${isHovered ? "w-[200px]" : ""}`}>
+                        <a
+                            href={getLink(MAP_WEB_DOMAIN.VIETNAM, "")}
+                            className={`flex-items-center gap-2 text-[#0B0C0D] hover:text-blue-400 ${isHovered ? "w-[200px]" : ""}`}
+                        >
                             <HomeIcon className="h-6 w-6" />
                             <span className={`${isHovered ? "block" : "hidden"}`}>{t("new.home")}</span>
                         </a>
-                        <a href={getLink(MAP_WEB_DOMAIN.VIETNAM, "data")} className={`flex-items-center gap-2 text-[#0B0C0D] hover:text-blue-400 ${isHovered ? "w-[200px]" : ""}`}>
+                        <a
+                            href={getLink(MAP_WEB_DOMAIN.VIETNAM, "data")}
+                            className={`flex-items-center gap-2 text-[#0B0C0D] hover:text-blue-400 ${isHovered ? "w-[200px]" : ""}`}
+                        >
                             <BookOpenIcon className="h-6 w-6" />
                             <span className={`${isHovered ? "block" : "hidden"}`}>{t("tund.data")}</span>
                         </a>
                         <div className={`cp-hover text-[#0B0C0D] hover:text-blue-400 flex flex-col ${isHovered ? "w-[200px]" : ""}`}>
                             <div className="flex-items-center w-full gap-2">
-                                <NewspaperIcon
-                                    className="h-6 w-6"
-                                    onClick={() => useOpen(MAP_WEB_DOMAIN.CATEGORY, "news")}
-                                />
+                                <NewspaperIcon className="h-6 w-6" onClick={() => useOpen(MAP_WEB_DOMAIN.CATEGORY, "news")} />
                                 <div
                                     className={`justify-between ${isHovered ? "flex" : "hidden"} `}
                                     style={{
                                         width: "calc(100% - 32px)",
                                     }}
                                 >
-                                    <span onClick={() => useOpen(MAP_WEB_DOMAIN.CATEGORY, "news")}>
-                                        News
-                                    </span>
+                                    <span onClick={() => useOpen(MAP_WEB_DOMAIN.CATEGORY, "news")}>News</span>
                                     {isNews ? (
                                         <UpOutlined style={{ color: "#808080" }} onClick={() => setIsNews(false)} />
                                     ) : (
@@ -271,7 +272,11 @@ const WebsiteSidebar = ({
                         </div>
                     </div>
                     <div className="second-group-icon items-center space-y-6">
-                        <a href="tel:+842438245630" target="_blank" className={`px-6 flex-items-center gap-2 text-[#0B0C0D] hover:text-blue-400 ${isHovered ? "w-[240px]" : ""}`}>
+                        <a
+                            href="tel:+842438245630"
+                            target="_blank"
+                            className={`px-6 flex-items-center gap-2 text-[#0B0C0D] hover:text-blue-400 ${isHovered ? "w-[240px]" : ""}`}
+                        >
                             <QuestionMarkCircleIcon className="h-6 w-6" />
                             <span className={`${isHovered ? "block" : "hidden"}`}>{t("tund.help")}</span>
                         </a>

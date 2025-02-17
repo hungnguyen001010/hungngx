@@ -5,3 +5,10 @@ export interface IResponseState<T> {
     message?: string;
     data?: T;
 }
+
+export interface IMenuSidebar {
+    name: string;
+    domain: string;
+    value: string;
+    children: IMenuSidebar[];
+}

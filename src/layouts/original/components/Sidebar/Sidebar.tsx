@@ -4,14 +4,29 @@ import { useAuth } from "@/providers/auth";
 import { useState } from "react";
 import WebsiteSidebar from "./WebsiteSidebar";
 import MobileSidebar from "./MobileSidebar";
+import React from "react";
+import { IMenuSidebar } from "@/models/types";
 
-const Sidebar = ({ menu, isOpen, onClose, vLang }: { menu?: { name: string; value: string }[]; isOpen?: boolean; onClose?: () => void; vLang?: string }) => {
+const Sidebar = ({
+    menu,
+    isOpen,
+    onClose,
+    vLang,
+    menuSidebar,
+}: {
+    menu?: { name: string; value: string }[];
+    isOpen?: boolean;
+    onClose?: () => void;
+    vLang?: string;
+    menuSidebar?: IMenuSidebar;
+}) => {
     const { isMobile, lang, setLang, useOpen, getLink } = useAuth();
 
     if (isMobile && !isOpen) {
-        return null;
+        return <React.Fragment />;
     }
-    const menuAll = menu ||  [
+
+    const menuAll = [
         {
             name: "Chính trị",
             value: "/chinh-tri",
@@ -53,6 +68,12 @@ const Sidebar = ({ menu, isOpen, onClose, vLang }: { menu?: { name: string; valu
             value: "/bien-gioi-lanh-tho",
         },
     ];
+
+    const menuSb = menuSidebar || {
+        name: "News",
+        value: "news",
+        children: menuAll,
+    };
 
     return isMobile ? (
         <MobileSidebar isOpen={isOpen} onClose={onClose} vLang={vLang} menuAll={menuAll} />

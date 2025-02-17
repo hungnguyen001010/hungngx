@@ -20,6 +20,7 @@ import KoreanFlagIcon from "@/components/Icons/KoreanFlagIcon";
 import JapaneseFlagIcon from "@/components/Icons/JapaneseFlagIcon";
 import GermanFlagIcon from "@/components/Icons/GermanFlagIcon";
 import FrenchFlagIcon from "@/components/Icons/FrenchFlagIcon";
+import React from "react";
 
 type LanguageOption = {
     icon: JSX.Element;
@@ -141,24 +142,24 @@ const MobileSidebar = ({
     };
 
     if (isMobile && !isOpen) {
-        return null;
+        return <React.Fragment></React.Fragment>;
     }
 
     return (
         <Affix style={{ fontSize: "14px" }}>
             <aside
-                className="bg-white h-full flex w-[94%]"
-                // onClick={e => {
-                //     e.preventDefault();
-                //     e.stopPropagation();
-                // }}
+                className="bg-transparent h-full flex w-full"
+                onClick={e => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }}
                 style={{
                     zIndex: 2,
                 }}
             >
-                <div className="h-[102vh] w-[95%]">
+                <div className="bg-transparent h-[102vh] w-full">
                     <div
-                        className={`shadow-lg border absolute mb-0 overflow-x-hidden overflow-y-auto bg-white flex justify-between flex-col py-6 transition-all duration-300 w-64
+                        className={`shadow-lg border absolute mb-0 overflow-x-hidden overflow-y-auto bg-white flex justify-between flex-col py-6 transition-all duration-300 w-[94%]
                      `}
                         // onMouseEnter={() => setIsHovered(true)}
                         // onMouseLeave={() => setIsHovered(false)}
@@ -170,7 +171,7 @@ const MobileSidebar = ({
                         <div className="first-group-icon px-6 space-y-6 finter-left">
                             <a
                                 href=""
-                                className={`flex-items-center gap-2 w-[200px`}
+                                className={`flex-items-center gap-2 w-[200px]`}
                                 onClick={e => {
                                     e.preventDefault();
                                     e.stopPropagation();
@@ -193,7 +194,7 @@ const MobileSidebar = ({
                                 </button>
                                 {dropdownOpen && (
                                     <div
-                                        className="w-[180px] bg-white border rounded shadow-lg"
+                                        className="w-[95%] bg-white border rounded shadow-lg"
                                         style={{
                                             height: (LANGE_OPTIONS?.length - 1) * 41 + "px",
                                             zIndex: 2,

@@ -16,8 +16,13 @@ function getPathname(url) {
             return url;
         }
         const urlObj = new URL(url);
-        if (url == "https://happy.vrviet.vn" || url == "https://happy.vrviet.vn/" || url == "https://happy.vietnam.vn" || url == "https://happy.vietnam.vn/"
-            || url == "https://beta-happy.vietnam.vn" || url == "https://beta-happy.vietnam.vn/"
+        if (
+            url == "https://happy.vrviet.vn" ||
+            url == "https://happy.vrviet.vn/" ||
+            url == "https://happy.vietnam.vn" ||
+            url == "https://happy.vietnam.vn/" ||
+            url == "https://beta-happy.vietnam.vn" ||
+            url == "https://beta-happy.vietnam.vn/"
         ) {
             return "/happy-vietnam";
         }
@@ -63,8 +68,13 @@ const Navigation = ({ menuItems = [] }: { menuItems?: IMenu[] }) => {
                 </nav>
             </Affix>
             {isMobile && isSidebarOpen && (
-                <div className="fixed inset-0 bg-black bg-opacity-50 z-40" onClick={() => setIsSidebarOpen(false)}>
-                    <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
+                <div className="fixed inset-0 bg-black bg-opacity-50 z-40">
+                    <Sidebar
+                        isOpen={isSidebarOpen}
+                        onClose={() => {
+                            setIsSidebarOpen(false);
+                        }}
+                    />
                 </div>
             )}
         </React.Fragment>
