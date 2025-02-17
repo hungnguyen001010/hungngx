@@ -1,3 +1,5 @@
+import { WebDomainType } from "@/common/constant";
+
 export type IStatus = "init" | "idle" | "loading" | "moreloading" | "morefailed" | "succeeded" | "failed" | "notfound";
 
 export interface IResponseState<T> {
@@ -8,7 +10,8 @@ export interface IResponseState<T> {
 
 export interface IMenuSidebar {
     name: string;
-    domain: string;
     value: string;
-    children: IMenuSidebar[];
+    domain?: WebDomainType;
+    target?: "_self" | "_blank" | "_router";
+    children?: IMenuSidebar[];
 }

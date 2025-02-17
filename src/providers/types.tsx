@@ -1,5 +1,5 @@
 import type { User } from "@/app/interfaces/types";
-import { MAP_WEB_DOMAIN } from "@/common/constant";
+import { MAP_WEB_DOMAIN, WebDomainType } from "@/common/constant";
 import { IAuthor } from "@/models/author";
 import { IStatus } from "@/models/types";
 
@@ -13,8 +13,6 @@ export type Create = (args: { email: string; password: string; firstName: string
 export type Login = (args: { email: string; password: string }) => Promise<User>; // eslint-disable-line no-unused-vars
 
 export type Logout = () => Promise<void>;
-
-export type WebDomainType = (typeof MAP_WEB_DOMAIN)[keyof typeof MAP_WEB_DOMAIN];
 
 export type TargetOpen = "_self" | "_blank" | "_router";
 

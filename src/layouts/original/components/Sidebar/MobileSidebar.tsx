@@ -21,6 +21,7 @@ import JapaneseFlagIcon from "@/components/Icons/JapaneseFlagIcon";
 import GermanFlagIcon from "@/components/Icons/GermanFlagIcon";
 import FrenchFlagIcon from "@/components/Icons/FrenchFlagIcon";
 import React from "react";
+import { IMenuSidebar } from "@/models/types";
 
 type LanguageOption = {
     icon: JSX.Element;
@@ -32,11 +33,13 @@ const MobileSidebar = ({
     isOpen,
     onClose,
     vLang,
+    menu,
     menuAll,
 }: {
     isOpen?: boolean;
     onClose?: () => void;
     vLang?: string;
+    menu?: IMenuSidebar;
     menuAll: { name: string; value: string }[];
 }) => {
     const { isMobile, lang, setLang, useOpen, getLink, t } = useAuth();
@@ -227,7 +230,7 @@ const MobileSidebar = ({
                                 <div className="flex-items-center w-full gap-2">
                                     <NewspaperIcon
                                         className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400"
-                                        onClick={() => useOpen(MAP_WEB_DOMAIN.CATEGORY, "news")}
+                                        onClick={() => useOpen(menu?.domain || MAP_WEB_DOMAIN.CATEGORY, menu?.name, menu?.target || "_self")}
                                     />
                                     <div
                                         className={`justify-between flex `}
@@ -235,8 +238,11 @@ const MobileSidebar = ({
                                             width: "calc(100% - 32px)",
                                         }}
                                     >
-                                        <span className={`text-[#0B0C0D] hover:text-blue-400`} onClick={() => useOpen(MAP_WEB_DOMAIN.CATEGORY, "news")}>
-                                            News
+                                        <span
+                                            className={`text-[#0B0C0D] hover:text-blue-400`}
+                                            onClick={() => useOpen(menu?.domain || MAP_WEB_DOMAIN.CATEGORY, menu?.name, menu?.target || "_self")}
+                                        >
+                                            {menu?.name}
                                         </span>
                                         {isNews ? (
                                             <ChevronUpIcon className="h-5 w-5 ml-2" onClick={() => setIsNews(false)} />
@@ -245,21 +251,25 @@ const MobileSidebar = ({
                                         )}
                                     </div>
                                 </div>
-                            </div>
-                            <div className={`flex flex-col justify-center w-[182px] gap-2 finter-news ml-6 text-[#4B4C4E] ${isNews ? "flex" : "hidden"}`}>
-                                {menuAll.map((e, idx) => {
-                                    return (
-                                        <span
-                                            className="cp-hover"
-                                            key={idx}
-                                            onClick={() => {
-                                                useOpen(MAP_WEB_DOMAIN.CATEGORY, e.value, "_self");
-                                            }}
-                                        >
-                                            {e.name}
-                                        </span>
-                                    );
-                                })}
+                                <div
+                                    className={`flex flex-col justify-center w-[182px] gap-2 finter-news mt-2 ml-6 text-[#4B4C4E] ${
+                                        isNews ? "flex" : "hidden"
+                                    }`}
+                                >
+                                    {menu?.children?.map((e, idx) => {
+                                        return (
+                                            <span
+                                                className="cp-hover"
+                                                key={idx}
+                                                onClick={() => {
+                                                    useOpen(e.domain || MAP_WEB_DOMAIN.CATEGORY, e.value, e.target || "_self");
+                                                }}
+                                            >
+                                                {e.name}
+                                            </span>
+                                        );
+                                    })}
+                                </div>
                             </div>
                         </div>
                         <div className="second-group-icon items-center space-y-6">

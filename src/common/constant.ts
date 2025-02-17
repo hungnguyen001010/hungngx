@@ -116,3 +116,5 @@ export const MAP_WEB_DOMAIN = {
         path: "/contact-us",
     },
 } as const;
+
+export type WebDomainType = (typeof MAP_WEB_DOMAIN)[keyof typeof MAP_WEB_DOMAIN];

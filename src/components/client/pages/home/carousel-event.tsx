@@ -98,7 +98,7 @@ export default function CarouselEvent({ events }) {
                     )}
                 </Slider>
                 {!isMobile && (
-                    <div className={`absolute ${isMobile ? "top-[33%]" : "top-1/2"} transform -translate-y-1/2 left-4 z-10`}>
+                    <div className={`absolute ${isMobile ? "top-[33%]" : "top-1/2"} transform -translate-y-1/2 left-4 z-1`}>
                         <ChevronLeftIcon
                             className="w-14 h-14 text-white rounded-full p-2 cursor-pointer"
                             onClick={() => (document.querySelector(".event-calendar .slick-prev") as HTMLElement)?.click()}
@@ -106,7 +106,7 @@ export default function CarouselEvent({ events }) {
                     </div>
                 )}
                 {!isMobile && (
-                    <div className={`absolute  ${isMobile ? "top-[33%]" : "top-1/2"} transform -translate-y-1/2 right-4 z-101`}>
+                    <div className={`absolute  ${isMobile ? "top-[33%]" : "top-1/2"} transform -translate-y-1/2 right-4 z-1`}>
                         <ChevronRightIcon
                             className="w-14 h-14 text-white rounded-full p-2 cursor-pointer"
                             onClick={() => (document.querySelector(".event-calendar .slick-next") as HTMLElement)?.click()}

@@ -12,6 +12,7 @@ import { getLang } from "@/utils/vlang";
 import { getMenu } from "@/modules/globals/get-menu";
 import { getFooter } from "@/modules/globals/get-setting";
 import ModelVideoLink from "@/components/client/ModelVideoLink";
+import { IMenuSidebar } from "@/models/types";
 
 export async function LayoutMain({
     children,
@@ -19,12 +20,14 @@ export async function LayoutMain({
     hero = [],
     sidebar = true,
     sidebarMenu = null,
+    menuSidebar = null,
 }: {
     children?: React.ReactNode;
     hero?: string[];
     sidebar?: boolean;
     customHero?: React.ReactNode;
     sidebarMenu?: { name: string; value: string }[];
+    menuSidebar?: IMenuSidebar;
 }) {
     let postHeros = null;
     if (hero && hero.length > 0) {
@@ -40,7 +43,7 @@ export async function LayoutMain({
             ) : null}
             {customHero && <div className="min-h-hero w-full max-h-hero d-flex">{customHero}</div>}
             <Row wrap={false} className="w-full">
-                {sidebar && <Sidebar menu={sidebarMenu} />}
+                {sidebar && <Sidebar menu={sidebarMenu} menuSidebar={menuSidebar} />}
                 <Col flex="auto" className="w-full">
                     {children}
                 </Col>

@@ -61,13 +61,13 @@ const Multimedia = () => {
                         <p>No videos available</p>
                     )}
                 </Slider>
-                <div className="absolute top-1/2 transform -translate-y-1/2 left-4 z-10">
+                <div className="absolute top-1/2 transform -translate-y-1/2 left-4 z-1">
                     <ChevronLeftIcon
                         className="w-14 h-14 text-white rounded-full p-2 cursor-pointer"
                         onClick={() => (document.querySelector(".multimedia .slick-prev") as HTMLElement)?.click()}
                     />
                 </div>
-                <div className="absolute top-1/2 transform -translate-y-1/2 right-4 z-10">
+                <div className="absolute top-1/2 transform -translate-y-1/2 right-4 z-1">
                     <ChevronRightIcon
                         className="w-14 h-14 text-white rounded-full p-2 cursor-pointer"
                         onClick={() => (document.querySelector(".multimedia .slick-next") as HTMLElement)?.click()}

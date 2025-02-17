@@ -69,7 +69,7 @@ const Sidebar = ({
         },
     ];
 
-    const menuSb = menuSidebar || {
+    const menuCustom = menuSidebar || {
         name: "News",
         value: "news",
         children: menuAll,
@@ -78,7 +78,7 @@ const Sidebar = ({
     return isMobile ? (
         <MobileSidebar isOpen={isOpen} onClose={onClose} vLang={vLang} menuAll={menuAll} />
     ) : (
-        <WebsiteSidebar menuAll={menuAll} isOpen={isOpen} onClose={onClose} vLang={vLang} />
+        <WebsiteSidebar menuAll={menuAll} isOpen={isOpen} onClose={onClose} vLang={vLang} menu={menuCustom} />
     );
 };
 

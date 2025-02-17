@@ -12,6 +12,8 @@ import { getPageSEO } from "@/modules/globals/get-setting";
 import { getMetaSeo } from "@/utils/metaseo-utils";
 import { getLinkVietnamPage } from "@/utils/url-utils";
 import "./page.css";
+import { IMenuSidebar } from "@/models/types";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
 
 export async function generateMetadata() {
     const slug = "events";
@@ -31,9 +33,35 @@ export async function generateMetadata() {
 export default async function Page() {
     const topOrganization = await getTopOrganization();
     const events = (await getEventTops())?.slice(0, 12) || [];
+    const menuSidebar: IMenuSidebar = {
+        name: "Sự kiện",
+        value: "/events",
+        domain: MAP_WEB_DOMAIN.VIETNAM,
+        target: "_self",
+        children: [
+            {
+                name: "Đang diễn ra",
+                value: "events#inprogress",
+                domain: MAP_WEB_DOMAIN.VIETNAM,
+                target: "_self",
+            },
+            {
+                name: "Sắp diễn ra",
+                value: "events#hastakenplace",
+                domain: MAP_WEB_DOMAIN.VIETNAM,
+                target: "_self",
+            },
+            {
+                name: "Đã kết thúc",
+                value: "events#ended",
+                domain: MAP_WEB_DOMAIN.VIETNAM,
+                target: "_self",
+            },
+        ],
+    };
 
     return (
-        <LayoutMain>
+        <LayoutMain menuSidebar={menuSidebar}>
             <div className="v-page">
                 <div className="min-h-hero w-full max-h-hero d-flex">
                     <HeroSectionEvent type={0} events={events} />

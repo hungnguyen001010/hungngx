@@ -93,13 +93,13 @@ const HeroSectionEvent = ({ type, events }: { type: number; events: IEvent[] }) 
                 ))}
             </Slider>
             <div
-                className="absolute top-1/2 transform -translate-y-1/2 left-4 z-10"
+                className="absolute top-1/2 transform -translate-y-1/2 left-4 z-1"
                 onClick={() => (document.querySelector(`.hero-event-${type} .slick-prev`) as HTMLElement)?.click()}
             >
                 <ChevronLeftIcon className={`text-white rounded-full cursor-pointer ${isMobile ? "w-6 h-6" : "w-10 h-10"}`} />
             </div>
             <div
-                className="absolute top-1/2 transform -translate-y-1/2 right-4 z-10"
+                className="absolute top-1/2 transform -translate-y-1/2 right-4 z-1"
                 onClick={() => (document.querySelector(`.hero-event-${type} .slick-next`) as HTMLElement)?.click()}
             >
                 <ChevronRightIcon className={`text-white rounded-full cursor-pointer ${isMobile ? "w-6 h-6" : "w-10 h-10"}`} />
