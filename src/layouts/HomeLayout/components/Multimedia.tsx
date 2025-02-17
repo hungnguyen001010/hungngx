@@ -45,7 +45,7 @@ const Multimedia = () => {
             <div className="w-full flex-center">
                 <h2 className="font-merr-title w-full session-width">
                     <LinkHref className="text-primary" type={MAP_WEB_DOMAIN.CATEGORY} href={"multimedia"} target="_blank">
-                        Multimedia
+                        {t("tund.multimedia")}
                     </LinkHref>
                 </h2>
             </div>

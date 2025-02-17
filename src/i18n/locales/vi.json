@@ -410,7 +410,9 @@
     "tund": {
         "data": "Dữ liệu",
         "help": "Trợ giúp",
-        "send_feedback": "Gửi ý kiến phản hồi"
+        "send_feedback": "Gửi ý kiến phản hồi",
+        "multimedia": "Đa phương tiện",
+        "ev_calendar": "Lịch sự kiện"
     },
     "new": {
         "same_category": "Cùng chuyên mục",

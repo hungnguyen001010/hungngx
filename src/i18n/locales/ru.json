@@ -410,7 +410,9 @@
     "tund": {
         "data": "Данные",
         "help": "Помощь",
-        "send_feedback": "Отправить отзыв"
+        "send_feedback": "Отправить отзыв",
+        "multimedia": "Мультимедиа",
+        "ev_calendar": "Календарь событий"
     },
     "new": {
         "same_category": "Та же категория",
