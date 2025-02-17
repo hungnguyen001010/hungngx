@@ -31,7 +31,9 @@ const HeroSectionEvent = ({ type, events }: { type: number; events: IEvent[] }) 
     };
 
     const dispatch = useAppDispatch();
-    const eventHeroFulls = useSelector((state: RootState) => state.eventHeros.events) || events;
+    const eventNews = useSelector((state: RootState) => state.eventHeros.events);
+    const eventHeroFulls = eventNews?.length > 0 ? eventNews : events;
+
     const { isMobile, statusUser, usePopupShareLink, t, getLink } = useAuth();
 
     useEffect(() => {
