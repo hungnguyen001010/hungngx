@@ -31,9 +31,9 @@ const TagInfo = ({ tag, posts }: { tag: ITag; posts: IPost[] }) => {
 
     return (
         <div className="w-full max-w-[1192px]">
-            <section className="container mx-auto p-8">
+            <section className="w-full p-4">
                 <h1 className="font-merr-h1 text-primary text-center mt-5">{tag?.label}</h1>
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-y-10 md:gap-x-3">
                     {posts.map((item, index) => {
                         return <PostAuthorSectionCard key={index} post={item} />;
                     })}
