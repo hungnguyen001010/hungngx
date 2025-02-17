@@ -36,7 +36,10 @@ export const getPostTopFigure = async (page: number, pageSize: number) => {
 };
 
 export const getPostByCategories = async (categories: string[], limit: number = 10, page: number = 0) => {
-    limit = limit < 20 ? limit : 20;
+    if (!categories || categories.length == 0) {
+        return [];
+    }
+    limit = limit < 48 ? limit : 48;
     const ids = categories.map(value => `id=${value}`).join("&");
 
     const data = await getApiRequest<GetListPostResponse>(`/page/category/multi?${ids}&page=${page}&limit=${limit}`, { vLang: await getLang() });

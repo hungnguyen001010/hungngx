@@ -19,7 +19,7 @@ const TagInfo = ({ tag, posts }: { tag: ITag; posts: IPost[] }) => {
     const moreNew = useSelector((state: RootState) => state.posts.more);
     const status = useSelector((state: RootState) => state.posts.status);
     const { t } = useAuth();
-    const more = posts?.length < 24;
+    const more = posts?.length >= 24;
 
     const handleFetchMoreItem = () => {
         dispatch(fetchPostsByTagIdAsync({ tagId: tag.tagId, page: page, pageSize: pageSize, more: true }));

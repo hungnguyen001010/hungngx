@@ -4,6 +4,7 @@ import CategoryInfo from "./CategoryInfo";
 import { LayoutMain } from "../../layout";
 import { getMetaSeo } from "@/utils/metaseo-utils";
 import { getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
+import { getPostByCategories } from "@/modules/pages/get-post";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
     if (!slug) {
@@ -43,6 +44,10 @@ export default async function Page({ params: { slug = "home" } }) {
 
     const categoryChild = await getCategoryChildByParentId(category?.categoryId);
 
+    const categoryIds = [category.categoryId]?.concat(categoryChild?.map(e => e.categoryId) || []);
+
+    const posts = await getPostByCategories(categoryIds, 24);
+
     return (
         <LayoutMain sidebarMenu={categoryChild?.map(c => ({ name: c.label, value: c.slug }))}>
             <div
@@ -57,7 +62,7 @@ export default async function Page({ params: { slug = "home" } }) {
                 }}
             >
                 <div className="w-full flex-center">
-                    <CategoryInfo category={category} categoryChild={categoryChild} />
+                    <CategoryInfo category={category} posts={posts} categoryIds={categoryIds} />
                 </div>
             </div>
         </LayoutMain>

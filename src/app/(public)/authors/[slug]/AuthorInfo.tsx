@@ -20,13 +20,12 @@ const CategoryInfo = ({ author, posts }: { author: IAuthor; posts: IPost[] }) =>
     const pageSize = useSelector((state: RootState) => state.posts.pageSize);
     const status = useSelector((state: RootState) => state.posts.status);
     const moreNew = useSelector((state: RootState) => state.posts.more);
+    const more = posts?.length >= 24;
     const { t } = useAuth();
 
     const handleFetchMoreItem = () => {
         dispatch(fetchPostsByAuthorIdAsync({ authorId: author.userName, page: page, pageSize: pageSize, more: true }));
     };
-
-    const more = posts?.length < 24;
 
     useEffect(() => {
         // dispatch(fetchPostsByAuthorIdAsync({ authorId: author.userName, page: 0, pageSize: 24, more: false }));
