@@ -6,7 +6,6 @@ import ZaloIcon from "../../../components/Icons/ZaloIcon";
 import InstagramIcon from "../../../components/Icons/InstagramIcon";
 import TiktokIcon from "../../../components/Icons/TiktokIcon";
 import YoutubeIcon from "../../../components/Icons/YoutubeIcon";
-import VietNamIcon from "../../../components/Icons/VietNamIcon";
 import { useAuth } from "@/providers/auth";
 import { IMenu } from "@/app/interfaces/types";
 import { subListTwo } from "@/utils/common-utils";
@@ -15,7 +14,7 @@ import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { getLinkStatic } from "@/utils/url-utils";
 
 const Footer = ({ footerItems = [] }: { footerItems?: IMenu[] }) => {
-    const { isMobile, useOpen, t } = useAuth();
+    const { isMobile, useOpen, t, gotoHome } = useAuth();
     const footerList = subListTwo(footerItems);
     const items = [
         {
@@ -77,7 +76,12 @@ const Footer = ({ footerItems = [] }: { footerItems?: IMenu[] }) => {
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-8 border-b border-gray-300 py-8 ml-6">
                         {/* Left Section */}
                         <div className="md:border-r md:border-gray-300">
-                            <VietNamIcon className="h-16 mb-4" />
+                            <img
+                                src={getLinkStatic("/assets/images/full-logo.png")}
+                                alt="vietnam-icon"
+                                className="h-16 mb-4 cp-hover"
+                                onClick={() => gotoHome()}
+                            />
                             <div className="flex flex-col gap-2">
                                 <div className="text-sm font-semibold">
                                     <p>{t("thaonk.dep_foreign_inf")}</p>
@@ -157,7 +161,11 @@ const Footer = ({ footerItems = [] }: { footerItems?: IMenu[] }) => {
                         <span className={`text-sm text-gray-900 ${isMobile ? "text-center" : ""}`}>{t("thaonk.bus_license")}</span>
                         <div className={`flex ${isMobile ? "flex-col space-y-4" : "space-x-4"}`}>
                             <span className="finter-tech text-gray-400">
-                                {t("share.follow")} <span className="font-bold font-inter-body-2-trong text-blue-900">Vietnam.vn</span> {t("thaonk.on")}
+                                {t("share.follow")}{" "}
+                                <span className="font-bold font-inter-body-2-trong text-blue-900 cp-hover" onClick={() => gotoHome()}>
+                                    Vietnam.vn
+                                </span>
+                                {t("thaonk.on")}
                             </span>
                             <span className={`flex flex-row gap-3 ${isMobile ? "flex-row" : ""}`}>
                                 <a href="https://www.facebook.com/congthongtinvietnam" target="_blank" rel="noopener noreferrer">

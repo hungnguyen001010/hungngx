@@ -230,7 +230,7 @@ const Header = ({ vLang }: { vLang: string }) => {
                                 <div
                                     className="absolute right-0 w-full mt-2 bg-white border rounded shadow-lg"
                                     style={{
-                                        height: (LANGE_OPTIONS?.length) * 41 + "px",
+                                        height: LANGE_OPTIONS?.length * 41 + "px",
                                         zIndex: 2,
                                     }}
                                 >
@@ -260,10 +260,10 @@ const Header = ({ vLang }: { vLang: string }) => {
 
     return (
         <header className="bg-white shadow w-full">
-            <div className="mx-auto flex justify-between items-center p-4 pr-8">
+            <div className="mx-auto flex justify-between items-center py-2 pl-4 pr-8">
                 <div className="flex items-center">
                     <img
-                        className="h-12 w-34 cp-hover"
+                        className="h-16 w-34 cp-hover"
                         alt=""
                         src={getLinkStatic("/assets/images/full-logo.png")}
                         onClick={() => {
@@ -271,7 +271,7 @@ const Header = ({ vLang }: { vLang: string }) => {
                         }}
                     />
                 </div>
-                <div className="flex items-center gap-6">
+                <div className="flex items-center py-2 gap-6">
                     <div className="relative flex-grow-2 max-w-md w-[400px] h-10">
                         <input
                             type="text"

@@ -40,13 +40,14 @@ export function getLinkStatic(slug: string) {
     if (!slug?.startsWith("/")) {
         slug = "/" + slug;
     }
-    if (typeof window !== "undefined") {
-        if (window.location.hostname == "localhost" || window.location.hostname == "127.0.0.1") {
-            return slug;
-        }
-    }
-    const baseUrl = NEXT_PUBLIC_CDN_STATIC || PUBLIC_DOMAIN_WEB;
-    return `${baseUrl}${slug}`;
+    // if (typeof window !== "undefined") {
+    //     if (window.location.hostname == "localhost" || window.location.hostname == "127.0.0.1") {
+    //         return slug;
+    //     }
+    // }
+    // const baseUrl = NEXT_PUBLIC_CDN_STATIC || PUBLIC_DOMAIN_WEB;
+    // return `${baseUrl}${slug}`;
+    return slug;
 }
 
 export function getLinkByLang(slug: string, lang: string = "vi") {
