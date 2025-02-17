@@ -5,6 +5,7 @@ import { LayoutMain } from "../layout";
 import { getMetaSeo } from "@/utils/metaseo-utils";
 import { getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
 import { getPageSEO } from "@/modules/globals/get-setting";
+import { getPostByCategories } from "@/modules/pages/get-post";
 
 export async function generateMetadata() {
     const slug = "political-activities";
@@ -38,17 +39,19 @@ export default async function Page() {
 
     const categoryChild = await getCategoryChildByParentId(category?.categoryId);
 
-    const hero = [category?.categoryId].concat(categoryChild.map(e => e.categoryId) || []);
+    const categoryIds = [category.categoryId]?.concat(categoryChild?.map(e => e.categoryId) || []);
+
+    const posts = await getPostByCategories(categoryIds, 24);
 
     return (
-        <LayoutMain hero={hero} sidebarMenu={categoryChild?.map(c => ({ name: c.label, value: c.slug }))}>
+        <LayoutMain hero={categoryIds} sidebarMenu={categoryChild?.map(c => ({ name: c.label, value: c.slug }))}>
             <div
                 style={{
                     minHeight: "900px",
                 }}
             >
                 <div className="w-full flex-center">
-                    <CategoryInfo category={category} categoryChild={categoryChild} />
+                    <CategoryInfo category={category} categoryIds={categoryIds} posts={posts} />
                 </div>
             </div>
         </LayoutMain>
