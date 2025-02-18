@@ -6,6 +6,8 @@ import { IHpvnEvent } from "@/models/hpvn";
 import { getLinkHpvnEnry, getLinkHpvnVote, getS3URL } from "@/utils/url-utils";
 import { useAuth } from "@/providers/auth";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
+import { setPopupSubmission } from "@/action/happySlice";
+import { useAppDispatch } from "@/store/store";
 
 const { Header, Content } = Layout;
 const { Title } = Typography;
@@ -13,10 +15,11 @@ const { Meta } = Card;
 
 // Section: Ảnh nổi bật 2024
 const HighlightPhotosSection = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
-    const { useRedirectPermisson } = useAuth();
+    const { useRedirectPermisson, useOpen, isMobile } = useAuth();
+    const dispatch = useAppDispatch();
 
     const handleVote = () => {
-        useRedirectPermisson(MAP_WEB_DOMAIN.HAPPY, "vote");
+        useOpen(MAP_WEB_DOMAIN.HAPPY, "vote");
     };
 
     const handleJoin = () => {
@@ -27,7 +30,7 @@ const HighlightPhotosSection = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
 
     return (
         <Layout>
-            <Content className="p-5">
+            <Content className="p-4 flex flex-col gap-4">
                 <Title level={2} style={{ color: "#142a6c " }}>
                     Ảnh nổi bật {happyEvent.name}
                 </Title>
@@ -35,55 +38,125 @@ const HighlightPhotosSection = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                     <Col span={24}>
                         <Card
                             hoverable
-                            cover={<img alt={outstands?.[0]?.title} src={getS3URL(outstands?.[0]?.data?.resources?.[0]?.thumpId)} />}
-                            className="shadow-lg bg-transparent"
+                            cover={
+                                <img
+                                    alt={outstands?.[0]?.title}
+                                    src={getS3URL(outstands?.[0]?.data?.resources?.[0]?.thumpId)}
+                                    className={`w-full object-cover cursor-pointer rounded-[4px] ${isMobile ? "h-[206px]" : "h-[440px]"} `}
+                                />
+                            }
+                            onClick={() => dispatch(setPopupSubmission({ open: true, submission: outstands?.[0] }))}
+                            className="shadow-lg bg-transparent rounded-[4px]"
                             styles={{
                                 body: {
                                     padding: 0,
                                 },
                             }}
                         >
-                            <Button className="absolute top-0 m-5 text-primary text-xl bg-opacity-50 p-5 bg-white">{"🥇 Giải Nhất"}</Button>
+                            <div
+                                className="absolute top-0 m-4 font-inter-body-2-trong text-[#142A6C]"
+                                style={{
+                                    border: "1px solid #FFFFFF",
+                                    background: "#FFFFFFCC",
+                                    width: "110px",
+                                    height: "40px",
+                                    gap: "10px",
+                                    display: "flex",
+                                    borderRadius: "8px",
+                                    padding: "10px",
+                                }}
+                            >
+                                {"🥇 Giải Nhất"}
+                            </div>
                         </Card>
                     </Col>
                 </Row>
                 <Row gutter={[16, 16]} className="min-h-[100px]">
-                    <Col span={12}>
+                    <Col span={isMobile ? 24 : 12}>
                         <Card
                             hoverable
-                            cover={<img alt="Giải Nhì" src={getS3URL(outstands?.[1]?.data?.resources?.[0]?.thumpId)} />}
-                            className="shadow-lg bg-transparent"
+                            cover={
+                                <img
+                                    alt="Giải Nhì"
+                                    src={getS3URL(outstands?.[1]?.data?.resources?.[0]?.thumpId)}
+                                    className={`w-full object-cover cursor-pointer rounded-[4px] ${isMobile ? "h-[206px]" : "h-[360px]"} `}
+                                />
+                            }
+                            onClick={() => dispatch(setPopupSubmission({ open: true, submission: outstands?.[1] }))}
+                            className="shadow-lg bg-transparent rounded-[4px]"
                             styles={{
                                 body: {
                                     padding: 0,
                                 },
                             }}
                         >
-                            <Button className="absolute top-0 m-5 ml-1 text-primary text-xl bg-opacity-50 p-5 bg-white">{"🥈 Giải Nhì"}</Button>
+                            <div
+                                className="absolute top-0 m-4 font-inter-body-2-trong text-[#142A6C]"
+                                style={{
+                                    border: "1px solid #FFFFFF",
+                                    background: "#FFFFFFCC",
+                                    width: "110px",
+                                    height: "40px",
+                                    gap: "10px",
+                                    display: "flex",
+                                    borderRadius: "8px",
+                                    padding: "10px",
+                                }}
+                            >
+                                {"🥈 Giải Nhì"}
+                            </div>
                         </Card>
                     </Col>
-                    <Col span={12}>
+                    <Col span={isMobile ? 24 : 12}>
                         <Row gutter={[16, 16]}>
-                            <Col span={12}>
+                            <Col span={isMobile ? 24 : 12}>
                                 <Card
                                     hoverable
-                                    cover={<img alt={outstands?.[2]?.title} src={getS3URL(outstands?.[2]?.data?.resources?.[0]?.thumpId)} />}
-                                    className="shadow-lg bg-transparent"
+                                    cover={
+                                        <img
+                                            alt={outstands?.[2]?.title}
+                                            src={getS3URL(outstands?.[2]?.data?.resources?.[0]?.thumpId)}
+                                            className={`w-full object-cover cursor-pointer rounded-[4px] ${isMobile ? "h-[206px]" : "h-[170px]"} `}
+                                        />
+                                    }
+                                    onClick={() => dispatch(setPopupSubmission({ open: true, submission: outstands?.[3] }))}
+                                    className="shadow-lg bg-transparent rounded-[4px]"
                                     styles={{
                                         body: {
                                             padding: 0,
                                         },
                                     }}
                                 >
-                                    <Button className="absolute top-0 m-5 text-primary text-xl bg-opacity-50 p-5 bg-white">{"🥉 Giải Ba"}</Button>
+                                    <div
+                                        className="absolute top-0 m-4 font-inter-body-2-trong text-[#142A6C]"
+                                        style={{
+                                            border: "1px solid #FFFFFF",
+                                            background: "#FFFFFFCC",
+                                            width: "110px",
+                                            height: "40px",
+                                            gap: "10px",
+                                            display: "flex",
+                                            borderRadius: "8px",
+                                            padding: "10px",
+                                        }}
+                                    >
+                                        {"🥉 Giải Ba"}
+                                    </div>
                                 </Card>
                             </Col>
                             {outstands.slice(3).map((outstand, index) => (
-                                <Col span={12} key={index}>
+                                <Col span={isMobile ? 24 : 12} key={index}>
                                     <Card
                                         hoverable
-                                        cover={<img alt={outstand.title} src={getS3URL(outstand.data?.resources?.[0]?.thumpId)} />}
-                                        className="shadow-lg bg-transparent"
+                                        cover={
+                                            <img
+                                                alt={outstand.title}
+                                                src={getS3URL(outstand.data?.resources?.[0]?.thumpId)}
+                                                className={`w-full object-cover cursor-pointer rounded-[4px] ${isMobile ? "h-[206px]" : "h-[170px]"} `}
+                                            />
+                                        }
+                                        onClick={() => dispatch(setPopupSubmission({ open: true, submission: outstand.submissionId }))}
+                                        className="shadow-lg bg-transparent rounded-[4px]"
                                         styles={{
                                             body: {
                                                 padding: 0,
@@ -96,16 +169,16 @@ const HighlightPhotosSection = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                     </Col>
                 </Row>
 
-                {happyEvent.running && (
-                    <div className="flex justify-center mt-4 gap-4">
+                <div className="flex justify-center mt-4 gap-4">
+                    {happyEvent.running && (
                         <Button color="primary" variant="filled" onClick={handleVote}>
                             Bình chọn
                         </Button>
-                        <Button type="primary" onClick={handleJoin}>
-                            Tham gia thi ảnh
-                        </Button>
-                    </div>
-                )}
+                    )}
+                    <Button type="primary" onClick={handleJoin}>
+                        Tham gia thi ảnh
+                    </Button>
+                </div>
             </Content>
         </Layout>
     );
