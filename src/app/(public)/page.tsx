@@ -94,11 +94,11 @@ export default async function Home() {
                     <Multimedia></Multimedia>
                 </div>
                 <div className="w-full session-width">
-                    <NewsSection slug="van-hoa-xa-hoi" type="category" />
-                    <NewsSection slug="du-lich" type="category" />
-                    <NewsSection slug="the-thao" type="category" />
-                    <NewsSection slug="nhan-quyen" type="category" />
-                    <NewsSection slug="bien-gioi-lanh-tho" type="category" />
+                    <NewsSection slug="culture-society" type="category" />
+                    <NewsSection slug="travel" type="category" />
+                    <NewsSection slug="sports" type="category" />
+                    <NewsSection slug="human-rights" type="category" />
+                    <NewsSection slug="borders-territory" type="category" />
                 </div>
             </div>
         </LayoutMain>
