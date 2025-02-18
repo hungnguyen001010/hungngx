@@ -17,31 +17,31 @@ const Sidebar = ({ isOpen, onClose, vLang, menuSidebar }: { isOpen?: boolean; on
     const menuAll = [
         {
             name: "Chính trị",
-            value: "/politics",
+            value: "/chinh-tri",
         },
         {
             name: "Kinh tế",
-            value: "/economy",
+            value: "/kinh-te",
         },
         {
             name: "Văn hóa - Xã hội",
-            value: "/culture-society",
+            value: "/van-hoa-xa-hoi",
         },
         {
             name: "Du lịch",
-            value: "/travel",
+            value: "/du-lich",
         },
         {
             name: "Khoa học - Công nghệ",
-            value: "/science-technology",
+            value: "/khoa-hoc-cong-nghe",
         },
         {
             name: "Thể thao",
-            value: "/sports",
+            value: "/the-thao",
         },
         {
             name: "Thế giới",
-            value: "/world",
+            value: "/the-gioi",
         },
         {
             name: "Video",
@@ -49,11 +49,11 @@ const Sidebar = ({ isOpen, onClose, vLang, menuSidebar }: { isOpen?: boolean; on
         },
         {
             name: "Nhân quyền",
-            value: "/human-rights",
+            value: "/nhan-quyen",
         },
         {
             name: "Biên giới lãnh thổ",
-            value: "/borders-territory",
+            value: "/bien-gioi-lanh-tho",
         },
     ];
 
