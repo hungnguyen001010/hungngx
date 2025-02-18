@@ -1,4 +1,4 @@
-import { WebDomainType } from "@/common/constant";
+import { WebDomainType } from "@/providers/types";
 
 export type IStatus = "init" | "idle" | "loading" | "moreloading" | "morefailed" | "succeeded" | "failed" | "notfound";
 
