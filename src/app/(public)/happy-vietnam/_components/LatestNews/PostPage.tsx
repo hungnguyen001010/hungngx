@@ -58,7 +58,7 @@ const PostPage = (props: IPostPage) => {
     const authorUrl = getS3URL(submission?.author?.avatarUrl);
 
     return (
-        <Content className={props.contentClassName ?? "p-4 w-[70%] m-auto"}>
+        <Content className={props.contentClassName ?? "py-4 w-[70%] m-auto"}>
             <Card
                 hoverable
                 style={{
@@ -66,7 +66,7 @@ const PostPage = (props: IPostPage) => {
                 }}
                 className="min-h-screen"
             >
-                <div className="pb-4">
+                <div className="">
                     <Meta
                         avatar={<Avatar src={authorUrl} alt={authorUrl} className="h-14 w-14 rounded-full" />}
                         title={
@@ -77,8 +77,8 @@ const PostPage = (props: IPostPage) => {
                         }
                     ></Meta>
                 </div>
-                <div className="py-4">
-                    <div className="mt-4">
+                <div className="">
+                    <div className="mt-2">
                         <Title level={5}>
                             {t("share.submissionId")}: <Text className="font-normal">{submission.submissionId}</Text>
                         </Title>

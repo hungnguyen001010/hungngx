@@ -111,88 +111,90 @@ const ClientCommopment = () => {
     };
 
     return (
-        <div>
-            <div className="p-5 text-center m-auto happy-vote-content">
-                <Title level={4} style={{ color: "#142A6C" }}>
-                    {t("thaonk.title")}
-                </Title>
-                <div className="flex justify-center items-center mb-5 h-10">
-                    <Select
-                        defaultValue=""
-                        className="flex grid-rows-1 h-10"
-                        dropdownStyle={{ minWidth: "200px" }}
-                        value={search.location}
-                        onChange={e => dispatch(reSetSubmissions({ ...search, location: e }))}
-                        labelRender={props => {
-                            const { label, value } = props;
-                            if (value) {
-                                return label;
-                            }
-                            return <span>{t("thaonk.province")}</span>;
-                        }}
-                        menuItemSelectedIcon={<CheckOutlined />} // C
-                    >
-                        {LOCATION_OPTIONS.map(option => (
-                            <Option key={option.value} value={option.value}>
-                                {option.label}
-                            </Option>
-                        ))}
-                    </Select>
-                    <Input
-                        placeholder={t("hpvn.search")}
-                        value={text}
-                        onChange={e => setText(e.target.value)}
-                        className="flex grid-rows-8 h-10 mr-2"
-                        onPressEnter={handleFindText}
-                        suffix={<Button icon={<SearchOutlined className="text-white" onClick={handleFindText} />} className="bg-[#2563EB]" />}
-                    />
-                    <Select
-                        className="flex grid-rows-1 h-10"
-                        dropdownStyle={{ minWidth: "200px" }}
-                        suffixIcon={null}
-                        value={[search.sort, search.order]}
-                        onChange={handleChange}
-                        maxTagCount={0} // Chỉ hiển thị một nhãn
-                        tagRender={() => (
-                            <div
-                                className="flex-items-center w-[110px] h-[40px] mt-[-2px] finter-body-1"
-                                style={{
-                                    justifyContent: "space-evenly",
+        <div className="w-full">
+            <div className="text-center m-auto w-full max-w-[792px]">
+                <div className="p-4 w-full flex-col flex gap-4">
+                    <h4 className="mb-0 font-merr-h2-strong text-[#142A6C]">{t("thaonk.title")}</h4>
+                    <div className="flex justify-center items-center h-10 gap-2">
+                        <div className="w-full flex justify-center items-center">
+                            <Select
+                                defaultValue=""
+                                className="flex grid-rows-1 h-10"
+                                dropdownStyle={{ minWidth: "200px" }}
+                                value={search.location}
+                                onChange={e => dispatch(reSetSubmissions({ ...search, location: e }))}
+                                labelRender={props => {
+                                    const { label, value } = props;
+                                    if (value) {
+                                        return label;
+                                    }
+                                    return <span>{t("thaonk.province")}</span>;
                                 }}
+                                menuItemSelectedIcon={<CheckOutlined />} // C
                             >
-                                <FilterOutlined />
-                                <span>Sắp xếp</span>
-                            </div>
-                        )} // Ghi đè label thành "Sắp xếp"
-                        dropdownRender={menu => <React.Fragment>{menu}</React.Fragment>}
-                        allowClear={false}
-                        mode="multiple"
-                        showSearch={false}
-                        menuItemSelectedIcon={<CheckOutlined />}
-                    >
-                        {filterGroupOptions.map(group => (
-                            <Select.OptGroup key={group.label} label={group.label}>
-                                {group.options.map(option => (
-                                    <Option key={group.label + " - " + option.value} value={option.value} className="flex items-center">
-                                        {option.icon && <span className="mr-2">{option.icon}</span>}
+                                {LOCATION_OPTIONS.map(option => (
+                                    <Option key={option.value} value={option.value}>
                                         {option.label}
                                     </Option>
                                 ))}
-                            </Select.OptGroup>
-                        ))}
-                    </Select>
+                            </Select>
+                            <Input
+                                placeholder={t("hpvn.search")}
+                                value={text}
+                                onChange={e => setText(e.target.value)}
+                                className="flex grid-rows-8 h-10"
+                                onPressEnter={handleFindText}
+                                suffix={<Button icon={<SearchOutlined className="text-white" onClick={handleFindText} />} className="bg-[#2563EB]" />}
+                            />
+                        </div>
+                        <Select
+                            className="h-10"
+                            dropdownStyle={{ minWidth: "200px" }}
+                            suffixIcon={null}
+                            value={[search.sort, search.order]}
+                            onChange={handleChange}
+                            maxTagCount={0} // Chỉ hiển thị một nhãn
+                            tagRender={() => (
+                                <div
+                                    className="flex-items-center w-[110px] h-[40px] mt-[-2px] finter-body-1"
+                                    style={{
+                                        justifyContent: "space-evenly",
+                                    }}
+                                >
+                                    <FilterOutlined />
+                                    <span>Sắp xếp</span>
+                                </div>
+                            )} // Ghi đè label thành "Sắp xếp"
+                            dropdownRender={menu => <React.Fragment>{menu}</React.Fragment>}
+                            allowClear={false}
+                            mode="multiple"
+                            showSearch={false}
+                            menuItemSelectedIcon={<CheckOutlined />}
+                        >
+                            {filterGroupOptions.map(group => (
+                                <Select.OptGroup key={group.label} label={group.label}>
+                                    {group.options.map(option => (
+                                        <Option key={group.label + " - " + option.value} value={option.value} className="flex items-center">
+                                            {option.icon && <span className="mr-2">{option.icon}</span>}
+                                            {option.label}
+                                        </Option>
+                                    ))}
+                                </Select.OptGroup>
+                            ))}
+                        </Select>
+                    </div>
+                    <Radio.Group value={search.type} buttonStyle="solid">
+                        <Radio.Button onChange={() => dispatch(reSetSubmissions({ ...search, type: "PHOTO" }))} value="PHOTO">
+                            {t("share.photo")}
+                        </Radio.Button>
+                        <Radio.Button onChange={() => dispatch(reSetSubmissions({ ...search, type: "PHOTO_ALBUM" }))} value="PHOTO_ALBUM">
+                            {t("share.photo_album")}
+                        </Radio.Button>
+                        <Radio.Button onChange={() => dispatch(reSetSubmissions({ ...search, type: "VIDEO" }))} value="VIDEO">
+                            Video
+                        </Radio.Button>
+                    </Radio.Group>
                 </div>
-                <Radio.Group value={search.type} buttonStyle="solid">
-                    <Radio.Button onChange={() => dispatch(reSetSubmissions({ ...search, type: "PHOTO" }))} value="PHOTO">
-                        {t("share.photo")}
-                    </Radio.Button>
-                    <Radio.Button onChange={() => dispatch(reSetSubmissions({ ...search, type: "PHOTO_ALBUM" }))} value="PHOTO_ALBUM">
-                        {t("share.photo_album")}
-                    </Radio.Button>
-                    <Radio.Button onChange={() => dispatch(reSetSubmissions({ ...search, type: "VIDEO" }))} value="VIDEO">
-                        Video
-                    </Radio.Button>
-                </Radio.Group>
             </div>
             <VoteSubmission />
         </div>

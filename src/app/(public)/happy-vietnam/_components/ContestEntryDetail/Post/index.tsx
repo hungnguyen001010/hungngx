@@ -19,6 +19,7 @@ const ContestEntryDetailPost = () => {
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
     const { submission, open, comments } = useSelector((state: RootState) => state.happy.submissionModel);
     const dispatch = useAppDispatch();
+    const { isMobile } = useAuth();
 
     useEffect(() => {
         if (!open || !submission?.submissionId) {
@@ -91,7 +92,7 @@ const ContestEntryDetailPost = () => {
         >
             <div className="modal-content w-screen h-screen">
                 <Row gutter={24} className="w-full h-full">
-                    <Col span={15} className="px-0 overflow-hidden">
+                    <Col span={isMobile ? 24 : 15} className="px-0 overflow-hidden">
                         <div className={`max-h-screen relative ${zoom > 1 ? "-z-0" : ""}`} ref={imageRef} style={{ height: isFullScreen ? "100vh" : "100%" }}>
                             {submission?.type == "VIDEO" ? (
                                 <video
@@ -139,7 +140,7 @@ const ContestEntryDetailPost = () => {
                             )}
                         </div>
                     </Col>
-                    <Col span={9} style={{ height: "100%", overflowY: "auto" }} className="px-0 bg-white min-h-screen">
+                    <Col span={isMobile ? 24 : 9} style={{ height: "100%", overflowY: "auto" }} className="px-0 bg-white min-h-screen">
                         <PostPage {...postPagaProps} submission={submission} comments={comments}></PostPage>
                     </Col>
                 </Row>
