@@ -203,10 +203,10 @@ const Header = ({ vLang }: { vLang: string }) => {
     if (isMobile) {
         return (
             <header className="bg-white shadow w-full">
-                <div className="mx-auto flex justify-between items-center p-4">
+                <div className="mx-auto flex justify-between items-center px-4">
                     <div className="flex items-center">
                         <img
-                            className="h-10 w-22 cp-hover"
+                            className="h-12 w-22 cp-hover"
                             alt=""
                             src={getLinkStatic("/assets/images/full-logo.png")}
                             onClick={() => {
@@ -214,7 +214,7 @@ const Header = ({ vLang }: { vLang: string }) => {
                             }}
                         />
                     </div>
-                    <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-4 py-4">
                         <div className="flex-center w-10 h-10">
                             <MagnifyingGlassIcon className="h-[28px] w-[28px] text-[#0B0C0D]" onClick={() => handleOnClick()} />
                         </div>

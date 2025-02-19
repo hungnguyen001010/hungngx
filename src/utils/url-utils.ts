@@ -40,8 +40,9 @@ export function getLinkStatic(slug: string) {
     if (!slug?.startsWith("/")) {
         slug = "/" + slug;
     }
-    const baseUrl = NEXT_PUBLIC_CDN_STATIC || PUBLIC_DOMAIN_WEB;
-    return `${baseUrl}${slug}`;
+    // const baseUrl = NEXT_PUBLIC_CDN_STATIC || PUBLIC_DOMAIN_WEB;
+    // return `${baseUrl}${slug}`;
+    return slug;
 }
 
 export function getLinkByLang(slug: string, lang: string = "vi") {
