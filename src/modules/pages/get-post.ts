@@ -69,8 +69,8 @@ export const getPostByTag = async (tagId: string, limit: number = 10) => {
 export const getPostByTags = async (tags: string[], limit: number = 10, notIds: string[] = null) => {
     limit = limit < 48 ? limit : 48;
     const ids = tags.map(value => `id=${value}`).join("&");
-    const paramNotIds = notIds && notIds.length > 0 ? "&" + notIds.map(value => `notIds=${value}`).join("&") : "";
-    // const paramNotIds = "";
+    // const paramNotIds = notIds && notIds.length > 0 ? "&" + notIds.map(value => `notIds=${value}`).join("&") : "";
+    const paramNotIds = "";
 
 
     const data = await getApiRequest<GetListPostResponse>(`/page/tag/multi?${ids}${paramNotIds}&page=0&limit=${limit}`, { vLang: await getLang() });
