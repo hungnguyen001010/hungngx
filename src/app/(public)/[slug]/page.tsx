@@ -115,7 +115,7 @@ export default async function Page({ params: { slug = "" } }: { params: { slug: 
                 </div>
                 <div className="w-full flex-center flex-col gap-12">
                     <div className="w-full session-width">
-                        <CarouselEvent events={events} />
+                        {/* <CarouselEvent events={events} /> */}
                         {postByTag.length > 0 && <NewsSectionHome posts={postByTag} type="tag" customName="new.same_tag" />}
                         {postByCate.length > 0 && <NewsSectionHome posts={postByCate} type="category" customName="new.same_category" />}
                         <NewsSectionHome posts={postByAuthor} type="author" customName="new.same_author" />

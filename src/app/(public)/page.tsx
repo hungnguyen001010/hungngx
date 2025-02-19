@@ -77,8 +77,8 @@ export default async function Home() {
                 <div className="v-container">
                     <CarouselEvent events={events} />
                     <NewsSection slug="ky-nguyen-vuon-minh" type="tag" />
-                    <NewsSection slug="political-activities" type="page" />
                     <NewsSection slug="news" type="category" />
+                    <NewsSection slug="political-activities" type="page" />
                 </div>
                 <div className="w-full">
                     <HappyVietNameSection></HappyVietNameSection>
@@ -86,7 +86,9 @@ export default async function Home() {
                 <div className="w-full session-width">
                     <NewsSection slug="destination" type="page" />
                     <NewsSection slug="enteprise" type="page" />
-                    <NewsSection slug="data" type="category" />
+                    <NewsSection slug="product" type="category" />
+                    <NewsSection slug="di-san" type="category" />
+                    {/* <NewsSection slug="education" type="category" /> */}
                     <NewsSection slug="figure" type="category" />
                     <HomeVideoGallery postsVideo={postsVideo}></HomeVideoGallery>
                 </div>
@@ -94,11 +96,7 @@ export default async function Home() {
                     <Multimedia></Multimedia>
                 </div>
                 <div className="w-full session-width">
-                    <NewsSection slug="van-hoa-xa-hoi" type="category" />
-                    <NewsSection slug="du-lich" type="category" />
-                    <NewsSection slug="the-thao" type="category" />
-                    <NewsSection slug="nhan-quyen" type="category" />
-                    <NewsSection slug="bien-gioi-lanh-tho" type="category" />
+                    <NewsSection slug="data" type="category" />
                 </div>
             </div>
         </LayoutMain>
