@@ -18,6 +18,11 @@ const Footer = ({ footerItems = [] }: { footerItems?: IMenu[] }) => {
     const footerList = subListTwo(footerItems);
     const items = [
         {
+            src: "/assets/images/authors/techcity.png",
+            alt: "Techcity",
+            link: "https://techcity.cloud/",
+        },
+        {
             src: "/assets/images/authors/vietnamnet.png",
             alt: "VietNam Net",
             link: "https://vietnamnet.vn",

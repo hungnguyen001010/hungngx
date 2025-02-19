@@ -29,17 +29,7 @@ type LanguageOption = {
     value: string;
 };
 
-const MobileSidebar = ({
-    isOpen,
-    onClose,
-    vLang,
-    menu,
-}: {
-    isOpen?: boolean;
-    onClose?: () => void;
-    vLang?: string;
-    menu?: IMenuSidebar;
-}) => {
+const MobileSidebar = ({ isOpen, onClose, vLang, menu }: { isOpen?: boolean; onClose?: () => void; vLang?: string; menu?: IMenuSidebar }) => {
     const { isMobile, lang, setLang, useOpen, getLink, t } = useAuth();
     const [isNews, setIsNews] = useState<boolean>(true);
     const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -150,10 +140,10 @@ const MobileSidebar = ({
         <Affix style={{ fontSize: "14px" }}>
             <aside
                 className="bg-transparent h-full flex w-full"
-                onClick={e => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                }}
+                // onClick={e => {
+                //     e.preventDefault();
+                //     e.stopPropagation();
+                // }}
                 style={{
                     zIndex: 2,
                 }}
