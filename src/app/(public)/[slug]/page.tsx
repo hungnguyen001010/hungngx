@@ -79,9 +79,9 @@ export default async function Page({ params: { slug = "" } }: { params: { slug: 
     const postsFigureCate = await getCategoryBySlug("figure");
     const postsVideo = await getPostByCategory("7d11554a79a34e10a4fa77bb2bdc7204", 4);
 
-    const postByCate = await getPostByCategories(postDetail?.categories?.map(e => e?.categoryId || "").filter(e => e) || [], 6);
-    const postByTag = await getPostByTags(postDetail?.tags?.map(e => e?.tagId || "").filter(e => e) || [], 6);
-    const postByAuthor = await getPostByAuthor(postDetail?.author?.userName, 6);
+    const postByCate = await getPostByCategories(postDetail?.categories?.map(e => e?.categoryId || "").filter(e => e) || [], 6, 0, [postDetail.id]);
+    const postByTag = await getPostByTags(postDetail?.tags?.map(e => e?.tagId || "").filter(e => e) || [], 6, [postDetail.id]);
+    const postByAuthor = await getPostByAuthor(postDetail?.author?.userName, 6, [postDetail.id]);
 
     return (
         <LayoutMain sidebar={false}>
