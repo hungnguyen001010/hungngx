@@ -1,4 +1,4 @@
-import { getPostByAuthor, getPostByCategories, getPostByCategory, getPostBySlug, getPostByTag, getPostByTags, getPostByUsers } from "@/modules/pages/get-post";
+import { getPostByAuthor, getPostByAuthorId, getPostByCategories, getPostByCategory, getPostBySlug, getPostByTag, getPostByTags, getPostByUsers } from "@/modules/pages/get-post";
 import { notFound } from "next/navigation";
 import Layout, { Content } from "antd/es/layout/layout";
 import { Header as AntdHeader } from "antd/lib/layout/layout";
@@ -81,7 +81,7 @@ export default async function Page({ params: { slug = "" } }: { params: { slug: 
 
     const postByCate = await getPostByCategories(postDetail?.categories?.map(e => e?.categoryId || "").filter(e => e) || [], 6, 0, [postDetail.id]);
     const postByTag = await getPostByTags(postDetail?.tags?.map(e => e?.tagId || "").filter(e => e) || [], 6, [postDetail.id]);
-    const postByAuthor = await getPostByAuthor(postDetail?.author?.userName, 6, [postDetail.id]);
+    const postByAuthor = await getPostByAuthorId(postDetail?.author?.userId, 6, [postDetail.id]);
 
     return (
         <LayoutMain sidebar={false}>

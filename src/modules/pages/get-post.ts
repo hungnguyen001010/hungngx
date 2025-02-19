@@ -88,6 +88,19 @@ export const getPostByAuthor = async (author: string, limit: number = 10, notIds
     }
     return data.data.listNewsPage;
 };
+
+export const getPostByAuthorId = async (authorId: number, limit: number = 10, notIds: string[] = null) => {
+    limit = limit < 48 ? limit : 48;
+    const paramNotIds = notIds && notIds.length > 0 ? "&" + notIds.map(value => `notIds=${value}`).join("&") : "";
+
+    const data = await getApiRequest<GetListPostResponse>(`/page/author/id/${authorId}?page=0&limit=${limit}${paramNotIds}`, { vLang: await getLang() });
+
+    if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {
+        return [];
+    }
+    return data.data.listNewsPage;
+};
+
 export const getPostByUsers = async (users: string, limit: number = 10) => {
     limit = limit > 6 ? limit : 7;
     const data = await getApiRequest<ListPostResponse>(`/posts/?limit=${limit}&where[authors][in]=${users}`, { vLang: await getLang() });

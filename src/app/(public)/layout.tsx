@@ -30,7 +30,7 @@ export async function LayoutMain({
 }) {
     let postHeros = null;
     if (hero && hero.length > 0) {
-        postHeros = (await getPostByCategories(hero, 18))?.slice(0, 6)?.sort((a, b) => 0.5 - Math.random())
+        postHeros = (await getPostByCategories(hero, 18))?.slice(0, 6)?.sort((a, b) => 0.5 - Math.random());
     }
     const menuItems = await getMenu();
 
