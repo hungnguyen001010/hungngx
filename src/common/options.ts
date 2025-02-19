@@ -24,6 +24,7 @@ export const LOCATION_OPTIONS = [
     { value: "dong-thap", label: "Đồng Tháp" },
     { value: "gia-lai", label: "Gia Lai" },
     { value: "ha-giang", label: "Hà Giang" },
+    { value: "ha-nam", label: "Hà Nam" },
     { value: "ha-tinh", label: "Hà Tĩnh" },
     { value: "hai-duong", label: "Hải Dương" },
     { value: "hau-giang", label: "Hậu Giang" },
@@ -60,8 +61,7 @@ export const LOCATION_OPTIONS = [
     { value: "tuyen-quang", label: "Tuyên Quang" },
     { value: "vinh-long", label: "Vĩnh Long" },
     { value: "vinh-phuc", label: "Vĩnh Phúc" },
-    { value: "ha-nam", label: "Hà Nam" },
-    { value: "yen-bai", label: "Yên Bái" }
+    { value: "yen-bai", label: "Yên Bái" },
 ];
 
 export const ORG_TYPE_OPTIONS = [

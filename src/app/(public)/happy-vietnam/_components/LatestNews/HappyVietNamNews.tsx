@@ -24,7 +24,7 @@ const HappyVietNamNews = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
 
     const posts = useSelector((state: RootState) => state.posts.posts);
     const status = useSelector((state: RootState) => state.posts.status);
-    const { t, useOpen } = useAuth();
+    const { t, useOpen, isMobile, getLink } = useAuth();
     useEffect(() => {
         dispatch(fetchPostsByTagIdAsync({ tagId: happyEvent.categoryId, page: 0, pageSize: 3, more: false }));
     }, [dispatch, happyEvent.categoryId]);
@@ -39,36 +39,80 @@ const HappyVietNamNews = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
         "và video mang tên “Việt Nam Hạnh phúc - Happy Vietnam 2024” do Bộ Thông tin và Truyền thông cùng với Hội Nghệ sĩ Nhiếp ảnh";
 
     return (
-        <Layout className="bg-[#EFF6FF]">
-            <Header className="bg-[#EFF6FF] px-4 py-0">
-                <Title level={2} className="text-[#142A6C]">
-                    Happy Vietnam news
-                </Title>
-                <div className="flex justify-between">
-                    <Paragraph className="flex">Thời hạn nộp tác phẩm: {formatDate(happyEvent.tsEnd, "", true)}</Paragraph>
-                    <Button className="text-primary bg-[#EFF6FF] flex border-none" onClick={() => useOpen(MAP_WEB_DOMAIN.HAPPY_NEW, "", "_blank")}>
-                        {t("share.seen_more")}
-                        <RightOutlined className="w-5 h-5" />
-                    </Button>
-                </div>
-            </Header>
-            <Content className="p-4 mt-1">
-                <Row gutter={24}>
-                    {posts.map((post, index) => (
-                        <Col xs={24} sm={8} md={8} lg={8} key={index} style={{ marginBottom: "12px" }}>
-                            <Card hoverable cover={<img loading="lazy" alt={post.title} src={post.thumbUrl} />}
-                                onClick={()=> {
-                                    useOpen(MAP_WEB_DOMAIN.POST, post?.slug, "_self");
-                                }}
-                            >
-                                <Meta title={post.title} description={post.description || hardCode} 
-                                />
-                            </Card>
-                        </Col>
-                    ))}
-                </Row>
-            </Content>
-        </Layout>
+        <div className="w-full bg-[#EFF6FF] flex-center flex-col">
+            <div className="w-full max-w-[1224px] flex-center flex-col">
+                <Layout className="py-10 px-4 flex flex-col gap-6 bg-[#EFF6FF]">
+                    <Header className="bg-[#EFF6FF] px-0 flex flex-col gap-2 h-full">
+                        <h1 className="font-merr-h1 text-[#142A6C] mb-0">Happy Vietnam news</h1>
+                        <p className="finter-body-1-happy mb-0">Thời hạn nộp tác phẩm: {formatDate(happyEvent.tsEnd, "", true)}</p>
+                    </Header>
+                    <Content className="">
+                        <Row gutter={24}>
+                            {posts.map((post, index) => (
+                                <Col xs={24} sm={8} md={8} lg={8} key={index} style={{ marginBottom: "40px" }}>
+                                    <Card
+                                        bordered={false}
+                                        cover={
+                                            <img
+                                                loading="lazy"
+                                                alt={post.title}
+                                                src={post.thumbUrl}
+                                                className={`w-full object-cover cursor-pointer rounded-[4px] ${isMobile ? "h-[193px]" : "h-[228px]"} `}
+                                            />
+                                        }
+                                        onClick={() => {
+                                            useOpen(MAP_WEB_DOMAIN.POST, post?.slug, "_self");
+                                        }}
+                                        style={{
+                                            boxShadow: "none",
+                                            cursor: "pointer",
+                                        }}
+                                        styles={{
+                                            body: {
+                                                background: "#EFF6FF",
+                                                border: "none",
+                                                padding: "8px 0px 0px 0px",
+                                            },
+                                        }}
+                                    >
+                                        <Meta
+                                            title={
+                                                <h3
+                                                    className="max-w-[100vw] font-inter-body-2-trong cursor-pointer v-link-title overflow-hidden mb-0"
+                                                    style={{ maxHeight: "44px", whiteSpace: "normal", textOverflow: "ellipsis" }}
+                                                >
+                                                    <a className="v-link-title" title={post.title} href={getLink(MAP_WEB_DOMAIN.POST, post.slug)}>
+                                                        {post.title}
+                                                    </a>
+                                                </h3>
+                                            }
+                                            description={
+                                                <div className="w-full overflow-hidden text-gray-600 font-inter-body-2 max-h-[54px] ">
+                                                    {post.description || hardCode}
+                                                </div>
+                                            }
+                                        />
+                                    </Card>
+                                </Col>
+                            ))}
+                            <Col xs={24} style={{ marginBottom: "12px" }}>
+                                {/* <Button className="" onClick={() => useOpen(MAP_WEB_DOMAIN.HAPPY_NEW, "", "_blank")}>
+                                    {t("share.seen_more")}
+                                </Button> */}
+                                <Button
+                                    color="primary"
+                                    variant="filled"
+                                    onClick={() => useOpen(MAP_WEB_DOMAIN.HAPPY_NEW, "", "_blank")}
+                                    className="px-4 py-2 rounded-md flex mx-auto justify-center"
+                                >
+                                    {t("share.seen_more")}
+                                </Button>
+                            </Col>
+                        </Row>
+                    </Content>
+                </Layout>
+            </div>
+        </div>
     );
 };
 

@@ -23,10 +23,12 @@ import GermanFlagIcon from "@/components/Icons/GermanFlagIcon";
 import FrenchFlagIcon from "@/components/Icons/FrenchFlagIcon";
 import { Button } from "antd";
 import React from "react";
+import { CloseOutlined } from "@ant-design/icons";
 
 interface LanguageOption {
     icon: JSX.Element;
     text: string;
+    textMB: string;
     value: string;
 }
 
@@ -44,7 +46,6 @@ const AuthenTitle = () => {
         pathname.startsWith("/signin") ||
         pathname.startsWith("/signup")
     ) {
-        
         return (
             <Button
                 type="primary"
@@ -73,56 +74,67 @@ const Header = ({ vLang }: { vLang: string }) => {
         {
             icon: <VietNameseFlagIcon />,
             text: "Tiếng Việt",
+            textMB: "VN",
             value: "vi",
         },
         {
             icon: <EnglishFlagIcon />,
             text: "English",
+            textMB: "EN",
             value: "en",
         },
         {
             icon: <FrenchFlagIcon />,
             text: "Français",
+            textMB: "FR",
             value: "fr",
         },
         {
             icon: <GermanFlagIcon />,
             text: "Deutsch",
+            textMB: "DE",
             value: "de",
         },
         {
             icon: <JapaneseFlagIcon />,
             text: "日本語",
+            textMB: "JA",
             value: "ja",
         },
         {
             icon: <KoreanFlagIcon />,
             text: "한국어",
+            textMB: "KO",
             value: "ko",
         },
         {
             icon: <RussianFlagIcon />,
             text: "Русский",
+            textMB: "RU",
             value: "ru",
         },
         {
             icon: <ArabicFlagIcon />,
             text: "العربية",
+            textMB: "AR",
             value: "ar",
         },
         {
             icon: <SpanishFlagIcon />,
             text: "Español",
+            textMB: "ES",
             value: "es",
         },
         {
             icon: <ThaiFlagIcon />,
             text: "ไทย",
+            textMB: "TH",
             value: "th",
         },
         {
             icon: <CambodianFlagIcon />,
             text: "ភាសាខ្មែរ",
+            textMB: "KM",
             value: "km",
         },
     ];
@@ -203,11 +215,41 @@ const Header = ({ vLang }: { vLang: string }) => {
                         />
                     </div>
                     <div className="flex items-center gap-4">
-                        <div className="relative flex-grow-2 max-w-md w-[40px] h-10">
-                            <MagnifyingGlassIcon
-                                className="h-5 text-gray-500 absolute left-3 top-1/2 transform -translate-y-1/2"
-                                onClick={() => handleOnClick()}
-                            />
+                        <div className="flex-center w-10 h-10">
+                            <MagnifyingGlassIcon className="h-[28px] w-[28px] text-[#0B0C0D]" onClick={() => handleOnClick()} />
+                        </div>
+                        <div className="flex-grow-1 min-w-14">
+                            <button onClick={toggleDropdown} className="py-2 rounded bg-white flex items-center gap-1 h-10 justify-between">
+                                <span className="flex-center gap-2 font-inter-body-small">
+                                    {selectedOption.icon}
+                                    {selectedOption.textMB}
+                                </span>
+                                <ChevronDownIcon className="h-4 w-4" />
+                            </button>
+                            {dropdownOpen && (
+                                <div
+                                    className="absolute right-0 w-full mt-2 bg-white border rounded shadow-lg"
+                                    style={{
+                                        height: LANGE_OPTIONS?.length * 41 + "px",
+                                        zIndex: 2,
+                                    }}
+                                >
+                                    <div className="h-10 w-full flex-items-center justify-end text-#0B0C0D">
+                                        <CloseOutlined className="w-4 h-4 mr-4" />
+                                    </div>
+                                    {LANGE_OPTIONS.filter(e => e.value != selectedOption.value).map((option, index) => (
+                                        <a
+                                            key={index}
+                                            href="#"
+                                            className="px-4 py-2 text-gray-800 hover:bg-gray-100 flex items-center"
+                                            onClick={() => handleOptionClick(option)}
+                                        >
+                                            <span className="mr-4">{option.icon}</span>
+                                            {option.text}
+                                        </a>
+                                    ))}
+                                </div>
+                            )}
                         </div>
                         <AuthenTitle />
                     </div>
@@ -218,10 +260,10 @@ const Header = ({ vLang }: { vLang: string }) => {
 
     return (
         <header className="bg-white shadow w-full">
-            <div className="mx-auto flex justify-between items-center p-4 pr-8">
+            <div className="mx-auto flex justify-between items-center py-2 pl-4 pr-8">
                 <div className="flex items-center">
                     <img
-                        className="h-12 w-34 cp-hover"
+                        className="h-16 w-34 cp-hover"
                         alt=""
                         src={getLinkStatic("/assets/images/full-logo.png")}
                         onClick={() => {
@@ -229,7 +271,7 @@ const Header = ({ vLang }: { vLang: string }) => {
                         }}
                     />
                 </div>
-                <div className="flex items-center gap-6">
+                <div className="flex items-center py-2 gap-6">
                     <div className="relative flex-grow-2 max-w-md w-[400px] h-10">
                         <input
                             type="text"

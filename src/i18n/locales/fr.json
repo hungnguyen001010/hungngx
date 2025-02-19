@@ -416,7 +416,9 @@
     "tund": {
         "data": "Données",
         "help": "Aide",
-        "send_feedback": "Envoyer des commentaires"
+        "send_feedback": "Envoyer des commentaires",
+        "multimedia": "Multimédia",
+        "ev_calendar": "Calendrier des événements"
     },
     "new": {
         "same_category": "Même catégorie",

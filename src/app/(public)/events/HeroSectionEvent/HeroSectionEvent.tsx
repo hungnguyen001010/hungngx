@@ -17,8 +17,9 @@ import { StarIcon } from "@heroicons/react/24/outline";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { getLabelLocation } from "@/common/options";
 import OrganizationInfo from "../OrganizationInfo";
+import { IEvent } from "@/models/event";
 
-const HeroSectionEvent = ({ type }: { type: number }) => {
+const HeroSectionEvent = ({ type, events }: { type: number; events: IEvent[] }) => {
     const settings = {
         dots: false,
         infinite: true,
@@ -30,16 +31,17 @@ const HeroSectionEvent = ({ type }: { type: number }) => {
     };
 
     const dispatch = useAppDispatch();
-    const eventHeroFulls = useSelector((state: RootState) => state.eventHeros.events);
+    const eventNews = useSelector((state: RootState) => state.eventHeros.events);
+    const eventHeroFulls = eventNews?.length > 0 ? eventNews : events;
+
     const { isMobile, statusUser, usePopupShareLink, t, getLink } = useAuth();
 
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading" || type == 1) {
             return;
         }
-        dispatch(reSetHeroEvents());
-        dispatch(fetchHeroEventsByDateAsync({ date: 0, page: 0, pageSize: 12 }));
-    }, [type, statusUser, dispatch]);
+        dispatch(fetchHeroEventsByDateAsync({}));
+    }, [type, statusUser, events, dispatch]);
 
     const size = eventHeroFulls.length;
     const limit = Math.min(size, 6);
@@ -91,13 +93,13 @@ const HeroSectionEvent = ({ type }: { type: number }) => {
                 ))}
             </Slider>
             <div
-                className="absolute top-1/2 transform -translate-y-1/2 left-4 z-10"
+                className="absolute top-1/2 transform -translate-y-1/2 left-4 z-1"
                 onClick={() => (document.querySelector(`.hero-event-${type} .slick-prev`) as HTMLElement)?.click()}
             >
                 <ChevronLeftIcon className={`text-white rounded-full cursor-pointer ${isMobile ? "w-6 h-6" : "w-10 h-10"}`} />
             </div>
             <div
-                className="absolute top-1/2 transform -translate-y-1/2 right-4 z-10"
+                className="absolute top-1/2 transform -translate-y-1/2 right-4 z-1"
                 onClick={() => (document.querySelector(`.hero-event-${type} .slick-next`) as HTMLElement)?.click()}
             >
                 <ChevronRightIcon className={`text-white rounded-full cursor-pointer ${isMobile ? "w-6 h-6" : "w-10 h-10"}`} />

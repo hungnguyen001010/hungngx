@@ -6,7 +6,6 @@ import { useSelector } from "react-redux";
 import { RootState, useAppDispatch } from "@/store/store";
 // import { fetchCategoryBySlugAsync } from "../../../Category/categorySlice";
 // import { fetchPostsByCategoryIdAsync, reSetPosts } from "../../../Post/postSlice";
-import PostInfo, { IPostInfoProps } from "@/components/PostInfo";
 import { IPost } from "@/models/post";
 import LoadingData from "@/components/LoadingData";
 import EmptyData from "@/components/EmptyData";
@@ -32,12 +31,6 @@ const LocalDestination: React.FC = () => {
         dispatch(fetchPostsByCategoryIdExtraAsync({ categoryId: "8f5303a8073b467786b98979a699e512", type: 1, page: 0, pageSize: 6, more: false }));
     }, [dispatch]);
 
-    const postInfo = {
-        title: "Local",
-        postItems: posts,
-        titleStyle: "text-2xl text-primary font-semibold mb-5 mt-5 flex justify-start",
-        isDisplayDestination: true,
-    } as IPostInfoProps;
 
     if (status === "loading" || status === "init") {
         return <LoadingData className={"min-h-[400px]"} />;
@@ -56,7 +49,7 @@ const LocalDestination: React.FC = () => {
             <Typography.Title level={3} style={{ color: "#142A6C" }} className="mb-4">
                 {"Local"}
             </Typography.Title>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-y-10 md:gap-x-3">
                 {posts.map((item, index) => {
                     return <PostAuthorSectionCard key={index} post={item} destination={item?.categories?.find(e=> e.referenceType =='DESTINATION')}/>;
                 })}

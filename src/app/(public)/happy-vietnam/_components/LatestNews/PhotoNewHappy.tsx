@@ -38,7 +38,7 @@ const PhotoNewHappy = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     }
 
     return (
-        <Content className="p-4 mt-1">
+        <Content className="mt-10">
             {submissions?.slice(2)?.map(submission => {
                 return <PostPage key={submission.submissionId} contentClassName="p-4 happy-vote-content m-auto" submission={submission}></PostPage>;
             })}

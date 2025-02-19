@@ -13,6 +13,8 @@ interface EventState {
     errorMore?: string | null;
     page: number;
     pageSize: number;
+    date?: number | null;
+    location?: string | null;
 }
 
 const initialState: EventState = {
@@ -23,13 +25,15 @@ const initialState: EventState = {
     error: null,
     page: 0,
     pageSize: 6,
+    date: 0,
+    location: "",
 };
 
-export const fetchEventsByDateAsync = createAsyncThunk<IEvent[], { date: number; page: number; pageSize: number }>(
+export const fetchEventsByDateAsync = createAsyncThunk<IEvent[], { date: number; page: number; pageSize: number; location: string }>(
     "events/fetchEventsByDateAsync",
-    async ({ date, page, pageSize }, thunkApi) => {
+    async ({ date, page, pageSize, location }, thunkApi) => {
         try {
-            const data = await getEventsByDate(date, 0, '', page, pageSize);
+            const data = await getEventsByDate(date, 0, location, page, pageSize);
             return data;
         } catch (err: any) {
             return thunkApi.rejectWithValue({ error: err.data });
@@ -40,7 +44,7 @@ export const fetchEventTopsAsync = createAsyncThunk<IEvent[], { date: number; pa
     "events/fetchEventTopsAsync",
     async ({ date, page, pageSize }, thunkApi) => {
         try {
-            const data = await getEventsByDate(date, 0, '', page, pageSize);
+            const data = await getEventsByDate(date, 0, "", page, pageSize);
             return data;
         } catch (err: any) {
             return thunkApi.rejectWithValue({ error: err.data });
@@ -52,7 +56,7 @@ export const fetchMoreEventsByDateAsync = createAsyncThunk<IEvent[], { date: num
     "events/fetchMoreEventsByDateAsync",
     async ({ date, page, pageSize }, thunkApi) => {
         try {
-            const data = await getEventsByDate(date, 0, '', page, pageSize);
+            const data = await getEventsByDate(date, 0, "", page, pageSize);
             return data;
         } catch (err: any) {
             return thunkApi.rejectWithValue({ error: err.data });
@@ -71,8 +75,10 @@ const eventSlice = createSlice({
     },
     extraReducers: builder => {
         builder
-            .addCase(fetchEventsByDateAsync.pending, state => {
+            .addCase(fetchEventsByDateAsync.pending, (state, action) => {
                 state.status = "loading";
+                state.date = action.meta.arg?.date || 0;
+                state.location = action.meta.arg?.location || "";
             })
             .addCase(fetchEventsByDateAsync.fulfilled, (state, action) => {
                 state.status = "succeeded";

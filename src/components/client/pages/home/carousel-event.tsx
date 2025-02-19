@@ -67,7 +67,7 @@ const EventCalendarItem = ({ event }: { event: IEvent }) => {
 };
 
 export default function CarouselEvent({ events }) {
-    const { isMobile } = useAuth();
+    const { isMobile, t } = useAuth();
     const settings = {
         dots: true,
         infinite: false,
@@ -82,7 +82,7 @@ export default function CarouselEvent({ events }) {
         <div className="w-full flex flex-col gap-3 md:gap-4 px-4 pt-6 pb-12 md:pb-[64px]">
             <h2 className="font-merr-title text-[#142A6C] mb-0">
                 <LinkHref className="v-link" type={MAP_WEB_DOMAIN.EVENTS} href={"/"} target="_blank">
-                    Event Calendar
+                    {t("tund.ev_calendar")}
                 </LinkHref>
             </h2>
             <section className="relative w-full max-h-hero event-calendar slider-container">
@@ -98,7 +98,7 @@ export default function CarouselEvent({ events }) {
                     )}
                 </Slider>
                 {!isMobile && (
-                    <div className={`absolute ${isMobile ? "top-[33%]" : "top-1/2"} transform -translate-y-1/2 left-4 z-10`}>
+                    <div className={`absolute ${isMobile ? "top-[33%]" : "top-1/2"} transform -translate-y-1/2 left-4 z-1`}>
                         <ChevronLeftIcon
                             className="w-14 h-14 text-white rounded-full p-2 cursor-pointer"
                             onClick={() => (document.querySelector(".event-calendar .slick-prev") as HTMLElement)?.click()}
@@ -106,7 +106,7 @@ export default function CarouselEvent({ events }) {
                     </div>
                 )}
                 {!isMobile && (
-                    <div className={`absolute  ${isMobile ? "top-[33%]" : "top-1/2"} transform -translate-y-1/2 right-4 z-101`}>
+                    <div className={`absolute  ${isMobile ? "top-[33%]" : "top-1/2"} transform -translate-y-1/2 right-4 z-1`}>
                         <ChevronRightIcon
                             className="w-14 h-14 text-white rounded-full p-2 cursor-pointer"
                             onClick={() => (document.querySelector(".event-calendar .slick-next") as HTMLElement)?.click()}

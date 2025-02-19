@@ -13,15 +13,16 @@ import { useEffect } from "react";
 import { useSelector } from "react-redux";
 import PostPage from "./PostPageNews";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
+import { IHpvnEvent } from "@/models/hpvn";
 
 const { Text } = Typography;
 
 // Section: Ảnh bộ Happy VietNam 2024
-const PhotoHappyVietNamContest = ({ name }: { name: string }) => {
+const PhotoHappyVietNamContest = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const dispatch = useAppDispatch();
     const status = useSelector((state: RootState) => state.happy.home["PHOTO"])?.status;
     const submissions = useSelector((state: RootState) => state.happy.home["PHOTO"])?.submissions;
-    const { statusUser, useRedirectPermisson, useOpen } = useAuth();
+    const { statusUser, useRedirectPermisson, useOpen, isMobile, t } = useAuth();
 
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {
@@ -49,58 +50,69 @@ const PhotoHappyVietNamContest = ({ name }: { name: string }) => {
 
     return (
         <Content className="h-auto">
-            <Row gutter={[16, 16]} className=" bg-[#EFF6FF] h-full  mx-0">
-                <Col span={8} className="m-auto h-full flex flex-col items-center space-y-3">
-                    <Text className="text-xl">Bình chọn cuộc thi</Text>
-                    <Text className="text-3xl text-primary">Ảnh Happy VietNam {name}</Text>
-                    <Button type="primary" className="bg-primary" onClick={() => handleJoin()}>
-                        Tham gia thi bộ ảnh
-                        <RightOutlined className="w-5 h-5" />
-                    </Button>
+            <Row gutter={[16, 16]} className=" bg-[#EFF6FF] h-full  mx-0 py-10">
+                <Col span={isMobile ? 24 : 8} className="m-auto h-full flex flex-col items-center space-y-3">
+                    <Text className="font-merr-title text-gray-700">Bình chọn cuộc thi</Text>
+                    <div className="flex flex-col">
+                        <Text className="font-merr-h1 text-[#142A6C]">Ảnh Happy VietNam</Text>
+                        <Text className="font-merr-h1 text-[#142A6C]">{happyEvent.name}</Text>
+                    </div>
+                    <div className="flex gap-2 md:gap-4">
+                        {happyEvent.running && (
+                            <Button color="primary" variant="filled" onClick={() => useOpen(MAP_WEB_DOMAIN.HAPPY, "vote")}>
+                                Bình chọn
+                            </Button>
+                        )}
+                        <Button type="primary" className="bg-primary" onClick={() => handleJoin()}>
+                            Tham gia thi ảnh
+                        </Button>
+                    </div>
                 </Col>
-                <Col span={16} className="h-full w-full">
+                <Col span={isMobile ? 24 : 16} className="h-full w-full">
                     <Row className="w-full h-full" gutter={[16, 16]}>
-                        <Col span={8} className="max-h-[600px]">
+                        <Col span={isMobile ? 24 : 8} className="max-h-[600px]">
                             <img
                                 loading="lazy"
                                 src={getS3URL(submissions?.[0]?.data?.resources?.[0]?.thumpId)}
                                 alt=""
                                 className="h-full w-full object-cover"
                                 onClick={() => {
-                                    useOpen(MAP_WEB_DOMAIN.SUBMISSION, submissions?.[0]?.submissionId, '_blank');
+                                    useOpen(MAP_WEB_DOMAIN.SUBMISSION, submissions?.[0]?.submissionId, "_blank");
                                 }}
                             ></img>
                         </Col>
-                        <Col span={8}>
+                        <Col span={isMobile ? 12 : 8}>
                             <img
                                 loading="lazy"
                                 src={getS3URL(submissions?.[1]?.data?.resources?.[0]?.thumpId)}
                                 alt=""
                                 className="h-full w-full object-cover"
                                 onClick={() => {
-                                    useOpen(MAP_WEB_DOMAIN.SUBMISSION, submissions?.[1]?.submissionId, '_blank');
+                                    useOpen(MAP_WEB_DOMAIN.SUBMISSION, submissions?.[1]?.submissionId, "_blank");
                                 }}
                             ></img>
                         </Col>
-                        <Col span={8}>
+                        <Col span={isMobile ? 12 : 8}>
                             <img
                                 loading="lazy"
                                 src={getS3URL(submissions?.[2]?.data?.resources?.[0]?.thumpId)}
                                 alt=""
                                 className="max-h-2/5 h-[200px] w-full object-cover"
                                 onClick={() => {
-                                    useOpen(MAP_WEB_DOMAIN.SUBMISSION, submissions?.[2]?.submissionId, '_blank');
+                                    useOpen(MAP_WEB_DOMAIN.SUBMISSION, submissions?.[2]?.submissionId, "_blank");
                                 }}
                             ></img>
-                            <img
-                                loading="lazy"
-                                src={getS3URL(submissions?.[3]?.data?.resources?.[0]?.thumpId)}
-                                alt=""
-                                className="max-h-3/5 h-[400px] w-full object-cover pt-1"
-                                onClick={() => {
-                                    useOpen(MAP_WEB_DOMAIN.SUBMISSION, submissions?.[3]?.submissionId, '_blank');
-                                }}
-                            ></img>
+                            {!isMobile && (
+                                <img
+                                    loading="lazy"
+                                    src={getS3URL(submissions?.[3]?.data?.resources?.[0]?.thumpId)}
+                                    alt=""
+                                    className="max-h-3/5 h-[400px] w-full object-cover pt-1"
+                                    onClick={() => {
+                                        useOpen(MAP_WEB_DOMAIN.SUBMISSION, submissions?.[3]?.submissionId, "_blank");
+                                    }}
+                                ></img>
+                            )}
                         </Col>
                     </Row>
                 </Col>

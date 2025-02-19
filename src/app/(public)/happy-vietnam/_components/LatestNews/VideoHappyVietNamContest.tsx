@@ -14,15 +14,16 @@ import { useEffect } from "react";
 import { useSelector } from "react-redux";
 import PostPage from "./PostPageNews";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
+import { IHpvnEvent } from "@/models/hpvn";
 
 const { Text } = Typography;
 
 // Section: Ảnh bộ Happy VietNam 2024
-const VideoHappyVietNamContest = ({ name }: { name: string }) => {
+const VideoHappyVietNamContest = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const dispatch = useAppDispatch();
     const status = useSelector((state: RootState) => state.happy.home["VIDEO"])?.status;
     const submissions = useSelector((state: RootState) => state.happy.home["VIDEO"])?.submissions;
-    const { statusUser, useRedirectPermisson } = useAuth();
+    const { statusUser, useRedirectPermisson, useOpen, isMobile, t } = useAuth();
 
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {
@@ -50,18 +51,29 @@ const VideoHappyVietNamContest = ({ name }: { name: string }) => {
 
     return (
         <Content className="h-auto">
-            <Row gutter={[16, 16]} className=" bg-[#EFF6FF] h-full mx-0">
-                <Col span={8} className="m-auto h-full w-full flex flex-col items-center space-y-3">
-                    <Text className="text-xl">Bình chọn cuộc thi</Text>
-                    <Text className="text-3xl text-primary">Video {name}</Text>
-                    <Button type="primary" className="bg-primary" onClick={() => handleJoin()}>
-                        Tham gia video
-                        <RightOutlined className="w-5 h-5" />
-                    </Button>
+            <Row gutter={[16, 16]} className=" bg-[#EFF6FF] h-full mx-0 py-10">
+                <Col span={isMobile ? 24 : 8} className="m-auto h-full w-full flex flex-col items-center space-y-3">
+                    <div className="flex flex-col gap-4 md:gap-6">
+                        <Text className="font-merr-title text-gray-700">Bình chọn cuộc thi</Text>
+                        <div className="flex flex-col">
+                            <Text className="font-merr-h1 text-[#142A6C]">Video {happyEvent.name}</Text>
+                        </div>
+
+                        <div className="flex gap-2 md:gap-4">
+                            {happyEvent.running && (
+                                <Button color="primary" variant="filled" onClick={() => useOpen(MAP_WEB_DOMAIN.HAPPY, "vote")}>
+                                    Bình chọn
+                                </Button>
+                            )}
+                            <Button type="primary" className="bg-primary" onClick={() => handleJoin()}>
+                                Tham gia thi video
+                            </Button>
+                        </div>
+                    </div>
                 </Col>
-                <Col span={16} className="h-full w-full">
+                <Col span={isMobile ? 24 : 16} className="h-full w-full">
                     <Row className="w-full h-full" gutter={[16, 16]}>
-                        <Col span={8}>
+                        <Col span={isMobile ? 24 : 8}>
                             <VideoCard
                                 videos={[
                                     {

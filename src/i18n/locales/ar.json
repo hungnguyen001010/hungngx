@@ -410,7 +410,9 @@
     "tund": {
         "data": "البيانات",
         "help": "المساعدة",
-        "send_feedback": "إرسال الملاحظات"
+        "send_feedback": "إرسال الملاحظات",
+        "multimedia": "الوسائط المتعددة",
+        "ev_calendar": "تقويم الأحداث"
     },
     "new": {
         "same_category": "نفس الفئة",

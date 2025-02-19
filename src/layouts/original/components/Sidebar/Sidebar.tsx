@@ -4,14 +4,17 @@ import { useAuth } from "@/providers/auth";
 import { useState } from "react";
 import WebsiteSidebar from "./WebsiteSidebar";
 import MobileSidebar from "./MobileSidebar";
+import React from "react";
+import { IMenuSidebar } from "@/models/types";
 
-const Sidebar = ({ menu, isOpen, onClose, vLang }: { menu?: { name: string; value: string }[]; isOpen?: boolean; onClose?: () => void; vLang?: string }) => {
+const Sidebar = ({ isOpen, onClose, vLang, menuSidebar }: { isOpen?: boolean; onClose?: () => void; vLang?: string; menuSidebar?: IMenuSidebar }) => {
     const { isMobile, lang, setLang, useOpen, getLink } = useAuth();
 
     if (isMobile && !isOpen) {
-        return null;
+        return <React.Fragment />;
     }
-    const menuAll = menu ||  [
+
+    const menuAll = [
         {
             name: "Chính trị",
             value: "/chinh-tri",
@@ -54,10 +57,16 @@ const Sidebar = ({ menu, isOpen, onClose, vLang }: { menu?: { name: string; valu
         },
     ];
 
+    const menuCustom = menuSidebar || {
+        name: "News",
+        value: "news",
+        children: menuAll,
+    };
+
     return isMobile ? (
-        <MobileSidebar isOpen={isOpen} onClose={onClose} vLang={vLang} menuAll={menuAll} />
+        <MobileSidebar isOpen={isOpen} onClose={onClose} vLang={vLang} menu={menuCustom} />
     ) : (
-        <WebsiteSidebar menuAll={menuAll} isOpen={isOpen} onClose={onClose} vLang={vLang} />
+        <WebsiteSidebar isOpen={isOpen} onClose={onClose} vLang={vLang} menu={menuCustom} />
     );
 };
 

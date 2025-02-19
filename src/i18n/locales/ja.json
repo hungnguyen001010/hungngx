@@ -410,7 +410,9 @@
     "tund": {
         "data": "データ",
         "help": "ヘルプ",
-        "send_feedback": "フィードバックを送信"
+        "send_feedback": "フィードバックを送信",
+        "multimedia": "マルチメディア",
+        "ev_calendar": "イベントカレンダー"
     },
     "new": {
         "same_category": "同じカテゴリー",

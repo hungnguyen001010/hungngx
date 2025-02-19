@@ -410,7 +410,9 @@
     "tund": {
         "data": "ទិន្នន័យ",
         "help": "ជំនួយ",
-        "send_feedback": "ផ្ញើមតិប្រតិកម្ម"
+        "send_feedback": "ផ្ញើមតិយោបល់",
+        "multimedia": "មេឌៀពហុ",
+        "ev_calendar": "ប្រតិទិនព្រឹត្តិការណ៍"
     },
     "new": {
         "same_category": "ប្រភេទដូចគ្នា",

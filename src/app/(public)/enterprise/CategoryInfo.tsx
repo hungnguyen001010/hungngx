@@ -52,7 +52,7 @@ const CategoryInfo = ({ category, categoryChild }: { category: ICategory; catego
     return (
         <div className="w-full max-w-[1192px] p-4">
             <section className="container mx-auto py-8">
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-y-10 md:gap-x-3">
                     {posts?.slice(0, 6)?.map((item, index) => {
                         return <PostAuthorSectionCard key={index} post={item} />;
                     })}
@@ -75,7 +75,7 @@ const CategoryInfo = ({ category, categoryChild }: { category: ICategory; catego
                 ></div>
             </section>
             <section className="container mx-auto py-8">
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-y-10 md:gap-x-3">
                     {posts?.slice(6, 12)?.map((item, index) => {
                         return <PostAuthorSectionCard key={index} post={item} />;
                     })}
@@ -106,7 +106,7 @@ const CategoryInfo = ({ category, categoryChild }: { category: ICategory; catego
                 ></div>
             </section>
             <section className="container mx-auto py-8">
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-y-10 md:gap-x-3">
                     {posts?.slice(12)?.map((item, index) => {
                         return <PostAuthorSectionCard key={index} post={item} />;
                     })}

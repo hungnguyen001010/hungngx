@@ -410,7 +410,9 @@
     "tund": {
         "data": "Daten",
         "help": "Hilfe",
-        "send_feedback": "Feedback senden"
+        "send_feedback": "Feedback senden",
+        "multimedia": "Multimedia",
+        "ev_calendar": "Veranstaltungskalender"
     },
     "new": {
         "same_category": "Gleiche Kategorie",

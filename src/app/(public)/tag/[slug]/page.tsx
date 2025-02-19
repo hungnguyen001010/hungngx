@@ -1,9 +1,10 @@
 import { getTagBySlug } from "@/modules/tags/get-tag";
 import { notFound } from "next/navigation";
-import TagInfo from "./TagInfo";
 import { LayoutMain } from "../../layout";
 import { getMetaSeo } from "@/utils/metaseo-utils";
 import { getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
+import { getPostByTag } from "@/modules/pages/get-post";
+import TagInfo from "./TagInfo";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
     if (!slug) {
@@ -37,6 +38,7 @@ export default async function Page({ params: { slug = "home" } }) {
     if (!tag) {
         return notFound();
     }
+    const posts = await getPostByTag(tag?.tagId, 24);
 
     return (
         <LayoutMain>
@@ -50,7 +52,7 @@ export default async function Page({ params: { slug = "home" } }) {
                 }}
             >
                 <div className="w-full flex-center">
-                    <TagInfo tag={tag} />
+                    <TagInfo tag={tag} posts={posts} />
                 </div>
             </div>
         </LayoutMain>

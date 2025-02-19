@@ -77,14 +77,16 @@ export function NestedMenu({ item }: { item: IMenu }) {
             onOpenChange={handleOpenChange}
             open={open}
         >
-            <a
-                className={`pb-4 flex items-center cursor-pointer text-menu ${item.active ? "border-active" : ""}`}
-                onClick={e => {
-                    e.preventDefault();
-                    handleClick(item);
-                }}
-            >
-                <div className={`cursor-pointer mr-2 text-menu ${item.active ? "menu-active" : ""}`}>{item.label}</div>
+            <a className={`pb-4 flex items-center cursor-pointer text-menu ${item.active ? "border-active" : ""}`} onClick={e => e.preventDefault()}>
+                <div
+                    className={`cursor-pointer mr-2 text-menu ${item.active ? "menu-active" : ""}`}
+                    onClick={e => {
+                        e.preventDefault();
+                        handleClick(item);
+                    }}
+                >
+                    {item.label}
+                </div>
                 <DownOutlined style={{ color: "#808080" }} />
             </a>
         </Dropdown>

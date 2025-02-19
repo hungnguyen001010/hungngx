@@ -41,9 +41,9 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
     const authorUrl = getS3URL(submission?.author?.avatarUrl);
 
     return (
-        <Content className={contentClassName ?? "p-4 w-[70%] m-auto"}>
+        <Content className={contentClassName ?? "py-4 w-[70%] m-auto"}>
             <Card hoverable>
-                <div className="p-4">
+                <div className="">
                     <Meta
                         avatar={<Avatar src={authorUrl} alt={authorUrl} className="h-14 w-14 rounded-full" />}
                         title={
@@ -55,7 +55,7 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
                     ></Meta>
                 </div>
                 <div
-                    className="relative"
+                    className="relative mt-4"
                     onClick={() => {
                         dispatch(setPopupSubmission({ open: true, submission: submission }));
                     }}
@@ -75,7 +75,7 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
                         />
                     )}
                 </div>
-                <div className="p-4">
+                <div className="">
                     <div className="mt-4">
                         <Title level={5}>
                             {t("share.submissionId")}: <Text className="font-normal">{submission.submissionId}</Text>

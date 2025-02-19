@@ -17,6 +17,11 @@ const nextConfig = {
   // experimental: {
   //   runtimeJS: true,
   // },
+  logging: {
+    fetches: {
+      fullUrl: true,
+    },
+  },
   images: {
     domains: ["zmp-community.zdn.vn"],
     remotePatterns: [

@@ -18,6 +18,9 @@ export const getCategoryBySlug = async (slug: string) => {
 };
 
 export const getCategoryChildByParentId = async (categoryId: string) => {
+    if (!categoryId) {
+        return [];
+    }
     const lang = await getLang();
 
     const data = await getApiRequest<ICategory[]>("/category/child?parentCategoryId=" + categoryId, { vLang: lang });

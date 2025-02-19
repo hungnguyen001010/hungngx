@@ -410,7 +410,9 @@
     "tund": {
         "data": "데이터",
         "help": "도움말",
-        "send_feedback": "피드백 보내기"
+        "send_feedback": "피드백 보내기",
+        "multimedia": "멀티미디어",
+        "ev_calendar": "이벤트 캘린더"
     },
     "new": {
         "same_category": "같은 카테고리",

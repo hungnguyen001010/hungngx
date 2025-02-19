@@ -1,6 +1,6 @@
 import type { User } from "@/app/interfaces/types";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
-import { IAuthor } from "@/models/author";
+import * as author from "@/models/author";
 import { IStatus } from "@/models/types";
 
 // eslint-disable-next-line no-unused-vars
@@ -14,12 +14,12 @@ export type Login = (args: { email: string; password: string }) => Promise<User>
 
 export type Logout = () => Promise<void>;
 
-export type WebDomainType = (typeof MAP_WEB_DOMAIN)[keyof typeof MAP_WEB_DOMAIN];
-
 export type TargetOpen = "_self" | "_blank" | "_router";
 
+export type WebDomainType = (typeof MAP_WEB_DOMAIN)[keyof typeof MAP_WEB_DOMAIN];
+
 export interface AuthContext {
-    profile?: IAuthor | null;
+    profile?: author.IAuthor | null;
     statusUser?: IStatus | null;
     isMobile: boolean;
     lang: string;
