@@ -31,7 +31,7 @@ const AuthorPost = ({ submission }: { submission: ISubmission }) => {
                 <span className="flex items-center gap-2">
                     <span className="finter-caption text-gray-900">{submission?.author?.displayName}</span>
                     <span className="finter-caption text-gray-500">•</span>
-                    <span className="finter-caption text-gray-500">{formatDate(submission?.tsPublished)}</span>
+                    <span className="finter-caption text-gray-500" suppressHydrationWarning>{formatDate(submission?.tsPublished)}</span>
                     <span className="finter-caption text-gray-500">•</span>
                     <span className="finter-caption text-gray-500">{getLabelLocation(submission?.location)}</span>
                 </span>

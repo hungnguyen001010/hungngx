@@ -41,7 +41,7 @@ function DetailEventInfo({ event }: { event: IEventDetail }) {
                     }}
                 >
                     <CalendarOutlined />
-                    <div className="ml-2">
+                    <div className="ml-2" suppressHydrationWarning>
                         {_.capitalize(formatDate(event.tsStart || event.tsEnd, "dddd, [ngày] DD [tháng] MM, YYYY [vào lúc] HH:mm", true))}
                     </div>
                 </div>

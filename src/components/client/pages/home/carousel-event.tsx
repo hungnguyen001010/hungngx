@@ -57,7 +57,7 @@ const EventCalendarItem = ({ event }: { event: IEvent }) => {
                                 <span className="finter-caption">{event?.author?.displayName}</span>
                             </a>
                             <div className="bg-gray-400 rounded-[4px] w-1 min-w-1 h-1 min-h-1 sm-hidden"></div>
-                            <span className="font-inter-time min-w-[80px] text-gray-400">{formatDate(event?.tsStart)}</span>
+                            <span className="font-inter-time min-w-[80px] text-gray-400" suppressHydrationWarning>{formatDate(event?.tsStart)}</span>
                         </div>
                     </div>
                 </div>

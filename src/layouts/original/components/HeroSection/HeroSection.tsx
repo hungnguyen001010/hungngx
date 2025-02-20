@@ -22,7 +22,7 @@ const HeroSection = ({ posts }: { posts: IPost[] }) => {
     };
 
     return (
-        <section className="relative h-screen w-full max-h-hero hero-section">
+        <section className="relative h-hero w-full max-h-hero">
             <Slider {...settings}>
                 {posts.map((post, index) => (
                     <div key={index} className="relative">

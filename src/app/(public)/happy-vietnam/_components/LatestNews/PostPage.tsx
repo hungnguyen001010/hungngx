@@ -72,7 +72,7 @@ const PostPage = (props: IPostPage) => {
                         title={
                             <div>
                                 <Text className="font-bold">{submission?.author?.displayName}</Text>
-                                <p className="font-normal">{formatDate(submission?.tsPublished)}</p>
+                                <p className="font-normal" suppressHydrationWarning>{formatDate(submission?.tsPublished)}</p>
                             </div>
                         }
                     ></Meta>

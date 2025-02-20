@@ -73,7 +73,7 @@ export const PostAuthorSectionCard = ({
                 <div className="w-full flex-items-center gap-2">
                     <OrganizationAccount author={post?.author} className="gap-2 text-gray-900" />
                     <div className="bg-gray-400 rounded-[4px] w-1 min-w-1 h-1 min-h-1"></div>
-                    <span className="font-inter-time min-w-[80px] text-[#000000B2]">{formatDate(post.tsPublished)}</span>
+                    <span className="font-inter-time min-w-[80px] text-[#000000B2]" suppressHydrationWarning>{formatDate(post.tsPublished)}</span>
                 </div>
             </div>
         </div>

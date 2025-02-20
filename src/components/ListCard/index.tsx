@@ -65,7 +65,7 @@ const ListItem = ({ post, type, isShowBottomIcon = true, newTab = false }: { pos
                                 }}
                             >
                                 <img loading="lazy" src={getS3URL(post.author?.avatarUrl)} className="w-6 h-6" alt=""/>
-                                <Text className="text-gray-400 font-inter-by">
+                                <Text className="text-gray-400 font-inter-by" suppressHydrationWarning>
                                     {post.author?.displayName} • {formatDate(post.tsPublished)}
                                 </Text>
                             </div>

@@ -44,7 +44,7 @@ const HappyVietNamNews = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                 <Layout className="py-10 px-4 flex flex-col gap-6 bg-[#EFF6FF]">
                     <Header className="bg-[#EFF6FF] px-0 flex flex-col gap-2 h-full">
                         <h1 className="font-merr-h1 text-[#142A6C] mb-0">Happy Vietnam news</h1>
-                        <p className="finter-body-1-happy mb-0">Thời hạn nộp tác phẩm: {formatDate(happyEvent.tsEnd, "", true)}</p>
+                        <p className="finter-body-1-happy mb-0" suppressHydrationWarning>Thời hạn nộp tác phẩm: {formatDate(happyEvent.tsEnd, "", true)}</p>
                     </Header>
                     <Content className="">
                         <Row gutter={24}>

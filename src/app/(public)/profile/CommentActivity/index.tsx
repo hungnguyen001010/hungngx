@@ -46,7 +46,7 @@ const CommentActivity = () => {
                             }}
                         >
                             <Tooltip title={getFullDate(comment.tsCreated)}>
-                                <Typography.Text className={comment.status == "REJECT" ? "text-red-400" : "text-gray-400"}>
+                                <Typography.Text className={comment.status == "REJECT" ? "text-red-400" : "text-gray-400"} suppressHydrationWarning>
                                     {formatDate(comment.tsCreated)}{" "}
                                     {comment.status == "WAITING"
                                         ? "(" + t("new.wating_approve") + ")"
