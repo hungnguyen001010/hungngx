@@ -23,7 +23,7 @@ export interface IVideoCardProps {
     colSpan: number;
     cardStyle?: string;
     isFeatured?: boolean;
-    onClick?: () => void;
+    onClick?: (video: IVideo) => void;
 }
 
 const VideoCard = (props: IVideoCardProps) => {
@@ -32,13 +32,6 @@ const VideoCard = (props: IVideoCardProps) => {
     const dispatch = useAppDispatch();
 
     const titleFontSize = isFeatured ? (isMobile ? "font-merr-body-1" : "font-merr-hp") : isMobile ? "font-merr-slice-10px" : "font-merr-body-2";
-
-    const handleClick = e => {
-        e.preventDefault();
-        if (onClick) {
-            onClick();
-        }
-    };
 
     return (
         <React.Fragment>
@@ -53,7 +46,7 @@ const VideoCard = (props: IVideoCardProps) => {
                                         loading="lazy"
                                         alt={video.title}
                                         src={video.thumbUrl}
-                                        className={`w-full ${isFeatured ? "h-[610px]" : "h-48"} object-cover`}
+                                        className={`w-full v-img ${isFeatured ? "h-[610px]" : "h-48"} object-cover`}
                                     />
                                     <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-75"></div>
                                     <div className="absolute inset-0 flex items-center justify-center">
@@ -64,7 +57,12 @@ const VideoCard = (props: IVideoCardProps) => {
                                     </div>
                                     <div
                                         className={`absolute bottom-0 w-full v-link text-white text-center ${titleFontSize} bg-opacity-50 p-2`}
-                                        onClick={handleClick}
+                                        onClick={e => {
+                                            e.preventDefault();
+                                            if (onClick) {
+                                                onClick(video);
+                                            }
+                                        }}
                                     >
                                         {video.title}
                                     </div>

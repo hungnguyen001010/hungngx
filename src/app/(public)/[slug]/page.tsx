@@ -72,7 +72,7 @@ export default async function Page({ params: { slug = "" } }: { params: { slug: 
         return notFound();
     }
 
-    const postHeros = await getPostByCategories(["0599256757e84a2b9506a0d7367f24a2", "a06d17f7097845f99f398a3072c3c1fd"], 6);
+    const postHeros = (await getPostByCategories(["0599256757e84a2b9506a0d7367f24a2", "a06d17f7097845f99f398a3072c3c1fd"], 6))?.sort((a, b) => 0.5 - Math.random());
     const events = await getEventTops();
 
     const postsFigure = await getPostByCategory("301f71262c72446aa4b29878e421ab4b", 6);

@@ -37,6 +37,7 @@ const HomeVideoGallery = ({ postsVideo }: { postsVideo: IPost[] }) => {
             thumbUrl: post.thumbUrl,
             thumbVideo: getS3URL(post.thumbVideo),
             title: post.title,
+            slug: post.slug,
             description: post.description,
         })) as IVideo[],
         colSpan: 8,
