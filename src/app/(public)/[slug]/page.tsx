@@ -86,7 +86,7 @@ export default async function Page({ params: { slug = "" } }: { params: { slug: 
     );
     const events = await getEventTops();
 
-    const postsFigure = await getPostByCategory("301f71262c72446aa4b29878e421ab4b", 6);
+    const postsFigure = await getPostByCategory("301f71262c72446aa4b29878e421ab4b", 24);
     const postsFigureCate = await getCategoryBySlug("figure");
     const postsVideo = await getPostByCategory("7d11554a79a34e10a4fa77bb2bdc7204", 4);
 
