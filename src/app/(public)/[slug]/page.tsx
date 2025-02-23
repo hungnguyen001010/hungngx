@@ -1,4 +1,13 @@
-import { getPostByAuthor, getPostByAuthorId, getPostByCategories, getPostByCategory, getPostBySlug, getPostByTag, getPostByTags, getPostByUsers } from "@/modules/pages/get-post";
+import {
+    getPostByAuthor,
+    getPostByAuthorId,
+    getPostByCategories,
+    getPostByCategory,
+    getPostBySlug,
+    getPostByTag,
+    getPostByTags,
+    getPostByUsers,
+} from "@/modules/pages/get-post";
 import { notFound } from "next/navigation";
 import Layout, { Content } from "antd/es/layout/layout";
 import { Header as AntdHeader } from "antd/lib/layout/layout";
@@ -61,18 +70,28 @@ export async function generateMetadata({ params: { slug = "" } }: { params: { sl
     };
 }
 
-export default async function Page({ params: { slug = "" } }: { params: { slug: string } }) {
+export default async function Page({
+    params: { slug = "" },
+    searchParams: { isPreview = "" },
+}: {
+    params: { slug: string };
+    searchParams: { [key: string]: string };
+}) {
     if (!slug) {
         return notFound();
     }
 
-    const postDetail = await getPostBySlug(slug);
+    console.log("searchParams", isPreview);
+
+    const postDetail = await getPostBySlug(slug, isPreview);
 
     if (!postDetail) {
         return notFound();
     }
 
-    const postHeros = (await getPostByCategories(["0599256757e84a2b9506a0d7367f24a2", "a06d17f7097845f99f398a3072c3c1fd"], 6))?.sort((a, b) => 0.5 - Math.random());
+    const postHeros = (await getPostByCategories(["0599256757e84a2b9506a0d7367f24a2", "a06d17f7097845f99f398a3072c3c1fd"], 6))?.sort(
+        (a, b) => 0.5 - Math.random(),
+    );
     const events = await getEventTops();
 
     const postsFigure = await getPostByCategory("301f71262c72446aa4b29878e421ab4b", 6);
