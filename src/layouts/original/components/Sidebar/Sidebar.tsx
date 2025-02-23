@@ -6,9 +6,12 @@ import WebsiteSidebar from "./WebsiteSidebar";
 import MobileSidebar from "./MobileSidebar";
 import React from "react";
 import { IMenuSidebar } from "@/models/types";
+import { useSettings } from "@/providers/setting";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
 
 const Sidebar = ({ isOpen, onClose, vLang, menuSidebar }: { isOpen?: boolean; onClose?: () => void; vLang?: string; menuSidebar?: IMenuSidebar }) => {
     const { isMobile, lang, setLang, useOpen, getLink } = useAuth();
+    const { sidebar } = useSettings();
 
     if (isMobile && !isOpen) {
         return <React.Fragment />;
@@ -57,11 +60,38 @@ const Sidebar = ({ isOpen, onClose, vLang, menuSidebar }: { isOpen?: boolean; on
         },
     ];
 
-    const menuCustom = menuSidebar || {
-        name: "News",
-        value: "news",
-        children: menuAll,
-    };
+    let menuCustomSide = null;
+
+    if (sidebar?.[0].label && sidebar?.[0].linkUrl) {
+        menuCustomSide = {
+            name: sidebar?.[0].label,
+            value: sidebar?.[0].linkUrl,
+            domain: sidebar?.[0].domain == "happy" ? MAP_WEB_DOMAIN.HAPPY : MAP_WEB_DOMAIN.VIETNAM,
+            target: sidebar?.[0].openNewTab ? "_blank" : "_self",
+            children: sidebar?.[0].children?.map(e => ({
+                name: e.label,
+                value: e.linkUrl,
+                target: e.openNewTab ? "_blank" : "_self",
+                domain: e.domain == "happy" ? MAP_WEB_DOMAIN.HAPPY : MAP_WEB_DOMAIN.VIETNAM,
+                children: e?.children?.map(c => ({
+                    name: c.label,
+                    value: c.linkUrl,
+                    target: c.openNewTab ? "_blank" : "_self",
+                    domain: c.domain == "happy" ? MAP_WEB_DOMAIN.HAPPY : MAP_WEB_DOMAIN.VIETNAM,
+                })),
+            })),
+        };
+    }
+
+    const menuCustom = menuSidebar ||
+        menuCustomSide || {
+            name: "News",
+            value: "/category/news",
+            domain: MAP_WEB_DOMAIN.VIETNAM,
+            target: "_self",
+            children: menuAll,
+        };
+    console.log("menuCustomSide", menuCustomSide);
 
     return isMobile ? (
         <MobileSidebar isOpen={isOpen} onClose={onClose} vLang={vLang} menu={menuCustom} />

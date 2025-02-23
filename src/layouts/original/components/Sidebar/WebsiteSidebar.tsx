@@ -29,20 +29,53 @@ type LanguageOption = {
     value: string;
 };
 
-const WebsiteSidebar = ({
-    isOpen,
-    onClose,
-    vLang,
-    menu,
-}: {
-    isOpen?: boolean;
-    onClose?: () => void;
-    vLang?: string;
-    menu?: IMenuSidebar;
-}) => {
+const ItemChild = () => {
+    return (
+        <svg width={4} height={4} viewBox="0 0 4 4" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx={2} cy={2} r="1.5" stroke="currentColor" />
+        </svg>
+    );
+};
+
+const WebsiteSidebarItem = ({ isHovered, item }: { isHovered: boolean; item: IMenuSidebar }) => {
+    const { isMobile, lang, setLang, useOpen, getLink, t } = useAuth();
+    const [isNews, setIsNews] = useState<boolean>(false);
+
+    return (
+        <div className="flex-items-center w-full flex-col hover:text-blue-400">
+            <div className={`w-full justify-between items-center h-10 ${isHovered ? "flex" : "hidden"} `}>
+                <span onClick={() => useOpen(item.domain || MAP_WEB_DOMAIN.CATEGORY, item.value, item.target || "_self")}>{item.name}</span>
+
+                {item?.children && item.children.length > 0 && isNews && <UpOutlined style={{ color: "#808080" }} onClick={() => setIsNews(false)} />}
+                {item?.children && item.children.length > 0 && !isNews && <DownOutlined style={{ color: "#808080" }} onClick={() => setIsNews(true)} />}
+            </div>
+            <div className={`flex flex-col justify-center w-[212px] finter-news text-[#1E1E1E] ${isNews && isHovered ? "flex" : "hidden"}`}>
+                {item?.children?.map((e, idx) => {
+                    return (
+                        <div key={idx} className="cp-hover flex-items-center gap-2 py-2 px-4 h-10 odd:bg-[#F5F5F5] even:bg-white">
+                            <ItemChild />
+                            <h3 className="mb-0 text-[#1E1E1E]">
+                                <a
+                                    className="v-link-title finter-news"
+                                    key={idx}
+                                    href={getLink(e.domain || MAP_WEB_DOMAIN.CATEGORY, e.value, "_blank")}
+                                    target={e.target || "_self"}
+                                >
+                                    {e.name}
+                                </a>
+                            </h3>
+                        </div>
+                    );
+                })}
+            </div>
+        </div>
+    );
+};
+
+const WebsiteSidebar = ({ isOpen, onClose, vLang, menu }: { isOpen?: boolean; onClose?: () => void; vLang?: string; menu?: IMenuSidebar }) => {
     const { isMobile, lang, setLang, useOpen, getLink, t } = useAuth();
     const [isHovered, setIsHovered] = useState<boolean>(false);
-    const [isNews, setIsNews] = useState<boolean>(false);
+    const [isNews, setIsNews] = useState<boolean>(true);
     const [dropdownOpen, setDropdownOpen] = useState(false);
 
     const LANGE_OPTIONS = [
@@ -157,7 +190,7 @@ const WebsiteSidebar = ({
                 <div className="h-[100vh] w-20"></div>
                 <div
                     className={`shadow-lg border absolute overflow-x-hidden overflow-y-auto bg-white flex justify-between flex-col py-6 transition-all duration-300 ${
-                        isHovered ? "w-64" : "w-20"
+                        isHovered ? "w-73" : "w-20"
                     } `}
                     onMouseEnter={() => setIsHovered(true)}
                     onMouseLeave={() => setIsHovered(false)}
@@ -171,7 +204,7 @@ const WebsiteSidebar = ({
                             <React.Fragment>
                                 <a
                                     href=""
-                                    className={`flex-items-center gap-2 ${isHovered ? "w-[200px]" : ""}`}
+                                    className={`flex-items-center gap-2 ${isHovered ? "w-[244px]" : ""}`}
                                     onClick={e => {
                                         e.preventDefault();
                                         onClose();
@@ -222,24 +255,24 @@ const WebsiteSidebar = ({
                         )}
                         <a
                             href={getLink(MAP_WEB_DOMAIN.VIETNAM, "")}
-                            className={`flex-items-center gap-2 text-[#0B0C0D] hover:text-blue-400 ${isHovered ? "w-[200px]" : ""}`}
+                            className={`flex-items-center gap-2 text-[#0B0C0D] hover:text-blue-400 ${isHovered ? "w-[244px]" : ""}`}
                         >
                             <HomeIcon className="h-6 w-6" />
                             <span className={`${isHovered ? "block" : "hidden"}`}>{t("new.home")}</span>
                         </a>
                         <a
                             href={getLink(MAP_WEB_DOMAIN.VIETNAM, "data")}
-                            className={`flex-items-center gap-2 text-[#0B0C0D] hover:text-blue-400 ${isHovered ? "w-[200px]" : ""}`}
+                            className={`flex-items-center gap-2 text-[#0B0C0D] hover:text-blue-400 ${isHovered ? "w-[244px]" : ""}`}
                         >
                             <BookOpenIcon className="h-6 w-6" />
                             <span className={`${isHovered ? "block" : "hidden"}`}>{t("tund.data")}</span>
                         </a>
                         <div
-                            className={`cp-hover text-[#0B0C0D] hover:text-blue-400 flex flex-col ${isHovered ? "w-[200px]" : ""}`}
-                            onMouseEnter={() => setIsNews(true)}
-                            onMouseLeave={() => setIsNews(false)}
+                            className={`cp-hover text-[#0B0C0D] hover:text-blue-400 flex flex-col ${isHovered ? "w-[244px]" : ""}`}
+                            // onMouseEnter={() => setIsNews(true)}
+                            // onMouseLeave={() => setIsNews(false)}
                         >
-                            <div className="flex-items-center w-full gap-2">
+                            <div className="flex-items-center w-full gap-2 mb-2">
                                 <NewspaperIcon
                                     className="h-6 w-6"
                                     onClick={() => useOpen(menu?.domain || MAP_WEB_DOMAIN.CATEGORY, menu?.name, menu?.target || "_self")}
@@ -252,28 +285,29 @@ const WebsiteSidebar = ({
                                 >
                                     <span onClick={() => useOpen(menu?.domain || MAP_WEB_DOMAIN.CATEGORY, menu?.value)}>{menu?.name}</span>
                                     {isNews ? (
-                                        <UpOutlined style={{ color: "#808080" }} />
+                                        <UpOutlined style={{ color: "#808080" }} onClick={() => setIsNews(false)} />
                                     ) : (
                                         <DownOutlined style={{ color: "#808080" }} onClick={() => setIsNews(true)} />
                                     )}
                                 </div>
                             </div>
                             <div
-                                className={`flex flex-col justify-center w-[182px] gap-2 finter-news ml-6 mt-2 text-[#4B4C4E] ${
+                                className={`flex flex-col justify-center w-[212px] finter-news ml-8 text-[#1E1E1E] ${
                                     isNews && isHovered ? "flex" : "hidden"
                                 }`}
                             >
                                 {menu?.children?.map((e, idx) => {
                                     return (
-                                        <span
-                                            className="cp-hover"
-                                            key={idx}
-                                            onClick={() => {
-                                                useOpen(e.domain || MAP_WEB_DOMAIN.CATEGORY, e.value, e.target || "_self");
-                                            }}
-                                        >
-                                            {e.name}
-                                        </span>
+                                        <WebsiteSidebarItem isHovered={isHovered} item={e} key={idx} />
+                                        // <span
+                                        //     className="cp-hover"
+                                        //     key={idx}
+                                        //     onClick={() => {
+                                        //         useOpen(e.domain || MAP_WEB_DOMAIN.CATEGORY, e.value, e.target || "_self");
+                                        //     }}
+                                        // >
+                                        //     {e.name}
+                                        // </span>
                                     );
                                 })}
                             </div>

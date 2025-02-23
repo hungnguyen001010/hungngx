@@ -1,17 +1,27 @@
 import { GetPageSEOResponse, GetSettingResponse } from "@/app/interfaces/api-response/api-response";
 import { FooterListResponse, ListPostResponse, MenuListResponse } from "@/app/interfaces/api-response/api-success-response";
-import { IWebSetting } from "@/models/websetting";
+import { ISetting, IWebSetting } from "@/models/websetting";
 import { getApiRequest, makeApiRequest } from "@/utils/make-api-request";
 import { getLang } from "@/utils/vlang";
+
+export const getAllsetting = async () => {
+    const data = await getApiRequest<ISetting>(`/setting/`, {
+        vLang: getLang(),
+        next: {
+            revalidate: 3600,
+        },
+    });
+    return data.data;
+};
 
 export const getWebsetting = async () => {
     const data = await getApiRequest<GetSettingResponse>(`/setting/web-client`, { vLang: await getLang() });
 
     if (!data || !data.success || !data.data || !data.data.setting) {
         return {
-            lang_default: 'vi',
+            lang_default: "vi",
             heroEvents: [],
-            footerEvents: []
+            footerEvents: [],
         };
     }
     return data.data.setting;
@@ -45,4 +55,3 @@ export const getFooter = async () => {
     }
     return data.data.footer;
 };
-

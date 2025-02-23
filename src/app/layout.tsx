@@ -11,7 +11,7 @@ import { AuthProvider } from "@/providers/auth";
 import { headers, cookies } from "next/headers";
 import { DEFAULT_LANG, LANG_COOKIE_NAME, MAP_WEB_DOMAIN, META_DATA, NEXT_PUBLIC_CDN_STATIC, NEXT_PUBLIC_S3_URL } from "@/common/constant";
 import { SettingsProvider } from "@/providers/setting";
-import { getWebsetting as getWebSettings } from "@/modules/globals/get-setting";
+import { getAllsetting, getWebsetting as getWebSettings } from "@/modules/globals/get-setting";
 import { getLang } from "@/utils/vlang";
 import { getS3URL } from "@/utils/url-utils";
 import { setLocale } from "@/utils/dayutils";
@@ -65,7 +65,7 @@ export default async function RootLayout({
     const vLang = getLang();
     setLocale(vLang);
 
-    const settings = await getWebSettings();
+    const settings = await getAllsetting();
 
     const GA_TRACKING_ID = "UA-168378997-1";
 
@@ -76,14 +76,13 @@ export default async function RootLayout({
             <head>
                 <link rel="dns-prefetch" href="https://www.facebook.com" />
                 <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-                <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
                 <link rel="dns-prefetch" href={NEXT_PUBLIC_S3_URL} />
                 {NEXT_PUBLIC_CDN_STATIC && <link rel="dns-prefetch" href={NEXT_PUBLIC_CDN_STATIC} />}
 
                 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
                 <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
-                <link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick.css" />
-                <link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick-theme.css" />
+                <link rel="stylesheet" type="text/css" href={`${NEXT_PUBLIC_CDN_STATIC}/assets/3rd/slick/slick.css`} />
+                <link rel="stylesheet" type="text/css" href={`${NEXT_PUBLIC_CDN_STATIC}/assets/3rd/slick/slick-theme.css`} />
                 <meta name="robots" content="index,follow,noarchive" />
 
                 <meta property="og:locale" content={vLang != "" && vLang != "vi" ? vLang : "vi_VN"} />
@@ -118,9 +117,11 @@ export default async function RootLayout({
             <body className={`antialiased`}>
                 <div></div>
                 <ThemeProvider>
-                    <AuthProvider isMobile={isMobile} vLang={vLang}>
-                        <SettingsProvider settings={settings}>{children}</SettingsProvider>
-                    </AuthProvider>
+                    <SettingsProvider settings={settings}>
+                        <AuthProvider isMobile={isMobile} vLang={vLang}>
+                            {children}
+                        </AuthProvider>
+                    </SettingsProvider>
                 </ThemeProvider>
             </body>
         </html>

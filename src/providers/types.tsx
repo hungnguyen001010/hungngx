@@ -2,6 +2,7 @@ import type { User } from "@/app/interfaces/types";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import * as author from "@/models/author";
 import { IStatus } from "@/models/types";
+import { ISidebar, IWebSetting } from "@/models/websetting";
 
 // eslint-disable-next-line no-unused-vars
 export type ResetPassword = (args: { password: string; passwordConfirm: string; token: string }) => Promise<User>;
@@ -41,4 +42,9 @@ export interface AuthContext {
     // create: Create
     // resetPassword: ResetPassword
     // forgotPassword: ForgotPassword
+}
+
+export interface SettingContext {
+    setting: IWebSetting;
+    sidebar: ISidebar[];
 }

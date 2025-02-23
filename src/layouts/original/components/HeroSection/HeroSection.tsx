@@ -22,7 +22,7 @@ const HeroSection = ({ posts }: { posts: IPost[] }) => {
     };
 
     return (
-        <section className="relative h-hero w-full max-h-hero">
+        <section className="relative h-hero hero-section w-full max-h-hero">
             <Slider {...settings}>
                 {posts.map((post, index) => (
                     <div key={index} className="relative">
@@ -46,7 +46,9 @@ const HeroSection = ({ posts }: { posts: IPost[] }) => {
             </div>
             <div
                 className="absolute right-0 top-0 w-[56px] h-full flex-items-center z-1 cp-hover"
-                onClick={() => (document.querySelector(".hero-section .slick-next") as HTMLElement)?.click()}
+                onClick={() => {
+                    (document.querySelector(".hero-section .slick-next") as HTMLElement)?.click()
+                }}
             >
                 <ChevronRightIcon className="w-14 h-14 text-white rounded-full p-2 cursor-pointer" />
             </div>

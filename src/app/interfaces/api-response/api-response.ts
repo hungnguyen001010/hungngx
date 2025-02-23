@@ -98,6 +98,10 @@ export interface GetSettingResponse {
     setting: IWebSetting;
 }
 
+export interface GetAllSettingResponse {
+    setting: IWebSetting;
+}
+
 export interface GetPageSEOResponse {
     pageSEO: Record<string, IMetaSEO>;
 }
