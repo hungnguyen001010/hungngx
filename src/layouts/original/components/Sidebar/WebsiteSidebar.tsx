@@ -42,9 +42,17 @@ const WebsiteSidebarItem = ({ isHovered, item }: { isHovered: boolean; item: IMe
     const [isNews, setIsNews] = useState<boolean>(false);
 
     return (
-        <div className="flex-items-center w-full flex-col hover:text-blue-400">
+        <div className="flex-items-center w-full flex-col hover:text-blue-900">
             <div className={`w-full justify-between items-center h-10 ${isHovered ? "flex" : "hidden"} `}>
-                <span onClick={() => useOpen(item.domain || MAP_WEB_DOMAIN.CATEGORY, item.value, item.target || "_self")}>{item.name}</span>
+                <h3 className="mb-0 text-[#1E1E1E]">
+                    <a
+                        className="v-link-title-new finter-news"
+                        href={getLink(item.domain || MAP_WEB_DOMAIN.CATEGORY, item.value, "_blank")}
+                        target={item.target || "_self"}
+                    >
+                        {item.name}
+                    </a>
+                </h3>
 
                 {item?.children && item.children.length > 0 && isNews && <UpOutlined style={{ color: "#808080" }} onClick={() => setIsNews(false)} />}
                 {item?.children && item.children.length > 0 && !isNews && <DownOutlined style={{ color: "#808080" }} onClick={() => setIsNews(true)} />}
@@ -56,7 +64,7 @@ const WebsiteSidebarItem = ({ isHovered, item }: { isHovered: boolean; item: IMe
                             <ItemChild />
                             <h3 className="mb-0 text-[#1E1E1E]">
                                 <a
-                                    className="v-link-title finter-news"
+                                    className="v-link-title-new finter-news"
                                     key={idx}
                                     href={getLink(e.domain || MAP_WEB_DOMAIN.CATEGORY, e.value, "_blank")}
                                     target={e.target || "_self"}
@@ -211,7 +219,7 @@ const WebsiteSidebar = ({ isOpen, onClose, vLang, menu }: { isOpen?: boolean; on
                                     }}
                                 >
                                     <CloseOutlined
-                                        className="flex-center h-6 w-6 text-[#0B0C0D] hover:text-blue-400"
+                                        className="flex-center h-6 w-6 text-[#0B0C0D] hover:text-blue-900"
                                         size={24}
                                         width={"24px"}
                                         height={"24px"}
@@ -255,20 +263,20 @@ const WebsiteSidebar = ({ isOpen, onClose, vLang, menu }: { isOpen?: boolean; on
                         )}
                         <a
                             href={getLink(MAP_WEB_DOMAIN.VIETNAM, "")}
-                            className={`flex-items-center gap-2 text-[#0B0C0D] hover:text-blue-400 ${isHovered ? "w-[244px]" : ""}`}
+                            className={`flex-items-center gap-2 text-[#0B0C0D] hover:text-blue-900 ${isHovered ? "w-[244px]" : ""}`}
                         >
                             <HomeIcon className="h-6 w-6" />
                             <span className={`${isHovered ? "block" : "hidden"}`}>{t("new.home")}</span>
                         </a>
                         <a
                             href={getLink(MAP_WEB_DOMAIN.VIETNAM, "data")}
-                            className={`flex-items-center gap-2 text-[#0B0C0D] hover:text-blue-400 ${isHovered ? "w-[244px]" : ""}`}
+                            className={`flex-items-center gap-2 text-[#0B0C0D] hover:text-blue-900 ${isHovered ? "w-[244px]" : ""}`}
                         >
                             <BookOpenIcon className="h-6 w-6" />
                             <span className={`${isHovered ? "block" : "hidden"}`}>{t("tund.data")}</span>
                         </a>
                         <div
-                            className={`cp-hover text-[#0B0C0D] hover:text-blue-400 flex flex-col ${isHovered ? "w-[244px]" : ""}`}
+                            className={`cp-hover text-[#0B0C0D] hover:text-blue-900 flex flex-col ${isHovered ? "w-[244px]" : ""}`}
                             // onMouseEnter={() => setIsNews(true)}
                             // onMouseLeave={() => setIsNews(false)}
                         >
@@ -292,23 +300,10 @@ const WebsiteSidebar = ({ isOpen, onClose, vLang, menu }: { isOpen?: boolean; on
                                 </div>
                             </div>
                             <div
-                                className={`flex flex-col justify-center w-[212px] finter-news ml-8 text-[#1E1E1E] ${
-                                    isNews && isHovered ? "flex" : "hidden"
-                                }`}
+                                className={`flex flex-col justify-center w-[212px] finter-news ml-8 text-[#1E1E1E] ${isNews && isHovered ? "flex" : "hidden"}`}
                             >
                                 {menu?.children?.map((e, idx) => {
-                                    return (
-                                        <WebsiteSidebarItem isHovered={isHovered} item={e} key={idx} />
-                                        // <span
-                                        //     className="cp-hover"
-                                        //     key={idx}
-                                        //     onClick={() => {
-                                        //         useOpen(e.domain || MAP_WEB_DOMAIN.CATEGORY, e.value, e.target || "_self");
-                                        //     }}
-                                        // >
-                                        //     {e.name}
-                                        // </span>
-                                    );
+                                    return <WebsiteSidebarItem isHovered={isHovered} item={e} key={idx} />;
                                 })}
                             </div>
                         </div>
@@ -317,7 +312,7 @@ const WebsiteSidebar = ({ isOpen, onClose, vLang, menu }: { isOpen?: boolean; on
                         <a
                             href="tel:+842438245630"
                             target="_blank"
-                            className={`px-6 flex-items-center gap-2 text-[#0B0C0D] hover:text-blue-400 ${isHovered ? "w-[240px]" : ""}`}
+                            className={`px-6 flex-items-center gap-2 text-[#0B0C0D] hover:text-blue-900 ${isHovered ? "w-[240px]" : ""}`}
                         >
                             <QuestionMarkCircleIcon className="h-6 w-6" />
                             <span className={`${isHovered ? "block" : "hidden"}`}>{t("tund.help")}</span>
@@ -325,7 +320,7 @@ const WebsiteSidebar = ({ isOpen, onClose, vLang, menu }: { isOpen?: boolean; on
                         <a
                             href={getLink(MAP_WEB_DOMAIN.VIETNAM, "/contact-us")}
                             target="_blank"
-                            className={`px-6 flex-items-center gap-2 text-[#0B0C0D] hover:text-blue-400 ${isHovered ? "w-[240px]" : ""}`}
+                            className={`px-6 flex-items-center gap-2 text-[#0B0C0D] hover:text-blue-900 ${isHovered ? "w-[240px]" : ""}`}
                         >
                             <PencilSquareIcon className="h-6 w-6" />
                             <span className={`${isHovered ? "block" : "hidden"}`}>{t("tund.send_feedback")}</span>

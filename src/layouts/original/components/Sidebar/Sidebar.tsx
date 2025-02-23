@@ -91,7 +91,6 @@ const Sidebar = ({ isOpen, onClose, vLang, menuSidebar }: { isOpen?: boolean; on
             target: "_self",
             children: menuAll,
         };
-    console.log("menuCustomSide", menuCustomSide);
 
     return isMobile ? (
         <MobileSidebar isOpen={isOpen} onClose={onClose} vLang={vLang} menu={menuCustom} />

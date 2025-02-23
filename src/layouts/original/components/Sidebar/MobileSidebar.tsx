@@ -29,6 +29,59 @@ type LanguageOption = {
     value: string;
 };
 
+const ItemChild = () => {
+    return (
+        <svg width={4} height={4} viewBox="0 0 4 4" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx={2} cy={2} r="1.5" stroke="currentColor" />
+        </svg>
+    );
+};
+
+const WebsiteSidebarItem = ({ isHovered, item }: { isHovered: boolean; item: IMenuSidebar }) => {
+    const { isMobile, lang, setLang, useOpen, getLink, t } = useAuth();
+    const [isNews, setIsNews] = useState<boolean>(false);
+
+    return (
+        <div className="flex-items-center w-full flex-col hover:text-blue-900">
+            <div className={`w-full justify-between items-center h-10 ${isHovered ? "flex" : "hidden"} `}>
+                <h3 className="mb-0 text-[#1E1E1E]">
+                    <a
+                        className="v-link-title-new finter-news"
+                        href={getLink(item.domain || MAP_WEB_DOMAIN.CATEGORY, item.value, "_blank")}
+                        target={item.target || "_self"}
+                    >
+                        {item.name}
+                    </a>
+                </h3>
+
+                {item?.children && item.children.length > 0 && isNews && <UpOutlined style={{ color: "#808080" }} onClick={() => setIsNews(false)} />}
+                {item?.children && item.children.length > 0 && !isNews && <DownOutlined style={{ color: "#808080" }} onClick={() => setIsNews(true)} />}
+            </div>
+            <div
+                className={`flex flex-col w-full finter-news text-[#1E1E1E] ${isNews && isHovered ? "flex" : "hidden"}`}
+            >
+                {item?.children?.map((e, idx) => {
+                    return (
+                        <div key={idx} className="cp-hover flex-items-center gap-2 py-2 px-4 h-10 odd:bg-[#F5F5F5] even:bg-white">
+                            <ItemChild />
+                            <h3 className="mb-0 text-[#1E1E1E]">
+                                <a
+                                    className="v-link-title-new finter-news"
+                                    key={idx}
+                                    href={getLink(e.domain || MAP_WEB_DOMAIN.CATEGORY, e.value, "_blank")}
+                                    target={e.target || "_self"}
+                                >
+                                    {e.name}
+                                </a>
+                            </h3>
+                        </div>
+                    );
+                })}
+            </div>
+        </div>
+    );
+};
+
 const MobileSidebar = ({ isOpen, onClose, vLang, menu }: { isOpen?: boolean; onClose?: () => void; vLang?: string; menu?: IMenuSidebar }) => {
     const { isMobile, lang, setLang, useOpen, getLink, t } = useAuth();
     const [isNews, setIsNews] = useState<boolean>(true);
@@ -215,7 +268,7 @@ const MobileSidebar = ({ isOpen, onClose, vLang, menu }: { isOpen?: boolean; onC
                                 <span className={`text-[#0B0C0D] hover:text-blue-400 block`}>{t("tund.data")}</span>
                             </a>
                             <div className={`cp-hover hover:text-blue-400 flex flex-col w-[95%]`}>
-                                <div className="flex-items-center w-full gap-2">
+                                <div className="flex-items-center w-full gap-2 mb-2">
                                     <NewspaperIcon
                                         className="h-6 w-6 text-[#0B0C0D] hover:text-blue-400"
                                         onClick={() => useOpen(menu?.domain || MAP_WEB_DOMAIN.CATEGORY, menu?.name, menu?.target || "_self")}
@@ -240,22 +293,13 @@ const MobileSidebar = ({ isOpen, onClose, vLang, menu }: { isOpen?: boolean; onC
                                     </div>
                                 </div>
                                 <div
-                                    className={`flex flex-col justify-center w-[182px] gap-2 finter-news mt-2 ml-6 text-[#4B4C4E] ${
-                                        isNews ? "flex" : "hidden"
-                                    }`}
+                                    className={`flex flex-col justify-center finter-news ml-8 text-[#1E1E1E] ${isNews ? "flex" : "hidden"}`}
+                                    style={{
+                                        width: "calc(95% - 20px)",
+                                    }}
                                 >
                                     {menu?.children?.map((e, idx) => {
-                                        return (
-                                            <span
-                                                className="cp-hover"
-                                                key={idx}
-                                                onClick={() => {
-                                                    useOpen(e.domain || MAP_WEB_DOMAIN.CATEGORY, e.value, e.target || "_self");
-                                                }}
-                                            >
-                                                {e.name}
-                                            </span>
-                                        );
+                                        return <WebsiteSidebarItem isHovered={true} item={e} key={idx} />;
                                     })}
                                 </div>
                             </div>

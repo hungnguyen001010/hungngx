@@ -878,6 +878,22 @@ h6 {
     color: #4096ff !important;
 }
 
+.v-link-title-new {
+    color: #1E1E1E;
+}
+
+.v-link-title-new:hover {
+    color: #1E3A8A !important;
+}
+
+.v-link-title-new:not(:disabled):not(.v-link-title-new-disabled):active{
+    color: #1E3A8A !important;
+}
+
+.v-link-title-new a:hover {
+    color: #1E3A8A !important;
+}
+
 .v-card .ant-card-cover img:hover {
     --tw-scale-x: 1.05;
     --tw-scale-y: 1.05;
