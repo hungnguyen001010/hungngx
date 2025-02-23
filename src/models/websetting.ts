@@ -15,5 +15,5 @@ export interface ISidebar {
 
 export interface ISetting {
     "web-setting": IWebSetting;
-    sidebar: ISidebar;
+    sidebar: ISidebar[];
 }
