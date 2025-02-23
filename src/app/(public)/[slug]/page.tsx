@@ -94,13 +94,13 @@ export default async function Page({
     );
     const events = await getEventTops();
 
-    const postsFigure = await getPostByCategory("301f71262c72446aa4b29878e421ab4b", 6);
+    const postsFigure = await getPostByCategory("301f71262c72446aa4b29878e421ab4b", 24);
     const postsFigureCate = await getCategoryBySlug("figure");
     const postsVideo = await getPostByCategory("7d11554a79a34e10a4fa77bb2bdc7204", 4);
 
-    const postByCate = await getPostByCategories(postDetail?.categories?.map(e => e?.categoryId || "").filter(e => e) || [], 6, 0, [postDetail.id]);
-    const postByTag = await getPostByTags(postDetail?.tags?.map(e => e?.tagId || "").filter(e => e) || [], 6, [postDetail.id]);
-    const postByAuthor = await getPostByAuthorId(postDetail?.author?.userId, 6, [postDetail.id]);
+    const postByCate = await getPostByCategories(postDetail?.categories?.map(e => e?.categoryId || "").filter(e => e) || [], 24, 0, [postDetail.id]);
+    const postByTag = await getPostByTags(postDetail?.tags?.map(e => e?.tagId || "").filter(e => e) || [], 24, [postDetail.id]);
+    const postByAuthor = await getPostByAuthorId(postDetail?.author?.userId, 24, [postDetail.id]);
 
     return (
         <LayoutMain sidebar={false}>
