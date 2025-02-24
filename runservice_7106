@@ -1,0 +1,97 @@
+#!/bin/bash
+cd $(dirname $(readlink -f $0))
+
+TAG_APP="1.0.1"
+PROJECT_NAME="vietnam-frontend"
+CONF_APP="7106"
+printUsage() {
+	echo " start: launch the program"
+	echo " build: launch the program with build"
+	echo " remove: remove docker container"
+	echo " stop: kill the program"
+	echo " restart: kill the program first, then launch again the program"
+	echo " status: show the program is running or stopped"
+}
+
+if [ -f .env ]; then
+	export $(grep -v '^#' .env | xargs -d '\n')
+fi
+
+if [ "x$2" != "x" ]; then
+	CONF_APP="$2"
+fi
+
+NAME_APP="${PROJECT_NAME}_${CONF_APP}"
+
+build_image() {
+	docker build . -t $PROJECT_NAME:$TAG_APP
+}
+
+startApp() {
+	docker rm $NAME_APP
+    docker run --name $NAME_APP -p ${CONF_APP}:3000 -v "$PWD/.env:/home/node/app/.env" -v "$PWD/src:/home/node/app/src" -v "$PWD/public:/home/node/app/public"  -d $PROJECT_NAME:$TAG_APP
+	echo "Start app $NAME_APP" 
+}
+
+debugApp() {
+	echo "Start app $NAME_APP" 
+	docker rm $NAME_APP
+    docker run --name $NAME_APP -p $PORT:$PORT  -v "$PWD/.env_$CONF_APP:/home/node/app/.env"  -v "$PWD/src:/home/node/app/src" $PROJECT_NAME:$TAG_APP
+}
+
+stopApp() {
+	echo "Stoping app $NAME_APP" 
+	docker stop $NAME_APP
+}
+
+logsApp() {
+	docker logs $NAME_APP --tail 1000 -f
+}
+
+removeApp() {
+    docker rm $NAME_APP
+}
+
+statusApp() {
+	docker ps -a | grep $NAME_APP
+}
+
+case "$1" in
+	build)
+		build_image
+		;;
+	push)
+		push_image
+		;;
+	pull)
+		pull_image
+		;;
+	debug)
+		removeApp	
+		debugApp
+		;;
+	start)
+		removeApp	
+		startApp
+		;;
+	stop)
+		stopApp
+		;;
+	status)
+		statusApp
+		;;
+	restart)
+		stopApp
+		startApp
+		;;
+	logs)
+		logsApp
+		;;
+	remove)
+		removeApp
+		;;
+	*)
+		printUsage
+		echo
+		exit 1
+esac
