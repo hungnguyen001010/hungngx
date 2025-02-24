@@ -98,12 +98,12 @@ export default async function Page({
     const postsVideo = await getPostByCategory("7d11554a79a34e10a4fa77bb2bdc7204", 4);
 
     const postByTag = await getPostByTags(postDetail?.tags?.map(e => e?.tagId || "").filter(e => e) || [], 24, [postDetail.id]);
-    const postByTagIds = postByTag?.map(post => post.id).slice(0, 6) || [];
+    const postByTagIds = postByTag?.map(post => post.id)?.slice(0, 6) || [];
     const postByCate = await getPostByCategories(postDetail?.categories?.map(e => e?.categoryId || "").filter(e => e) || [], 24, 0, [
         postDetail.id,
         ...postByTagIds,
     ]);
-    const postByCateIds = postByCate?.map(post => post.id).slice(0, 6) || [];
+    const postByCateIds = postByCate?.map(post => post.id)?.slice(0, 6) || [];
     const postByAuthor = await getPostByAuthorId(postDetail?.author?.userId, 24, [postDetail.id, ...postByCateIds, ...postByTagIds]);
 
     async function NewsSectionTag({ slug, listIds }: { slug: string; listIds?: string[] }) {
