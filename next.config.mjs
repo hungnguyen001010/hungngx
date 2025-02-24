@@ -3,10 +3,10 @@
 const nextConfig = {
     reactStrictMode: false,
     assetPrefix: process.env.NEXT_PUBLIC_CDN_STATIC ? process.env.NEXT_PUBLIC_CDN_STATIC : undefined,
-    experimental: {
+    experimental: process.env.NEXT_PUBLIC_CORE_WORKER ? {
         workerThreads: true,
-        cpus: 16,
-    },
+        cpus: process.env.NEXT_PUBLIC_CORE_WORKER,
+    } : undefined,
     // swcMinify: false,
     // eslint: {
     //   ignoreDuringBuilds: true,
