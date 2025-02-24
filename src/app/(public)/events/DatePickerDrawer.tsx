@@ -69,7 +69,7 @@ export default function DatePickerDrawer({}) {
 
         // window.open(currentUrl.toString(), "_self");
 
-        dispatch(fetchEventsByDateAsync({ date: selectedDate.valueOf(), page: 0, pageSize: 48, location: location })).then(() => {
+        dispatch(fetchEventsByDateAsync({ date: selectedDate.valueOf(), page: 0, pageSize: 30, location: location })).then(() => {
             setDisable(false);
             setOpen(false);
         });
