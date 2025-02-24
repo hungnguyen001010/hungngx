@@ -11,8 +11,8 @@ export const SettingsProvider = ({ settings, children }: { settings: ISetting; c
     return (
         <SettingsContext.Provider
             value={{
-                setting: settings["web-setting"],
-                sidebar: settings.sidebar,
+                setting: settings?.["web-setting"],
+                sidebar: settings?.sidebar,
             }}
         >
             {children}
