@@ -32,9 +32,9 @@ async function NewsSectionTag({ slug, listIds }: { slug: string; listIds?: strin
     const postChinhTriCate = await getTagBySlug(slug);
     let postChinhTri = null;
     if (listIds && listIds.length > 0) {
-        postChinhTri = (await getPostByTags(listIds, 48))?.slice(0, 48);
+        postChinhTri = (await getPostByTags(listIds, 48))?.slice(0, 30);
     } else {
-        postChinhTri = await getPostByTag(postChinhTriCate?.tagId, 48);
+        postChinhTri = await getPostByTag(postChinhTriCate?.tagId, 30);
     }
 
     return <NewsSectionHome type="tag" categoryInfo={postChinhTriCate} posts={postChinhTri} />;
@@ -42,13 +42,13 @@ async function NewsSectionTag({ slug, listIds }: { slug: string; listIds?: strin
 
 async function NewsSectionCategory({ slug }: { slug: string }) {
     const postChinhTriCate = await getCategoryBySlug(slug);
-    const postChinhTri = await getPostByCategory(postChinhTriCate?.categoryId, 48);
+    const postChinhTri = await getPostByCategory(postChinhTriCate?.categoryId, 30);
     return <NewsSectionHome type="category" categoryInfo={postChinhTriCate} posts={postChinhTri} />;
 }
 
 async function NewsSectionPage({ slug }: { slug: string }) {
     const postChinhTriCate = await getCategoryBySlug(slug);
-    const postChinhTri = await getPostByCategory(postChinhTriCate?.categoryId, 48);
+    const postChinhTri = await getPostByCategory(postChinhTriCate?.categoryId, 30);
     return <NewsSectionHome type="page" categoryInfo={postChinhTriCate} posts={postChinhTri} />;
 }
 

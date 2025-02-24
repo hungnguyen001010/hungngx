@@ -8,6 +8,7 @@ import {
     getPostByTags,
     getPostByUsers,
 } from "@/modules/pages/get-post";
+import { getTagBySlug } from "@/modules/tags/get-tag";
 import { notFound } from "next/navigation";
 import Layout, { Content } from "antd/es/layout/layout";
 import { Header as AntdHeader } from "antd/lib/layout/layout";
@@ -94,13 +95,52 @@ export default async function Page({
     );
     const events = await getEventTops();
 
-    const postsFigure = await getPostByCategory("301f71262c72446aa4b29878e421ab4b", 24);
-    const postsFigureCate = await getCategoryBySlug("figure");
     const postsVideo = await getPostByCategory("7d11554a79a34e10a4fa77bb2bdc7204", 4);
 
-    const postByCate = await getPostByCategories(postDetail?.categories?.map(e => e?.categoryId || "").filter(e => e) || [], 24, 0, [postDetail.id]);
     const postByTag = await getPostByTags(postDetail?.tags?.map(e => e?.tagId || "").filter(e => e) || [], 24, [postDetail.id]);
-    const postByAuthor = await getPostByAuthorId(postDetail?.author?.userId, 24, [postDetail.id]);
+    const postByTagIds = postByTag?.map(post => post.id) || [];
+    const postByCate = await getPostByCategories(postDetail?.categories?.map(e => e?.categoryId || "").filter(e => e) || [], 24, 0, [
+        postDetail.id,
+        ...postByTagIds,
+    ]);
+    const postByCateIds = postByCate?.map(post => post.id) || [];
+    const postByAuthor = await getPostByAuthorId(postDetail?.author?.userId, 24, [postDetail.id, ...postByCateIds, ...postByTagIds]);
+
+    async function NewsSectionTag({ slug, listIds }: { slug: string; listIds?: string[] }) {
+        const postChinhTriCate = await getTagBySlug(slug);
+        let postChinhTri = null;
+        if (listIds && listIds.length > 0) {
+            postChinhTri = (await getPostByTags(listIds, 48))?.slice(0, 24);
+        } else {
+            postChinhTri = await getPostByTag(postChinhTriCate?.tagId, 24);
+        }
+
+        return <NewsSectionHome type="tag" categoryInfo={postChinhTriCate} posts={postChinhTri} />;
+    }
+
+    async function NewsSectionCategory({ slug }: { slug: string }) {
+        const postChinhTriCate = await getCategoryBySlug(slug);
+        const postChinhTri = await getPostByCategory(postChinhTriCate?.categoryId, 24);
+        return <NewsSectionHome type="category" categoryInfo={postChinhTriCate} posts={postChinhTri} />;
+    }
+
+    async function NewsSectionPage({ slug }: { slug: string }) {
+        const postChinhTriCate = await getCategoryBySlug(slug);
+        const postChinhTri = await getPostByCategory(postChinhTriCate?.categoryId, 24);
+        return <NewsSectionHome type="page" categoryInfo={postChinhTriCate} posts={postChinhTri} />;
+    }
+    async function NewsSection({ slug, type, listIds }: { slug: string; type: string; listIds?: string[] }) {
+        if (type == "category") {
+            return <NewsSectionCategory slug={slug} />;
+        }
+        if (type == "page") {
+            return <NewsSectionPage slug={slug} />;
+        }
+        if (type == "tag") {
+            return <NewsSectionTag slug={slug} listIds={listIds} />;
+        }
+        return <div></div>;
+    }
 
     return (
         <LayoutMain sidebar={false}>
@@ -138,16 +178,23 @@ export default async function Page({
                         {postByTag.length > 0 && <NewsSectionHome posts={postByTag} type="tag" customName="new.same_tag" />}
                         {postByCate.length > 0 && <NewsSectionHome posts={postByCate} type="category" customName="new.same_category" />}
                         <NewsSectionHome posts={postByAuthor} type="author" customName="new.same_author" />
-                    </div>
-                    <div className="w-full ">
-                        <HappyVietNameSection></HappyVietNameSection>
-                    </div>
-                    <div className="w-full session-width">
-                        <NewsSectionHome type="category" categoryInfo={postsFigureCate} posts={postsFigure} />
+                        <NewsSection slug="anh" type="category" />
+                        <NewsSection slug="di-san" type="category" />
+                        <NewsSection slug="figure" type="category" />
+                        <NewsSection slug="enterprise" type="page" />
                         <HomeVideoGallery postsVideo={postsVideo}></HomeVideoGallery>
                     </div>
                     <div className="w-full ">
                         <Multimedia></Multimedia>
+                    </div>
+                    <div className="w-full session-width">
+                        <NewsSection slug="news" type="category" />
+                        <NewsSection slug="political-activities" type="page" />
+                        <NewsSection slug="destination" type="page" />
+                        <NewsSection slug="product" type="category" />
+                    </div>
+                    <div className="w-full ">
+                        <HappyVietNameSection></HappyVietNameSection>
                     </div>
                 </div>
             </div>
