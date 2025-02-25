@@ -46,7 +46,7 @@ const DestinationGallerySlide: React.FC<DestinationGallerySlideProps> = ({ galle
                 {galleyDatas.map((galleyData, index) => {
                     return (
                         <Col key={index} {...colSpan} style={columnInRow === 5 ? { maxWidth: "20%" } : {}}>
-                            <LinkHref href={galleyData.targetThumbnailUrl}>
+                            <LinkHref href={galleyData.targetThumbnailUrl} target="_self">
                                 <ImageWithTextForward
                                     thumbnail={galleyData.thumbnailUrl}
                                     title={galleyData.title}
