@@ -177,12 +177,12 @@ export default async function Page({
                         {/* <CarouselEvent events={events} /> */}
                         {postByTag.length > 0 && <NewsSectionHome posts={postByTag} type="tag" customName="new.same_tag" />}
                         {postByCate.length > 0 && <NewsSectionHome posts={postByCate} type="category" customName="new.same_category" />}
+                        <HomeVideoGallery postsVideo={postsVideo}></HomeVideoGallery>
                         <NewsSectionHome posts={postByAuthor} type="author" customName="new.same_author" />
                         <NewsSection slug="anh" type="category" />
                         <NewsSection slug="di-san" type="category" />
                         <NewsSection slug="figure" type="category" />
                         <NewsSection slug="enterprise" type="page" />
-                        <HomeVideoGallery postsVideo={postsVideo}></HomeVideoGallery>
                     </div>
                     <div className="w-full ">
                         <Multimedia></Multimedia>
