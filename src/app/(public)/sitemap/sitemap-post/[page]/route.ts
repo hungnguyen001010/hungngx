@@ -7,15 +7,15 @@ import { NextApiRequest, NextApiResponse } from "next";
 import { NextResponse } from "next/server";
 
 export async function GET(req: Request, { params }: { params: { page: string } }) {
-    const currentDate = new Date(((params.page as string) || "")?.split(".xml")[0]); // Ngày bắt đầu
+    const reqDate = new Date(((params.page as string) || "")?.split(".xml")[0]); // Ngày bắt đầu
 
-    const startDate = new Date(currentDate); // Ngày bắt đầu
+    const startDate = new Date(reqDate); // Ngày bắt đầu
     startDate.setHours(0, 0, 0, 0);
 
-    const lastUpdate = new Date(currentDate);
+    const lastUpdate = new Date(reqDate);
     lastUpdate.setHours(23, 59, 59, 999);
 
-    const pages = await getPostAll(0, 5000, startDate.getTime(), lastUpdate.getTime(), true);
+    const pages = await getPostAll(0, 1500, startDate.getTime(), lastUpdate.getTime(), false);
     const vlang = getLang();
 
     const xsl = `<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type="text/xsl" href="/sitemap/default-sitemap.xsl"?>
@@ -42,8 +42,10 @@ export async function GET(req: Request, { params }: { params: { page: string } }
                     page.thumbType == "VIDEO" && isLinkS3URL(getS3URL(page.thumbVideo))
                         ? `<video:video>
                     ${isLinkS3URL(getS3URL(page.thumbUrl)) ? `<video:thumbnail_loc>${getS3URL(page.thumbUrl)}</video:thumbnail_loc>` : ``}
-                    <video:title>${page.title}</video:title>
+                    <video:title>![CDATA[ ${page.title} ]]</video:title>
                     <video:content_loc>${getS3URL(page.thumbVideo)}</video:content_loc>
+                    <video:player_loc>${getS3URL(page.thumbVideo)}</video:player_loc>
+                   ${ page.author?.displayName ? `<video:uploader>![CDATA[ ${getS3URL(page.author?.displayName)} ]]</video:uploader>` : ``}
                 </video:video>`
                         : ``
                 }

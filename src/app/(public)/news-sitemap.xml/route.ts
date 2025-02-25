@@ -7,7 +7,7 @@ import { NextApiRequest, NextApiResponse } from "next";
 import { NextResponse } from "next/server";
 
 export async function GET(req: Request) {
-    const pages = await getPostAll(0, 2000, -1, -1, true);
+    const pages = await getPostAll(0, 1500, -1, -1, false);
     const vlang = getLang();
 
     const xsl = `<?xml version="1.0" encoding="UTF-8"?>

@@ -104,9 +104,17 @@
     margin: .5em 0;
 }
 
+.text-content {
+    padding: 0px !important;
+}
+
 .text-content p {
     margin-bottom: 1em;
     word-break: break-word;
+}
+
+.text-content table {
+    max-width: calc(100vw - 32px); 
 }
 
 .content-auth-www-mpi-gov-vn img {

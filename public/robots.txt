@@ -1,5 +1,28 @@
 User-agent: *
+
 Allow: *
 
 Sitemap: https://www.vietnam.vn/news-sitemap.xml
+Sitemap: https://www.vietnam.vn/video-sitemap.xml
 Sitemap: https://www.vietnam.vn/sitemap.xml
+Sitemap: https://www.vietnam.vn/sitemap.rss
+Sitemap: https://www.vietnam.vn/en/sitemap.xml
+Sitemap: https://www.vietnam.vn/ar/sitemap.xml
+Sitemap: https://www.vietnam.vn/de/sitemap.xml
+Sitemap: https://www.vietnam.vn/es/sitemap.xml
+Sitemap: https://www.vietnam.vn/fr/sitemap.xml
+Sitemap: https://www.vietnam.vn/ja/sitemap.xml
+Sitemap: https://www.vietnam.vn/km/sitemap.xml
+Sitemap: https://www.vietnam.vn/ko/sitemap.xml
+Sitemap: https://www.vietnam.vn/ru/sitemap.xml
+Sitemap: https://www.vietnam.vn/th/sitemap.xml
+Sitemap: https://www.vietnam.vn/en/sitemap.rss
+Sitemap: https://www.vietnam.vn/ar/sitemap.rss
+Sitemap: https://www.vietnam.vn/de/sitemap.rss
+Sitemap: https://www.vietnam.vn/es/sitemap.rss
+Sitemap: https://www.vietnam.vn/fr/sitemap.rss
+Sitemap: https://www.vietnam.vn/ja/sitemap.rss
+Sitemap: https://www.vietnam.vn/km/sitemap.rss
+Sitemap: https://www.vietnam.vn/ko/sitemap.rss
+Sitemap: https://www.vietnam.vn/ru/sitemap.rss
+Sitemap: https://www.vietnam.vn/th/sitemap.rss
