@@ -14,6 +14,7 @@ import { getFooter } from "@/modules/globals/get-setting";
 import ModelVideoLink from "@/components/client/ModelVideoLink";
 import { IMenuSidebar } from "@/models/types";
 import Navigation from "@/layouts/original/components/Navigation";
+import { IPageSidebarSetting } from "@/models/page";
 
 export async function LayoutMain({
     children,
@@ -21,12 +22,14 @@ export async function LayoutMain({
     hero = [],
     sidebar = true,
     menuSidebar = null,
+    pageSidebar = null,
 }: {
     children?: React.ReactNode;
     hero?: string[];
     sidebar?: boolean;
     customHero?: React.ReactNode;
     menuSidebar?: IMenuSidebar;
+    pageSidebar?: IPageSidebarSetting;
 }) {
     let postHeros = null;
     if (hero && hero.length > 0) {
@@ -37,7 +40,7 @@ export async function LayoutMain({
     return (
         <div className="w-full">
             <div className="w-full">
-                <Navigation menuItems={menuItems} menuSidebar={menuSidebar} />
+                <Navigation menuItems={menuItems} menuSidebar={menuSidebar} pageSidebar={pageSidebar} />
             </div>
             {hero && hero.length > 0 && postHeros ? (
                 <div className="min-h-hero w-full max-h-hero d-flex">
@@ -46,7 +49,7 @@ export async function LayoutMain({
             ) : null}
             {customHero && <div className="min-h-hero w-full max-h-hero d-flex">{customHero}</div>}
             <Row wrap={false} className="w-full">
-                {sidebar && <Sidebar menuSidebar={menuSidebar} />}
+                {sidebar && (!pageSidebar || pageSidebar?.type != "OFF")  && <Sidebar menuSidebar={menuSidebar} pageSidebar={pageSidebar} />}
                 <Col flex="auto" className="w-full">
                     {children}
                 </Col>

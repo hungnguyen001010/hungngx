@@ -14,6 +14,7 @@ import { getLinkVietnamPage } from "@/utils/url-utils";
 import "./page.css";
 import { IMenuSidebar } from "@/models/types";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
+import { getPageBySlug } from "@/modules/pages/get-page";
 
 export async function generateMetadata() {
     const slug = "events";
@@ -33,6 +34,8 @@ export async function generateMetadata() {
 export default async function Page() {
     const topOrganization = await getTopOrganization();
     const events = (await getEventTops())?.slice(0, 12) || [];
+    const page = await getPageBySlug("events");
+
     const menuSidebar: IMenuSidebar = {
         name: "Sự kiện",
         value: "/events",
@@ -61,7 +64,7 @@ export default async function Page() {
     };
 
     return (
-        <LayoutMain menuSidebar={menuSidebar}>
+        <LayoutMain menuSidebar={menuSidebar} pageSidebar={page?.setting?.sidebar}>
             <div className="v-page">
                 <div className="min-h-hero w-full max-h-hero d-flex">
                     <HeroSectionEvent type={0} events={events} />

@@ -8,6 +8,7 @@ import { getPageSEO } from "@/modules/globals/get-setting";
 import { getPostByCategories } from "@/modules/pages/get-post";
 import { IMenuSidebar } from "@/models/types";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
+import { getPageBySlug } from "@/modules/pages/get-page";
 
 export async function generateMetadata() {
     const slug = "political-activities";
@@ -33,6 +34,8 @@ export async function generateMetadata() {
 }
 
 export default async function Page() {
+    const page = await getPageBySlug("political-activities");
+    
     const category = await getCategoryBySlug("political-activities");
 
     if (!category) {
@@ -53,7 +56,7 @@ export default async function Page() {
     };
 
     return (
-        <LayoutMain hero={categoryIds} menuSidebar={menuSidebar}>
+        <LayoutMain hero={categoryIds} menuSidebar={menuSidebar} pageSidebar={page?.setting?.sidebar}>
             <div
                 style={{
                     minHeight: "900px",

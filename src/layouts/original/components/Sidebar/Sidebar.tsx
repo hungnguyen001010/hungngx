@@ -8,8 +8,21 @@ import React from "react";
 import { IMenuSidebar } from "@/models/types";
 import { useSettings } from "@/providers/setting";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
+import { IPageSidebarSetting } from "@/models/page";
 
-const Sidebar = ({ isOpen, onClose, vLang, menuSidebar }: { isOpen?: boolean; onClose?: () => void; vLang?: string; menuSidebar?: IMenuSidebar }) => {
+const Sidebar = ({
+    isOpen,
+    onClose,
+    vLang,
+    menuSidebar,
+    pageSidebar,
+}: {
+    isOpen?: boolean;
+    onClose?: () => void;
+    vLang?: string;
+    menuSidebar?: IMenuSidebar;
+    pageSidebar?: IPageSidebarSetting;
+}) => {
     const { isMobile, lang, setLang, useOpen, getLink } = useAuth();
     const { sidebar } = useSettings();
 
@@ -81,6 +94,29 @@ const Sidebar = ({ isOpen, onClose, vLang, menuSidebar }: { isOpen?: boolean; on
                 })),
             })),
         };
+    }
+
+    if (pageSidebar && pageSidebar.type && pageSidebar.type != "OFF") {
+        if (pageSidebar.type == "CUSTOM") {
+            menuCustomSide = {
+                name: pageSidebar?.custom?.label,
+                value: pageSidebar?.custom?.linkUrl,
+                domain: pageSidebar?.custom?.domain == "happy" ? MAP_WEB_DOMAIN.HAPPY : MAP_WEB_DOMAIN.VIETNAM,
+                target: pageSidebar?.custom?.openNewTab ? "_blank" : "_self",
+                children: pageSidebar?.custom?.children?.map(e => ({
+                    name: e.label,
+                    value: e.linkUrl,
+                    target: e.openNewTab ? "_blank" : "_self",
+                    domain: e.domain == "happy" ? MAP_WEB_DOMAIN.HAPPY : MAP_WEB_DOMAIN.VIETNAM,
+                    children: e?.children?.map(c => ({
+                        name: c.label,
+                        value: c.linkUrl,
+                        target: c.openNewTab ? "_blank" : "_self",
+                        domain: c.domain == "happy" ? MAP_WEB_DOMAIN.HAPPY : MAP_WEB_DOMAIN.VIETNAM,
+                    })),
+                })),
+            };
+        }
     }
 
     const menuCustom = menuSidebar ||

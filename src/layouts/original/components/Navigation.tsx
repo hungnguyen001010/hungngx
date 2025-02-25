@@ -10,6 +10,7 @@ import { useState } from "react";
 import Sidebar from "./Sidebar/Sidebar";
 import React from "react";
 import { IMenuSidebar } from "@/models/types";
+import { IPageSidebarSetting } from "@/models/page";
 
 function getPathname(url) {
     try {
@@ -33,7 +34,7 @@ function getPathname(url) {
     }
 }
 
-const Navigation = ({ menuItems = [], menuSidebar }: { menuItems?: IMenu[]; menuSidebar?: IMenuSidebar }) => {
+const Navigation = ({ menuItems = [], menuSidebar, pageSidebar }: { menuItems?: IMenu[]; menuSidebar?: IMenuSidebar; pageSidebar?: IPageSidebarSetting }) => {
     const pathname = usePathname();
     const { isMobile } = useAuth();
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -73,6 +74,7 @@ const Navigation = ({ menuItems = [], menuSidebar }: { menuItems?: IMenu[]; menu
                     <Sidebar
                         isOpen={isSidebarOpen}
                         menuSidebar={menuSidebar}
+                        pageSidebar={pageSidebar}
                         onClose={() => {
                             setIsSidebarOpen(false);
                         }}

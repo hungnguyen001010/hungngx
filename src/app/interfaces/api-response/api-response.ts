@@ -5,6 +5,7 @@ import { IComment } from "@/models/comment";
 import { IGroupCategory } from "@/models/destination";
 import { IEvent, IEventDetail } from "@/models/event";
 import { IMetaSEO } from "@/models/metaseo";
+import { IPageDetail } from "@/models/page";
 import { IPost, IPostDetail } from "@/models/post";
 import { IResource } from "@/models/resource";
 import { ISubmission } from "@/models/submission";
@@ -76,6 +77,10 @@ export interface GetListPostResponse {
 
 export interface GetPostDetailResponse {
     newspage: IPostDetail;
+}
+
+export interface GetPageDetailResponse {
+    newspage: IPageDetail;
 }
 
 export interface GetTopEventResponse {

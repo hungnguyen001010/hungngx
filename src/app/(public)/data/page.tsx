@@ -7,6 +7,7 @@ import { getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
 import { getPostByCategories } from "@/modules/pages/get-post";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { IMenuSidebar } from "@/models/types";
+import { getPageBySlug } from "@/modules/pages/get-page";
 
 export async function generateMetadata() {
     const category = await getCategoryBySlug("data");
@@ -35,6 +36,8 @@ export async function generateMetadata() {
 }
 
 export default async function Page() {
+    const page = await getPageBySlug("data");
+    
     const category = await getCategoryBySlug("data");
 
     if (!category) {
@@ -54,7 +57,7 @@ export default async function Page() {
         children: categoryChild?.map(c => ({ domain: MAP_WEB_DOMAIN.CATEGORY, name: c.label, value: c.slug })),
     };
     return (
-        <LayoutMain menuSidebar={menuSidebar}>
+        <LayoutMain menuSidebar={menuSidebar} pageSidebar={page?.setting?.sidebar}>
             <div
                 style={{
                     background: category?.thumbUrl

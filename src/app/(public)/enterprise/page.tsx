@@ -7,6 +7,7 @@ import { getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
 import { getPageSEO } from "@/modules/globals/get-setting";
 import { IMenuSidebar } from "@/models/types";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
+import { getPageBySlug } from "@/modules/pages/get-page";
 
 export async function generateMetadata() {
     const slug = "enterprise";
@@ -30,6 +31,8 @@ export async function generateMetadata() {
 }
 
 export default async function Page() {
+    const page = await getPageBySlug("enterprise");
+
     const category = await getCategoryBySlug("enterprise");
 
     if (!category) {
@@ -47,7 +50,7 @@ export default async function Page() {
     };
 
     return (
-        <LayoutMain hero={hero} menuSidebar={menuSidebar}>
+        <LayoutMain hero={hero} menuSidebar={menuSidebar} pageSidebar={page?.setting?.sidebar}>
             <div
                 style={{
                     minHeight: "900px",

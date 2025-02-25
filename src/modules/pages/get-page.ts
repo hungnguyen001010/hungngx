@@ -1,22 +1,14 @@
-import { ListPageResponse } from "@/app/interfaces/api-response/api-success-response";
+import { GetPageDetailResponse, GetPostDetailResponse } from "@/app/interfaces/api-response/api-response";
 import { getApiRequest } from "@/utils/make-api-request";
 import { getLang } from "@/utils/vlang";
 
-export const getPageBySlug = async (slug: string) => {
-    const data = await getApiRequest<ListPageResponse>("/pages/?where[slug][equals]=" + slug, { vLang: await getLang() });
+export const getPageBySlug = async (slug: string, isPreview?: string) => {
+    const isPreviewParam = isPreview == "true" ? `?isPreview=${isPreview}` : "";
+    const data = await getApiRequest<GetPageDetailResponse>("/page/" + slug + "" + isPreviewParam, { vLang: getLang() });
 
-    if (!data || !data.success || !data.data || !data.data.docs || data.data.docs.length == 0 || !data.data.docs[0] || !data.data.docs[0].id) {
+    if (!data || !data.success || data.error != 0 || !data.data || !data.data.newspage) {
         return null;
     }
-    return data.data.docs[0];
+
+    return data.data.newspage;
 };
-
-
-// export const getPostByCategory = async (categories: string) => {
-//     const data = await getApiRequest<ListPostResponse>("/posts/?categories=" + categories);
-
-//     if (!data || !data.success || !data.data || !data.data.docs) {
-//         return [];
-//     }
-//     return data.data.docs;
-// };
