@@ -49,7 +49,7 @@ export const ImageGrid = ({ posts }: { posts: IPost[] }) => {
                             useOpen(MAP_WEB_DOMAIN.POST, post.slug, "_self");
                         }}
                     />
-                    <div className="flex flex-col w-full h-[100px]">
+                    <div className="flex flex-col w-full h-[106px]">
                         <Author
                             imageUrl={getS3URL(post.figure?.avatarUrl)}
                             name={post.figure?.displayName}
@@ -59,7 +59,7 @@ export const ImageGrid = ({ posts }: { posts: IPost[] }) => {
                             }}
                         />
                         <div
-                            className="flex flex-col w-full text-base font-semibold text-gray-900 h-[65px] cursor-pointer"
+                            className="flex flex-col w-full text-base font-semibold text-gray-900 h-[71px] cursor-pointer"
                             onClick={() => {
                                 useOpen(MAP_WEB_DOMAIN.POST, post.slug, "_self");
                             }}
