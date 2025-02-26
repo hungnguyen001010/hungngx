@@ -1,7 +1,14 @@
 import { IPost, IPostDetail } from "@/models/post";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { IStatus } from "@/models/types";
-import { getPostsByAuthor, getPostsByCategory, getPostsByCategorys, getPostsBySearchText, getPostsByTag } from "@/modules/pages/get-post-client";
+import {
+    getPostsByAuthor,
+    getPostsByCategory,
+    getPostsByCategorys,
+    getPostsByCategoryType,
+    getPostsBySearchText,
+    getPostsByTag,
+} from "@/modules/pages/get-post-client";
 import { GetListPostResponse } from "@/app/interfaces/api-response/api-response";
 
 export interface SearchPostState {
@@ -43,6 +50,18 @@ export const fetchPostsByCategoryIdAsync = createAsyncThunk<IPost[], { categoryI
     async ({ categoryId, page, pageSize }, thunkApi) => {
         try {
             const data = await getPostsByCategory(categoryId, 0, page, pageSize);
+            return data;
+        } catch (err: any) {
+            return thunkApi.rejectWithValue({ error: err.data });
+        }
+    },
+);
+
+export const fetchPostsByCategoryTypeAsync = createAsyncThunk<IPost[], { categoryType: string; page: number; pageSize: number; more: boolean }>(
+    "category/fetchPostsByCategoryTypeAsync",
+    async ({ categoryType, page, pageSize }, thunkApi) => {
+        try {
+            const data = await getPostsByCategoryType(categoryType, 0, page, pageSize);
             return data;
         } catch (err: any) {
             return thunkApi.rejectWithValue({ error: err.data });
@@ -187,6 +206,25 @@ const postSlice = createSlice({
                 state.more = action.payload.length != 0 && action.payload.length == action.meta.arg.pageSize;
             })
             .addCase(fetchPostsByMutilCategoryIdAsync.rejected, (state, action) => {
+                state.status = "failed";
+                state.error = action.error.message || null;
+            });
+        builder
+            .addCase(fetchPostsByCategoryTypeAsync.pending, state => {
+                state.status = "loading";
+            })
+            .addCase(fetchPostsByCategoryTypeAsync.fulfilled, (state, action) => {
+                state.status = "succeeded";
+                if (action.meta.arg.more) {
+                    state.posts = [...state.posts, ...action.payload.sort((c1, c2) => c2.tsPublished - c1.tsPublished)];
+                    state.page += 1;
+                } else {
+                    state.posts = action.payload.sort((c1, c2) => c2.tsPublished - c1.tsPublished);
+                    state.page = action.meta.arg.page + 1;
+                }
+                state.more = action.payload.length != 0 && action.payload.length == action.meta.arg.pageSize;
+            })
+            .addCase(fetchPostsByCategoryTypeAsync.rejected, (state, action) => {
                 state.status = "failed";
                 state.error = action.error.message || null;
             });

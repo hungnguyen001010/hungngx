@@ -47,6 +47,17 @@ export const getPostsByCategorys = async (cateogryIds: string[], type: number, p
     return data.data.listNewsPage;
 };
 
+export const getPostsByCategoryType = async (cateogryType: string, type: number, page: number, pageSize: number) => {
+    const lang = getLangClient();
+
+    const data = await getApiRequest<GetListPostResponse>(`/page/category/type/${cateogryType}?type=${type}&page=${page}&limit=${pageSize}`, { vLang: lang });
+
+    if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {
+        return [];
+    }
+    return data.data.listNewsPage;
+};
+
 export const getPostByWatcher = async (type: string, page: number, pageSize: number) => {
     const data = await getApiRequest<GetListPostResponse>(`/page/me/views?type=${type}&page=${page}&limit=${pageSize}`);
     if (!data || !data.success || !data.data) {
