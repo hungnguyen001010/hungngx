@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { ICategory } from "@/models/category";
 import { RootState, useAppDispatch } from "@/store/store";
 import { useSelector } from "react-redux";
-import { fetchPostsByCategoryIdAsync, fetchPostsByMutilCategoryIdAsync } from "@/action/postSlice";
+import { fetchPostsByCategoryTypeAsync } from "@/action/postSlice";
 import { Button } from "antd";
 import { PostAuthorSectionCard } from "@/components/PostAuthorSectionCard";
 import { useAuth } from "@/providers/auth";
@@ -21,8 +21,8 @@ const CategoryInfo = ({ category, categoryChild }: { category: ICategory; catego
 
     const handleFetchMoreItem = () => {
         dispatch(
-            fetchPostsByMutilCategoryIdAsync({
-                categoryIds: [category.categoryId]?.concat(categoryChild?.map(e => e.categoryId) || []),
+            fetchPostsByCategoryTypeAsync({
+                categoryType: "ENTERPRISE",
                 page: page,
                 pageSize: 18,
                 more: true,
@@ -32,8 +32,8 @@ const CategoryInfo = ({ category, categoryChild }: { category: ICategory; catego
 
     useEffect(() => {
         dispatch(
-            fetchPostsByMutilCategoryIdAsync({
-                categoryIds: [category.categoryId]?.concat(categoryChild?.map(e => e.categoryId) || []),
+            fetchPostsByCategoryTypeAsync({
+                categoryType: "ENTERPRISE",
                 page: 0,
                 pageSize: 18,
                 more: false,
