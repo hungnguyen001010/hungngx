@@ -14,7 +14,7 @@ import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { getLinkStatic } from "@/utils/url-utils";
 
 const Footer = ({ footerItems = [] }: { footerItems?: IMenu[] }) => {
-    const { isMobile, useOpen, t, gotoHome } = useAuth();
+    const { isMobile, useOpen, t, gotoHome, getLink } = useAuth();
     const footerList = subListTwo(footerItems);
     const items = [
         {
@@ -144,12 +144,12 @@ const Footer = ({ footerItems = [] }: { footerItems?: IMenu[] }) => {
                             <h4 className="text-sm font-semibold mb-2">{t("thaonk.support")}</h4>
                             <ul className="flex flex-col gap-[9px]">
                                 <li>
-                                    <a href="http://chat.vietnam.vn/chat" className="text-[#808080] text-sm hover:text-blue-600">
+                                    <a href="tel:+842438245630" target="_blank" className="text-[#808080] text-sm hover:text-blue-600">
                                         {t("thaonk.help_center")}
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="#" className="text-[#808080] text-sm hover:text-blue-600">
+                                    <a href={getLink(MAP_WEB_DOMAIN.VIETNAM, "/contact-us")} target="_blank" className="text-[#808080] text-sm hover:text-blue-600">
                                         {t("thaonk.send_fb")}
                                     </a>
                                 </li>
