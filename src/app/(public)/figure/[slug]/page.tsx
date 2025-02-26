@@ -4,6 +4,7 @@ import ClientCommopment from "./client";
 import { getMetaSeo } from "@/utils/metaseo-utils";
 import { LayoutMain } from "../../layout";
 import { getS3URL } from "@/utils/url-utils";
+import "./page.css";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
     if (!slug) {

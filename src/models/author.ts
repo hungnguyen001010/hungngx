@@ -34,6 +34,8 @@ export interface IUserProfileInfo {
     cccd?: string | null
     gender: string | null
     address?: string | null
+    gioithieu?: string | null
+    hoatdongnoibat?: { name: string; value: string }[] | null
 }
 
 export interface IAuthor {

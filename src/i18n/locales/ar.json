@@ -433,6 +433,11 @@
         "upcoming": "قادم",
         "has_taken_place": "تم"
     },
+    "new2": {
+        "introduce": "Introduce",
+        "hdnb": "Featured Activities",
+        "all_post": "Posts"
+    },
     "options": {
         "orgType": {
             "INDIVIDUAL": "فرد",

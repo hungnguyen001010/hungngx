@@ -433,6 +433,11 @@
         "upcoming": "近日開催",
         "has_taken_place": "終了済み"
     },
+    "new2": {
+        "introduce": "Introduce",
+        "hdnb": "Featured Activities",
+        "all_post": "Posts"
+    },
     "options": {
         "orgType": {
             "INDIVIDUAL": "個人",

@@ -398,6 +398,14 @@ h6 {
     letter-spacing: 0.5px;
 }
 
+.font-merr-firue {
+    font-family: Merriweather;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 27px;
+    letter-spacing: 0.5px;
+}
+
 .font-merr-body-3 {
     font-family: Merriweather !important;
     font-size: 19px;

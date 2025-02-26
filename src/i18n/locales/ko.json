@@ -206,7 +206,6 @@
             "update": "회원 정보 업데이트",
             "delete_msg": "이 회원을 삭제하시겠습니까?",
             "loading": "회원 정보를 불러오는 중...",
-
             "loading_error": "등록된 회원이 없습니다.",
             "error": "회원 목록을 불러오는 중 오류 발생"
         },
@@ -432,6 +431,11 @@
         "in_progress": "진행 중",
         "upcoming": "예정됨",
         "has_taken_place": "종료됨"
+    },
+    "new2": {
+        "introduce": "Introduce",
+        "hdnb": "Featured Activities",
+        "all_post": "Posts"
     },
     "options": {
         "orgType": {

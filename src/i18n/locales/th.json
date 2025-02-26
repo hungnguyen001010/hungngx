@@ -433,6 +433,11 @@
         "upcoming": "กำลังจะมาถึง",
         "has_taken_place": "จัดขึ้นแล้ว"
     },
+    "new2": {
+        "introduce": "Introduce",
+        "hdnb": "Featured Activities",
+        "all_post": "Posts"
+    },
     "options": {
         "orgType": {
             "INDIVIDUAL": "รายบุคคล",

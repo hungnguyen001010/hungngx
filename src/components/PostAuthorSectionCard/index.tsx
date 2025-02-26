@@ -17,12 +17,14 @@ export const PostAuthorSectionCard = ({
     className = null,
     isDisplayDestination = false,
     destination = null,
+    figure = false,
 }: {
     post: IPost;
     type?: number;
     className?: string | undefined;
     isDisplayDestination?: boolean;
     destination?: ICategory;
+    figure?: boolean;
 }) => {
     const { isMobile, useOpen, t, getLink } = useAuth();
     const dispatch = useAppDispatch();
@@ -44,7 +46,11 @@ export const PostAuthorSectionCard = ({
                     src={getS3URL(post.thumbUrl)}
                     alt={post.title}
                     loading="lazy"
-                    className={cn(`w-full object-cover cursor-pointer v-img rounded-[8px] h-[202px] md:h-[226px]`, className)}
+                    className={cn(
+                        `w-full object-cover cursor-pointer v-img rounded-[8px]`,
+                        className,
+                        figure ? "h-[193px] md:h-[135px]" : "h-[202px] md:h-[226px]",
+                    )}
                     style={{
                         height: "",
                     }}
@@ -73,7 +79,9 @@ export const PostAuthorSectionCard = ({
                 <div className="w-full flex-items-center gap-2">
                     <OrganizationAccount author={post?.author} className="gap-2 text-gray-900" />
                     <div className="bg-gray-400 rounded-[4px] w-1 min-w-1 h-1 min-h-1"></div>
-                    <span className="font-inter-time min-w-[80px] text-[#000000B2]" suppressHydrationWarning>{formatDate(post.tsPublished)}</span>
+                    <span className="font-inter-time min-w-[80px] text-[#000000B2]" suppressHydrationWarning>
+                        {formatDate(post.tsPublished)}
+                    </span>
                 </div>
             </div>
         </div>

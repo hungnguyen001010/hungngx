@@ -433,6 +433,11 @@
         "upcoming": "Bevorstehend",
         "has_taken_place": "Abgeschlossen"
     },
+    "new2": {
+        "introduce": "Introduce",
+        "hdnb": "Featured Activities",
+        "all_post": "Posts"
+    },
     "options": {
         "orgType": {
             "INDIVIDUAL": "Einzelperson",

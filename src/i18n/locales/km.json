@@ -433,6 +433,11 @@
         "upcoming": "នឹងកើតឡើង",
         "has_taken_place": "បានបញ្ចប់"
     },
+    "new2": {
+        "introduce": "Introduce",
+        "hdnb": "Featured Activities",
+        "all_post": "Posts"
+    },
     "options": {
         "orgType": {
             "INDIVIDUAL": "បុគ្គល",

@@ -206,7 +206,6 @@
             "update": "Cập nhập thành viên",
             "delete_msg": "Bạn có chắc là muốn xóa thành viên này không",
             "loading": "Đang tải thông tin thành viên",
-
             "loading_error": "Chưa có thành viên nào",
             "error": "Có lỗi trong quá trình tải danh sách thành viên"
         },
@@ -432,6 +431,11 @@
         "in_progress": "Đang diễn ra",
         "upcoming": "Sắp diễn ra",
         "has_taken_place": "Đã diễn ra"
+    },
+    "new2": {
+        "introduce": "Giới thiệu",
+        "hdnb": "Hoạt động nổi bật",
+        "all_post": "Bài viết"
     },
     "options": {
         "orgType": {

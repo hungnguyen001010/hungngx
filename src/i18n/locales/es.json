@@ -433,6 +433,11 @@
         "upcoming": "Próximamente",
         "has_taken_place": "Finalizado"
     },
+    "new2": {
+        "introduce": "Introduce",
+        "hdnb": "Featured Activities",
+        "all_post": "Posts"
+    },
     "options": {
         "orgType": {
             "INDIVIDUAL": "Individual",

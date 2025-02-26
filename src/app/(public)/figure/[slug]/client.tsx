@@ -9,7 +9,7 @@ import { fetchPostsByFigureAsync } from "@/action/postAuthorSlice";
 import { IAuthor, IRelation } from "@/models/author";
 import { Author } from "../ImageGrid";
 import EmptyData from "@/components/EmptyData";
-import { Button, notification } from "antd";
+import { Button, notification, Tabs, Timeline } from "antd";
 import { getS3URL } from "@/utils/url-utils";
 import { PostAuthorSectionCard } from "@/components/PostAuthorSectionCard";
 import { getLabelJob } from "@/common/options";
@@ -161,8 +161,43 @@ const ShowDetailPost = () => {
     return (
         <div className={"grid grid-cols-1 md:grid-cols-3 gap-4"}>
             {posts.map((post, idx) => {
-                return <PostAuthorSectionCard key={idx} post={post} />;
+                return <PostAuthorSectionCard key={idx} post={post} figure={true} />;
             })}
+        </div>
+    );
+};
+
+const ShowDetaiIintroduce = ({ gioithieu }: { gioithieu?: string }) => {
+    if (!gioithieu || gioithieu.length == 0) {
+        return <EmptyData text="Hiện tại không có lời giới thiệu nào để hiển thị" />;
+    }
+    return (
+        <div className="container post-detail-body">
+            <div
+                className={`ql-editor text-content`}
+                dangerouslySetInnerHTML={{
+                    __html: gioithieu?.replace(/\[ad_\d+\]/g, "")?.replace(/\[videopack id=".*?"](.+?)\[\/videopack]/g, (match, videoUrl) => {
+                        return `<video src="${videoUrl.trim()}" controls></video>`;
+                    }),
+                }}
+            ></div>
+        </div>
+    );
+};
+
+const ShowDetaiIHDTD = ({ hoatdongnoibat }: { hoatdongnoibat?: { name: string; value: string }[] }) => {
+    if (!hoatdongnoibat || hoatdongnoibat.length == 0) {
+        return <EmptyData text="Hiện tại không có hoạt động nổi bật nào để hiển thị" />;
+    }
+    return (
+        <div className="w-full mt-3">
+            <Timeline
+                mode={"left"}
+                items={hoatdongnoibat?.map(e => ({
+                    label: <p className="mb-0 font-merr-firue text-gray-800">{e.name}</p>,
+                    children: <p className="mb-0 finter-body-2 text-gray-500">{e.value}</p>,
+                }))}
+            />
         </div>
     );
 };
@@ -190,6 +225,8 @@ export default function ClientCommopment({ author }: { author: IAuthor }) {
     const relation = relations[userId] || { followerCount: 0, followingCount: 0, followed: false };
     const is_theodoi = relation?.followed;
 
+    console.log("author", author);
+
     return (
         <div className="w-full">
             <div className="w-full">
@@ -203,16 +240,26 @@ export default function ClientCommopment({ author }: { author: IAuthor }) {
                 </div>
             </div>
             <div className="w-full flex-center">
-                <div className="w-full mx-6 max-w-[760px]">
+                <div className="w-full mx-4 max-w-[760px]">
                     {isMobile ? <ShowTitleFigureMobile author={author} /> : <ShowTitleFigurePC author={author} />}
                     <div className="flex flex-col w-full">
-                        <div className="w-full">
-                            <p className="text-[#0B0C0D] font-inter-body-1-strong">{t("thaonk.all_rel_posts")}</p>
-                            <hr className="background: #D6D6D6 mb-6" />
-                            <section className="container mx-auto">
-                                <ShowDetailPost />
-                            </section>
-                        </div>
+                        <Tabs defaultActiveKey="1">
+                            <Tabs.TabPane key={"1"} tabKey="1" tab={t("new2.all_post")}>
+                                <div className="w-full">
+                                    <ShowDetailPost />
+                                </div>
+                            </Tabs.TabPane>
+                            <Tabs.TabPane key={"2"} tabKey="2" tab={t("new2.introduce")}>
+                                <div className="w-full">
+                                    <ShowDetaiIintroduce gioithieu={author?.info?.gioithieu} />
+                                </div>
+                            </Tabs.TabPane>
+                            <Tabs.TabPane key={"3"} tabKey="3" tab={t("new2.hdnb")}>
+                                <div className="w-full">
+                                    <ShowDetaiIHDTD hoatdongnoibat={author?.info?.hoatdongnoibat} />
+                                </div>
+                            </Tabs.TabPane>
+                        </Tabs>
                     </div>
                 </div>
             </div>

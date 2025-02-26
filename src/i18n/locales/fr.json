@@ -438,5 +438,10 @@
         "in_progress": "En cours",
         "upcoming": "À venir",
         "has_taken_place": "Terminé"
+    },
+    "new2": {
+        "introduce": "Introduce",
+        "hdnb": "Featured Activities",
+        "all_post": "Posts"
     }
 }
