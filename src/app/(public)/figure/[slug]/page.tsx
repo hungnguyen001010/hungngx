@@ -5,6 +5,7 @@ import { getMetaSeo } from "@/utils/metaseo-utils";
 import { LayoutMain } from "../../layout";
 import { getS3URL } from "@/utils/url-utils";
 import "./page.css";
+import { getPostsByFigure } from "@/modules/pages/get-post";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
     if (!slug) {
@@ -46,9 +47,11 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
         return notFound();
     }
 
+    const posts = await getPostsByFigure(author.userId, 0, 18);
+
     return (
         <LayoutMain>
-            <ClientCommopment author={author} />
+            <ClientCommopment author={author} posts={posts} />
         </LayoutMain>
     );
 }

@@ -124,6 +124,17 @@ export const getPostByFigures = async (users: string, limit: number = 10) => {
     return data.data.docs;
 };
 
+export const getPostsByFigure = async (userId: number, page: number, pageSize: number) => {
+
+    const data = await getApiRequest<GetListPostResponse>(`/page/figure/${userId}?page=${page}&limit=${pageSize}`, { vLang: getLang() });
+    console.log('data', data)
+
+    if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {
+        return [];
+    }
+    return data.data.listNewsPage;
+};
+
 export const getPostAll = async (
     page: number = 0,
     limit: number = 500,

@@ -5,7 +5,7 @@ import { useAuth } from "@/providers/auth";
 import { RootState, useAppDispatch } from "@/store/store";
 import { useEffect } from "react";
 import { useSelector } from "react-redux";
-import { fetchPostsByFigureAsync } from "@/action/postAuthorSlice";
+import { fetchPostsByFigureAsync, updatePosts } from "@/action/postAuthorSlice";
 import { IAuthor, IRelation } from "@/models/author";
 import { Author } from "../ImageGrid";
 import EmptyData from "@/components/EmptyData";
@@ -13,6 +13,8 @@ import { Button, notification, Tabs, Timeline } from "antd";
 import { getS3URL } from "@/utils/url-utils";
 import { PostAuthorSectionCard } from "@/components/PostAuthorSectionCard";
 import { getLabelJob } from "@/common/options";
+import { IPost } from "@/models/post";
+import { fetchPostsByAuthorIdAsync } from "@/action/postSlice";
 
 export const AuthorTitle = ({ author, relation }: { author: IAuthor; relation: IRelation }) => {
     const { t } = useAuth();
@@ -152,17 +154,43 @@ const ShowTitleFigureMobile = ({ author }: { author: IAuthor }) => {
         </div>
     );
 };
-const ShowDetailPost = () => {
-    const { posts } = useSelector((state: RootState) => state.postAuthor);
+const ShowDetailPost = ({ author, posts }: { author: IAuthor; posts: IPost[] }) => {
+    const postNews = useSelector((state: RootState) => state.postAuthor.posts);
+    const moreNew = useSelector((state: RootState) => state.postAuthor.more);
+    const page = useSelector((state: RootState) => state.postAuthor.page);
+    const pageSize = useSelector((state: RootState) => state.postAuthor.pageSize);
+    const status = useSelector((state: RootState) => state.postAuthor.status);
+    const more = posts?.length >= 18;
+    const { statusUser, isMobile, t } = useAuth();
 
-    if (!posts || posts.length == 0) {
-        return <EmptyData text="Hiện tại không có tin tức nào để hiển thị" />;
-    }
+    const dispatch = useAppDispatch();
+
+    const handleFetchMoreItem = () => {
+        dispatch(fetchPostsByFigureAsync({ userId: author.userId, page: page, pageSize: pageSize }));
+    };
+
     return (
-        <div className={"grid grid-cols-1 md:grid-cols-3 gap-4"}>
-            {posts.map((post, idx) => {
-                return <PostAuthorSectionCard key={idx} post={post} figure={true} />;
-            })}
+        <div className="w-full">
+            <div className={"grid grid-cols-1 md:grid-cols-3 gap-4"}>
+                {posts.map((post, idx) => {
+                    return <PostAuthorSectionCard key={idx} post={post} figure={true} />;
+                })}
+                {postNews.map((item, index) => {
+                    return <PostAuthorSectionCard key={index} post={item} />;
+                })}
+            </div>
+            {posts?.length == 0 && <EmptyData text="Không tìm thấy bài viết nào" />}
+            {more && moreNew && (
+                <Button
+                    color="primary"
+                    variant="filled"
+                    className="px-4 py-2 rounded-md flex mx-auto justify-center mt-1 mb-6"
+                    loading={status == "init" || status == "loading" || status == "moreloading"}
+                    onClick={handleFetchMoreItem}
+                >
+                    {t("share.seen_more")}
+                </Button>
+            )}
         </div>
     );
 };
@@ -202,12 +230,11 @@ const ShowDetaiIHDTD = ({ hoatdongnoibat }: { hoatdongnoibat?: { name: string; v
     );
 };
 
-export default function ClientCommopment({ author }: { author: IAuthor }) {
+export default function ClientCommopment({ author, posts }: { author: IAuthor; posts: IPost[] }) {
     const dispatch = useAppDispatch();
     const { relations, status: statusRelationAuthor } = useSelector((state: RootState) => state.relation);
-    const { events, status: statusEventAuthor } = useSelector((state: RootState) => state.eventAuthor);
 
-    const { statusUser, profile, useActionPermisson, isMobile, t } = useAuth();
+    const { statusUser, isMobile, t } = useAuth();
     const userId = author?.userId;
 
     useEffect(() => {
@@ -215,8 +242,11 @@ export default function ClientCommopment({ author }: { author: IAuthor }) {
             return;
         }
         dispatch(fetchRelationAuthorEventAsync({ id: userId }));
-        dispatch(fetchPostsByFigureAsync({ userId: userId, page: 0, pageSize: 18 }));
     }, [userId, statusUser, dispatch]);
+
+    useEffect(() => {
+        dispatch(updatePosts({ more: posts?.length < 18, page: 1, pageSize: 18 }));
+    }, [dispatch, posts]);
 
     if (!userId) {
         return <div className="flex flex-col justify-between items-center container mx-auto gap-3 w-[400px]"></div>;
@@ -224,8 +254,6 @@ export default function ClientCommopment({ author }: { author: IAuthor }) {
 
     const relation = relations[userId] || { followerCount: 0, followingCount: 0, followed: false };
     const is_theodoi = relation?.followed;
-
-    console.log("author", author);
 
     return (
         <div className="w-full">
@@ -245,9 +273,7 @@ export default function ClientCommopment({ author }: { author: IAuthor }) {
                     <div className="flex flex-col w-full">
                         <Tabs defaultActiveKey="1">
                             <Tabs.TabPane key={"1"} tabKey="1" tab={t("new2.all_post")}>
-                                <div className="w-full">
-                                    <ShowDetailPost />
-                                </div>
+                                <ShowDetailPost author={author} posts={posts} />
                             </Tabs.TabPane>
                             <Tabs.TabPane key={"2"} tabKey="2" tab={t("new2.introduce")}>
                                 <div className="w-full">

@@ -109,6 +109,13 @@ const postAuthorSlice = createSlice({
             state.posts = [];
             state.page = 0;
         },
+        updatePosts: (state, action) => {
+            state.status = "succeeded";
+            state.posts = [];
+            state.page = action.payload?.page || 1;
+            state.pageSize = action.payload?.pageSize || 6;
+            state.more = action.payload?.more || true;
+        },
     },
     extraReducers: builder => {
         builder
@@ -182,5 +189,5 @@ const postAuthorSlice = createSlice({
     },
 });
 
-export const { reSetEvents } = postAuthorSlice.actions;
+export const { reSetEvents, updatePosts } = postAuthorSlice.actions;
 export default postAuthorSlice;
