@@ -113,6 +113,10 @@
     word-break: break-word;
 }
 
+.text-content figure {
+    max-width: calc(100vw - 32px); 
+}
+
 .text-content table {
     max-width: calc(100vw - 32px); 
 }
