@@ -327,6 +327,22 @@ h6 {
     line-height: 34.4px;
 }
 
+.font-inter-figure-name {
+    font-family: Inter;
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 15.6px;
+    letter-spacing: 0px;
+}
+
+.font-inter-figure-role {
+    font-family: Inter;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 15.6px;
+    letter-spacing: 0px;
+}
+
 .font-merr-title {
     font-family: Merriweather;
     font-size: 19px;

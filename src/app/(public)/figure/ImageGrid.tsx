@@ -27,8 +27,9 @@ export const Author: React.FC<AuthorProps> = ({ imageUrl, name, role, onClick })
                     background: "white",
                 }}
             />
-            <div className="grow shrink self-start mt-3 w-[171px]">
-                {name} ({role})
+            <div className="flex flex-col mt-1 w-[171px]">
+                <h3 className="mb-0 font-inter-figure-name text-gray-900">{name}</h3>
+                <p className="mb-0 font-inter-figure-role text-gray-600">({role})</p>
             </div>
         </div>
     );
@@ -49,7 +50,7 @@ export const ImageGrid = ({ posts }: { posts: IPost[] }) => {
                             useOpen(MAP_WEB_DOMAIN.POST, post.slug, "_self");
                         }}
                     />
-                    <div className="flex flex-col w-full h-[106px]">
+                    <div className="flex flex-col w-full h-[113px]">
                         <Author
                             imageUrl={getS3URL(post.figure?.avatarUrl)}
                             name={post.figure?.displayName}
@@ -59,7 +60,7 @@ export const ImageGrid = ({ posts }: { posts: IPost[] }) => {
                             }}
                         />
                         <div
-                            className="flex flex-col w-full text-base font-semibold text-gray-900 h-[71px] cursor-pointer"
+                            className="flex flex-col w-full text-base font-semibold text-gray-900 h-[78px] cursor-pointer"
                             onClick={() => {
                                 useOpen(MAP_WEB_DOMAIN.POST, post.slug, "_self");
                             }}
@@ -74,32 +75,35 @@ export const ImageGrid = ({ posts }: { posts: IPost[] }) => {
 };
 
 export const ImageHero = ({ post }: { post: IPost }) => {
-    const { useOpen } = useAuth();
+    const { useOpen, getLink } = useAuth();
     return (
         <div className="flex flex-wrap gap-5 w-full h-[670px] max-md:max-w-full">
-            <article className="flex flex-col bg-white rounded-lg max-w-full">
+            <article className="relative flex flex-col bg-white rounded-lg max-w-full">
                 <img
                     src={post.thumbUrl || "https://cdn.vietnam.vn/wp-content/uploads/2024/12/307174817-192089496555314-3083091698311674979-n-55633.jpg"}
                     alt={post.title}
-                    className={`object-contain w-full rounded aspect-[1.78] h-[670px] max-md:max-w-full object-cover cursor-pointer`}
+                    className={`object-contain w-full rounded aspect-[1.78] h-[670px] bg-gradient-to-t from-black to-transparent opacity-75 max-md:max-w-full object-cover cursor-pointer`}
                     onClick={() => {
                         useOpen(MAP_WEB_DOMAIN.POST, post.slug, "_self");
                     }}
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-75"></div>
                 <div
-                    className="flex-justify-end flex-col p-[24px] gap-2 h-[670px]"
+                    className="flex-justify-end flex-col p-[24px] ga600p-2 h-[670px]"
                     style={{
                         position: "absolute",
                     }}
                 >
                     <div className="flex flex-col text-base font-semibold text-gray-900">
                         <h2
-                            className="overflow-hidden flex-1 shrink gap-2.5 self-stretchfont-inter-28px text-white max-w-[564px] cp-hover"
+                            className="overflow-hidden v-link flex-1 shrink gap-2.5 self-stretch font-inter-28px text-white max-w-[564px] cp-hover"
                             onClick={() => {
                                 useOpen(MAP_WEB_DOMAIN.POST, post.slug, "_self");
                             }}
                         >
-                            {post?.title}
+                            <a className="v-link font-inter-28px" href={getLink(MAP_WEB_DOMAIN.POST, post.slug)} target="_self">
+                                {post?.title}
+                            </a>
                         </h2>
                     </div>
                     <div className="flex text-sm text-gray-500" style={{ alignItems: "center" }}>
@@ -133,7 +137,7 @@ export const CelebrityCard = ({ celebrity }: { celebrity: IAuthor }) => {
 
     return (
         <div
-            className="flex flex-col flex-1 shrink basis-0"
+            className="flex flex-col flex-1 shrink basis-0 cp-hover"
             onClick={() => {
                 useOpen(MAP_WEB_DOMAIN.FIGURE, celebrity?.userName, "_self");
             }}
