@@ -5,7 +5,7 @@ import { useAuth } from "@/providers/auth";
 import { RootState, useAppDispatch } from "@/store/store";
 import { useEffect } from "react";
 import { useSelector } from "react-redux";
-import { fetchPostsByFigureAsync, updatePosts } from "@/action/postAuthorSlice";
+import { fetchMorePostsByFigureAsync, fetchPostsByFigureAsync, updatePosts } from "@/action/postAuthorSlice";
 import { IAuthor, IRelation } from "@/models/author";
 import { Author } from "../ImageGrid";
 import EmptyData from "@/components/EmptyData";
@@ -166,7 +166,7 @@ const ShowDetailPost = ({ author, posts }: { author: IAuthor; posts: IPost[] }) 
     const dispatch = useAppDispatch();
 
     const handleFetchMoreItem = () => {
-        dispatch(fetchPostsByFigureAsync({ userId: author.userId, page: page, pageSize: pageSize }));
+        dispatch(fetchMorePostsByFigureAsync({ userId: author.userId, page: page, pageSize: pageSize }));
     };
 
     return (
@@ -176,7 +176,7 @@ const ShowDetailPost = ({ author, posts }: { author: IAuthor; posts: IPost[] }) 
                     return <PostAuthorSectionCard key={idx} post={post} figure={true} />;
                 })}
                 {postNews.map((item, index) => {
-                    return <PostAuthorSectionCard key={index} post={item} />;
+                    return <PostAuthorSectionCard key={index} post={item} figure={true} />;
                 })}
             </div>
             {posts?.length == 0 && <EmptyData text="Không tìm thấy bài viết nào" />}
