@@ -43,7 +43,7 @@ const WebsiteSidebarItem = ({ isHovered, item }: { isHovered: boolean; item: IMe
 
     return (
         <div className="flex-items-center w-full flex-col hover:text-blue-900">
-            <div className={`w-full justify-between items-center h-10 ${isHovered ? "flex" : "hidden"} `}>
+            <div className={`w-full justify-between items-center py-2 ${isHovered ? "flex" : "hidden"} `}>
                 <h3 className="mb-0 text-[#1E1E1E]">
                     <a
                         className="v-link-title-new finter-news"
@@ -60,7 +60,7 @@ const WebsiteSidebarItem = ({ isHovered, item }: { isHovered: boolean; item: IMe
             <div className={`flex flex-col justify-center w-[212px] finter-news text-[#1E1E1E] ${isNews && isHovered ? "flex" : "hidden"}`}>
                 {item?.children?.map((e, idx) => {
                     return (
-                        <div key={idx} className="cp-hover flex-items-center gap-2 py-2 px-4 h-10 odd:bg-[#F5F5F5] even:bg-white">
+                        <div key={idx} className="cp-hover flex-items-center gap-2 py-2 px-4 odd:bg-[#F5F5F5] even:bg-white">
                             <ItemChild />
                             <h3 className="mb-0 text-[#1E1E1E]">
                                 <a
