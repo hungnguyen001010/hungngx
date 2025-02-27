@@ -96,9 +96,10 @@ const Sidebar = ({
         };
     }
 
+    let menuCustomSideMain = null;
     if (pageSidebar && pageSidebar.type && pageSidebar.type != "OFF") {
         if (pageSidebar.type == "CUSTOM") {
-            menuCustomSide = {
+            menuCustomSideMain = {
                 name: pageSidebar?.custom?.label,
                 value: pageSidebar?.custom?.linkUrl,
                 domain: pageSidebar?.custom?.domain == "happy" ? MAP_WEB_DOMAIN.HAPPY : MAP_WEB_DOMAIN.VIETNAM,
@@ -119,7 +120,8 @@ const Sidebar = ({
         }
     }
 
-    const menuCustom = menuSidebar ||
+    const menuCustom = menuCustomSideMain ||
+        menuSidebar ||
         menuCustomSide || {
             name: "News",
             value: "/category/news",
