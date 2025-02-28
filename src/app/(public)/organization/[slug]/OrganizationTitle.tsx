@@ -1,7 +1,6 @@
 "use client";
 
 import { fetchRelationAuthorEventAsync, postRelationFollowByAuthorIdAsync, postRelationUnfollowByAuthorIdAsync } from "@/action/relationAuthorSlice";
-import { addFollowByAuthor, deleteFollowByAuthor } from "@/modules/interactions/get-follow-client";
 import { useAuth } from "@/providers/auth";
 import { RootState, useAppDispatch } from "@/store/store";
 import { Button, notification, Tabs, TabsProps } from "antd";

@@ -36,14 +36,3 @@ export const getEvents = async (date?: string) => {
     }
     return data.data.listEvent;
 };
-
-export const getEventsByAuthor = async (authorId: string) => {
-    const lang = await getLang();
-
-    const data = await getApiRequest<ListEventResponse>("/events?where%5Bor%5D%5B0%5D%5Band%5D%5B0%5D%5Bauthors%5D%5Bequals%5D%5B0%5D=" + authorId, { vLang: lang });
-
-    if (!data || !data.success || !data.data || !data.data || !data.data.docs) {
-        return [];
-    }
-    return data.data.docs || [];
-};

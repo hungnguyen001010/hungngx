@@ -44,17 +44,6 @@ export const getAuthorFigureByUsername = async (username: string) => {
     return data.data.author;
 };
 
-export const getAuthorBySlug = async (slug: string) => {
-    const lang = await getLang();
-
-    const data = await getApiRequest<ListUserResponse>("/users/?where[slug][equals]=" + slug, { vLang: lang });
-
-    if (!data || !data.success || !data.data || !data.data.docs) {
-        return null;
-    }
-    return data.data.docs[0];
-};
-
 export const getTopOrganization = async () => {
     const lang = await getLang();
 

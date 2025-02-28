@@ -20,7 +20,7 @@ export const getCommentByPostId = async (postId: string, type: string) => {
 };
 
 export const addCommentByPostId = async (postId: string, type: string, textComment: string, parentId: string) => {
-    const data = await postApiRequest<PostCommentResponse>(`/comment/add`, {
+    const data = await postApiRequest<PostCommentResponse>(`/action/comment/add`, {
         body: {
             postId,
             type,
@@ -36,9 +36,9 @@ export const addCommentByPostId = async (postId: string, type: string, textComme
 };
 
 export const postLikeComments = (submissionId: string) => {
-    return postApiRequest<RelationResponse>(`/comment/like/${submissionId}`);
+    return postApiRequest<RelationResponse>(`/action/comment/like/${submissionId}`);
 };
 
 export const postUnlikeComments = (submissionId: string) => {
-    return postApiRequest<RelationResponse>(`/comment/unlike/${submissionId}`);
+    return postApiRequest<RelationResponse>(`/action/comment/unlike/${submissionId}`);
 };
