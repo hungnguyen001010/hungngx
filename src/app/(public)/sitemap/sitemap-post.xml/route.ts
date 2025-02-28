@@ -6,7 +6,7 @@ import { getLinkByLang } from "@/utils/url-utils";
 import { getLang } from "@/utils/vlang";
 import { NextResponse } from "next/server";
 
-const startDate = new Date("2024-01-01"); // Ngày bắt đầu
+const startDate = new Date("2023-01-01"); // Ngày bắt đầu
 
 export async function GET() {
     // <?xml version="1.0" encoding="UTF-8"?>
