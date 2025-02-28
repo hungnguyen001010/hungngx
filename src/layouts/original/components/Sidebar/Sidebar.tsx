@@ -117,6 +117,10 @@ const Sidebar = ({
                     })),
                 })),
             };
+        } else {
+            if (pageSidebar.type == "DEFAULT") {
+                menuCustomSideMain = menuCustomSide;
+            }
         }
     }
 
