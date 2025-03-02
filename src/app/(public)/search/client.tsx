@@ -28,10 +28,10 @@ const categoryFilterOptions = [
 
 const articleTypeFilterOptions = [
     { value: "", label: "Tất cả" },
-    { value: "article", label: "Bài viết" },
-    { value: "photo", label: "Ảnh" },
-    { value: "video", label: "Video" },
-    { value: "event", label: "Sự kiện" },
+    { value: "ARTICLE", label: "Bài viết" },
+    { value: "IMAGE", label: "Ảnh" },
+    { value: "VIDEO", label: "Video" },
+    { value: "EVENT", label: "Sự kiện" },
 ];
 
 const ClientCommopment = () => {

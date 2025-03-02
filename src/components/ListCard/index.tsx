@@ -16,10 +16,9 @@ const { Meta } = Card;
 const { Text } = Typography;
 
 const ListItem = ({ post, type, isShowBottomIcon = true, newTab = false }: { post: IPost; type: string; isShowBottomIcon?: boolean; newTab?: boolean }) => {
-    const { isMobile, useOpen } = useAuth();
+    const { isMobile, useOpen, usePopupShareLink, getLink } = useAuth();
     const dispatch = useAppDispatch();
 
-    const { usePopupShareLink, getLink } = useAuth();
     const handleBookmark = () => {
         if (post.bookmark) {
             dispatch(postDeleteBookmarkAsync({ id: post.id, type }));
@@ -49,22 +48,28 @@ const ListItem = ({ post, type, isShowBottomIcon = true, newTab = false }: { pos
                         />
                     }
                     title={
-                        <div
-                            className={`mb-4 cp-hover max-h-[60px] whitespace-normal`}
+                        <h3
+                            className={`mb-4 v-link cp-hover max-h-[60px] whitespace-normal`}
                             onClick={() => useOpen(MAP_WEB_DOMAIN.POST, post.slug, newTab ? "_blank" : "_self")}
                         >
-                            {post.title}
-                        </div>
+                            <a
+                                className="v-link"
+                                href={getLink(MAP_WEB_DOMAIN.POST, post.slug, newTab ? "_blank" : "_self")}
+                                target={newTab ? "_blank" : "_self"}
+                            >
+                                {post.title}
+                            </a>
+                        </h3>
                     }
                     description={
                         <div className="flex items-center justify-between">
                             <div
                                 className="flex flex-row flex-items-center gap-2 cp-hover"
                                 onClick={() => {
-                                    useOpen(MAP_WEB_DOMAIN.AUTHOR, post?.author?.userName, newTab ? "_blank" : "_self")
+                                    useOpen(MAP_WEB_DOMAIN.AUTHOR, post?.author?.userName, newTab ? "_blank" : "_self");
                                 }}
                             >
-                                <img loading="lazy" src={getS3URL(post.author?.avatarUrl)} className="w-6 h-6" alt=""/>
+                                <img loading="lazy" src={getS3URL(post.author?.avatarUrl)} className="w-6 h-6" alt="" />
                                 <Text className="text-gray-400 font-inter-by" suppressHydrationWarning>
                                     {post.author?.displayName} • {formatDate(post.tsPublished)}
                                 </Text>
@@ -76,7 +81,10 @@ const ListItem = ({ post, type, isShowBottomIcon = true, newTab = false }: { pos
                                     ) : (
                                         <OutlineBookmarkIcon className="w-5 h-5 cursor-pointer" onClick={handleBookmark} />
                                     )}
-                                    <ShareIcon className="w-5 h-5 cp-hover" onClick={() => usePopupShareLink(getLink(MAP_WEB_DOMAIN.POST, post.slug, '_blank'))} />
+                                    <ShareIcon
+                                        className="w-5 h-5 cp-hover"
+                                        onClick={() => usePopupShareLink(getLink(MAP_WEB_DOMAIN.POST, post.slug, "_blank"))}
+                                    />
                                 </div>
                             )}
                         </div>

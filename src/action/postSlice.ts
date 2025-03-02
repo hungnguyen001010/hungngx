@@ -127,7 +127,7 @@ export const fetchPostBySearchText = createAsyncThunk<GetListPostResponse, { sea
     "search/fetchPostBySearchText",
     async ({ search, page, pageSize }, thunkApi) => {
         try {
-            const data = await getPostsBySearchText(search?.text, search?.time, search?.category, page, pageSize);
+            const data = await getPostsBySearchText(search?.text, search?.time, search?.category,search?.type, page, pageSize);
             if (data == null) {
                 return {
                     listNewsPage: [],
@@ -164,6 +164,7 @@ const postSlice = createSlice({
             state.posts = [];
             state.page = 0;
             state.status = "succeeded";
+            state.more = false;
         },
     },
     extraReducers: builder => {

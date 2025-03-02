@@ -85,8 +85,12 @@ export const getPostsByTag = async (tagId: string, page: number, pageSize: numbe
     return data.data.listNewsPage;
 };
 
-export const getPostsBySearchText = async (search: string, time: string, category: string, page: number, pageSize: number) => {
+export const getPostsBySearchText = async (search: string, time: string, category: string, thumbType: string, page: number, pageSize: number) => {
     const lang = getLangClient();
+
+    if(thumbType && thumbType.length > 0 && thumbType != "VIDEO" && thumbType != "IMAGE") {
+        thumbType = "";
+    }
 
     const data = await getApiRequest<GetListPostResponse>(
         `/page/search/search-text?text=${encodeURIComponent(search)}&time=${time}&category=${category}&page=${page}&limit=${pageSize}`,
