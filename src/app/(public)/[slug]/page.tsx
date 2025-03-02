@@ -82,8 +82,6 @@ export default async function Page({
         return notFound();
     }
 
-    console.log("searchParams", isPreview);
-
     const postDetail = await getPostBySlug(slug, isPreview);
 
     if (!postDetail) {

@@ -10,6 +10,7 @@ interface ApiRequestOptions {
   pathParams?: Record<string, string>;
   timeout?: number;
   cache?: RequestCache;
+  noCache?: boolean;
   next?: NextFetchRequestConfig | undefined;
   signal?: AbortSignal;
   vLang?: string;
@@ -23,11 +24,11 @@ interface ApiRequestOptions {
  * @returns A promise that resolves to the API response
  */
 export const makeApiRequest = async <T>(endpoint: string, options: ApiRequestOptions = {}): Promise<ApiResponse<T>> => {
-  const { method = 'GET', headers = {}, body, queryParams, vLang, cache } = options;
+  const { method = 'GET', headers = {}, body, queryParams, vLang, cache , noCache } = options;
   let { next } = options;
 
   if (process.env.NODE_ENV !== 'development') {
-    if (!cache && !next) {
+    if (!cache && !next && !noCache) {
       next = {
         revalidate: 300
       }
