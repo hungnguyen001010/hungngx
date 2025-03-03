@@ -120,6 +120,8 @@ div.ant-timeline-item-head {
 
 .text-content {
     padding: 0px !important;
+    white-space: normal;
+    overflow-wrap: break-word;
 }
 
 .text-content p {
