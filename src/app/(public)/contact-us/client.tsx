@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
 const ClientCommopment = () => {
     const [open, setOpen] = useState<boolean>(false);
     const [msg, setMsg] = useState<string>("Failed to send email");
-    const { t } = useAuth();
+    const { t, lang } = useAuth();
     const onFinish = async values => {
         console.log("Received values from form: ", values);
         try {
@@ -36,6 +36,9 @@ const ClientCommopment = () => {
     const handleCancel = () => {
         setOpen(false);
     };
+
+    const currentLang = lang ? lang : "vi";
+
     return (
         <div className="container mt-8 mx-auto w-full px-4 sm:px-6 lg:px-8">
             <Row gutter={[24, 24]} className="flex-col lg:flex-row">
@@ -80,7 +83,7 @@ const ClientCommopment = () => {
                     <div>
                         {/* Embed the map here, e.g., using Google Maps iframe */}
                         <iframe
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3724.4142251255653!2d105.80341107751887!3d21.01610558820859!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135ab60a00d6f63%3A0x453c33d0aae206b0!2zMTE1IMSQLiBUcuG6p24gRHV5IEjGsG5nLCBUcnVuZyBIb8OgLCBD4bqndSBHaeG6pXksIEjDoCBO4buZaSwgVmnhu4d0IE5hbQ!5e0!3m2!1svi!2s!4v1737515326729!5m2!1svi!2s"
+                            src={`https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3724.4142251255653!2d105.80341107751887!3d21.01610558820859!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135ab60a00d6f63%3A0x453c33d0aae206b0!2zMTE1IMSQLiBUcuG6p24gRHV5IEjGsG5nLCBUcnVuZyBIb8OgLCBD4bqndSBHaeG6pXksIEjDoCBO4buZaSwgVmnhu4d0IE5hbQ!5e0!3m2!1s${currentLang}!2s!4v1737515326729!5m2!1s${currentLang}!2s`}
                             width="100%"
                             height="450"
                             style={{ border: 0 }}

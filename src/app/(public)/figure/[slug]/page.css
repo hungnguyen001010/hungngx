@@ -143,6 +143,11 @@ div.ant-timeline-item-head {
     max-width: calc(100vw - 32px);
 }
 
+.content-auth-nld-com-vn {
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+
 @media (max-width: 768px) {
     .content-auth-vietnamnow img{
         width: 100% !important;
