@@ -28,8 +28,8 @@ export default function ModelLogin() {
     return (
         <Modal closeIcon={false} open={loginModal.open} onClose={handleCancel} onCancel={handleCancel} width={"544px"} footer={null}>
             <div className="flex flex-col flex-center">
-                <h2 className="modal-title finter-6-mediun text-gray-900 text-center">Đăng nhập để bình chọn</h2>
-                <p className="modal-content finter-left text-gray-500 text-center">Bạn cần đăng nhập để thực hiện bình chọn.</p>
+                <h2 className="modal-title finter-6-mediun text-gray-900 text-center">Đăng nhập để thực hiện</h2>
+                <p className="modal-content finter-left text-gray-500 text-center">Bạn cần đăng nhập để thực hiện thao tác này.</p>
                 <p
                     className="modal-content finter-left text-gray-500 text-center"
                     style={{
