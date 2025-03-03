@@ -10,6 +10,15 @@ import {
     NEXT_PUBLIC_CDN_STATIC,
 } from "@/common/constant";
 
+
+export function decodeTitle(title?: string): string {
+    return title.replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&apos;");
+}
+
 export function getS3URL(url?: string): string {
     if (!url) {
         return "";
@@ -17,6 +26,12 @@ export function getS3URL(url?: string): string {
     if (url.startsWith("http://103.168.58.210:9010/vietnam")) {
         return url.replace("http://103.168.58.210:9010/vietnam", NEXT_PUBLIC_S3_URL);
     }
+
+    const match = url.match(/<iframe.*?src=["']([^"']+)["']/);
+    if (match) {
+        return match[1]; // Trả về giá trị của src
+    }
+
     if (url.startsWith("happy/")) {
         return url.replace("happy/", NEXT_PUBLIC_S3_URL + "/happy/");
     }

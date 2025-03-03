@@ -1,7 +1,7 @@
 import { MAP_WEB_DOMAIN, PUBLIC_DOMAIN_BASE, PUBLIC_DOMAIN_WEB } from "@/common/constant";
 import { getCategoryAll } from "@/modules/categories/get-category";
 import { getPostAll } from "@/modules/pages/get-post";
-import { getLinkByLang, getS3URL, isLinkS3URL } from "@/utils/url-utils";
+import { decodeTitle, getLinkByLang, getS3URL, isLinkS3URL } from "@/utils/url-utils";
 import { getLang } from "@/utils/vlang";
 import { NextApiRequest, NextApiResponse } from "next";
 import { NextResponse } from "next/server";
@@ -27,7 +27,7 @@ export async function GET(req: Request) {
                     page.thumbType == "VIDEO" && isLinkS3URL(getS3URL(page.thumbVideo))
                         ? `<video:video>
                     ${isLinkS3URL(getS3URL(page.thumbUrl)) ? `<video:thumbnail_loc>${getS3URL(page.thumbUrl)}</video:thumbnail_loc>` : ``}
-                    <video:title>![CDATA[ ${page.title} ]]</video:title>
+                    <video:title>![CDATA[ ${decodeTitle(page.title)} ]]</video:title>
                     <video:content_loc>${getS3URL(page.thumbVideo)}</video:content_loc>
                     <video:player_loc>${getS3URL(page.thumbVideo)}</video:player_loc>
                    ${ page.author?.displayName ? `<video:uploader>${getS3URL(page.author?.displayName)}</video:uploader>` : ``}
