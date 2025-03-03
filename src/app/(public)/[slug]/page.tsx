@@ -94,7 +94,7 @@ export default async function Page({
 
     const events = await getEventTops();
 
-    const postImg = await getPostByCategory("55a162cb88a448e896ffe3eee6d2ecdb", 4);
+    const postImg = await getPostByCategory("55a162cb88a448e896ffe3eee6d2ecdb", 6);
 
     const postsVideo = await getPostByCategory("7d11554a79a34e10a4fa77bb2bdc7204", 4);
 
