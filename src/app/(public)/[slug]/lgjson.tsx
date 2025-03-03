@@ -86,12 +86,14 @@ const LDJson = ({ postDetail }: { postDetail: IPostDetail }) => {
                         __html: JSON.stringify(mainEntity),
                     }}
                 />
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{
-                        __html: JSON.stringify(BreadcrumbList),
-                    }}
-                />
+                {itemListElement && itemListElement.length > 0 && (
+                    <script
+                        type="application/ld+json"
+                        dangerouslySetInnerHTML={{
+                            __html: JSON.stringify(BreadcrumbList),
+                        }}
+                    />
+                )}
             </React.Fragment>
         );
     });
