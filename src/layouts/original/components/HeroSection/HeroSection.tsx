@@ -40,14 +40,20 @@ const HeroSection = ({ posts }: { posts: IPost[] }) => {
             </Slider>
             <div
                 className="absolute left-0 top-0 w-[56px] h-full flex-items-center z-1 cp-hover"
-                onClick={() => (document.querySelector(".hero-section .slick-prev") as HTMLElement)?.click()}
+                onClick={() => {
+                    document.querySelectorAll(".hero-section .slick-prev").forEach(prev => {
+                        (prev as HTMLElement).click();
+                    });
+                }}
             >
                 <ChevronLeftIcon className="w-14 h-14 text-white rounded-full p-2 cursor-pointer" />
             </div>
             <div
                 className="absolute right-0 top-0 w-[56px] h-full flex-items-center z-1 cp-hover"
                 onClick={() => {
-                    (document.querySelector(".hero-section .slick-next") as HTMLElement)?.click()
+                    document.querySelectorAll(".hero-section .slick-next").forEach(next => {
+                        (next as HTMLElement).click();
+                    });
                 }}
             >
                 <ChevronRightIcon className="w-14 h-14 text-white rounded-full p-2 cursor-pointer" />

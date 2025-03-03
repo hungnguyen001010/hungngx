@@ -88,10 +88,13 @@ export default async function Page({
         return notFound();
     }
 
-    const postHeros = (await getPostByCategories(["0599256757e84a2b9506a0d7367f24a2", "a06d17f7097845f99f398a3072c3c1fd"], 6))?.sort(
-        (a, b) => 0.5 - Math.random(),
-    );
+    const postHeros = (
+        await getPostByCategories(["55a162cb88a448e896ffe3eee6d2ecdb", "966830a9d2ea440d8c6946d1e1b08c20", "0599256757e84a2b9506a0d7367f24a2"], 6)
+    )?.sort((a, b) => 0.5 - Math.random());
+
     const events = await getEventTops();
+
+    const postImg = await getPostByCategory("55a162cb88a448e896ffe3eee6d2ecdb", 6);
 
     const postsVideo = await getPostByCategory("7d11554a79a34e10a4fa77bb2bdc7204", 4);
 
@@ -177,7 +180,13 @@ export default async function Page({
                         {postByCate.length > 0 && <NewsSectionHome posts={postByCate} type="category" customName="new.same_category" />}
                         <HomeVideoGallery postsVideo={postsVideo}></HomeVideoGallery>
                         <NewsSectionHome posts={postByAuthor} type="author" customName="new.same_author" />
-                        <NewsSection slug="anh" type="category" />
+                    </div>
+                </div>
+                <div className="min-h-hero w-full max-h-hero d-flex">
+                    <HeroSection posts={postImg} />
+                </div>
+                <div className="w-full flex-center flex-col gap-12">
+                    <div className="w-full session-width">
                         <NewsSection slug="di-san" type="category" />
                         <NewsSection slug="figure" type="category" />
                         <NewsSection slug="enterprise" type="page" />
