@@ -1,3 +1,5 @@
+import { IMenu } from "@/app/interfaces/types";
+
 export interface IWebSetting {
     lang_default: string;
     heroEvents: string[];
@@ -16,4 +18,6 @@ export interface ISidebar {
 export interface ISetting {
     "web-setting": IWebSetting;
     sidebar: ISidebar[];
+    footer: IMenu[];
+    menu: IMenu[];
 }

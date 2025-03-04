@@ -12,10 +12,12 @@ import { subListTwo } from "@/utils/common-utils";
 import { useRouter } from "next/navigation";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { getLinkStatic } from "@/utils/url-utils";
+import { useSettings } from "@/providers/setting";
 
-const Footer = ({ footerItems = [] }: { footerItems?: IMenu[] }) => {
+const Footer = () => {
     const { isMobile, useOpen, t, gotoHome, getLink } = useAuth();
-    const footerList = subListTwo(footerItems);
+    const { footer } = useSettings();
+    const footerList = subListTwo(footer);
     const items = [
         {
             src: "/assets/images/authors/techcity.png",

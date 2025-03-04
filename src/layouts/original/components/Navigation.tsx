@@ -11,6 +11,7 @@ import Sidebar from "./Sidebar/Sidebar";
 import React from "react";
 import { IMenuSidebar } from "@/models/types";
 import { IPageSidebarSetting } from "@/models/page";
+import { useSettings } from "@/providers/setting";
 
 function getPathname(url) {
     try {
@@ -34,11 +35,12 @@ function getPathname(url) {
     }
 }
 
-const Navigation = ({ menuItems = [], menuSidebar, pageSidebar }: { menuItems?: IMenu[]; menuSidebar?: IMenuSidebar; pageSidebar?: IPageSidebarSetting }) => {
+const Navigation = ({ menuSidebar, pageSidebar }: { menuSidebar?: IMenuSidebar; pageSidebar?: IPageSidebarSetting }) => {
     const pathname = usePathname();
     const { isMobile } = useAuth();
+    const { menu } = useSettings();
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-    const menuNewItems = [...menuItems];
+    const menuNewItems = [...menu];
     const newItem = menuNewItems?.slice(1).find(e => {
         return pathname == getPathname(e.linkUrl) || (e.children && e.children?.find(k => pathname == getPathname(k?.linkUrl)) != null);
     });

@@ -1,4 +1,4 @@
-import type { User } from "@/app/interfaces/types";
+import type { IMenu, User } from "@/app/interfaces/types";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import * as author from "@/models/author";
 import { IStatus } from "@/models/types";
@@ -47,4 +47,6 @@ export interface AuthContext {
 export interface SettingContext {
     setting: IWebSetting;
     sidebar: ISidebar[];
+    footer: IMenu[];
+    menu: IMenu[];
 }
