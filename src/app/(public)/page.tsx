@@ -67,17 +67,17 @@ async function NewsSection({ slug, type, listIds }: { slug: string; type: string
 }
 
 export default async function Home() {
-    const [eventsRes, pageRes, postsVideoRes] = await Promise.allSettled([
-        getEventTops(),
+    const [pageRes, eventsRes, postsVideoRes] = await Promise.allSettled([
         getPageBySlug("home"),
+        getEventTops(),
         getPostByCategory("7d11554a79a34e10a4fa77bb2bdc7204", 4),
     ]);
 
-    const events = eventsRes.status === "fulfilled" ? eventsRes.value : null ;
+    const events = eventsRes.status === "fulfilled" ? eventsRes.value : null;
 
-    const page = pageRes.status === "fulfilled" ? pageRes.value : null ;
+    const page = pageRes.status === "fulfilled" ? pageRes.value : null;
 
-    const postsVideo = postsVideoRes.status === "fulfilled" ? postsVideoRes.value : null ;
+    const postsVideo = postsVideoRes.status === "fulfilled" ? postsVideoRes.value : null;
 
     const hero = ["55a162cb88a448e896ffe3eee6d2ecdb", "966830a9d2ea440d8c6946d1e1b08c20", "0599256757e84a2b9506a0d7367f24a2"];
 

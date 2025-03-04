@@ -1,5 +1,4 @@
 import Header from "@/layouts/original/components/Header";
-import Menu from "@/components/common/menu";
 import { Col, Row } from "antd";
 import Sidebar from "@/layouts/original/components/Sidebar/Sidebar";
 import Footer from "@/layouts/original/components/Footer";
@@ -35,12 +34,11 @@ export async function LayoutMain({
     if (hero && hero.length > 0) {
         postHeros = (await getPostByCategories(hero, 18))?.slice(0, 6)?.sort((a, b) => 0.5 - Math.random());
     }
-    const menuItems = await getMenu();
 
     return (
         <div className="w-full">
             <div className="w-full">
-                <Navigation menuItems={menuItems} menuSidebar={menuSidebar} pageSidebar={pageSidebar} />
+                <Navigation menuSidebar={menuSidebar} pageSidebar={pageSidebar} />
             </div>
             {hero && hero.length > 0 && postHeros ? (
                 <div className="min-h-hero w-full max-h-hero d-flex">
@@ -49,7 +47,7 @@ export async function LayoutMain({
             ) : null}
             {customHero && <div className="min-h-hero w-full max-h-hero d-flex">{customHero}</div>}
             <Row wrap={false} className="w-full">
-                {sidebar && (!pageSidebar || pageSidebar?.type != "OFF")  && <Sidebar menuSidebar={menuSidebar} pageSidebar={pageSidebar} />}
+                {sidebar && (!pageSidebar || pageSidebar?.type != "OFF") && <Sidebar menuSidebar={menuSidebar} pageSidebar={pageSidebar} />}
                 <Col flex="auto" className="w-full">
                     {children}
                 </Col>
@@ -64,13 +62,12 @@ export async function LayoutMain({
 
 export default async function LandingLayout({ children }: { children: React.ReactNode }) {
     const vLang = getLang();
-    const footerItems = await getFooter();
 
     return (
         <main className="flex min-h-screen flex-col items-center">
             <Header vLang={vLang} />
             {children}
-            <Footer footerItems={footerItems} />
+            <Footer />
         </main>
     );
 }
