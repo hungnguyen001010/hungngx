@@ -23,13 +23,18 @@ export function getS3URL(url?: string): string {
     if (!url) {
         return "";
     }
+
     if (url.startsWith("http://103.168.58.210:9010/vietnam")) {
         return url.replace("http://103.168.58.210:9010/vietnam", NEXT_PUBLIC_S3_URL);
     }
 
+    if (url.startsWith("https://www.vietnam.vn/wp-content/")) {
+        return url.replace("https://www.vietnam.vn/wp-content/", "https://cdn.vietnam.vn/wp-content/");
+    }
+
     const match = url.match(/<iframe.*?src=["']([^"']+)["']/);
     if (match) {
-        return match[1]; // Trả về giá trị của src
+        return match[1]; // Trả về giá trị của srcgi r
     }
 
     if (url.startsWith("happy/")) {
