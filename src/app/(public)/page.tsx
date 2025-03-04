@@ -94,6 +94,7 @@ export default async function Home() {
                     <HappyVietNameSection></HappyVietNameSection>
                 </div>
                 <div className="w-full session-width">
+                    <NewsSection slug="ai-semiconductors" type="category" />
                     <NewsSection slug="destination" type="page" />
                     <NewsSection slug="enteprise" type="page" />
                     <NewsSection slug="product" type="category" />
