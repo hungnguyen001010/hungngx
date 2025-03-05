@@ -43,6 +43,7 @@ const EventCalendarItem = ({ event }: { event: IEvent }) => {
                         <picture>
                             <source srcSet={getS3URL(event?.author?.avatarUrl)} />
                             <img
+                                loading="lazy"
                                 src={getS3URL(event?.author?.avatarUrl)}
                                 alt={event?.author?.displayName}
                                 className="min-w-6 min-h-6 w-6 h-6 bg-white rounded-[24px]"

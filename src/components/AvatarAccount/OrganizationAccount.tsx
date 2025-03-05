@@ -18,6 +18,7 @@ export default function OrganizationAccount({ author, className }: { author: IAu
             <picture>
                 <source srcSet={getS3URL(author?.avatarUrl)} />
                 <img
+                    loading="lazy"
                     src={getS3URL(author?.avatarUrl)}
                     alt={author?.userName}
                     className="min-w-6 min-h-6 w-6 h-6 rounded-full"
