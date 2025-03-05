@@ -3,9 +3,13 @@ import { ListPostResponse } from "@/app/interfaces/api-response/api-success-resp
 import { getApiRequest } from "@/utils/make-api-request";
 import { getLang } from "@/utils/vlang";
 
-export const getPostBySlug = async (slug: string, isPreview?: string) => {
-    const isPreviewParam = isPreview == "true" ? `?isPreview=${isPreview}` : "";
-    const data = await getApiRequest<GetPostDetailResponse>("/page/" + slug + "" + isPreviewParam, {
+export const getPostBySlug = async (slug: string, isPreview?: string, sessions?: string[]) => {
+    const sessionIds = (sessions || []).map(value => `sessions=${value}`).join("&");
+    let isPreviewParam = isPreview == "true" ? `isPreview=${isPreview}` : "";
+    if (isPreviewParam && sessionIds) {
+        isPreviewParam = "&" + isPreviewParam;
+    }
+    const data = await getApiRequest<GetPostDetailResponse>("/page/" + slug + "?" + sessionIds + isPreviewParam, {
         vLang: await getLang(),
         noCache: isPreview && isPreview.length > 0 ? true : false
     });

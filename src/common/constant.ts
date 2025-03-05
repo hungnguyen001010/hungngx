@@ -25,6 +25,7 @@ export const NEXT_PUBLIC_S3_URL = process.env.NEXT_PUBLIC_S3_URL || "https://www
 export const NEXT_PUBLIC_CDN_STATIC = process.env.NEXT_PUBLIC_CDN_STATIC || "";
 
 export const META_DATA = {
+    siteName: "vietnam.vn",
     title: "Vietnam.vn - Nền tảng quảng bá Việt Nam",
     description:
         "Vietnam.vn - Nền tảng quảng bá Việt Nam, tin tức chính thức về Việt Nam, chính sách đối ngoại của Đảng và Nhà nước với các nước trong khu vực và trên thế giới. Cung cấp các thông tin chính thức về các hoạt động sự kiện văn hóa, du lịch, thể thao, điểm đến hấp dẫn nhất của Việt Nam.",
