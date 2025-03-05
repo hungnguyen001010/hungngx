@@ -37,6 +37,11 @@ export interface IPostDetail {
     commentCounter: number;
     thumbUrl: string;
     meta?: IMetaSEO;
+    sessions: {
+        tag: IPost[];
+        category: IPost[];
+        author: IPost[];
+    };
 }
 
 export interface ILayout {

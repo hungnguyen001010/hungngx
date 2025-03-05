@@ -41,7 +41,7 @@ const LDJson = ({ postDetail }: { postDetail: IPostDetail }) => {
                 "@type": "Organization",
             },
             publisher: {
-                name: PUBLIC_DOMAIN_BASE,
+                name: META_DATA.siteName,
                 logo: {
                     url: META_DATA.icon,
                     "@context": "http://schema.org",

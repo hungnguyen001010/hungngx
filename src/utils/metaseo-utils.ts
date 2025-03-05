@@ -35,7 +35,7 @@ export const getMetaSeo = (
             description: description,
             images: images,
             type: info?.type || "website",
-            siteName: META_DATA.title,
+            siteName: META_DATA.siteName,
             url: info?.url,
         },
         other: info?.other,

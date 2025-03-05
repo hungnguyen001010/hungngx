@@ -1,4 +1,4 @@
-import { MAP_WEB_DOMAIN, PUBLIC_DOMAIN_BASE, PUBLIC_DOMAIN_WEB } from "@/common/constant";
+import { MAP_WEB_DOMAIN, META_DATA, PUBLIC_DOMAIN_BASE, PUBLIC_DOMAIN_WEB } from "@/common/constant";
 import { getCategoryAll } from "@/modules/categories/get-category";
 import { getPostAll } from "@/modules/pages/get-post";
 import { getLinkByLang } from "@/utils/url-utils";
@@ -23,11 +23,12 @@ export async function GET(req: Request) {
                 <loc>${getLinkByLang(page.slug, vlang)}</loc>
                 <news:news>
                     <news:publication>
-                        <news:name>${PUBLIC_DOMAIN_BASE}</news:name>
+                        <news:name>${META_DATA.siteName}</news:name>
                         <news:language>${vlang}</news:language>
                     </news:publication>
                     <news:publication_date>${new Date(page.tsPublished).toISOString()}</news:publication_date>
                     <news:title><![CDATA[ ${page.title} ]]></news:title>
+                    <news:access>Subscription</news:access>
                 </news:news>                
             </url>`,
             )

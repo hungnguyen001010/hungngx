@@ -27,7 +27,7 @@ import NewsSectionHome from "@/layouts/original/components/NewsSectionHome";
 import { getEventTops } from "@/modules/events/get-event";
 import { getCategoryBySlug } from "@/modules/categories/get-category";
 import "./page.css";
-import { PUBLIC_DOMAIN_BASE } from "@/common/constant";
+import { META_DATA, PUBLIC_DOMAIN_BASE } from "@/common/constant";
 import LDJson from "./lgjson";
 import TitlePost from "./TitlePost";
 
@@ -61,7 +61,7 @@ export async function generateMetadata({ params: { slug = "" } }: { params: { sl
         postDetail?.meta,
         {
             authors: {
-                name: postDetail.tsUpdated != postDetail.tsCreated ? PUBLIC_DOMAIN_BASE : postDetail?.author?.displayName,
+                name: postDetail.tsUpdated != postDetail.tsCreated ? META_DATA.siteName : postDetail?.author?.displayName,
             },
         },
     );
@@ -82,7 +82,7 @@ export default async function Page({
         return notFound();
     }
 
-    const postDetail = await getPostBySlug(slug, isPreview);
+    const postDetail = await getPostBySlug(slug, isPreview, ["tag", "category", "author"]);
 
     if (!postDetail) {
         return notFound();
@@ -92,20 +92,9 @@ export default async function Page({
         await getPostByCategories(["55a162cb88a448e896ffe3eee6d2ecdb", "966830a9d2ea440d8c6946d1e1b08c20", "0599256757e84a2b9506a0d7367f24a2"], 6)
     )?.sort((a, b) => 0.5 - Math.random());
 
-    const events = await getEventTops();
-
     const postImg = (await getPostByCategory("55a162cb88a448e896ffe3eee6d2ecdb", 6))?.sort((a, b) => 0.5 - Math.random());
 
     const postsVideo = await getPostByCategory("7d11554a79a34e10a4fa77bb2bdc7204", 4);
-
-    const postByTag = await getPostByTags(postDetail?.tags?.map(e => e?.tagId || "").filter(e => e) || [], 24, [postDetail.id]);
-    const postByTagIds = postByTag?.map(post => post.id)?.slice(0, 6) || [];
-    const postByCate = await getPostByCategories(postDetail?.categories?.map(e => e?.categoryId || "").filter(e => e) || [], 24, 0, [
-        postDetail.id,
-        ...postByTagIds,
-    ]);
-    const postByCateIds = postByCate?.map(post => post.id)?.slice(0, 6) || [];
-    const postByAuthor = await getPostByAuthorId(postDetail?.author?.userId, 24, [postDetail.id, ...postByCateIds, ...postByTagIds]);
 
     async function NewsSectionTag({ slug, listIds }: { slug: string; listIds?: string[] }) {
         const postChinhTriCate = await getTagBySlug(slug);
@@ -176,10 +165,14 @@ export default async function Page({
                 <div className="w-full flex-center flex-col gap-12">
                     <div className="w-full session-width">
                         {/* <CarouselEvent events={events} /> */}
-                        {postByTag.length > 0 && <NewsSectionHome posts={postByTag} type="tag" customName="new.same_tag" />}
-                        {postByCate.length > 0 && <NewsSectionHome posts={postByCate} type="category" customName="new.same_category" />}
+                        {postDetail?.sessions?.tag?.length > 0 && <NewsSectionHome posts={postDetail?.sessions?.tag} type="tag" customName="new.same_tag" />}
+                        {postDetail?.sessions?.category?.length > 0 && (
+                            <NewsSectionHome posts={postDetail?.sessions?.category} type="category" customName="new.same_category" />
+                        )}
                         <HomeVideoGallery postsVideo={postsVideo}></HomeVideoGallery>
-                        <NewsSectionHome posts={postByAuthor} type="author" customName="new.same_author" />
+                        {postDetail?.sessions?.author?.length > 0 && (
+                            <NewsSectionHome posts={postDetail?.sessions?.author} type="author" customName="new.same_author" />
+                        )}
                     </div>
                 </div>
                 <div className="min-h-hero w-full max-h-hero d-flex">

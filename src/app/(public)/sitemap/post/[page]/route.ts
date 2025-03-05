@@ -25,6 +25,8 @@ export async function GET(req: Request, { params }: { params: { page: string } }
             <url>
                 <loc>${getLinkByLang(page.slug, vlang)}</loc>
                 <lastmod>${new Date(page.tsPublished).toISOString()}</lastmod>
+                <priority>1</priority>
+                <changefreq>daily</changefreq>
                 ${
                     isLinkS3URL(getS3URL(page.thumbUrl))
                         ? `<image:image>

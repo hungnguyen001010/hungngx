@@ -18,7 +18,7 @@ export async function GET() {
     const xsl = `<?xml version="1.0" encoding="UTF-8"?>
     <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
         <channel>
-            <title>${PUBLIC_DOMAIN_BASE}</title>
+            <title>${META_DATA.siteName}</title>
             <link><![CDATA[${getLinkByLang("/", vlang)}]]></link>
             <description><![CDATA[${META_DATA.description}]]></description>
             <lastBuildDate><![CDATA[${date.toUTCString()}]]></lastBuildDate>
