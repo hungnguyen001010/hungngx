@@ -88,13 +88,17 @@ export default async function Page({
         return notFound();
     }
 
-    const postHeros = (
-        await getPostByCategories(["55a162cb88a448e896ffe3eee6d2ecdb", "966830a9d2ea440d8c6946d1e1b08c20", "0599256757e84a2b9506a0d7367f24a2"], 6)
-    )?.sort((a, b) => 0.5 - Math.random());
+    const [postHerosRes, postImgRes, postsVideoRes] = await Promise.allSettled([
+        getPostByCategories(["55a162cb88a448e896ffe3eee6d2ecdb", "966830a9d2ea440d8c6946d1e1b08c20", "0599256757e84a2b9506a0d7367f24a2"], 6),
+        getPostByCategory("55a162cb88a448e896ffe3eee6d2ecdb", 6),
+        getPostByCategory("7d11554a79a34e10a4fa77bb2bdc7204", 4),
+    ]);
 
-    const postImg = (await getPostByCategory("55a162cb88a448e896ffe3eee6d2ecdb", 6))?.sort((a, b) => 0.5 - Math.random());
+    const postHeros = (postHerosRes.status === "fulfilled" ? postHerosRes.value : [])?.sort((a, b) => 0.5 - Math.random()) || [];
 
-    const postsVideo = await getPostByCategory("7d11554a79a34e10a4fa77bb2bdc7204", 4);
+    const postImg = (postImgRes.status === "fulfilled" ? postImgRes.value : [])?.sort((a, b) => 0.5 - Math.random()) || [];
+
+    const postsVideo = (postsVideoRes.status === "fulfilled" ? postsVideoRes.value : []) || [];
 
     async function NewsSectionTag({ slug, listIds }: { slug: string; listIds?: string[] }) {
         const postChinhTriCate = await getTagBySlug(slug);
