@@ -31,6 +31,9 @@ const HighlightPhotosSection = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     return (
         <Layout>
             <Content className="p-4 flex flex-col gap-4">
+                <Title level={2} style={{ color: "#142a6c " }}>
+                    Ảnh nổi bật {happyEvent.name}
+                </Title>
                 <Row gutter={[16, 16]}>
                     <Col span={24}>
                         <Card
@@ -68,9 +71,6 @@ const HighlightPhotosSection = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                         </Card>
                     </Col>
                 </Row>
-                <Title level={2} style={{ color: "#142a6c " }}>
-                    Ảnh nổi bật {happyEvent.name}
-                </Title>
                 <Row gutter={[16, 16]} className="min-h-[100px]">
                     <Col span={isMobile ? 24 : 12}>
                         <Card
