@@ -73,7 +73,7 @@ const PhotoCollectionHappyVNContest = ({ happyEvent }: { happyEvent: IHpvnEvent 
                     </div>
                 </Col>
                 <Col span={isMobile ? 24 : 16}>
-                    <img loading="lazy" className="h-[600px] object-cover w-full" src={getS3URL(submissions?.[0]?.data?.resources?.[0]?.thumpId)} alt="" />
+                    <img loading="lazy" className="h-[600px] object-cover w-full" src={getS3URL(submissions?.[0]?.data?.resources?.[0]?.resourceId)} alt="" />
                 </Col>
             </Row>
             {submissions?.slice(1)?.map(submission => {
