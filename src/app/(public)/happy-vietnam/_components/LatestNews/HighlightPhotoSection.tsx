@@ -54,7 +54,7 @@ const HighlightPhotosSection = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                             }}
                         >
                             <div
-                                className="absolute top-0 m-4 font-inter-body-2-trong text-[#142A6C]"
+                                className="absolute bottom-0 m-4 font-inter-body-2-trong text-[#142A6C]"
                                 style={{
                                     border: "1px solid #FFFFFF",
                                     background: "#FFFFFFCC",
@@ -91,7 +91,7 @@ const HighlightPhotosSection = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                             }}
                         >
                             <div
-                                className="absolute top-0 m-4 font-inter-body-2-trong text-[#142A6C]"
+                                className="absolute bottom-0 m-4 font-inter-body-2-trong text-[#142A6C]"
                                 style={{
                                     border: "1px solid #FFFFFF",
                                     background: "#FFFFFFCC",
@@ -128,7 +128,7 @@ const HighlightPhotosSection = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                                     }}
                                 >
                                     <div
-                                        className="absolute top-0 m-4 font-inter-body-2-trong text-[#142A6C]"
+                                        className="absolute bottom-0 m-4 font-inter-body-2-trong text-[#142A6C]"
                                         style={{
                                             border: "1px solid #FFFFFF",
                                             background: "#FFFFFFCC",
