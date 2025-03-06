@@ -24,7 +24,8 @@ fi
 NAME_APP="${PROJECT_NAME}_${CONF_APP}"
 
 build_image() {
-	docker build . -t $PROJECT_NAME:$TAG_APP
+	npm install
+	npm run build
 }
 
 startApp() {
