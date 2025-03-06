@@ -72,7 +72,6 @@ case "$1" in
 		debugApp
 		;;
 	start)
-		removeApp	
 		startApp
 		statusApp
 		;;
@@ -89,6 +88,12 @@ case "$1" in
 		;;
 	reload)
 		reloadApp
+		statusApp
+		;;
+	newdeploy)
+		stopApp
+		removeApp	
+		startApp
 		statusApp
 		;;
 	logs)

@@ -75,11 +75,10 @@ case "$1" in
 		pull_image
 		;;
 	debug)
-		removeApp	
+		removeApp
 		debugApp
 		;;
 	start)
-		removeApp	
 		startApp
 		statusApp
 		;;
@@ -96,6 +95,12 @@ case "$1" in
 		;;
 	reload)
 		reloadApp
+		statusApp
+		;;
+	newdeploy)
+		stopApp
+		removeApp	
+		startApp
 		statusApp
 		;;
 	logs)
