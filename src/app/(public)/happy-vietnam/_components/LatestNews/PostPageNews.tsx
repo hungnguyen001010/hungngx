@@ -21,7 +21,7 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
     const dispatch = useAppDispatch();
     // const pageSize = useSelector((state: RootState) => state.happy.pageSize);
     // const search = useSelector((state: RootState) => state.happy.search);
-    const { useActionPermisson, usePopupShareLink, getLink,  t } = useAuth();
+    const { useActionPermisson, usePopupShareLink, getLink, t } = useAuth();
     const router = useRouter();
 
     const handleVoteClick = (vote: boolean) => {
@@ -36,7 +36,7 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
         navigator.clipboard.writeText(url);
     };
 
-    const linkDetail = getLink(MAP_WEB_DOMAIN.SUBMISSION, submission?.submissionId, '_blank');
+    const linkDetail = getLink(MAP_WEB_DOMAIN.SUBMISSION, submission?.submissionId, "_blank");
 
     const authorUrl = getS3URL(submission?.author?.avatarUrl);
 
@@ -49,7 +49,9 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
                         title={
                             <div>
                                 <Text className="font-bold">{submission?.author?.displayName}</Text>
-                                <p className="font-normal text-[#808080]" suppressHydrationWarning>{formatDate(submission?.tsPublished)}</p>
+                                <p className="font-normal text-[#808080]" suppressHydrationWarning>
+                                    {formatDate(submission?.tsPublished)}
+                                </p>
                             </div>
                         }
                     ></Meta>
@@ -69,8 +71,9 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
                         />
                     ) : (
                         <img
+                            loading="lazy"
                             alt={getS3URL(submission.data.resources?.[0]?.thumpId)}
-                            src={getS3URL(submission.data.resources?.[0]?.thumpId)}
+                            src={getS3URL(submission.data.resources?.[0]?.resourceId)}
                             className="w-full"
                         />
                     )}

@@ -51,7 +51,7 @@ const HappyVietNameSection = () => {
                 <div className="relative">
                     <img
                         loading="lazy"
-                        src={getS3URL(submissions?.[0]?.data?.resources?.[0]?.thumpId)}
+                        src={getS3URL(submissions?.[0]?.data?.resources?.[0]?.resourceId)}
                         alt={submissions?.[0]?.title}
                         className="w-full h-[494px] opacity-80 p-2"
                     />

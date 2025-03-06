@@ -42,7 +42,7 @@ const HighlightPhotosSection = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                                 <img
                                     alt={outstands?.[0]?.title}
                                     src={getS3URL(outstands?.[0]?.data?.resources?.[0]?.thumpId)}
-                                    className={`w-full object-cover cursor-pointer rounded-[4px] ${isMobile ? "h-[206px]" : "h-auto"} `}
+                                    className={`w-full object-cover cursor-pointer rounded-[4px] ${isMobile ? "h-[250px]" : "h-auto"} `}
                                 />
                             }
                             onClick={() => dispatch(setPopupSubmission({ open: true, submission: outstands?.[0] }))}
@@ -79,7 +79,7 @@ const HighlightPhotosSection = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                                 <img
                                     alt="Giải Nhì"
                                     src={getS3URL(outstands?.[1]?.data?.resources?.[0]?.thumpId)}
-                                    className={`w-full object-cover cursor-pointer rounded-[4px] ${isMobile ? "h-[206px]" : "h-auto"} `}
+                                    className={`w-full object-cover cursor-pointer rounded-[4px] ${isMobile ? "h-[250px]" : "h-auto"} `}
                                 />
                             }
                             onClick={() => dispatch(setPopupSubmission({ open: true, submission: outstands?.[1] }))}
@@ -116,7 +116,7 @@ const HighlightPhotosSection = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                                         <img
                                             alt={outstands?.[2]?.title}
                                             src={getS3URL(outstands?.[2]?.data?.resources?.[0]?.thumpId)}
-                                            className={`w-full object-cover cursor-pointer rounded-[4px] ${isMobile ? "h-[206px]" : "h-auto"} `}
+                                            className={`w-full object-cover cursor-pointer rounded-[4px] ${isMobile ? "h-[250px]" : "h-auto"} `}
                                         />
                                     }
                                     onClick={() => dispatch(setPopupSubmission({ open: true, submission: outstands?.[3] }))}
@@ -152,7 +152,7 @@ const HighlightPhotosSection = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                                             <img
                                                 alt={outstand.title}
                                                 src={getS3URL(outstand.data?.resources?.[0]?.thumpId)}
-                                                className={`w-full object-cover cursor-pointer rounded-[4px] ${isMobile ? "h-[206px]" : "h-auto"} `}
+                                                className={`w-full object-cover cursor-pointer rounded-[4px] ${isMobile ? "h-[250px]" : "h-auto"} `}
                                             />
                                         }
                                         onClick={() => dispatch(setPopupSubmission({ open: true, submission: outstand.submissionId }))}

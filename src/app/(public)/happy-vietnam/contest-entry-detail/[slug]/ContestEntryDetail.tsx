@@ -31,7 +31,9 @@ const AuthorPost = ({ submission }: { submission: ISubmission }) => {
                 <span className="flex items-center gap-2">
                     <span className="finter-caption text-gray-900">{submission?.author?.displayName}</span>
                     <span className="finter-caption text-gray-500">•</span>
-                    <span className="finter-caption text-gray-500" suppressHydrationWarning>{formatDate(submission?.tsPublished)}</span>
+                    <span className="finter-caption text-gray-500" suppressHydrationWarning>
+                        {formatDate(submission?.tsPublished)}
+                    </span>
                     <span className="finter-caption text-gray-500">•</span>
                     <span className="finter-caption text-gray-500">{getLabelLocation(submission?.location)}</span>
                 </span>
@@ -71,11 +73,11 @@ function SubmissionResource({ type, resources }: { type: string; resources: ISub
         return <video src={getS3URL(resources?.[0]?.resourceId)} poster={getS3URL(resources?.[0]?.thumpId)} className="w-full" controls />;
     }
     if (type == "PHOTO") {
-        return <img alt={getS3URL(resources?.[0]?.resourceId)} src={getS3URL(resources?.[0]?.thumpId)} className="w-full" />;
+        return <img loading="lazy" alt={getS3URL(resources?.[0]?.resourceId)} src={getS3URL(resources?.[0]?.resourceId)} className="w-full" />;
     }
     if (type == "PHOTO_ALBUM") {
         return resources?.map((id, idx) => {
-            return <img key={idx} alt={getS3URL(id.thumpId)} src={getS3URL(id.thumpId)} className="w-full" />;
+            return <img loading="lazy" key={idx} alt={getS3URL(id.thumpId)} src={getS3URL(id.resourceId)} className="w-full" />;
         });
     }
     return <React.Fragment></React.Fragment>;
@@ -99,7 +101,7 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
         dispatch(postShareLinkSubmissionAsync({ id: submission.submissionId }));
     };
 
-    const linkDetail = getLink(MAP_WEB_DOMAIN.SUBMISSION, submission?.submissionId, '_blank');
+    const linkDetail = getLink(MAP_WEB_DOMAIN.SUBMISSION, submission?.submissionId, "_blank");
 
     return (
         <div className="w-full">
