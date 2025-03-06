@@ -1,7 +1,7 @@
 module.exports = {
     apps: [
         {
-            namespace: "vietnam-frontend",
+            namespace: "vietnam-frontend_prod",
             name: "vietnam-frontend_prod",
             args: "run start -- --port=7103",
             script: "npm",
@@ -20,7 +20,7 @@ module.exports = {
 
         },
         {
-            namespace: "vietnam-frontend",
+            namespace: "vietnam-frontend_prod",
             name: "vietnam-frontend_7104",
             args: "run start -- --port=7104",
             script: "npm",
@@ -38,7 +38,7 @@ module.exports = {
             merge_logs: true,
         },
         {
-            namespace: "vietnam-frontend",
+            namespace: "vietnam-frontend_prod",
             name: "vietnam-frontend_7105",
             args: "run start -- --port=7105",
             script: "npm",
@@ -56,7 +56,7 @@ module.exports = {
             merge_logs: true,
         },
         {
-            namespace: "vietnam-frontend",
+            namespace: "vietnam-frontend_prod",
             name: "vietnam-frontend_7106",
             args: "run start -- --port=7106",
             script: "npm",

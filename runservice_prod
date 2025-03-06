@@ -1,0 +1,104 @@
+#!/bin/bash
+cd $(dirname $(readlink -f $0))
+
+TAG_APP="1.0.1"
+PROJECT_NAME="vietnam-frontend"
+CONF_APP="prod"
+printUsage() {
+	echo " start: launch the program"
+	echo " build: launch the program with build"
+	echo " remove: remove docker container"
+	echo " stop: kill the program"
+	echo " restart: kill the program first, then launch again the program"
+	echo " status: show the program is running or stopped"
+}
+
+if [ -f .env ]; then
+	export $(grep -v '^#' .env | xargs -d '\n')
+fi
+
+NAME_APP="${PROJECT_NAME}_${CONF_APP}"
+
+build_image() {
+	docker build . -t $PROJECT_NAME:$TAG_APP
+}
+
+startApp() {
+	pm2 start ecosystem.config.js --only $NAME_APP
+	echo "Start app $NAME_APP" 
+}
+
+debugApp() {
+	echo "Start app $NAME_APP" 
+	pm2 start ecosystem.config.js --only $NAME_APP --no-daemon
+}
+
+stopApp() {
+	echo "Stoping app $NAME_APP" 
+	pm2 stop ecosystem.config.js --only $NAME_APP
+}
+
+reloadApp() {
+	echo "Status app $NAME_APP" 
+	pm2 reload ecosystem.config.js --only $NAME_APP
+}
+
+logsApp() {
+	pm2 logs $NAME_APP
+}
+
+removeApp() {
+	echo "Remove app $NAME_APP" 
+	pm2 delete $NAME_APP
+}
+
+statusApp() {
+	echo "Status app $NAME_APP" 
+	pm2 status
+}
+
+case "$1" in
+	build)
+		build_image
+		;;
+	push)
+		push_image
+		;;
+	pull)
+		pull_image
+		;;
+	debug)
+		removeApp	
+		debugApp
+		;;
+	start)
+		removeApp	
+		startApp
+		statusApp
+		;;
+	stop)
+		stopApp
+		;;
+	status)
+		statusApp
+		;;
+	restart)
+		stopApp
+		startApp
+		statusApp
+		;;
+	reload)
+		reloadApp
+		statusApp
+		;;
+	logs)
+		logsApp
+		;;
+	remove)
+		removeApp
+		;;
+	*)
+		printUsage
+		echo
+		exit 1
+esac

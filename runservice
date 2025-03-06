@@ -29,36 +29,38 @@ build_image() {
 }
 
 startApp() {
-	pm2 start ecosystem.config.js --only $NAME_APP
-	echo "Start app $NAME_APP" 
+	echo "Starting namespace $NAME_APP" 
+	pm2 start ecosystem.config.js namespace $NAME_APP
+	echo "Start namespace $NAME_APP" 
 }
 
 debugApp() {
-	echo "Start app $NAME_APP" 
-	pm2 start ecosystem.config.js --only $NAME_APP --no-daemon
+	echo "Start namespace $NAME_APP" 
+	pm2 start ecosystem.config.js namespace $NAME_APP --no-daemon
 }
 
 stopApp() {
-	echo "Stoping app $NAME_APP" 
-	pm2 stop ecosystem.config.js --only $NAME_APP
+	echo "Stoping namespace $NAME_APP" 
+	pm2 stop ecosystem.config.js namespace $NAME_APP
+	echo "Stop namespace $NAME_APP" 
 }
 
 reloadApp() {
-	echo "Status app $NAME_APP" 
-	pm2 reload ecosystem.config.js --only $NAME_APP
+	echo "Status namespace $NAME_APP" 
+	pm2 reload ecosystem.config.js namespace $NAME_APP
 }
 
 logsApp() {
-	pm2 logs $NAME_APP
+	pm2 logs
 }
 
 removeApp() {
-	echo "Remove app $NAME_APP" 
-	pm2 delete $NAME_APP
+	echo "Remove namespace $NAME_APP" 
+	pm2 delete namespace $NAME_APP
 }
 
 statusApp() {
-	echo "Status app $NAME_APP" 
+	echo "Status namespace $NAME_APP" 
 	pm2 status
 }
 
