@@ -17,10 +17,6 @@ if [ -f .env ]; then
 	export $(grep -v '^#' .env | xargs -d '\n')
 fi
 
-if [ "x$2" != "x" ]; then
-	CONF_APP="$2"
-fi
-
 NAME_APP="${PROJECT_NAME}_${CONF_APP}"
 
 build_image() {
@@ -28,32 +24,37 @@ build_image() {
 }
 
 startApp() {
-	docker rm $NAME_APP
-    docker run --name $NAME_APP -p ${CONF_APP}:3000 -v "$PWD/.env:/home/node/app/.env" -v "$PWD/src:/home/node/app/src" -v "$PWD/public:/home/node/app/public"  -d $PROJECT_NAME:$TAG_APP
+	pm2 start ecosystem.config.js --only $NAME_APP
 	echo "Start app $NAME_APP" 
 }
 
 debugApp() {
 	echo "Start app $NAME_APP" 
-	docker rm $NAME_APP
-    docker run --name $NAME_APP -p $PORT:$PORT  -v "$PWD/.env_$CONF_APP:/home/node/app/.env"  -v "$PWD/src:/home/node/app/src" $PROJECT_NAME:$TAG_APP
+	pm2 start ecosystem.config.js --only $NAME_APP --no-daemon
 }
 
 stopApp() {
 	echo "Stoping app $NAME_APP" 
-	docker stop $NAME_APP
+	pm2 stop ecosystem.config.js --only $NAME_APP
+}
+
+reloadApp() {
+	echo "Status app $NAME_APP" 
+	pm2 reload ecosystem.config.js --only $NAME_APP
 }
 
 logsApp() {
-	docker logs $NAME_APP --tail 1000 -f
+	pm2 logs $NAME_APP
 }
 
 removeApp() {
-    docker rm $NAME_APP
+	echo "Remove app $NAME_APP" 
+	pm2 delete $NAME_APP
 }
 
 statusApp() {
-	docker ps -a | grep $NAME_APP
+	echo "Status app $NAME_APP" 
+	pm2 status
 }
 
 case "$1" in
@@ -84,6 +85,10 @@ case "$1" in
 	restart)
 		stopApp
 		startApp
+		statusApp
+		;;
+	reload)
+		reloadApp
 		statusApp
 		;;
 	logs)
