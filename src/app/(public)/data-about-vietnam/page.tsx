@@ -46,7 +46,7 @@ export default async function Page() {
 
     async function NewsSectionCategory({ slug }: { slug: string }) {
         const postDataCate = await getCategoryBySlug(slug);
-        const postData = await getPostByCategory(postDataCate?.categoryId, 24);
+        const postData = await getPostByCategory(postDataCate?.categoryId, 6);
         return <NewsSectionHome type="category" categoryInfo={postDataCate} posts={postData} />;
     }
 
