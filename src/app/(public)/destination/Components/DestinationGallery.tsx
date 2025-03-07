@@ -57,7 +57,7 @@ const DestinationGallery: React.FC<IDestinationGalleryProps> = ({ galleyDatas, g
 
     return (
         <div className="w-full bg-white container mx-auto py-8" style={{}}>
-            <div className={`w-full ${isMobile? 'flex-col mb-4': 'flex-row flex-justify-between' }`}>
+            <div className={`w-full ${isMobile ? "flex-col mb-4" : "flex-row flex-justify-between"}`}>
                 <Typography.Title level={3} style={{ color: "#142A6C" }}>
                     {galleryTitle}
                 </Typography.Title>
