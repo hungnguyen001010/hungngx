@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 import packageJson from './package.json' assert { type: 'json' };
+console.log('build', packageJson.name,  packageJson.versi)
 
 const nextConfig = {
     reactStrictMode: false,

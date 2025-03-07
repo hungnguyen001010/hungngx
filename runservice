@@ -24,6 +24,8 @@ fi
 NAME_APP="${PROJECT_NAME}_${CONF_APP}"
 
 build_image() {
+	export APP_VERSION=$(node -p "require('./package.json').version")
+	echo "Build project $PROJECT_NAME with $APP_VERSION" 
 	npm install
 	npm run build
 }
