@@ -30,7 +30,7 @@ const VideoHappyVietNamContest = ({ happyEvent }: { happyEvent: IHpvnEvent }) =>
             return;
         }
         dispatch(fetchSubmissionsHomeAsync({ type: "VIDEO", pageSize: 6, eventId: happyEvent.eventId }));
-    }, [statusUser, dispatch]);
+    }, [statusUser, happyEvent, dispatch]);
 
     const loading = !status || status == "init" || status == "loading";
 

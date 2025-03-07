@@ -26,12 +26,13 @@ const PhotoNewHappy = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const status = useSelector((state: RootState) => state.posts.status);
     const { statusUser, t, useOpen } = useAuth();
     const submissions = useSelector((state: RootState) => state.happy.home["NEW"])?.submissions;
+
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {
             return;
         }
         dispatch(fetchSubmissionsHomeAsync({ type: "NEW", pageSize: 4, eventId: happyEvent.eventId }));
-    }, [statusUser, dispatch, happyEvent.categoryId]);
+    }, [statusUser, dispatch, happyEvent]);
 
     if (status == "loading" || status == "init") {
         return <React.Fragment></React.Fragment>;

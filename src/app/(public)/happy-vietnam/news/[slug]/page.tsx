@@ -44,8 +44,6 @@ export default async function Page({
 
     const happyEvent = await getHpvnEventDetail(slug);
 
-    console
-
     if (!happyEvent) {
         return notFound();
     }

@@ -27,7 +27,7 @@ const PhotoCollectionHappyVNContest = ({ happyEvent }: { happyEvent: IHpvnEvent 
             return;
         }
         dispatch(fetchSubmissionsHomeAsync({ type: "PHOTO_ALBUM", pageSize: 3, eventId: happyEvent.eventId }));
-    }, [statusUser, dispatch]);
+    }, [statusUser, happyEvent, dispatch]);
 
     const loading = !status || status == "init" || status == "loading";
 

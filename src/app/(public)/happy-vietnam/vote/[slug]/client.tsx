@@ -93,7 +93,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
             return;
         }
         dispatch(fetchSubmissionsAsync({ search: { ...search, eventId: happyEvent.eventId }, page: 0, pageSize: 6, more: false }));
-    }, [statusUser, search, dispatch]);
+    }, [statusUser, search, happyEvent, dispatch]);
 
     const handleFindText = () => {
         dispatch(reSetSubmissions({ ...search, text: text }));

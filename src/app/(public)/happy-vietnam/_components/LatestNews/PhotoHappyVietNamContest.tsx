@@ -29,7 +29,7 @@ const PhotoHappyVietNamContest = ({ happyEvent }: { happyEvent: IHpvnEvent }) =>
             return;
         }
         dispatch(fetchSubmissionsHomeAsync({ type: "PHOTO", pageSize: 6, eventId: happyEvent.eventId }));
-    }, [statusUser, dispatch]);
+    }, [statusUser, happyEvent, dispatch]);
 
     const loading = !status || status == "init" || status == "loading";
 
