@@ -1,6 +1,25 @@
 module.exports = {
     apps: [
         {
+            namespace: "vietnam-frontend_local",
+            name: "vietnam-frontend_local",
+            args: "run start -- --port=7103",
+            script: "npm",
+            instances: 1,
+            exec_mode: "fork",
+            version: "0.0.1",
+            watch: false,
+            max_memory_restart: "40G",
+            env: {},
+            autorestart: true,
+            restart_delay: 1000,
+            max_restarts: 10,
+            error_file: "/data/log/local/vietnam-frontend_local/vietnam-frontend_error.log",
+            out_file: "/data/log/local/vietnam-frontend_local/vietnam-frontend.log",
+            log_date_format: "YYYY-MM-DD HH:mm:ss",
+            merge_logs: true,
+        },
+        {
             namespace: "vietnam-frontend_prod",
             name: "vietnam-frontend_prod",
             args: "run start -- --port=7103",

@@ -1,8 +1,10 @@
 /** @type {import('next').NextConfig} */
+import packageJson from './package.json' assert { type: 'json' };
 
 const nextConfig = {
     reactStrictMode: false,
     assetPrefix: process.env.NEXT_PUBLIC_CDN_STATIC ? process.env.NEXT_PUBLIC_CDN_STATIC : undefined,
+    distDir: process.env.NEXT_PUBLIC_CORE_WORKER? `dist/${packageJson.version}/_next`: '.next',
     experimental: process.env.NEXT_PUBLIC_CORE_WORKER ? {
         workerThreads: true,
         cpus: process.env.NEXT_PUBLIC_CORE_WORKER,

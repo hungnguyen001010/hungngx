@@ -29,25 +29,26 @@ build_image() {
 }
 
 startApp() {
-	echo "Starting namespace $NAME_APP" 
-	pm2 start ecosystem.config.js namespace $NAME_APP
-	echo "Start namespace $NAME_APP" 
+	export APP_VERSION=$(node -p "require('./package.json').version")
+	echo "Starting namespace $NAME_APP with $APP_VERSION" 
+	pm2 start ecosystem.config.js --only $NAME_APP --update-env
+	echo "Start namespace $NAME_APP with $APP_VERSION" 
 }
 
 debugApp() {
 	echo "Start namespace $NAME_APP" 
-	pm2 start ecosystem.config.js namespace $NAME_APP --no-daemon
+	pm2 start ecosystem.config.js --only $NAME_APP --no-daemon
 }
 
 stopApp() {
 	echo "Stoping namespace $NAME_APP" 
-	pm2 stop ecosystem.config.js namespace $NAME_APP
+	pm2 stop ecosystem.config.js --only $NAME_APP
 	echo "Stop namespace $NAME_APP" 
 }
 
 reloadApp() {
 	echo "Status namespace $NAME_APP" 
-	pm2 reload ecosystem.config.js namespace $NAME_APP
+	pm2 reload ecosystem.config.js --only $NAME_APP
 }
 
 logsApp() {
@@ -56,12 +57,12 @@ logsApp() {
 
 removeApp() {
 	echo "Remove namespace $NAME_APP" 
-	pm2 delete namespace $NAME_APP
+	pm2 delete ecosystem.config.js --only $NAME_APP
 }
 
 statusApp() {
 	echo "Status namespace $NAME_APP" 
-	pm2 status
+	pm2 status --only $NAME_APP
 }
 
 case "$1" in
@@ -105,6 +106,9 @@ case "$1" in
 		;;
 	logs)
 		logsApp
+		;;
+	info)
+		pm2 info $NAME_APP
 		;;
 	remove)
 		removeApp

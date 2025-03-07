@@ -23,7 +23,8 @@ const HeaderSection = () => {
                     allowClear
                     style={{ width: isMobile ? "100%" : "240px" }}
                     maxLength={20}
-                    prefix={<SearchOutlined onClick={() => {}} />}
+                    suffixIcon
+                    // prefix={<SearchOutlined onClick={() => {}} />}
                     onChange={e => {
                         dispatch(fetchEventsByDateAsync({ date: date, page: 0, pageSize: 10, location: e }));
                     }}
