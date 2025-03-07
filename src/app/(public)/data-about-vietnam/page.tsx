@@ -68,7 +68,6 @@ export default async function Page() {
                     <NewsSection slug="videos-about-vietnam" />
                     <NewsSection slug="giai-thuong-toan-quoc-ve-thong-tin-doi-ngoai" />
                     <NewsSection slug="parliamentarians-9th-images" />
-                    <NewsSection slug="giai-thuong-toan-quoc-ve-thong-tin-doi-ngoai" />
                     <NewsSection slug="grand-prix-of-binh-dinh-vietnam" />
                 </div>
             </div>
