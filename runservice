@@ -52,7 +52,7 @@ reloadApp() {
 }
 
 logsApp() {
-	pm2 logs
+	pm2 logs $NAME_APP
 }
 
 removeApp() {
