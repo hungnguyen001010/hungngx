@@ -960,16 +960,16 @@ h6 {
 
 @media (max-width: 768px) {
     .h-hero {
-        height: calc(100vh - 176px) !important;
-        background-size: auto calc(100vh - 176px);
+        height: calc(100vh - 200px) !important;
+        background-size: auto calc(100vh - 200px);
     }
 
     .max-h-hero {
-        max-height: calc(100vh - 176px) !important;
+        max-height: calc(100vh - 200px) !important;
     }
 
     .min-h-hero {
-        min-height: calc(100vh - 176px) !important;
+        min-height: calc(100vh - 200px) !important;
     }
 }
 
