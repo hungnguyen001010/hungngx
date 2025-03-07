@@ -22,6 +22,8 @@ export const NEXT_PUBLIC_API_LOGIN = process.env.NEXT_PUBLIC_API_LOGIN || "https
 
 export const NEXT_PUBLIC_S3_URL = process.env.NEXT_PUBLIC_S3_URL || "https://www.vietnam.vn/vietnam";
 
+export const NEXT_PUBLIC_S3_HAPPY_URL = process.env.NEXT_PUBLIC_S3_HAPPY_URL || NEXT_PUBLIC_S3_URL;
+
 export const NEXT_PUBLIC_CDN_STATIC = process.env.NEXT_PUBLIC_CDN_STATIC || "";
 
 export const META_DATA = {
