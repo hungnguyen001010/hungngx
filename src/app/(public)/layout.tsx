@@ -3,7 +3,7 @@ import { Col, Row } from "antd";
 import Sidebar from "@/layouts/original/components/Sidebar/Sidebar";
 import Footer from "@/layouts/original/components/Footer";
 import HeroSection from "@/layouts/original/components/HeroSection/HeroSection";
-import { getPostByCategories } from "@/modules/pages/get-post";
+import { getPostByCategories, getPostByCategory, getPostByCategoryAndChild, getPostByTag, getPostByTagAndChild, getPostByTags } from "@/modules/pages/get-post";
 import ContestEntryDetailPost from "./happy-vietnam/_components/ContestEntryDetail/Post";
 import ModelLogin from "../../components/client/ModelLogin";
 import ModelShareLink from "../../components/client/ModelShareLink";
@@ -14,6 +14,58 @@ import ModelVideoLink from "@/components/client/ModelVideoLink";
 import { IMenuSidebar } from "@/models/types";
 import Navigation from "@/layouts/original/components/Navigation";
 import { IPageSidebarSetting } from "@/models/page";
+import { getTagBySlug } from "@/modules/tags/get-tag";
+import NewsSectionHome from "@/layouts/original/components/NewsSectionHome";
+import { getCategoryBySlug } from "@/modules/categories/get-category";
+
+export async function NewsSectionTag({ slug, id, limit }: { slug: string; id?: string; child?: number; limit?: number }) {
+    let postTag = null;
+    if (!id || id.length <= 0) {
+        postTag = await getTagBySlug(slug);
+        id = postTag?.tagId;
+    }
+
+    const postRes = await getPostByTagAndChild(id, limit);
+
+    return <NewsSectionHome type="tag" categoryInfo={postRes?.tag} posts={postRes?.listNewsPage || []} />;
+}
+
+export async function NewsSectionCategory({ slug, id, child, limit }: { slug?: string; id?: string; child?: number; limit?: number }) {
+    let postCate = null;
+    if (!id || id.length <= 0) {
+        postCate = await getCategoryBySlug(slug);
+        id = postCate?.categoryId;
+    }
+
+    const postRes = await getPostByCategoryAndChild(id, limit, child);
+
+    return <NewsSectionHome type="category" categoryInfo={postRes?.category} posts={postRes?.listNewsPage || []} />;
+}
+
+export async function NewsSectionPage({ slug, id, child, limit }: { slug?: string; id?: string; child?: number; limit?: number }) {
+    let postCate = null;
+    if (!id || id.length <= 0) {
+        postCate = await getCategoryBySlug(slug);
+        id = postCate?.categoryId;
+    }
+
+    const postRes = await getPostByCategoryAndChild(id, limit, child);
+
+    return <NewsSectionHome type="pag" categoryInfo={postRes?.category} posts={postRes?.listNewsPage || []} />;
+}
+
+export async function NewsSection({ id, slug, type, child, limit }: { id?: string; slug?: string; type: string; child?: number; limit?: number }) {
+    if (type == "category") {
+        return <NewsSectionCategory id={id} slug={slug} child={child} limit={limit} />;
+    }
+    if (type == "page") {
+        return <NewsSectionPage id={id} slug={slug} child={child} limit={limit} />;
+    }
+    if (type == "tag") {
+        return <NewsSectionTag id={id} slug={slug} limit={limit} />;
+    }
+    return <div></div>;
+}
 
 export async function LayoutMain({
     children,

@@ -1,6 +1,6 @@
 import { getMetaSeo } from "@/utils/metaseo-utils";
 import ClientCommopment from "./client";
-import { LayoutMain } from "../layout";
+import { LayoutMain, NewsSection } from "../layout";
 import { getCategoryTreeData } from "@/modules/categories/get-category";
 import { notFound } from "next/navigation";
 import { getPageSEO } from "@/modules/globals/get-setting";
@@ -44,16 +44,6 @@ export default async function Page() {
         children: categoryChild?.map(c => ({ domain: MAP_WEB_DOMAIN.CATEGORY, name: c.label, value: c.slug })),
     };
 
-    async function NewsSectionCategory({ slug }: { slug: string }) {
-        const postDataCate = await getCategoryBySlug(slug);
-        const postData = await getPostByCategory(postDataCate?.categoryId, 6);
-        return <NewsSectionHome type="category" categoryInfo={postDataCate} posts={postData} />;
-    }
-
-    async function NewsSection({ slug }: { slug: string }) {
-        return <NewsSectionCategory slug={slug} />;
-    }
-
     if (!listData) {
         return notFound();
     }
@@ -63,12 +53,12 @@ export default async function Page() {
             <div className="v-page">
                 <ClientCommopment listData={listData} />
                 <div className="v-container">
-                    <NewsSection slug="documents" />
-                    <NewsSection slug="tranh" />
-                    <NewsSection slug="videos-about-vietnam" />
-                    <NewsSection slug="giai-thuong-toan-quoc-ve-thong-tin-doi-ngoai" />
-                    <NewsSection slug="parliamentarians-9th-images" />
-                    <NewsSection slug="grand-prix-of-binh-dinh-vietnam" />
+                    <NewsSection slug="documents" id="aa56b7e5430c4152b707acf674c13379" type={"category"} child={1} />
+                    <NewsSection slug="tranh" id="8cb8403056f44cb39008c165ecb08b3e" type={"category"} child={1} />
+                    <NewsSection slug="videos-about-vietnam" id="ef7ebc1716434496a54346f204b7d100" type={"category"} child={1} />
+                    <NewsSection slug="giai-thuong-toan-quoc-ve-thong-tin-doi-ngoai" id="b4f97d6ac66e4d11909a977b7b2fc413" type={"category"} child={1} />
+                    <NewsSection slug="parliamentarians-9th-images" id="ea02c6cd6166417e98e3877dee25367e" type={"category"} child={1} />
+                    <NewsSection slug="grand-prix-of-binh-dinh-vietnam" id="6287d16a6c7e4419a1825c82f36244f3" type={"category"} child={1} />
                 </div>
             </div>
         </LayoutMain>

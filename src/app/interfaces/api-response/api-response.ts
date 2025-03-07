@@ -71,8 +71,11 @@ export type GetListTagResponse = {
 };
 
 export interface GetListPostResponse {
-    listNewsPage: IPost[];
-    total: number;
+    listNewsPage?: IPost[];
+    total?: number;
+    tag?: ITag;
+    category?: ICategory;
+    categoriesChild?: ICategory[];
 }
 
 export interface GetPostDetailResponse {

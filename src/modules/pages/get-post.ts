@@ -11,7 +11,7 @@ export const getPostBySlug = async (slug: string, isPreview?: string, sessions?:
     }
     const data = await getApiRequest<GetPostDetailResponse>("/page/" + slug + "?" + sessionIds + isPreviewParam, {
         vLang: await getLang(),
-        noCache: isPreview && isPreview.length > 0 ? true : false
+        noCache: isPreview && isPreview.length > 0 ? true : false,
     });
 
     if (!data || !data.success || data.error != 0 || !data.data || !data.data.newspage) {
@@ -21,7 +21,7 @@ export const getPostBySlug = async (slug: string, isPreview?: string, sessions?:
     return data.data.newspage;
 };
 
-export const getPostByCategory = async (cateogryId: string, limit: number = 500) => {
+export const getPostByCategory = async (cateogryId: string, limit: number = 500, child: number = 0) => {
     if (!cateogryId) {
         return [];
     }
@@ -32,6 +32,19 @@ export const getPostByCategory = async (cateogryId: string, limit: number = 500)
         return [];
     }
     return data.data.listNewsPage;
+};
+
+export const getPostByCategoryAndChild = async (cateogryId: string, limit: number = 500, child: number = 0): Promise<GetListPostResponse> => {
+    if (!cateogryId) {
+        return {} as GetListPostResponse;
+    }
+    limit = limit < 500 ? limit : 500;
+    const data = await getApiRequest<GetListPostResponse>(`/page/category/${cateogryId}?limit=${limit}&child=${child}`, { vLang: await getLang() });
+
+    if (!data || data.error != 0 || !data.data || !data.data) {
+        return {} as GetListPostResponse;
+    }
+    return data.data;
 };
 
 export const getPostTopFigure = async (page: number, pageSize: number) => {
@@ -71,6 +84,19 @@ export const getPostByTag = async (tagId: string, limit: number = 10) => {
         return [];
     }
     return data.data.listNewsPage;
+};
+
+export const getPostByTagAndChild = async (tagId: string, limit: number = 10): Promise<GetListPostResponse> => {
+    if (!tagId) {
+        return {} as GetListPostResponse;
+    }
+    limit = limit < 48 ? limit : 48;
+    const data = await getApiRequest<GetListPostResponse>(`/page/tag/${tagId}?limit=${limit}`, { vLang: await getLang() });
+
+    if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {
+        return {} as GetListPostResponse;
+    }
+    return data.data;
 };
 
 export const getPostByTags = async (tags: string[], limit: number = 10, notIds: string[] = null) => {
@@ -132,9 +158,8 @@ export const getPostByFigures = async (users: string, limit: number = 10) => {
 };
 
 export const getPostsByFigure = async (userId: number, page: number, pageSize: number) => {
-
     const data = await getApiRequest<GetListPostResponse>(`/page/figure/${userId}?page=${page}&limit=${pageSize}`, { vLang: getLang() });
-    console.log('data', data)
+    console.log("data", data);
 
     if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {
         return [];
