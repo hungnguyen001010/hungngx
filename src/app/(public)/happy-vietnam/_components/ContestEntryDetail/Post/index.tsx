@@ -104,7 +104,7 @@ const ContestEntryDetailPost = () => {
                             ) : (
                                 <img
                                     alt={getS3URL(submission?.data?.resources?.[currentImageIndex]?.thumpId)}
-                                    src={getS3URL(submission?.data?.resources?.[currentImageIndex]?.thumpId)}
+                                    src={getS3URL(submission?.data?.resources?.[currentImageIndex]?.resourceId)}
                                     style={{ width: "100%", objectFit: "cover", transform: `scale(${zoom})`, height: isFullScreen ? "100vh" : "100%" }}
                                 />
                             )}

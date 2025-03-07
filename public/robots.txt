@@ -1,7 +1,5 @@
 User-agent: *
-
-Allow: *
-
+Allow: /
 Sitemap: https://www.vietnam.vn/news-sitemap.xml
 Sitemap: https://www.vietnam.vn/video-sitemap.xml
 Sitemap: https://www.vietnam.vn/sitemap.xml

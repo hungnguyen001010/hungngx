@@ -24,36 +24,44 @@ fi
 NAME_APP="${PROJECT_NAME}_${CONF_APP}"
 
 build_image() {
-	docker build . -t $PROJECT_NAME:$TAG_APP
+	npm install
+	npm run build
 }
 
 startApp() {
-	docker rm $NAME_APP
-    docker run --name $NAME_APP -p 7103:3000 -v "$PWD/.env:/home/node/app/.env" -v "$PWD/src:/home/node/app/src" -v "$PWD/public:/home/node/app/public"  -d $PROJECT_NAME:$TAG_APP
-	echo "Start app $NAME_APP" 
+	echo "Starting namespace $NAME_APP" 
+	pm2 start ecosystem.config.js namespace $NAME_APP
+	echo "Start namespace $NAME_APP" 
 }
 
 debugApp() {
-	echo "Start app $NAME_APP" 
-	docker rm $NAME_APP
-    docker run --name $NAME_APP -p $PORT:$PORT  -v "$PWD/.env_$CONF_APP:/home/node/app/.env"  -v "$PWD/src:/home/node/app/src" $PROJECT_NAME:$TAG_APP
+	echo "Start namespace $NAME_APP" 
+	pm2 start ecosystem.config.js namespace $NAME_APP --no-daemon
 }
 
 stopApp() {
-	echo "Stoping app $NAME_APP" 
-	docker stop $NAME_APP
+	echo "Stoping namespace $NAME_APP" 
+	pm2 stop ecosystem.config.js namespace $NAME_APP
+	echo "Stop namespace $NAME_APP" 
+}
+
+reloadApp() {
+	echo "Status namespace $NAME_APP" 
+	pm2 reload ecosystem.config.js namespace $NAME_APP
 }
 
 logsApp() {
-	docker logs $NAME_APP --tail 1000 -f
+	pm2 logs
 }
 
 removeApp() {
-    docker rm $NAME_APP
+	echo "Remove namespace $NAME_APP" 
+	pm2 delete namespace $NAME_APP
 }
 
 statusApp() {
-	docker ps -a | grep $NAME_APP
+	echo "Status namespace $NAME_APP" 
+	pm2 status
 }
 
 case "$1" in
@@ -67,11 +75,10 @@ case "$1" in
 		pull_image
 		;;
 	debug)
-		removeApp	
+		removeApp
 		debugApp
 		;;
 	start)
-		removeApp	
 		startApp
 		statusApp
 		;;
@@ -83,6 +90,16 @@ case "$1" in
 		;;
 	restart)
 		stopApp
+		startApp
+		statusApp
+		;;
+	reload)
+		reloadApp
+		statusApp
+		;;
+	newdeploy)
+		stopApp
+		removeApp	
 		startApp
 		statusApp
 		;;
