@@ -869,7 +869,7 @@ h6 {
     color: #0958d9;
 }
 
-.v-icon:not(:disabled):not(.v-icon-disabled):active{
+.v-icon:not(:disabled):not(.v-icon-disabled):active {
     color: #0958d9;
 }
 
@@ -882,7 +882,7 @@ h6 {
     color: #4096ff !important;
 }
 
-.v-link:not(:disabled):not(.v-link-disabled):active{
+.v-link:not(:disabled):not(.v-link-disabled):active {
     color: #0958d9 !important;
 }
 
@@ -894,7 +894,7 @@ h6 {
     color: #4096ff !important;
 }
 
-.v-link-title:not(:disabled):not(.v-link-title-disabled):active{
+.v-link-title:not(:disabled):not(.v-link-title-disabled):active {
     color: #0958d9 !important;
 }
 
@@ -910,7 +910,7 @@ h6 {
     color: #1E3A8A !important;
 }
 
-.v-link-title-new:not(:disabled):not(.v-link-title-new-disabled):active{
+.v-link-title-new:not(:disabled):not(.v-link-title-new-disabled):active {
     color: #1E3A8A !important;
 }
 
@@ -960,14 +960,16 @@ h6 {
 
 @media (max-width: 768px) {
     .h-hero {
-        height: calc(100vh - 176px) !important;
-        background-size: auto calc(100vh - 176px);
+        height: calc(100vh - 200px) !important;
+        background-size: auto calc(100vh - 200px);
     }
+
     .max-h-hero {
-        max-height: calc(100vh - 176px) !important;
+        max-height: calc(100vh - 200px) !important;
     }
+
     .min-h-hero {
-        min-height: calc(100vh - 176px) !important;
+        min-height: calc(100vh - 200px) !important;
     }
 }
 

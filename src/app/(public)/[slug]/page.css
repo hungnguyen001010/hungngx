@@ -85,7 +85,7 @@
     word-wrap: break-word;
     cursor: default;
     max-width: 100%;
-}   
+}
 
 [data-role=content] .VCSortableInPreviewMode[type=content] p {
     margin-bottom: 7px;
@@ -116,11 +116,11 @@
 }
 
 .text-content figure {
-    max-width: calc(100vw - 32px); 
+    max-width: calc(100vw - 32px);
 }
 
 .text-content table {
-    max-width: calc(100vw - 32px); 
+    max-width: calc(100vw - 32px);
 }
 
 .content-auth-www-mpi-gov-vn img {
@@ -132,9 +132,25 @@
 }
 
 @media (max-width: 768px) {
-    .content-auth-vietnamnow img{
+    .content-auth-vietnamnow img {
         width: 100% !important;
         height: 100% !important;
         object-fit: cover;
+    }
+}
+
+iframe[data-lexical-iframe] {
+    width: 100%;
+    max-width: 100%;
+    height: 600px;
+    border: none;
+    display: block;
+    margin: 0 auto;
+    border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+    iframe[data-lexical-iframe] {
+        height: 400px;
     }
 }
