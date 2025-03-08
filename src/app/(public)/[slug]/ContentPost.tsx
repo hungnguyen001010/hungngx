@@ -42,7 +42,10 @@ const ContentPost = ({ postDetail }: { postDetail: IPostDetail }) => {
                 <div
                     className={`ql-editor text-content content-auth-${postDetail?.author?.userName}`}
                     dangerouslySetInnerHTML={{
-                        __html: postDetail.layout.content.replace(/\[ad_\d+\]/g, "").replace(/\[videopack id=".*?"](.+?)\[\/videopack]/g, (match, videoUrl) => {
+                        __html: postDetail.layout.content
+                        .replaceAll("https://www.vietnam.vn/wp-content/", "https://cdn.vietnam.vn/wp-content/")
+                        .replace(/\[ad_\d+\]/g, "")
+                        .replace(/\[videopack id=".*?"](.+?)\[\/videopack]/g, (match, videoUrl) => {
                             return `<video src="${videoUrl.trim()}" controls></video>`;
                         }),
                     }}
