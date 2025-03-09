@@ -94,7 +94,7 @@ export async function LayoutMain({
             </div>
             {hero && hero.length > 0 && postHeros ? (
                 <div className="min-h-hero w-full max-h-hero d-flex">
-                    <HeroSection posts={postHeros} />
+                    <HeroSection posts={postHeros} lazy={false} />
                 </div>
             ) : null}
             {customHero && <div className="min-h-hero w-full max-h-hero d-flex">{customHero}</div>}

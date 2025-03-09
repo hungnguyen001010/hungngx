@@ -164,7 +164,7 @@ export default async function Page({
                     return (<NewsSection key={content.id} blockLayout={content} tags={page.tags} categories={page.categories} users={page.authors} />)
                 })} */}
                 <div className="min-h-hero w-full max-h-hero d-flex">
-                    <HeroSection posts={postHeros} />
+                    <HeroSection posts={postHeros} lazy={true}/>
                 </div>
                 <div className="w-full flex-center flex-col gap-12">
                     <div className="w-full session-width">
@@ -180,7 +180,7 @@ export default async function Page({
                     </div>
                 </div>
                 <div className="min-h-hero w-full max-h-hero d-flex">
-                    <HeroSection posts={postImg} />
+                    <HeroSection posts={postImg} lazy={true} />
                 </div>
                 <div className="w-full flex-center flex-col gap-12">
                     <div className="w-full session-width">
