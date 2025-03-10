@@ -156,9 +156,13 @@ iframe[data-lexical-iframe] {
 }
 
 td.PlaygroundEditorTheme__tableCell {
-    border: none;
+    border: none !important;
 }
   
 table.PlaygroundEditorTheme__table {
+    width: 100%;
+}
+
+.PlaygroundEditorTheme__table video{
     width: 100%;
 }
