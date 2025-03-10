@@ -154,3 +154,11 @@ iframe[data-lexical-iframe] {
         height: 400px;
     }
 }
+
+td.PlaygroundEditorTheme__tableCell {
+    border: none;
+}
+  
+table.PlaygroundEditorTheme__table {
+    width: 100%;
+}
