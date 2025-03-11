@@ -80,9 +80,9 @@ const Footer = () => {
 
                 {/* Main Footer Content */}
                 <div className="border-t border-gray-300">
-                    <div className="grid grid-cols-1 md:grid-cols-4 gap-8 border-b border-gray-300 py-8 ml-6">
+                    <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-10 border-b border-gray-300 py-8 ml-6">
                         {/* Left Section */}
-                        <div className="md:border-r md:border-gray-300">
+                        <div className="">
                             <img
                                 src={getLinkStatic("/assets/images/full-logo.png")}
                                 alt="vietnam-icon"
@@ -91,15 +91,17 @@ const Footer = () => {
                             />
                             <div className="flex flex-col gap-2">
                                 <div className="text-sm font-semibold">
-                                    <p>{t("thaonk.dep_foreign_inf")}</p>
-                                    <p>{t("thaonk.MIC")}</p>
+                                    <p className="mb-0">CỤC THÔNG TIN CƠ SỞ VÀ THÔNG TIN ĐỐI NGOẠI</p>
+                                    <p className="mb-0">BỘ VĂN HÓA, THỂ THAO VÀ DU LỊCH</p>
                                 </div>
                                 <div className="text-sm">
-                                    <p className="font-semibold">{t("thaonk.res_content")}:</p>
-                                    <p className="finter-body-2 text-[#808080]">{t("thaonk.name_res_content")}</p>
+                                    <p className="font-semibold" style={{ marginBottom: "2px" }}>
+                                        {t("thaonk.res_content")}
+                                    </p>
+                                    <p className="finter-body-2 text-[#808080] mb-0">{t("thaonk.name_res_content")}</p>
                                 </div>
                                 <div className="text-sm">
-                                    <p className="font-semibold">{t("thaonk.head_office")}:</p>
+                                    <p className="font-semibold mb-0">{t("thaonk.head_office")}</p>
                                     <div className="text-sm mt-2 flex">
                                         <MapPinIcon className="h-6 w-6 mr-2" />
                                         <span className="finter-body-2 text-[#808080]">{t("thaonk.bus_addr")}</span>
@@ -117,7 +119,21 @@ const Footer = () => {
                         </div>
 
                         {/* Navigation Sections */}
-                        <div className="col-span-2 grid grid-cols-2 gap-4">
+                        <div
+                            className="border-gray-300 md:pl-10 col-span-2 grid grid-cols-2 gap-4"
+                            style={
+                                isMobile
+                                    ? {
+                                          borderBottomWidth: "1px !important",
+                                          borderTopWidth: "1px !important",
+                                          paddingTop: "16px",
+                                          paddingBottom: "5px",
+                                      }
+                                    : {
+                                          borderLeftWidth: "1px !important",
+                                      }
+                            }
+                        >
                             {footerList?.map((footerChilds, idx) => {
                                 return (
                                     <ul key={idx} className="flex flex-col gap-[9px]">
@@ -151,7 +167,11 @@ const Footer = () => {
                                     </a>
                                 </li>
                                 <li>
-                                    <a href={getLink(MAP_WEB_DOMAIN.VIETNAM, "/contact-us")} target="_blank" className="text-[#808080] text-sm hover:text-blue-600">
+                                    <a
+                                        href={getLink(MAP_WEB_DOMAIN.VIETNAM, "/contact-us")}
+                                        target="_blank"
+                                        className="text-[#808080] text-sm hover:text-blue-600"
+                                    >
                                         {t("thaonk.send_fb")}
                                     </a>
                                 </li>
