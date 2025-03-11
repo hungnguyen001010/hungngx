@@ -8,6 +8,7 @@ import { getPostByCategories } from "@/modules/pages/get-post";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { IMenuSidebar } from "@/models/types";
 import { getPageBySlug } from "@/modules/pages/get-page";
+import LDJson from "./lgjson";
 
 export async function generateMetadata() {
     const category = await getCategoryBySlug("news");
@@ -58,6 +59,7 @@ export default async function Page() {
     };
     return (
         <LayoutMain menuSidebar={menuSidebar} pageSidebar={page?.setting?.sidebar}>
+            <LDJson slug="news" category={category} />
             <div
                 style={{
                     background: category?.thumbUrl

@@ -7,6 +7,7 @@ import { getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
 import { getPostByCategories } from "@/modules/pages/get-post";
 import { IMenuSidebar } from "@/models/types";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
+import LDJson from "./lgjson";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
     if (!slug) {
@@ -59,6 +60,7 @@ export default async function Page({ params: { slug = "home" } }) {
 
     return (
         <LayoutMain menuSidebar={menuSidebar}>
+            <LDJson category={category}/>
             <div
                 style={{
                     background: category?.thumbUrl

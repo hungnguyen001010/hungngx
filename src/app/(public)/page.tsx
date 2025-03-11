@@ -13,6 +13,7 @@ import { getLinkVietnamPage } from "@/utils/url-utils";
 import { getPageSEO } from "@/modules/globals/get-setting";
 import { getTagBySlug } from "@/modules/tags/get-tag";
 import { getPageBySlug } from "@/modules/pages/get-page";
+import LDJson from "./lgjson";
 
 export async function generateMetadata() {
     const slug = "";
@@ -83,6 +84,7 @@ export default async function Home() {
 
     return (
         <LayoutMain hero={hero} pageSidebar={page?.setting?.sidebar}>
+            <LDJson />
             <div className="v-page">
                 <div className="v-container">
                     <CarouselEvent events={events} />

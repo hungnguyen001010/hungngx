@@ -1,6 +1,6 @@
 "use client";
 
-import { MAP_WEB_DOMAIN, META_DATA, PUBLIC_DOMAIN_BASE } from "@/common/constant";
+import { MAP_WEB_DOMAIN, META_DATA, PUBLIC_DOMAIN_BASE, PUBLIC_DOMAIN_WEB } from "@/common/constant";
 import LinkHref from "@/components/LinkHref";
 import { IPostDetail } from "@/models/post";
 import { useAuth } from "@/providers/auth";
@@ -80,6 +80,17 @@ const LDJson = ({ postDetail }: { postDetail: IPostDetail }) => {
         return (
             <React.Fragment>
                 <link rel="canonical" href={getLink(MAP_WEB_DOMAIN.POST, postDetail.slug, "_blank")} />
+                <link rel="alternate" hrefLang="vi" href={PUBLIC_DOMAIN_WEB + "/" + postDetail.slug} />
+                <link rel="alternate" hrefLang="en" href={PUBLIC_DOMAIN_WEB + "/en/" + postDetail.slug} />
+                <link rel="alternate" hrefLang="ar" href={PUBLIC_DOMAIN_WEB + "/ar/" + postDetail.slug} />
+                <link rel="alternate" hrefLang="de" href={PUBLIC_DOMAIN_WEB + "/de/" + postDetail.slug} />
+                <link rel="alternate" hrefLang="es" href={PUBLIC_DOMAIN_WEB + "/es/" + postDetail.slug} />
+                <link rel="alternate" hrefLang="fr" href={PUBLIC_DOMAIN_WEB + "/fr/" + postDetail.slug} />
+                <link rel="alternate" hrefLang="ja" href={PUBLIC_DOMAIN_WEB + "/ja/" + postDetail.slug} />
+                <link rel="alternate" hrefLang="km" href={PUBLIC_DOMAIN_WEB + "/km/" + postDetail.slug} />
+                <link rel="alternate" hrefLang="ko" href={PUBLIC_DOMAIN_WEB + "/ko/" + postDetail.slug} />
+                <link rel="alternate" hrefLang="ru" href={PUBLIC_DOMAIN_WEB + "/ru/" + postDetail.slug} />
+                <link rel="alternate" hrefLang="th" href={PUBLIC_DOMAIN_WEB + "/th/" + postDetail.slug} />
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{

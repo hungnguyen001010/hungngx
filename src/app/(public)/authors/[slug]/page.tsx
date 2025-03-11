@@ -7,6 +7,7 @@ import { getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
 import { getAuthorByUsername } from "@/modules/authors/get-author";
 import { getDateSEO } from "@/utils/dayutils";
 import { getPostByAuthor } from "@/modules/pages/get-post";
+import LDJson from "./lgjson";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
     if (!slug) {
@@ -47,6 +48,7 @@ export default async function Page({ params: { slug = "home" } }) {
 
     return (
         <LayoutMain>
+            <LDJson author={author} />
             <div
                 style={{
                     background: avatar ? `linear-gradient(rgb(255 255 255 / 30%), rgb(255 255 255 / 100%)), url(${avatar})` : "",
