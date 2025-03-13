@@ -49,12 +49,18 @@ const Multimedia = () => {
                     </LinkHref>
                 </h2>
             </div>
-            <section className="relative w-full max-h-hero multimedia">
+            <section className="relative w-full min-h-hero max-h-hero multimedia">
                 <Slider {...settings}>
                     {featuredVideos?.length > 0 ? (
                         featuredVideos?.map((video, index) => (
                             <div key={index}>
-                                <VideoCard videos={[video]} isFeatured={true} colSpan={24} onClick={() => useOpen(MAP_WEB_DOMAIN.POST, video.slug)} />
+                                <VideoCard
+                                    videos={[video]}
+                                    isFeatured={true}
+                                    colSpan={24}
+                                    isHero={true}
+                                    onClick={() => useOpen(MAP_WEB_DOMAIN.POST, video.slug)}
+                                />
                             </div>
                         ))
                     ) : (

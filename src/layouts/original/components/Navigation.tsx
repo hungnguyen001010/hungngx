@@ -40,7 +40,7 @@ const Navigation = ({ menuSidebar, pageSidebar }: { menuSidebar?: IMenuSidebar; 
     const { isMobile } = useAuth();
     const { menu } = useSettings();
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-    const menuNewItems = [...menu];
+    const menuNewItems = [...(menu || [])];
     const newItem = menuNewItems?.slice(1).find(e => {
         return pathname == getPathname(e.linkUrl) || (e.children && e.children?.find(k => pathname == getPathname(k?.linkUrl)) != null);
     });

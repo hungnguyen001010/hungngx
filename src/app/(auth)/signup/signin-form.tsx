@@ -10,7 +10,7 @@ import { Button, notification } from "antd";
 import { validateEmail } from "@/utils/common-utils";
 import { postLogin, postRegister } from "@/modules/auth/post-login";
 import { MAP_WEB_DOMAIN, PUBLIC_DOMAIN_WEB, TOKEN_COOKIE_NAME } from "@/common/constant";
-import { getHomeVietnam, getLinkLoginGoogle, getLinkStatic, getLinkVietnamPage } from "@/utils/url-utils";
+import { getHomeVietnam, getLinkLoginGoogle, getLinkVietnamPage } from "@/utils/url-utils";
 
 const SigninForm: React.FC = () => {
     const [show, setShow] = useState(false);
@@ -19,7 +19,7 @@ const SigninForm: React.FC = () => {
     const [password, setPassword] = useState<string>("");
     const [repairpassword, setRepairPassword] = useState("");
     const [loading, setLoading] = useState<boolean>(false);
-    const { isMobile, t, gotoLogin, getLink, gotoHome } = useAuth();
+    const { isMobile, t, gotoLogin, getLink, getStatic, gotoHome } = useAuth();
 
     async function LoginUser() {
         setLoading(true);
@@ -94,14 +94,14 @@ const SigninForm: React.FC = () => {
                 <div
                     className="absolute w-full h-full bg-cover bg-center"
                     style={{
-                        backgroundImage: "url('" + getLinkStatic("/assets/images/ip-banner.jpeg") + "')",
+                        backgroundImage: "url('" + getStatic("/assets/images/ip-banner.jpeg") + "')",
                     }}
                 ></div>
                 <div className="relative px-8 py-14 flex items-center justify-center h-[840px] gap-4 w-full">
                     <div className="w-full max-w-md h-full flex flex-col justify-center bg-white">
                         <div className="flex flex-col items-center mt-4 px-8  gap-[12px]">
                             <div className="flex items-center">
-                                <img src={getLinkStatic("/assets/images/full-logo.png")} alt="vietnam-icon" className="h-12 w-30" onClick={() => gotoHome()} />
+                                <img src={getStatic("/assets/images/full-logo.png")} alt="vietnam-icon" className="h-12 w-30" onClick={() => gotoHome()} />
                             </div>
                             <div className="text-center text-[#142A6C] font-bold text-2xl">
                                 <p className="mb-0 leading-35">{t("share.register")}</p>
@@ -235,7 +235,7 @@ const SigninForm: React.FC = () => {
             <div
                 className="w-full bg-cover bg-center"
                 style={{
-                    backgroundImage: "url('" + getLinkStatic("/assets/images/ip-banner.jpeg") + "')",
+                    backgroundImage: "url('" + getStatic("/assets/images/ip-banner.jpeg") + "')",
                 }}
             >
                 {/* Image on the left side */}
@@ -244,7 +244,7 @@ const SigninForm: React.FC = () => {
                 <div className="w-full max-w-md h-full flex flex-col justify-center pt-14">
                     <div className="flex flex-col items-center space-y-4 mb-6">
                         <div className="flex items-center">
-                            <img src={getLinkStatic("/assets/images/full-logo.png")} alt="vietnam-icon" className="h-12 w-30" onClick={() => gotoHome()} />
+                            <img src={getStatic("/assets/images/full-logo.png")} alt="vietnam-icon" className="h-12 w-30" onClick={() => gotoHome()} />
                         </div>
                         <div className="text-center text-[#142A6C] font-bold text-2xl">
                             <p className="mb-0 leading-35">{t("share.register")}</p>

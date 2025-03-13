@@ -11,7 +11,6 @@ import { UserInfo } from "./UserInfo";
 import { LANG_COOKIE_NAME, MAP_WEB_DOMAIN, PUBLIC_DOMAIN_WEB } from "@/common/constant";
 import Cookies from "js-cookie";
 import FrenchIcon from "@/components/Icons/FrenchIcon";
-import { getLinkStatic } from "@/utils/url-utils";
 import RussianFlagIcon from "@/components/Icons/RussianFlagIcon";
 import ArabicFlagIcon from "@/components/Icons/ArabicFlagIcon";
 import SpanishFlagIcon from "@/components/Icons/SpanishFlagIcon";
@@ -66,7 +65,7 @@ const AuthenTitle = () => {
 };
 
 const Header = ({ vLang }: { vLang: string }) => {
-    const { t, lang, setLang, getLink } = useAuth();
+    const { t, lang, setLang, getStatic } = useAuth();
     const [text, setText] = useState<string>("");
 
     const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -208,7 +207,7 @@ const Header = ({ vLang }: { vLang: string }) => {
                         <img
                             className="h-12 w-22 cp-hover"
                             alt=""
-                            src={getLinkStatic("/assets/images/full-logo.png")}
+                            src={getStatic("/assets/images/full-logo.png")}
                             onClick={() => {
                                 gotoHome();
                             }}
@@ -265,7 +264,7 @@ const Header = ({ vLang }: { vLang: string }) => {
                     <img
                         className="h-16 w-34 cp-hover"
                         alt=""
-                        src={getLinkStatic("/assets/images/full-logo.png")}
+                        src={getStatic("/assets/images/full-logo.png")}
                         onClick={() => {
                             gotoHome();
                         }}

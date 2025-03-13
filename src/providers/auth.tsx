@@ -10,7 +10,7 @@ import { useSelector } from "react-redux";
 import { useRouter } from "next/navigation";
 import { popupLoginSubmission, popupShareLink } from "@/action/popupModalSlice";
 import { translateText } from "@/utils/translate-utils";
-import { LANG_COOKIE_NAME, MAP_WEB_DOMAIN } from "@/common/constant";
+import { LANG_COOKIE_NAME, MAP_WEB_DOMAIN, NEXT_PUBLIC_CDN_STATIC, PUBLIC_DOMAIN_WEB } from "@/common/constant";
 import Cookies from "js-cookie";
 import dayjs from "dayjs";
 import { setLocale } from "@/utils/dayutils";
@@ -47,12 +47,12 @@ export const AuthProvider: React.FC<{
         if (typeof window !== "undefined" && document != null) {
             Cookies.set(LANG_COOKIE_NAME, lang);
         }
-        setLocale(lang)
+        setLocale(lang);
     }, [lang]);
 
     useEffect(() => {
         const vnToken = localStorage.getItem("vietnam-token") || "";
-        console.log('first get profile');
+        console.log("first get profile");
         dispatch(fetchProfileAsync({ token: vnToken + "" })).then(action => {
             if (fetchProfileAsync.fulfilled.match(action)) {
                 if (action.payload.status == "notfound") {
@@ -62,7 +62,7 @@ export const AuthProvider: React.FC<{
         });
     }, [dispatch]);
 
-    console.log('init profile')
+    console.log("init profile");
 
     const profile = useSelector((state: RootState) => state.user.profile);
     const status = useSelector((state: RootState) => state.user.status);
@@ -130,6 +130,23 @@ export const AuthProvider: React.FC<{
         [lang],
     );
 
+    const getStatic = useCallback((url: string) => {
+        if (url?.startsWith("http://") || url?.startsWith("https://")) {
+            return url;
+        } else {
+            if (!url) {
+                url = "";
+            }
+            if (!url?.startsWith("?") && !url?.startsWith("/")) {
+                url = "/" + url;
+            }
+
+            if (NEXT_PUBLIC_CDN_STATIC) {
+                url = NEXT_PUBLIC_CDN_STATIC + "" + url;
+            }
+            return url;
+        }
+    }, []);
     const useOpen = useCallback(
         (type: WebDomainType, url: string, target: TargetOpen = "_self") => {
             const newNew = getLink(type, url);
@@ -192,6 +209,7 @@ export const AuthProvider: React.FC<{
                 useActionPermisson: useActionPermisson,
                 usePopupShareLink: usePopupShareLink,
                 getLink: getLink,
+                getStatic: getStatic,
                 useOpen: useOpen,
                 gotoHome: gotoHome,
                 gotoHappy: gotoHappy,

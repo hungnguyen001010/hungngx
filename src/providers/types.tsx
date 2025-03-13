@@ -33,6 +33,7 @@ export interface AuthContext {
     usePopupShareLink: (url: string, hashtag?: string[]) => void;
     useOpen: (type: WebDomainType, url: string, target?: TargetOpen) => void;
     getLink: (type: WebDomainType, url: string, target?: TargetOpen) => string;
+    getStatic: (url: string) => string;
     gotoHome: (target?: TargetOpen) => void;
     gotoHappy: (target?: TargetOpen) => void;
     gotoLogin: (target?: TargetOpen) => void;
