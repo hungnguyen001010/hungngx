@@ -14,7 +14,7 @@ export interface IVideo {
     thumbUrl: string;
     title: string;
     slug?: string;
-    isHero: boolean;
+    isHero?: boolean;
     description: string;
 }
 
