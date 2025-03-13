@@ -418,7 +418,9 @@
         "help": "Aide",
         "send_feedback": "Envoyer des commentaires",
         "multimedia": "Multimédia",
-        "ev_calendar": "Calendrier des événements"
+        "ev_calendar": "Calendrier des événements",
+        "coop_intro": "Un village, un produit (OCOP) - L’essence locale à la conquête des marchés mondiaux. Présentation des spécialités vietnamiennes aux amis du pays et de l’étranger !",
+        "coop_contact": "Pour les produits OCOP souhaitant être promus sur Vietnam.vn, veuillez nous contacter"
     },
     "new": {
         "same_category": "Même catégorie",

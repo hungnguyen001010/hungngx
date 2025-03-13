@@ -412,7 +412,9 @@
         "help": "Ayuda",
         "send_feedback": "Enviar comentarios",
         "multimedia": "Multimedia",
-        "ev_calendar": "Calendario de eventos"
+        "ev_calendar": "Calendario de eventos",
+        "coop_intro": "Un municipio, un producto (OCOP) - Esencia local, alcanzando mercados globales. ¡Mostrando las especialidades de Vietnam a amigos dentro y fuera del país!",
+        "coop_contact": "Para productos OCOP que buscan promoción en Vietnam.vn, ¡contáctenos"
     },
     "new": {
         "same_category": "Misma categoría",

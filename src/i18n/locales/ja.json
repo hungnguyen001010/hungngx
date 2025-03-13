@@ -412,7 +412,9 @@
         "help": "ヘルプ",
         "send_feedback": "フィードバックを送信",
         "multimedia": "マルチメディア",
-        "ev_calendar": "イベントカレンダー"
+        "ev_calendar": "イベントカレンダー",
+        "coop_intro": "一村一品 (OCOP) - 地域の特産品を世界市場へ。ベトナムの特産品を国内外の友人に紹介！",
+        "coop_contact": "OCOP製品をVietnam.vnで宣伝したい場合は、お問い合わせください"
     },
     "new": {
         "same_category": "同じカテゴリー",

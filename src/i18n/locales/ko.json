@@ -411,7 +411,9 @@
         "help": "도움말",
         "send_feedback": "피드백 보내기",
         "multimedia": "멀티미디어",
-        "ev_calendar": "이벤트 캘린더"
+        "ev_calendar": "이벤트 캘린더",
+        "coop_intro": "한 마을, 한 제품 (OCOP) - 지역의 정수를 세계 시장으로. 베트남 특산품을 국내외 친구들에게 소개합니다!",
+        "coop_contact": "Vietnam.vn에서 OCOP 제품 홍보를 원하시면 문의해주세요"
     },
     "new": {
         "same_category": "같은 카테고리",

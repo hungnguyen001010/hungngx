@@ -412,7 +412,9 @@
         "help": "Help",
         "send_feedback": "Send feedback",
         "multimedia": "Multimedia",
-        "ev_calendar": "Event calendar"
+        "ev_calendar": "Event calendar",
+        "coop_intro": "One Commune One Product (OCOP) - Local essence, reaching global markets. Showcasing Vietnam's specialties to friends at home and abroad!",
+        "coop_contact": "For OCOP products seeking promotion on Vietnam.vn, please contact us"
     },
     "new": {
         "same_category": "Same category",

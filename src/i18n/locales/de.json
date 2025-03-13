@@ -412,7 +412,9 @@
         "help": "Hilfe",
         "send_feedback": "Feedback senden",
         "multimedia": "Multimedia",
-        "ev_calendar": "Veranstaltungskalender"
+        "ev_calendar": "Veranstaltungskalender",
+        "coop_intro": "Ein Dorf, ein Produkt (OCOP) - Lokale Essenz, die globale Märkte erreicht. Präsentation vietnamesischer Spezialitäten für Freunde im In- und Ausland!",
+        "coop_contact": "Für OCOP-Produkte, die auf Vietnam.vn beworben werden möchten, kontaktieren Sie uns bitte"
     },
     "new": {
         "same_category": "Gleiche Kategorie",
