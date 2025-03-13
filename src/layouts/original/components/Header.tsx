@@ -8,7 +8,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/providers/auth";
 import ButtonLink from "@/components/client/common/btn-link";
 import { UserInfo } from "./UserInfo";
-import { LANG_COOKIE_NAME, MAP_WEB_DOMAIN, PUBLIC_DOMAIN_WEB } from "@/common/constant";
+import { LANG_COOKIE_NAME, MAP_WEB_DOMAIN, META_DATA, PUBLIC_DOMAIN_WEB } from "@/common/constant";
 import Cookies from "js-cookie";
 import FrenchIcon from "@/components/Icons/FrenchIcon";
 import { getLinkStatic } from "@/utils/url-utils";
@@ -205,14 +205,11 @@ const Header = ({ vLang }: { vLang: string }) => {
             <header className="bg-white shadow w-full">
                 <div className="mx-auto flex justify-between items-center px-4">
                     <div className="flex items-center">
-                        <img
-                            className="h-12 w-22 cp-hover"
-                            alt=""
-                            src={getLinkStatic("/assets/images/full-logo.png")}
-                            onClick={() => {
-                                gotoHome();
-                            }}
-                        />
+                        <h1>
+                            <a href={getLink(MAP_WEB_DOMAIN.VIETNAM, "/", "_self")} title={META_DATA.title}>
+                                <img className="h-12 w-22 cp-hover" alt={META_DATA.title} src={getLinkStatic("/assets/images/full-logo.png")} />
+                            </a>
+                        </h1>
                     </div>
                     <div className="flex items-center gap-4 py-4">
                         <div className="flex-center w-10 h-10">
@@ -262,14 +259,11 @@ const Header = ({ vLang }: { vLang: string }) => {
         <header className="bg-white shadow w-full">
             <div className="mx-auto flex justify-between items-center py-2 pl-4 pr-8">
                 <div className="flex items-center">
-                    <img
-                        className="h-16 w-34 cp-hover"
-                        alt=""
-                        src={getLinkStatic("/assets/images/full-logo.png")}
-                        onClick={() => {
-                            gotoHome();
-                        }}
-                    />
+                    <h1>
+                        <a href={getLink(MAP_WEB_DOMAIN.VIETNAM, "/", "_self")} title={META_DATA.title}>
+                            <img className="h-16 w-34 cp-hover" alt={META_DATA.title} src={getLinkStatic("/assets/images/full-logo.png")} />
+                        </a>
+                    </h1>
                 </div>
                 <div className="flex items-center py-2 gap-6">
                     <div className="relative flex-grow-2 max-w-md w-[400px] h-10">
