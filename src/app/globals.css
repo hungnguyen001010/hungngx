@@ -122,6 +122,32 @@ h6 {
     }
 }
 
+.finter-cuc-lm {
+    font-family: Inter;
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 20px;
+    letter-spacing: 0px;
+}
+
+.finter-cuc-sm {
+    font-family: Inter;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0px;
+}
+
+@media (max-width: 320px) {
+    .finter-cuc-sm {
+        font-family: Inter;
+        font-weight: 600;
+        font-size: 11px;
+        line-height: 20px;
+        letter-spacing: 0px;
+    }
+}
+
 .finter-author {
     font-family: Inter;
     font-size: 24px;
@@ -255,6 +281,15 @@ h6 {
     font-weight: 400;
     line-height: 18px;
 }
+
+.font-inter-body-2b {
+    font-family: Inter;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 140%;
+    letter-spacing: 0px;
+}
+
 
 .font-inter-body-2-trong {
     font-family: Inter;

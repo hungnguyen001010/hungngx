@@ -79,7 +79,7 @@ const Footer = () => {
 
                 {/* Main Footer Content */}
                 <div className="border-t border-gray-300">
-                    <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-10 border-b border-gray-300 py-8 ml-6">
+                    <div className="grid grid-cols-1 md:grid-cols-4 gap-y-6 md:gap-10 border-b border-gray-300 py-8 mx-4">
                         {/* Left Section */}
                         <div className="">
                             <img
@@ -89,29 +89,29 @@ const Footer = () => {
                                 onClick={() => gotoHome()}
                             />
                             <div className="flex flex-col gap-2">
-                                <div className="text-sm font-semibold">
+                                <div className="md:finter-cuc-lm finter-cuc-sm">
                                     <p className="mb-0">CỤC THÔNG TIN CƠ SỞ VÀ THÔNG TIN ĐỐI NGOẠI</p>
                                     <p className="mb-0">BỘ VĂN HÓA, THỂ THAO VÀ DU LỊCH</p>
                                 </div>
-                                <div className="text-sm">
+                                <div className="font-inter-body-2-trong">
                                     <p className="font-semibold" style={{ marginBottom: "2px" }}>
                                         {t("thaonk.res_content")}
                                     </p>
-                                    <p className="finter-body-2 text-[#808080] mb-0">{t("thaonk.name_res_content")}</p>
+                                    <p className="font-inter-body-2b text-[#808080] mb-0">{t("thaonk.name_res_content")}</p>
                                 </div>
-                                <div className="text-sm">
-                                    <p className="font-semibold mb-0">{t("thaonk.head_office")}</p>
+                                <div className="">
+                                    <p className="finter-cuc-lm mb-0">{t("thaonk.head_office")}</p>
                                     <div className="text-sm mt-2 flex">
                                         <MapPinIcon className="h-6 w-6 mr-2" />
-                                        <span className="finter-body-2 text-[#808080]">{t("thaonk.bus_addr")}</span>
+                                        <span className="font-inter-body-2b text-[#808080]">{t("thaonk.bus_addr")}</span>
                                     </div>
                                     <div className="text-sm mt-2 flex items-center">
                                         <PhoneIcon className="h-4 w-4 mr-2" />
-                                        <span className="finter-body-2 text-[#808080]">(024) 3824 5630 - Fax: (024) 38250546</span>
+                                        <span className="font-inter-body-2b text-[#808080] flex flex-wrap max-w-[320px]"><span>(024) 3824 5630 -&nbsp;</span><span>Fax: (024) 38250546</span></span>
                                     </div>
                                     <div className="text-sm mt-2 flex items-center">
                                         <EnvelopeIcon className="h-4 w-4 mr-2" />
-                                        <span className="finter-body-2 text-[#808080]">info@vietnam.vn</span>
+                                        <span className="font-inter-body-2b text-[#808080]">info@vietnam.vn</span>
                                     </div>
                                 </div>
                             </div>
