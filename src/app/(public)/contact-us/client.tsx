@@ -67,7 +67,7 @@ const ClientCommopment = () => {
                 </Col>
                 <Col span={24} lg={11} className="order-3">
                     <h2 className="font-merr-hp text-primary">
-                        {t("thaonk.dep_foreign_inf")}, {t("thaonk.MIC")}
+                        {t("thaonk.dep_foreign_inf")} - {t("thaonk.MIC")}
                     </h2>
                     <div>
                         <p>

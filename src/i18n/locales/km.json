@@ -349,8 +349,8 @@
         "related_events": "Verwandte Veranstaltungen",
         "res_content": "Verantwortlich für Inhalte",
         "name_res_content": "Abteilungsleiter Pham Anh Tuan",
-        "dep_foreign_inf": "Abteilung für ausländische Informationen",
-        "MIC": "Ministerium für Information und Kommunikation",
+        "dep_foreign_inf": "DEPARTMENT OF GRASSROOT INFORMATION AND FOREIGN INFORMATION",
+        "MIC": "MINISTRY OF CULTURE, SPORTS AND TOURISM",
         "head_office": "Hauptsitz",
         "bus_addr": "9. Stock, Gebäude der Radiosfrequenzabteilung, 115 Tran Duy Hung Street, Distrikt Cau Giay, Hanoi",
         "bus_license": "Lizenz Nr. 16/GP-TTĐT, ausgestellt von der Behörde für Rundfunk und elektronische Information am 21. März 2023",
@@ -412,7 +412,9 @@
         "help": "ជំនួយ",
         "send_feedback": "ផ្ញើមតិយោបល់",
         "multimedia": "មេឌៀពហុ",
-        "ev_calendar": "ប្រតិទិនព្រឹត្តិការណ៍"
+        "ev_calendar": "ប្រតិទិនព្រឹត្តិការណ៍",
+        "coop_intro": "មួយសង្កាត់ មួយផលិតផល (OCOP) - សារសំខាន់មូលដ្ឋាន ទៅទីផ្សារពិភពលោក។ ណែនាំផលិតផលពិសេសរបស់វៀតណាមដល់មិត្តភក្តិក្នុងស្រុកនិងអន្តរជាតិ!",
+        "coop_contact": "សម្រាប់ផលិតផល OCOP ដែលចង់ផ្សព្វផ្សាយលើ Vietnam.vn សូមទាក់ទងមកយើងខ្ញុំ"
     },
     "new": {
         "same_category": "ប្រភេទដូចគ្នា",

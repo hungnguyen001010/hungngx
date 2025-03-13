@@ -348,8 +348,8 @@
         "related_events": "Những sự kiện liên quan",
         "res_content": "Chịu trách nhiệm nội dung",
         "name_res_content": "Cục trưởng Phạm Anh Tuấn",
-        "dep_foreign_inf": "CỤC THÔNG TIN ĐỐI NGOẠI",
-        "MIC": "BỘ THÔNG TIN VÀ TRUYỀN THÔNG",
+        "dep_foreign_inf": "CỤC THÔNG TIN CƠ SỞ VÀ THÔNG TIN ĐỐI NGOẠI",
+        "MIC": "BỘ VĂN HÓA, THỂ THAO VÀ DU LỊCH",
         "head_office": "Trụ sở",
         "bus_addr": "Tầng 9, Tòa nhà Cục Tần số vô tuyến điện, số 115 Trần Duy Hưng, Cầu Giấy, Hà Nội",
         "bus_license": "Giấy phép số 16/GP-TTĐT do Cục PTTH&TTĐT cấp ngày 21/03/2023",
@@ -411,7 +411,9 @@
         "help": "Trợ giúp",
         "send_feedback": "Gửi ý kiến phản hồi",
         "multimedia": "Đa phương tiện",
-        "ev_calendar": "Lịch sự kiện"
+        "ev_calendar": "Lịch sự kiện",
+        "coop_intro": "Mỗi xã một sản phẩm OCOP - Tinh hoa địa phương, vươn tầm quốc tế. Giới thiệu đặc sản Việt Nam đến bạn bè trong nước và thế giới!",
+        "coop_contact": "Sản phẩm OCOP có nhu cầu quảng bá trên Vietnam.vn vui lòng liên hệ"
     },
     "new": {
         "same_category": "Cùng chuyên mục",

@@ -349,8 +349,8 @@
         "related_events": "เหตุการณ์ที่เกี่ยวข้อง",
         "res_content": "รับผิดชอบเนื้อหา",
         "name_res_content": "หัวหน้าแผนก Pham Anh Tuan",
-        "dep_foreign_inf": "กรมสารนิเทศต่างประเทศ",
-        "MIC": "กระทรวงสารสนเทศและการสื่อสาร",
+        "dep_foreign_inf": "DEPARTMENT OF GRASSROOT INFORMATION AND FOREIGN INFORMATION",
+        "MIC": "MINISTRY OF CULTURE, SPORTS AND TOURISM",
         "head_office": "สำนักงานใหญ่",
         "bus_addr": "ชั้น 9 อาคารแผนกความถี่วิทยุ 115 ถนน Tran Duy Hung เขต Cau Giay ฮานอย",
         "bus_license": "ใบอนุญาตหมายเลข 16/GP-TTđTที่ออกโดยอำนาจการออกอากาศและข้อมูลอิเล็กทรอนิกส์เมื่อวันที่ 21 มีนาคม 2566",
@@ -412,7 +412,9 @@
         "help": "ช่วยเหลือ",
         "send_feedback": "ส่งความคิดเห็น",
         "multimedia": "มัลติมีเดีย",
-        "ev_calendar": "ปฏิทินกิจกรรม"
+        "ev_calendar": "ปฏิทินกิจกรรม",
+        "coop_intro": "หนึ่งตำบล หนึ่งผลิตภัณฑ์ (OCOP) - เอกลักษณ์ท้องถิ่นสู่ตลาดโลก แนะนำผลิตภัณฑ์พิเศษของเวียดนามให้กับเพื่อนทั้งในและต่างประเทศ!",
+        "coop_contact": "หากต้องการโปรโมตผลิตภัณฑ์ OCOP บน Vietnam.vn กรุณาติดต่อเรา"
     },
     "new": {
         "same_category": "หมวดหมู่เดียวกัน",
