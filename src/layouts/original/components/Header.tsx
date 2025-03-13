@@ -11,7 +11,6 @@ import { UserInfo } from "./UserInfo";
 import { LANG_COOKIE_NAME, MAP_WEB_DOMAIN, META_DATA, PUBLIC_DOMAIN_WEB } from "@/common/constant";
 import Cookies from "js-cookie";
 import FrenchIcon from "@/components/Icons/FrenchIcon";
-import { getLinkStatic } from "@/utils/url-utils";
 import RussianFlagIcon from "@/components/Icons/RussianFlagIcon";
 import ArabicFlagIcon from "@/components/Icons/ArabicFlagIcon";
 import SpanishFlagIcon from "@/components/Icons/SpanishFlagIcon";
@@ -66,7 +65,7 @@ const AuthenTitle = () => {
 };
 
 const Header = ({ vLang }: { vLang: string }) => {
-    const { t, lang, setLang, getLink } = useAuth();
+    const { t, lang, setLang, getStatic } = useAuth();
     const [text, setText] = useState<string>("");
 
     const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -148,7 +147,7 @@ const Header = ({ vLang }: { vLang: string }) => {
 
     const [selectedOption, setSelectedOption] = useState<LanguageOption>(LANGE_OPTIONS.find(e => e.value == vLang) || LANGE_OPTIONS[0]);
 
-    const { isMobile, useOpen, gotoHome } = useAuth();
+    const { isMobile, useOpen, gotoHome, getLink } = useAuth();
 
     const router = useRouter();
     const pathname = usePathname();
@@ -205,11 +204,11 @@ const Header = ({ vLang }: { vLang: string }) => {
             <header className="bg-white shadow w-full">
                 <div className="mx-auto flex justify-between items-center px-4">
                     <div className="flex items-center">
-                        <h1>
-                            <a href={getLink(MAP_WEB_DOMAIN.VIETNAM, "/", "_self")} title={META_DATA.title}>
-                                <img className="h-12 w-22 cp-hover" alt={META_DATA.title} src={getLinkStatic("/assets/images/full-logo.png")} />
-                            </a>
-                        </h1>
+                    <h1>
+                        <a href={getLink(MAP_WEB_DOMAIN.VIETNAM, "/", "_self")} title={META_DATA.title}>
+                            <img className="h-12 w-22 cp-hover" alt={META_DATA.title} src={getStatic("/assets/images/full-logo.png")} />
+                        </a>
+                    </h1>
                     </div>
                     <div className="flex items-center gap-4 py-4">
                         <div className="flex-center w-10 h-10">
@@ -259,9 +258,9 @@ const Header = ({ vLang }: { vLang: string }) => {
         <header className="bg-white shadow w-full">
             <div className="mx-auto flex justify-between items-center py-2 pl-4 pr-8">
                 <div className="flex items-center">
-                    <h1>
+                <h1>
                         <a href={getLink(MAP_WEB_DOMAIN.VIETNAM, "/", "_self")} title={META_DATA.title}>
-                            <img className="h-16 w-34 cp-hover" alt={META_DATA.title} src={getLinkStatic("/assets/images/full-logo.png")} />
+                            <img className="h-16 w-34 cp-hover" alt={META_DATA.title} src={getStatic("/assets/images/full-logo.png")} />
                         </a>
                     </h1>
                 </div>

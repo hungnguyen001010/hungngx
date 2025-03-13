@@ -58,7 +58,7 @@ const NavigationProfile = () => {
 
     const pathname = usePathname();
 
-    const menuNewItems = [...menuItems];
+    const menuNewItems = [...(menuItems || [])];
     const newItem = menuNewItems.slice(1).find(e => pathname.startsWith(e.linkUrl));
     if (newItem) {
         newItem.active = true;

@@ -11,11 +11,10 @@ import { IMenu } from "@/app/interfaces/types";
 import { subListTwo } from "@/utils/common-utils";
 import { useRouter } from "next/navigation";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
-import { getLinkStatic } from "@/utils/url-utils";
 import { useSettings } from "@/providers/setting";
 
 const Footer = () => {
-    const { isMobile, useOpen, t, gotoHome, getLink } = useAuth();
+    const { isMobile, useOpen, t, gotoHome, getLink, getStatic } = useAuth();
     const { footer } = useSettings();
     const footerList = subListTwo(footer);
     const items = [
@@ -69,7 +68,7 @@ const Footer = () => {
                                         height={72}
                                         className="h-18 max-w-[200px] min-w-32 w-auto"
                                         key={idx}
-                                        src={getLinkStatic(item.src)}
+                                        src={getStatic(item.src)}
                                         alt={item.alt}
                                         onClick={() => window.open(item.link, "_blank")}
                                     />
@@ -84,7 +83,7 @@ const Footer = () => {
                         {/* Left Section */}
                         <div className="">
                             <img
-                                src={getLinkStatic("/assets/images/full-logo.png")}
+                                src={getStatic("/assets/images/full-logo.png")}
                                 alt="vietnam-icon"
                                 className="h-16 mb-4 cp-hover"
                                 onClick={() => gotoHome()}
