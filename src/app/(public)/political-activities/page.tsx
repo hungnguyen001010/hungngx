@@ -57,7 +57,7 @@ export default async function Page() {
     };
 
     return (
-        <LayoutMain hero={categoryIds} menuSidebar={menuSidebar} pageSidebar={page?.setting?.sidebar}>
+        <LayoutMain menuSidebar={menuSidebar} pageSidebar={page?.setting?.sidebar}>
             <LDJson slug="political-activities" category={category} />
             <div
                 style={{

@@ -15,7 +15,7 @@ import { Header as AntdHeader } from "antd/lib/layout/layout";
 import BreadcrumbNavigation from "@/components/BreadcrumbNavigation/BreadcrumbNavigation";
 import { getDateSEO } from "@/utils/dayutils";
 import { getMetaSeo } from "@/utils/metaseo-utils";
-import { LayoutMain } from "../layout";
+import { LayoutMain, NewsSection } from "../layout";
 import ContentPost from "./ContentPost";
 import { getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
 import HeroSection from "@/layouts/original/components/HeroSection/HeroSection";
@@ -100,42 +100,6 @@ export default async function Page({
 
     const postsVideo = (postsVideoRes.status === "fulfilled" ? postsVideoRes.value : []) || [];
 
-    async function NewsSectionTag({ slug, listIds }: { slug: string; listIds?: string[] }) {
-        const postChinhTriCate = await getTagBySlug(slug);
-        let postChinhTri = null;
-        if (listIds && listIds.length > 0) {
-            postChinhTri = (await getPostByTags(listIds, 48))?.slice(0, 24);
-        } else {
-            postChinhTri = await getPostByTag(postChinhTriCate?.tagId, 24);
-        }
-
-        return <NewsSectionHome type="tag" categoryInfo={postChinhTriCate} posts={postChinhTri} />;
-    }
-
-    async function NewsSectionCategory({ slug }: { slug: string }) {
-        const postChinhTriCate = await getCategoryBySlug(slug);
-        const postChinhTri = await getPostByCategory(postChinhTriCate?.categoryId, 24);
-        return <NewsSectionHome type="category" categoryInfo={postChinhTriCate} posts={postChinhTri} />;
-    }
-
-    async function NewsSectionPage({ slug }: { slug: string }) {
-        const postChinhTriCate = await getCategoryBySlug(slug);
-        const postChinhTri = await getPostByCategory(postChinhTriCate?.categoryId, 24);
-        return <NewsSectionHome type="page" categoryInfo={postChinhTriCate} posts={postChinhTri} />;
-    }
-    async function NewsSection({ slug, type, listIds }: { slug: string; type: string; listIds?: string[] }) {
-        if (type == "category") {
-            return <NewsSectionCategory slug={slug} />;
-        }
-        if (type == "page") {
-            return <NewsSectionPage slug={slug} />;
-        }
-        if (type == "tag") {
-            return <NewsSectionTag slug={slug} listIds={listIds} />;
-        }
-        return <div></div>;
-    }
-
     return (
         <LayoutMain sidebar={false}>
             <LDJson postDetail={postDetail} />
@@ -164,7 +128,7 @@ export default async function Page({
                     return (<NewsSection key={content.id} blockLayout={content} tags={page.tags} categories={page.categories} users={page.authors} />)
                 })} */}
                 <div className="min-h-hero w-full max-h-hero d-flex">
-                    <HeroSection posts={postHeros} lazy={true}/>
+                    <HeroSection posts={postHeros} lazy={true} />
                 </div>
                 <div className="w-full flex-center flex-col gap-12">
                     <div className="w-full session-width">
@@ -184,18 +148,18 @@ export default async function Page({
                 </div>
                 <div className="w-full flex-center flex-col gap-12">
                     <div className="w-full session-width">
-                        <NewsSection slug="di-san" type="category" />
-                        <NewsSection slug="figure" type="category" />
-                        <NewsSection slug="enterprise" type="page" />
+                        <NewsSection slug="di-san" type="category" child={1} limit={24} />
+                        <NewsSection slug="figure" type="category" child={1} limit={24} />
+                        <NewsSection slug="enterprise" type="page" child={1} limit={24} />
                     </div>
                     <div className="w-full ">
                         <Multimedia></Multimedia>
                     </div>
                     <div className="w-full session-width">
-                        <NewsSection slug="news" type="category" />
-                        <NewsSection slug="political-activities" type="page" />
-                        <NewsSection slug="destination" type="page" />
-                        <NewsSection slug="product" type="category" />
+                        <NewsSection slug="news" type="category" child={1} limit={24} />
+                        <NewsSection slug="political-activities" type="page" child={1} limit={24} />
+                        <NewsSection slug="destination" type="page" child={1} limit={24} />
+                        <NewsSection slug="product" type="category" child={1} limit={24} />
                     </div>
                     <div className="w-full ">
                         <HappyVietNameSection></HappyVietNameSection>
