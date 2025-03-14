@@ -82,16 +82,11 @@ const Footer = () => {
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-y-6 md:gap-10 border-b border-gray-300 py-8 mx-4">
                         {/* Left Section */}
                         <div className="">
-                            <img
-                                src={getStatic("/assets/images/full-logo.png")}
-                                alt="vietnam-icon"
-                                className="h-16 mb-4 cp-hover"
-                                onClick={() => gotoHome()}
-                            />
+                            <img src={getStatic("/assets/images/full-logo.png")} alt="vietnam-icon" className="h-16 mb-4 cp-hover" onClick={() => gotoHome()} />
                             <div className="flex flex-col gap-2">
                                 <div className="md:finter-cuc-lm finter-cuc-sm">
-                                    <p className="mb-0">CỤC THÔNG TIN CƠ SỞ VÀ THÔNG TIN ĐỐI NGOẠI</p>
-                                    <p className="mb-0">BỘ VĂN HÓA, THỂ THAO VÀ DU LỊCH</p>
+                                    <p className="mb-0">{t("thaonk.dep_foreign_inf")}</p>
+                                    <p className="mb-0">{t("thaonk.MIC")}</p>
                                 </div>
                                 <div className="font-inter-body-2-trong">
                                     <p className="font-semibold" style={{ marginBottom: "2px" }}>
@@ -107,7 +102,10 @@ const Footer = () => {
                                     </div>
                                     <div className="text-sm mt-2 flex items-center">
                                         <PhoneIcon className="h-4 w-4 mr-2" />
-                                        <span className="font-inter-body-2b text-[#808080] flex flex-wrap max-w-[320px]"><span>(024) 3824 5630 -&nbsp;</span><span>Fax: (024) 38250546</span></span>
+                                        <span className="font-inter-body-2b text-[#808080] flex flex-wrap max-w-[320px]">
+                                            <span>(024) 3824 5630 -&nbsp;</span>
+                                            <span>Fax: (024) 38250546</span>
+                                        </span>
                                     </div>
                                     <div className="text-sm mt-2 flex items-center">
                                         <EnvelopeIcon className="h-4 w-4 mr-2" />
