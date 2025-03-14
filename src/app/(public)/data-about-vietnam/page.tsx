@@ -6,9 +6,7 @@ import { notFound } from "next/navigation";
 import { getPageSEO } from "@/modules/globals/get-setting";
 import { getLinkVietnamPage } from "@/utils/url-utils";
 import { getPageBySlug } from "@/modules/pages/get-page";
-import { getPostByCategory } from "@/modules/pages/get-post";
 import { getCategoryBySlug, getCategoryChildByParentId } from "@/modules/categories/get-category";
-import NewsSectionHome from "@/layouts/original/components/NewsSectionHome";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { IMenuSidebar } from "@/models/types";
 
@@ -53,12 +51,18 @@ export default async function Page() {
             <div className="v-page">
                 <ClientCommopment listData={listData} />
                 <div className="v-container">
-                    <NewsSection slug="documents" id="aa56b7e5430c4152b707acf674c13379" type={"category"} child={1} />
-                    <NewsSection slug="tranh" id="8cb8403056f44cb39008c165ecb08b3e" type={"category"} child={1} />
-                    <NewsSection slug="videos-about-vietnam" id="ef7ebc1716434496a54346f204b7d100" type={"category"} child={1} />
-                    <NewsSection slug="giai-thuong-toan-quoc-ve-thong-tin-doi-ngoai" id="b4f97d6ac66e4d11909a977b7b2fc413" type={"category"} child={1} />
-                    <NewsSection slug="parliamentarians-9th-images" id="ea02c6cd6166417e98e3877dee25367e" type={"category"} child={1} />
-                    <NewsSection slug="grand-prix-of-binh-dinh-vietnam" id="6287d16a6c7e4419a1825c82f36244f3" type={"category"} child={1} />
+                    <NewsSection slug="documents" id="aa56b7e5430c4152b707acf674c13379" type={"category"} child={1} limit={24} />
+                    <NewsSection slug="tranh" id="8cb8403056f44cb39008c165ecb08b3e" type={"category"} child={1} limit={24} />
+                    <NewsSection slug="videos-about-vietnam" id="ef7ebc1716434496a54346f204b7d100" type={"category"} child={1} limit={24} />
+                    <NewsSection
+                        slug="giai-thuong-toan-quoc-ve-thong-tin-doi-ngoai"
+                        id="b4f97d6ac66e4d11909a977b7b2fc413"
+                        type={"category"}
+                        child={1}
+                        limit={24}
+                    />
+                    <NewsSection slug="parliamentarians-9th-images" id="ea02c6cd6166417e98e3877dee25367e" type={"category"} child={1} limit={24} />
+                    <NewsSection slug="grand-prix-of-binh-dinh-vietnam" id="6287d16a6c7e4419a1825c82f36244f3" type={"category"} child={1} limit={24} />
                 </div>
             </div>
         </LayoutMain>

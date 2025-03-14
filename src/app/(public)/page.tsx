@@ -1,7 +1,7 @@
 import NewsSectionHome from "@/layouts/original/components/NewsSectionHome";
 import { getPostByCategory, getPostByTag, getPostByTags } from "@/modules/pages/get-post";
 import React from "react";
-import { LayoutMain } from "./layout";
+import { LayoutMain, NewsSection } from "./layout";
 import CarouselEvent from "@/components/client/pages/home/carousel-event";
 import { getEvents, getEventTops } from "@/modules/events/get-event";
 import { getCategoryBySlug } from "@/modules/categories/get-category";
@@ -30,43 +30,6 @@ export async function generateMetadata() {
     };
 }
 
-async function NewsSectionTag({ slug, listIds }: { slug: string; listIds?: string[] }) {
-    const postChinhTriCate = await getTagBySlug(slug);
-    let postChinhTri = null;
-    if (listIds && listIds.length > 0) {
-        postChinhTri = (await getPostByTags(listIds, 48))?.slice(0, 30);
-    } else {
-        postChinhTri = await getPostByTag(postChinhTriCate?.tagId, 30);
-    }
-
-    return <NewsSectionHome type="tag" categoryInfo={postChinhTriCate} posts={postChinhTri} />;
-}
-
-async function NewsSectionCategory({ slug }: { slug: string }) {
-    const postChinhTriCate = await getCategoryBySlug(slug);
-    const postChinhTri = await getPostByCategory(postChinhTriCate?.categoryId, 30);
-    return <NewsSectionHome type="category" categoryInfo={postChinhTriCate} posts={postChinhTri} />;
-}
-
-async function NewsSectionPage({ slug }: { slug: string }) {
-    const postChinhTriCate = await getCategoryBySlug(slug);
-    const postChinhTri = await getPostByCategory(postChinhTriCate?.categoryId, 30);
-    return <NewsSectionHome type="page" categoryInfo={postChinhTriCate} posts={postChinhTri} />;
-}
-
-async function NewsSection({ slug, type, listIds }: { slug: string; type: string; listIds?: string[] }) {
-    if (type == "category") {
-        return <NewsSectionCategory slug={slug} />;
-    }
-    if (type == "page") {
-        return <NewsSectionPage slug={slug} />;
-    }
-    if (type == "tag") {
-        return <NewsSectionTag slug={slug} listIds={listIds} />;
-    }
-    return <div></div>;
-}
-
 export default async function Home() {
     const [pageRes, eventsRes, postsVideoRes] = await Promise.allSettled([
         getPageBySlug("home"),
@@ -88,28 +51,28 @@ export default async function Home() {
             <div className="v-page">
                 <div className="v-container">
                     <CarouselEvent events={events} />
-                    <NewsSection slug="ky-nguyen-vuon-minh" type="tag" />
-                    <NewsSection slug="news" type="category" />
-                    <NewsSection slug="political-activities" type="page" />
+                    <NewsSection slug="ky-nguyen-vuon-minh" type="tag" limit={30} />
+                    <NewsSection slug="news" type="category" child={1} limit={30} />
+                    <NewsSection slug="political-activities" type="page" child={1} limit={30} />
                 </div>
                 <div className="w-full">
                     <HappyVietNameSection></HappyVietNameSection>
                 </div>
                 <div className="w-full session-width">
-                    <NewsSection slug="ai-semiconductors" type="category" />
-                    <NewsSection slug="destination" type="page" />
-                    <NewsSection slug="enteprise" type="page" />
-                    <NewsSection slug="product" type="category" />
-                    <NewsSection slug="di-san" type="category" />
+                    <NewsSection slug="ai-semiconductors" type={"category"} child={1} limit={30} />
+                    <NewsSection slug="destination" type="page" child={1} limit={30} />
+                    <NewsSection slug="enteprise" type="page" child={1} limit={30} />
+                    <NewsSection slug="product" type={"category"} child={1} limit={30} />
+                    <NewsSection slug="di-san" type={"category"} child={1} limit={30} />
                     {/* <NewsSection slug="education" type="category" /> */}
-                    <NewsSection slug="figure" type="category" />
+                    <NewsSection slug="figure" type={"category"} child={1} limit={30} />
                     <HomeVideoGallery postsVideo={postsVideo}></HomeVideoGallery>
                 </div>
                 <div className="w-full ">
                     <Multimedia></Multimedia>
                 </div>
                 <div className="w-full session-width">
-                    <NewsSection slug="data" type="category" />
+                    <NewsSection slug="data" type={"category"} child={1} limit={30} />
                 </div>
             </div>
         </LayoutMain>

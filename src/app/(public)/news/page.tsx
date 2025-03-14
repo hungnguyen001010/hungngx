@@ -1,7 +1,7 @@
 import { getCategoryBySlug, getCategoryChildByParentId } from "@/modules/categories/get-category";
 import { notFound } from "next/navigation";
 import CategoryInfo from "./CategoryInfo";
-import { LayoutMain } from "../layout";
+import { LayoutMain, NewsSection } from "../layout";
 import { getMetaSeo } from "@/utils/metaseo-utils";
 import { getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
 import { getPostByCategories } from "@/modules/pages/get-post";
@@ -49,7 +49,7 @@ export default async function Page() {
 
     const categoryIds = [category.categoryId]?.concat(categoryChild?.map(e => e.categoryId) || []);
 
-    const posts = await getPostByCategories(categoryIds, 24);
+    const posts = await getPostByCategories(categoryIds, 12);
 
     const menuSidebar: IMenuSidebar = {
         name: "News",
@@ -73,6 +73,19 @@ export default async function Page() {
             >
                 <div className="w-full flex-center">
                     <CategoryInfo category={category} posts={posts} categoryIds={categoryIds} />
+                </div>
+                <div className="v-page">
+                    <div className="w-full session-width">
+                        <NewsSection slug="chinh-tri" type="category" child={1} limit={18} />
+                        <NewsSection slug="kinh-te" type="category" child={1} limit={18} />
+                        <NewsSection slug="van-hoa-xa-hoi" type="category" child={1} limit={18} />
+                        <NewsSection slug="du-lich" type="category" child={1} limit={18} />
+                        <NewsSection slug="the-thao" type="category" child={1} limit={18} />
+                        <NewsSection slug="the-gioi" type="category" child={1} limit={18} />
+                        <NewsSection slug="video" type="category" child={1} limit={18} />
+                        <NewsSection slug="nhan-quyen" type="category" child={1} limit={18} />
+                        <NewsSection slug="bien-gioi-lanh-tho" type="category" child={1} limit={18} />
+                    </div>
                 </div>
             </div>
         </LayoutMain>

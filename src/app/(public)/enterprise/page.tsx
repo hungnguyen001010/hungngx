@@ -40,7 +40,7 @@ export default async function Page() {
     }
     const categoryChild = await getCategoryChildByParentId(category?.categoryId);
 
-    const hero = [category?.categoryId].concat(categoryChild.map(e => e.categoryId) || []);
+    // const hero = [category?.categoryId].concat(categoryChild.map(e => e.categoryId) || []);
 
     const menuSidebar: IMenuSidebar = {
         name: category?.label,
@@ -50,7 +50,7 @@ export default async function Page() {
     };
 
     return (
-        <LayoutMain hero={hero} menuSidebar={menuSidebar} pageSidebar={page?.setting?.sidebar}>
+        <LayoutMain menuSidebar={menuSidebar} pageSidebar={page?.setting?.sidebar}>
             <div
                 style={{
                     minHeight: "900px",
