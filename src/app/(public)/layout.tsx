@@ -30,36 +30,50 @@ export async function NewsSectionTag({ slug, id, limit }: { slug: string; id?: s
     return <NewsSectionHome type="tag" categoryInfo={postRes?.tag} posts={postRes?.listNewsPage || []} />;
 }
 
-export async function NewsSectionCategory({ slug, id, child, limit }: { slug?: string; id?: string; child?: number; limit?: number }) {
+export async function NewsSectionCategory({ slug, id, child, limit, tick }: { slug?: string; id?: string; child?: number; limit?: number; tick?: number }) {
     let postCate = null;
     if (!id || id.length <= 0) {
         postCate = await getCategoryBySlug(slug);
         id = postCate?.categoryId;
     }
 
-    const postRes = await getPostByCategoryAndChild(id, limit, child);
+    const postRes = await getPostByCategoryAndChild(id, limit, child, tick);
 
     return <NewsSectionHome type="category" categoryInfo={postRes?.category} posts={postRes?.listNewsPage || []} />;
 }
 
-export async function NewsSectionPage({ slug, id, child, limit }: { slug?: string; id?: string; child?: number; limit?: number }) {
+export async function NewsSectionPage({ slug, id, child, limit, tick }: { slug?: string; id?: string; child?: number; limit?: number; tick?: number }) {
     let postCate = null;
     if (!id || id.length <= 0) {
         postCate = await getCategoryBySlug(slug);
         id = postCate?.categoryId;
     }
 
-    const postRes = await getPostByCategoryAndChild(id, limit, child);
+    const postRes = await getPostByCategoryAndChild(id, limit, child, tick);
 
     return <NewsSectionHome type="pag" categoryInfo={postRes?.category} posts={postRes?.listNewsPage || []} />;
 }
 
-export async function NewsSection({ id, slug, type, child, limit }: { id?: string; slug?: string; type: string; child?: number; limit?: number }) {
+export async function NewsSection({
+    id,
+    slug,
+    type,
+    child,
+    limit,
+    tick,
+}: {
+    id?: string;
+    slug?: string;
+    type: string;
+    child?: number;
+    limit?: number;
+    tick?: number;
+}) {
     if (type == "category") {
-        return <NewsSectionCategory id={id} slug={slug} child={child} limit={limit} />;
+        return <NewsSectionCategory id={id} slug={slug} child={child} limit={limit} tick={tick} />;
     }
     if (type == "page") {
-        return <NewsSectionPage id={id} slug={slug} child={child} limit={limit} />;
+        return <NewsSectionPage id={id} slug={slug} child={child} limit={limit} tick={tick} />;
     }
     if (type == "tag") {
         return <NewsSectionTag id={id} slug={slug} limit={limit} />;

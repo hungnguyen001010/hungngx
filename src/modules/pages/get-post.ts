@@ -34,12 +34,24 @@ export const getPostByCategory = async (cateogryId: string, limit: number = 500,
     return data.data.listNewsPage;
 };
 
-export const getPostByCategoryAndChild = async (cateogryId: string, limit: number = 500, child: number = 0): Promise<GetListPostResponse> => {
+export const getPostByCategoryAndChild = async (
+    cateogryId: string,
+    limit: number = 500,
+    child: number = 0,
+    tick: number = undefined,
+): Promise<GetListPostResponse> => {
     if (!cateogryId) {
         return {} as GetListPostResponse;
     }
     limit = limit < 500 ? limit : 500;
-    const data = await getApiRequest<GetListPostResponse>(`/page/category/${cateogryId}?limit=${limit}&child=${child}`, { vLang: await getLang() });
+
+    let param = "";
+
+    if (tick !== undefined && tick !== null) {
+        param = "&tick=" + tick;
+    }
+
+    const data = await getApiRequest<GetListPostResponse>(`/page/category/${cateogryId}?limit=${limit}&child=${child}${param}`, { vLang: await getLang() });
 
     if (!data || data.error != 0 || !data.data || !data.data) {
         return {} as GetListPostResponse;

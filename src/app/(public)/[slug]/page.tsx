@@ -156,7 +156,7 @@ export default async function Page({
                         <Multimedia></Multimedia>
                     </div>
                     <div className="w-full session-width">
-                        <NewsSection slug="news" type="category" child={1} limit={24} />
+                        <NewsSection slug="news" type="category" limit={24} tick={1} />
                         <NewsSection slug="political-activities" type="page" child={1} limit={24} />
                         <NewsSection slug="destination" type="page" child={1} limit={24} />
                         <NewsSection slug="product" type="category" child={1} limit={24} />
