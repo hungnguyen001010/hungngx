@@ -52,7 +52,7 @@ export default async function Home() {
                 <div className="v-container">
                     <CarouselEvent events={events} />
                     <NewsSection slug="ky-nguyen-vuon-minh" type="tag" limit={30} />
-                    <NewsSection slug="news" type="category" child={1} limit={30} />
+                    <NewsSection slug="news" type="category" limit={30} />
                     <NewsSection slug="political-activities" type="page" child={1} limit={30} />
                 </div>
                 <div className="w-full">
