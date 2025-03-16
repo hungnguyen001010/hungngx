@@ -46,7 +46,7 @@ export default async function Home() {
     const hero = ["55a162cb88a448e896ffe3eee6d2ecdb", "966830a9d2ea440d8c6946d1e1b08c20", "0599256757e84a2b9506a0d7367f24a2"];
 
     return (
-        <LayoutMain hero={hero} pageSidebar={page?.setting?.sidebar}>
+        <LayoutMain hero={hero} tick={1} pageSidebar={page?.setting?.sidebar}>
             <LDJson />
             <div className="v-page">
                 <div className="v-container">

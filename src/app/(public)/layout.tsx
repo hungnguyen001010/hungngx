@@ -88,6 +88,7 @@ export async function LayoutMain({
     sidebar = true,
     menuSidebar = null,
     pageSidebar = null,
+    tick,
 }: {
     children?: React.ReactNode;
     hero?: string[];
@@ -95,10 +96,11 @@ export async function LayoutMain({
     customHero?: React.ReactNode;
     menuSidebar?: IMenuSidebar;
     pageSidebar?: IPageSidebarSetting;
+    tick?: number;
 }) {
     let postHeros = null;
     if (hero && hero.length > 0) {
-        postHeros = (await getPostByCategories(hero, 18))?.slice(0, 6)?.sort((a, b) => 0.5 - Math.random());
+        postHeros = (await getPostByCategories(hero, 18, 0, null, tick))?.slice(0, 6)?.sort((a, b) => 0.5 - Math.random());
     }
 
     return (

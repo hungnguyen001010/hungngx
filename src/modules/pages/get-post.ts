@@ -68,9 +68,15 @@ export const getPostTopFigure = async (page: number, pageSize: number) => {
     return data.data.listNewsPage;
 };
 
-export const getPostByCategories = async (categories: string[], limit: number = 10, page: number = 0, notIds: string[] = null) => {
+export const getPostByCategories = async (categories: string[], limit: number = 10, page: number = 0, notIds: string[] = null, tick: number = undefined,) => {
     if (!categories || categories.length == 0) {
         return [];
+    }
+
+    let param = "";
+
+    if (tick !== undefined && tick !== null) {
+        param = "&tick=" + tick;
     }
     limit = limit < 48 ? limit : 48;
     const ids = categories.map(value => `id=${value}`).join("&");
