@@ -51,6 +51,8 @@ export default async function Page() {
 
     const posts = await getPostByCategories(categoryIds, 12);
 
+    const hero = ["a3fbc08eae814f6bab4ddc7937e226c8"];
+
     const menuSidebar: IMenuSidebar = {
         name: "News",
         value: "/news",
@@ -58,7 +60,7 @@ export default async function Page() {
         children: categoryChild?.map(c => ({ domain: MAP_WEB_DOMAIN.CATEGORY, name: c.label, value: c.slug })),
     };
     return (
-        <LayoutMain menuSidebar={menuSidebar} pageSidebar={page?.setting?.sidebar}>
+        <LayoutMain hero={hero} tick={1} menuSidebar={menuSidebar} pageSidebar={page?.setting?.sidebar}>
             <LDJson slug="news" category={category} />
             <div
                 style={{
