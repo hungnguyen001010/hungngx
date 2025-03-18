@@ -76,6 +76,9 @@ export const ImageGrid = ({ posts }: { posts: IPost[] }) => {
 
 export const ImageHero = ({ post }: { post: IPost }) => {
     const { useOpen, getLink } = useAuth();
+    if (!post) {
+        return <div className="flex flex-wrap gap-5 w-full h-[670px] max-md:max-w-full"></div>;
+    }
     return (
         <div className="flex flex-wrap gap-5 w-full h-[670px] max-md:max-w-full">
             <article className="relative flex flex-col bg-white rounded-lg max-w-full">
