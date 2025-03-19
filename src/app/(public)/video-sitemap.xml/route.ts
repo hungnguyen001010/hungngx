@@ -7,7 +7,7 @@ import { NextApiRequest, NextApiResponse } from "next";
 import { NextResponse } from "next/server";
 
 export async function GET(req: Request) {
-    const pages = await getPostAll(0, 1500, -1, -1, false, "VIDEO");
+    const pages = await getPostAll(0, 1500, -1, -1, 120, "VIDEO");
     const vlang = getLang();
 
     const xsl = `<?xml version="1.0" encoding="UTF-8"?>
@@ -30,7 +30,7 @@ export async function GET(req: Request) {
                     <video:title>![CDATA[ ${decodeTitle(page.title)} ]]</video:title>
                     <video:content_loc>${getS3URL(page.thumbVideo)}</video:content_loc>
                     <video:player_loc>${getS3URL(page.thumbVideo)}</video:player_loc>
-                   ${ page.author?.displayName ? `<video:uploader>${getS3URL(page.author?.displayName)}</video:uploader>` : ``}
+                   ${page.author?.displayName ? `<video:uploader>${getS3URL(page.author?.displayName)}</video:uploader>` : ``}
                 </video:video>`
                         : ``
                 }               
