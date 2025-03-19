@@ -279,7 +279,7 @@ const MobileSidebar = ({ isOpen, onClose, vLang, menu }: { isOpen?: boolean; onC
                                     >
                                         <span
                                             className={`text-[#0B0C0D] hover:text-blue-400`}
-                                            onClick={() => useOpen(menu?.domain || MAP_WEB_DOMAIN.CATEGORY, menu?.name, menu?.target || "_self")}
+                                            onClick={() => useOpen(menu?.domain || MAP_WEB_DOMAIN.CATEGORY, menu?.value, menu?.target || "_self")}
                                         >
                                             {menu?.name}
                                         </span>
