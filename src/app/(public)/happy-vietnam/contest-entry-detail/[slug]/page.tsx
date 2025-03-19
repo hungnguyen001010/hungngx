@@ -3,6 +3,7 @@ import { getMetaSeo } from "@/utils/metaseo-utils";
 import { getSubmissionBySlug } from "@/modules/hpvn/post-contest-entry-client";
 import LayoutHappy from "../../layout-happy";
 import ContestEntryDetail from "./ContestEntryDetail";
+import RelatedSubmissions from "./relate";
 import { getS3URL } from "@/utils/url-utils";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
@@ -31,7 +32,7 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
     }
 
     const submission = await getSubmissionBySlug(slug);
-    
+
     if (!submission) {
         return notFound();
     }
@@ -39,6 +40,7 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
     return (
         <LayoutHappy menu={false}>
             <ContestEntryDetail submissionServer={submission} />
+            <RelatedSubmissions submission={submission} />
         </LayoutHappy>
     );
 }
