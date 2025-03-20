@@ -15,7 +15,7 @@ export async function GET() {
     const date = new Date(getDateTimeDay());
     const currentDate = new Date();
 
-    const postTotals = await getPostAll(0, 10, date.getTime(), currentDate.getTime(), true);
+    const postTotals = await getPostAll(0, 10, date.getTime(), currentDate.getTime(), 120);
 
     const sitemaps: { url: string; lastUpdate: Date }[] = [];
     const current = new Date(startDate);

@@ -1,15 +1,24 @@
 /** @type {import('next').NextConfig} */
-import packageJson from './package.json' assert { type: 'json' };
-console.log('start build', packageJson.name,  packageJson.version)
+let packageJson = null;
+
+if (process.env.NEXT_PUBLIC_CORE_WORKER) {
+    packageJson = await import("./package.json", { assert: { type: "json" } });
+    console.log("start build with version", packageJson.name, packageJson.version);
+} else {
+    console.log("start build without version");
+}
+
 
 const nextConfig = {
     reactStrictMode: false,
     assetPrefix: process.env.NEXT_PUBLIC_CDN_STATIC ? process.env.NEXT_PUBLIC_CDN_STATIC : undefined,
-    distDir: process.env.NEXT_PUBLIC_CORE_WORKER? `dist/${packageJson.version}/_next`: '.next',
-    experimental: process.env.NEXT_PUBLIC_CORE_WORKER ? {
-        workerThreads: true,
-        cpus: parseInt(process.env.NEXT_PUBLIC_CORE_WORKER),
-    } : undefined,
+    distDir: process.env.NEXT_PUBLIC_CORE_WORKER ? `dist/${packageJson.version}/_next` : ".next",
+    experimental: process.env.NEXT_PUBLIC_CORE_WORKER
+        ? {
+              workerThreads: true,
+              cpus: parseInt(process.env.NEXT_PUBLIC_CORE_WORKER),
+          }
+        : undefined,
     // swcMinify: false,
     // eslint: {
     //   ignoreDuringBuilds: true,

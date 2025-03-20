@@ -12,6 +12,9 @@ export const getPostBySlug = async (slug: string, isPreview?: string, sessions?:
     const data = await getApiRequest<GetPostDetailResponse>("/page/" + slug + "?" + sessionIds + isPreviewParam, {
         vLang: await getLang(),
         noCache: isPreview && isPreview.length > 0 ? true : false,
+        next: {
+            revalidate: 1800,
+        },
     });
 
     if (!data || !data.success || data.error != 0 || !data.data || !data.data.newspage) {
@@ -68,7 +71,7 @@ export const getPostTopFigure = async (page: number, pageSize: number) => {
     return data.data.listNewsPage;
 };
 
-export const getPostByCategories = async (categories: string[], limit: number = 10, page: number = 0, notIds: string[] = null, tick: number = undefined,) => {
+export const getPostByCategories = async (categories: string[], limit: number = 10, page: number = 0, notIds: string[] = null, tick: number = undefined) => {
     if (!categories || categories.length == 0) {
         return [];
     }
@@ -190,7 +193,7 @@ export const getPostAll = async (
     limit: number = 500,
     tsFrom: number = -1,
     tsTo: number = -1,
-    noCache: boolean = false,
+    cacheTime: number = 300,
     thumbType: string = "",
 ) => {
     limit = limit < 5000 ? limit : 5000;
@@ -205,7 +208,14 @@ export const getPostAll = async (
         param = `${param}&thumbType=${thumbType}`;
     }
     console.log("aram", param, tsFrom, tsTo);
-    const data = await getApiRequest<GetListPostResponse>(`/page?${param}`, { vLang: await getLang(), cache: noCache ? "no-cache" : undefined });
+    const data = await getApiRequest<GetListPostResponse>(`/page?${param}`, {
+        vLang: await getLang(),
+        cache: cacheTime <= 0 ? "no-cache" : undefined,
+        noCache: cacheTime <= 0 ? true : false,
+        next: {
+            revalidate: cacheTime,
+        }
+    });
 
     if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {
         return {

@@ -15,7 +15,11 @@ export async function GET(req: Request, { params }: { params: { page: string } }
     const lastUpdate = new Date(reqDate);
     lastUpdate.setHours(23, 59, 59, 999);
 
-    const pages = await getPostAll(0, 1500, startDate.getTime(), lastUpdate.getTime(), false);
+    const currentDate = new Date();
+    currentDate.setHours(0, 0, 0, 0);
+
+    console.log(currentDate.getTime() == startDate.getTime(), currentDate.getTime(), startDate.getTime());
+    const pages = await getPostAll(0, 1500, startDate.getTime(), lastUpdate.getTime(), currentDate.getTime() == startDate.getTime() ? 120 : 3600);
     const vlang = getLang();
 
     const xsl = `<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type="text/xsl" href="/sitemap/default-sitemap.xsl"?>
@@ -47,7 +51,7 @@ export async function GET(req: Request, { params }: { params: { page: string } }
                     <video:title>![CDATA[ ${page.title} ]]</video:title>
                     <video:content_loc>${getS3URL(page.thumbVideo)}</video:content_loc>
                     <video:player_loc>${getS3URL(page.thumbVideo)}</video:player_loc>
-                   ${ page.author?.displayName ? `<video:uploader>![CDATA[ ${getS3URL(page.author?.displayName)} ]]</video:uploader>` : ``}
+                   ${page.author?.displayName ? `<video:uploader>![CDATA[ ${getS3URL(page.author?.displayName)} ]]</video:uploader>` : ``}
                 </video:video>`
                         : ``
                 }

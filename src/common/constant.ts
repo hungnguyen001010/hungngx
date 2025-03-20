@@ -31,7 +31,7 @@ export const META_DATA = {
         "Vietnam.vn - Nền tảng quảng bá Việt Nam, tin tức chính thức về Việt Nam, chính sách đối ngoại của Đảng và Nhà nước với các nước trong khu vực và trên thế giới. Cung cấp các thông tin chính thức về các hoạt động sự kiện văn hóa, du lịch, thể thao, điểm đến hấp dẫn nhất của Việt Nam.",
     keywords:
         "Vietnam.vn, Việt Nam, Thông tin đối ngoại, Thông tin chính thức về Việt Nam, quảng bá Việt Nam, Thông tin du lịch Việt Nam, sự kiện nổi bật Việt Nam",
-    icon: PUBLIC_DOMAIN_WEB + "/favicon.ico",
+    icon: (NEXT_PUBLIC_CDN_STATIC || PUBLIC_DOMAIN_WEB) + "/assets/images/favicon.ico",
 };
 
 export const MAP_WEB_DOMAIN = {
@@ -117,4 +117,3 @@ export const MAP_WEB_DOMAIN = {
         path: "/contact-us",
     },
 } as const;
-
