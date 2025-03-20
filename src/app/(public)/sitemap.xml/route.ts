@@ -5,6 +5,7 @@ import { getDateTimeDay } from "@/utils/dayutils";
 import { getLinkByLang } from "@/utils/url-utils";
 import { getLang } from "@/utils/vlang";
 import { NextResponse } from "next/server";
+import moment from "moment";
 
 const startDate = new Date("2023-01-01"); // Ngày bắt đầu
 
@@ -22,23 +23,17 @@ export async function GET() {
     let lastUpdate = current;
 
     while (current <= currentDate) {
-        // Format ngày dạng yyyy-MM-dd
-        const formattedDate = current.toISOString().split("T")[0];
         // Tạo lastUpdate là 23:59:59
         const lastUpdate = new Date(current);
         lastUpdate.setHours(23, 59, 59, 999);
 
         sitemaps.push({
-            url: getLinkByLang(`/sitemap/sitemap-post/${formattedDate}.xml`, vlang),
+            url: getLinkByLang(`/sitemap/sitemap-post/${moment(current).format("YYYY-MM-DD")}.xml`, vlang),
             lastUpdate: lastUpdate,
         });
 
         // Tăng 1 ngày
         current.setDate(current.getDate() + 1);
-    }
-
-    if (sitemaps.length > 1) {
-        sitemaps.pop();
     }
 
     if (
@@ -48,8 +43,10 @@ export async function GET() {
         postTotals.listNewsPage[0]?.tsUpdated >= date.getTime() &&
         postTotals.listNewsPage[0]?.tsUpdated <= currentDate.getTime()
     ) {
+        const dateInVietnam = moment(currentDate).format("YYYY-MM-DD");
+
         sitemaps.push({
-            url: getLinkByLang(`/sitemap/sitemap-post/${currentDate.toISOString().split("T")[0]}.xml`, vlang),
+            url: getLinkByLang(`/sitemap/sitemap-post/${dateInVietnam}.xml`, vlang),
             lastUpdate: new Date(postTotals.listNewsPage[0]?.tsUpdated),
         });
         lastUpdate = new Date(postTotals.listNewsPage[0]?.tsUpdated);
