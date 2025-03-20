@@ -28,9 +28,8 @@ const LocalDestination: React.FC = () => {
     };
 
     useEffect(() => {
-        dispatch(fetchPostsByCategoryIdExtraAsync({ categoryId: "8f5303a8073b467786b98979a699e512", type: 1, page: 0, pageSize: 6, more: false }));
+        dispatch(fetchPostsByCategoryIdExtraAsync({ categoryId: "8f5303a8073b467786b98979a699e512", type: 1, page: 0, pageSize: 12, more: false }));
     }, [dispatch]);
-
 
     if (status === "loading" || status === "init") {
         return <LoadingData className={"min-h-[400px]"} />;
@@ -47,11 +46,11 @@ const LocalDestination: React.FC = () => {
     return (
         <div className="w-full">
             <Typography.Title level={3} style={{ color: "#142A6C" }} className="mb-4">
-                {"Local"}
+                {"Tin tức"}
             </Typography.Title>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-y-10 md:gap-x-3">
                 {posts.map((item, index) => {
-                    return <PostAuthorSectionCard key={index} post={item} destination={item?.categories?.find(e=> e.referenceType =='DESTINATION')}/>;
+                    return <PostAuthorSectionCard key={index} post={item} destination={item?.categories?.find(e => e.referenceType == "DESTINATION")} />;
                 })}
             </div>
             {more && (
