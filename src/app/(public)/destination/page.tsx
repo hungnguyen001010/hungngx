@@ -24,7 +24,7 @@ export async function generateMetadata() {
 
 export default async function Page({ params: { slug = "" } }: { params: any }) {
     const page = await getPageBySlug("destination");
-    
+
     const topDestination = await getTopDestination();
     if (!topDestination) {
         return notFound();
@@ -33,7 +33,7 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
     const hero = ["8f5303a8073b467786b98979a699e512"];
 
     return (
-        <LayoutMain hero={hero} pageSidebar={page?.setting?.sidebar}>
+        <LayoutMain pageSidebar={page?.setting?.sidebar}>
             <ClientCommopment topDestination={topDestination} />
         </LayoutMain>
     );
