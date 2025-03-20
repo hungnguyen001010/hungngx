@@ -15,7 +15,7 @@ export async function GET() {
     const date = new Date(getDateTimeDay());
     const currentDate = new Date();
 
-    const postTotals = await getPostAll(0, 10, date.getTime(), currentDate.getTime(), 120);
+    const postTotals = await getPostAll(0, 10, date.getTime(), currentDate.getTime(), 120, "tsUpdated");
 
     const sitemaps: { url: string; lastUpdate: Date }[] = [];
     const current = new Date(startDate);
@@ -45,8 +45,8 @@ export async function GET() {
         postTotals &&
         postTotals.listNewsPage &&
         postTotals.listNewsPage.length > 0 &&
-        postTotals.listNewsPage[0]?.tsPublished >= date.getTime() &&
-        postTotals.listNewsPage[0]?.tsPublished <= currentDate.getTime()
+        postTotals.listNewsPage[0]?.tsUpdated >= date.getTime() &&
+        postTotals.listNewsPage[0]?.tsUpdated <= currentDate.getTime()
     ) {
         sitemaps.push({
             url: getLinkByLang(`/sitemap/sitemap-post/${currentDate.toISOString().split("T")[0]}.xml`, vlang),

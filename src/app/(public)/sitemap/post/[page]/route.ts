@@ -9,7 +9,7 @@ import { NextResponse } from "next/server";
 export async function GET(req: Request, { params }: { params: { page: string } }) {
     const page = parseInt((params.page as string) || "0", 10) || 0;
 
-    const pages = await getPostAll(0, 10, -1, -1, page <= 0 ? 180 : 3600);
+    const pages = await getPostAll(0, 10, -1, -1, page <= 0 ? 180 : 3600, "tsUpdated");
     const vlang = getLang();
 
     const xsl = `<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type="text/xsl" href="/sitemap/default-sitemap.xsl"?>
@@ -24,7 +24,7 @@ export async function GET(req: Request, { params }: { params: { page: string } }
                 page => `
             <url>
                 <loc>${getLinkByLang(page.slug, vlang)}</loc>
-                <lastmod>${new Date(page.tsPublished).toISOString()}</lastmod>
+                <lastmod>${new Date(page.tsUpdated).toISOString()}</lastmod>
                 <priority>1</priority>
                 <changefreq>daily</changefreq>
                 ${

@@ -7,7 +7,7 @@ import { NextApiRequest, NextApiResponse } from "next";
 import { NextResponse } from "next/server";
 
 export async function GET(req: Request) {
-    const pages = await getPostAll(0, 1500, -1, -1, 120, "VIDEO");
+    const pages = await getPostAll(0, 1500, -1, -1, 120, "VIDEO", "tsUpdated");
     const vlang = getLang();
 
     const xsl = `<?xml version="1.0" encoding="UTF-8"?>
@@ -22,7 +22,7 @@ export async function GET(req: Request) {
                 page => `
             <url>
                 <loc>${getLinkByLang(page.slug, vlang)}</loc>
-                <lastmod>${new Date(page.tsPublished).toISOString()}</lastmod>
+                <lastmod>${new Date(page.tsUpdated).toISOString()}</lastmod>
                 ${
                     page.thumbType == "VIDEO" && isLinkS3URL(getS3URL(page.thumbVideo))
                         ? `<video:video>

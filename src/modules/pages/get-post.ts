@@ -86,7 +86,9 @@ export const getPostByCategories = async (categories: string[], limit: number = 
 
     const paramNotIds = notIds && notIds.length > 0 ? "&" + notIds.map(value => `notIds=${value}`).join("&") : "";
 
-    const data = await getApiRequest<GetListPostResponse>(`/page/category/multi?${ids}${paramNotIds}&page=${page}&limit=${limit}${param}`, { vLang: await getLang() });
+    const data = await getApiRequest<GetListPostResponse>(`/page/category/multi?${ids}${paramNotIds}&page=${page}&limit=${limit}${param}`, {
+        vLang: await getLang(),
+    });
 
     if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {
         return [];
@@ -195,14 +197,15 @@ export const getPostAll = async (
     tsTo: number = -1,
     cacheTime: number = 300,
     thumbType: string = "",
+    sort: string = "tsUpdated",
 ) => {
     limit = limit < 5000 ? limit : 5000;
-    let param = `page=${page}&limit=${limit}`;
+    let param = `page=${page}&limit=${limit}&sort=${sort}`;
     if (tsFrom > 0) {
-        param = `${param}&tsFrom=${tsFrom}`;
+        param = `${param}&tsUpdatedFrom=${tsFrom}`;
     }
     if (tsTo > 0) {
-        param = `${param}&tsTo=${tsTo}`;
+        param = `${param}&tsUpdatedTo=${tsTo}`;
     }
     if (thumbType) {
         param = `${param}&thumbType=${thumbType}`;
@@ -214,7 +217,7 @@ export const getPostAll = async (
         noCache: cacheTime <= 0 ? true : false,
         next: {
             revalidate: cacheTime,
-        }
+        },
     });
 
     if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {
