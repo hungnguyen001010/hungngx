@@ -11,7 +11,7 @@ const startDate = new Date("2025-01-01"); // Ngày bắt đầu
 export async function GET() {
     // <?xml version="1.0" encoding="UTF-8"?>
     // <?xml-stylesheet type="text/xsl" href="/sitemap/default-sitemap.xsl?sitemap=tag"?>
-    const pages = await getPostAll(0, 1500, -1, -1, 180, "tsPublished");
+    const pages = await getPostAll(0, 1500, -1, -1, 180, "", "tsPublished");
     const vlang = getLang();
     const date = new Date(getDateTimeDay());
 
