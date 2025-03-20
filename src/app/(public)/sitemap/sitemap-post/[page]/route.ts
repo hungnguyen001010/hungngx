@@ -21,7 +21,7 @@ export async function GET(req: Request, { params }: { params: { page: string } }
     console.log(currentDate.getTime() == startDate.getTime(), currentDate.getTime(), startDate.getTime());
     const pages = await getPostAll(
         0,
-        2000,
+        1500,
         startDate.getTime(),
         lastUpdate.getTime(),
         currentDate.getTime() == startDate.getTime() ? 120 : 3600,
