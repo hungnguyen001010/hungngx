@@ -60,7 +60,7 @@ export default async function Page() {
         children: categoryChild?.map(c => ({ domain: MAP_WEB_DOMAIN.CATEGORY, name: c.label, value: c.slug })),
     };
     return (
-        <LayoutMain hero={hero} tick={1} menuSidebar={menuSidebar} pageSidebar={page?.setting?.sidebar}>
+        <LayoutMain menuSidebar={menuSidebar} pageSidebar={page?.setting?.sidebar}>
             <LDJson slug="news" category={category} />
             <div
                 style={{
