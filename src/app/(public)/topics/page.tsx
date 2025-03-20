@@ -52,8 +52,8 @@ export default async function Page() {
     const hero = ["a3fbc08eae814f6bab4ddc7937e226c8"];
 
     const menuSidebar: IMenuSidebar = {
-        name: "News",
-        value: "/news",
+        name: "Chủ đề",
+        value: "/topics",
         domain: MAP_WEB_DOMAIN.VIETNAM,
         children: categoryChild?.map(c => ({ domain: MAP_WEB_DOMAIN.CATEGORY, name: c.label, value: c.slug })),
     };
