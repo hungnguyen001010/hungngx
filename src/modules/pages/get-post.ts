@@ -86,7 +86,7 @@ export const getPostByCategories = async (categories: string[], limit: number = 
 
     const paramNotIds = notIds && notIds.length > 0 ? "&" + notIds.map(value => `notIds=${value}`).join("&") : "";
 
-    const data = await getApiRequest<GetListPostResponse>(`/page/category/multi?${ids}${paramNotIds}&page=${page}&limit=${limit}`, { vLang: await getLang() });
+    const data = await getApiRequest<GetListPostResponse>(`/page/category/multi?${ids}${paramNotIds}&page=${page}&limit=${limit}${param}`, { vLang: await getLang() });
 
     if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {
         return [];
