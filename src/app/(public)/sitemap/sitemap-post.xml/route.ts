@@ -38,6 +38,10 @@ export async function GET() {
         current.setDate(current.getDate() + 1);
     }
 
+    if (sitemaps.length > 1 && currentDate.getHours() > 6) {
+        sitemaps.pop();
+    }
+
     if (
         postTotals &&
         postTotals.listNewsPage &&
