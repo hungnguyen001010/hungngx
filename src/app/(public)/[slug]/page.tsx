@@ -7,6 +7,7 @@ import {
     getPostByTag,
     getPostByTags,
     getPostByUsers,
+    getPostSessionByPostId,
 } from "@/modules/pages/get-post";
 import { getTagBySlug } from "@/modules/tags/get-tag";
 import { notFound } from "next/navigation";
@@ -30,6 +31,7 @@ import "./page.css";
 import { META_DATA, PUBLIC_DOMAIN_BASE } from "@/common/constant";
 import LDJson from "./lgjson";
 import TitlePost from "./TitlePost";
+import { IPostSession } from "@/models/post";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
     if (!slug) {
@@ -88,11 +90,14 @@ export default async function Page({
         return notFound();
     }
 
-    const [postHerosRes, postImgRes, postsVideoRes] = await Promise.allSettled([
+    const [postSessionRes, postHerosRes, postImgRes, postsVideoRes] = await Promise.allSettled([
+        getPostSessionByPostId(postDetail.id, isPreview, ["tag", "category", "author"]),
         getPostByCategories(["55a162cb88a448e896ffe3eee6d2ecdb", "966830a9d2ea440d8c6946d1e1b08c20", "0599256757e84a2b9506a0d7367f24a2"], 6),
         getPostByCategory("55a162cb88a448e896ffe3eee6d2ecdb", 6),
         getPostByCategory("7d11554a79a34e10a4fa77bb2bdc7204", 4),
     ]);
+
+    const postSessions = postSessionRes.status === "fulfilled" ? postSessionRes.value : {};
 
     const postHeros = (postHerosRes.status === "fulfilled" ? postHerosRes.value : [])?.sort((a, b) => 0.5 - Math.random()) || [];
 
@@ -133,13 +138,13 @@ export default async function Page({
                 <div className="w-full flex-center flex-col gap-12">
                     <div className="w-full session-width">
                         {/* <CarouselEvent events={events} /> */}
-                        {postDetail?.sessions?.tag?.length > 0 && <NewsSectionHome posts={postDetail?.sessions?.tag} type="tag" customName="new.same_tag" />}
-                        {postDetail?.sessions?.category?.length > 0 && (
-                            <NewsSectionHome posts={postDetail?.sessions?.category} type="category" customName="new.same_category" />
+                        {postSessions?.tag?.length > 0 && <NewsSectionHome posts={postSessions?.tag} type="tag" customName="new.same_tag" />}
+                        {postSessions?.category?.length > 0 && (
+                            <NewsSectionHome posts={postSessions?.category} type="category" customName="new.same_category" />
                         )}
                         <HomeVideoGallery postsVideo={postsVideo}></HomeVideoGallery>
-                        {postDetail?.sessions?.author?.length > 0 && (
-                            <NewsSectionHome posts={postDetail?.sessions?.author} type="author" customName="new.same_author" />
+                        {postSessions?.author?.length > 0 && (
+                            <NewsSectionHome posts={postSessions?.author} type="author" customName="new.same_author" />
                         )}
                     </div>
                 </div>

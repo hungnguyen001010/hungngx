@@ -44,6 +44,12 @@ export interface IPostDetail {
     };
 }
 
+export interface IPostSession {
+    tag?: IPost[];
+    category?: IPost[];
+    author?: IPost[];
+}
+
 export interface ILayout {
     content: string;
 }

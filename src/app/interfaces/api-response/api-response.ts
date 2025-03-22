@@ -6,7 +6,7 @@ import { IGroupCategory } from "@/models/destination";
 import { IEvent, IEventDetail } from "@/models/event";
 import { IMetaSEO } from "@/models/metaseo";
 import { IPageDetail } from "@/models/page";
-import { IPost, IPostDetail } from "@/models/post";
+import { IPost, IPostDetail, IPostSession } from "@/models/post";
 import { IResource } from "@/models/resource";
 import { ISubmission } from "@/models/submission";
 import { ITag } from "@/models/tag";
@@ -80,6 +80,10 @@ export interface GetListPostResponse {
 
 export interface GetPostDetailResponse {
     newspage: IPostDetail;
+}
+
+export interface GetPostSessionDetailResponse {
+    sessions: IPostSession;
 }
 
 export interface GetPageDetailResponse {

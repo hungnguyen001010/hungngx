@@ -1,5 +1,6 @@
-import { GetListPostResponse, GetPostDetailResponse } from "@/app/interfaces/api-response/api-response";
+import { GetListPostResponse, GetPostDetailResponse, GetPostSessionDetailResponse } from "@/app/interfaces/api-response/api-response";
 import { ListPostResponse } from "@/app/interfaces/api-response/api-success-response";
+import { IPostSession } from "@/models/post";
 import { getApiRequest } from "@/utils/make-api-request";
 import { getLang } from "@/utils/vlang";
 
@@ -22,6 +23,27 @@ export const getPostBySlug = async (slug: string, isPreview?: string, sessions?:
     }
 
     return data.data.newspage;
+};
+
+export const getPostSessionByPostId = async (postId: string, isPreview?: string, sessions?: string[]) => {
+    const sessionIds = (sessions || []).map(value => `sessions=${value}`).join("&");
+    let isPreviewParam = isPreview == "true" ? `isPreview=${isPreview}` : "";
+    if (isPreviewParam && sessionIds) {
+        isPreviewParam = "&" + isPreviewParam;
+    }
+    const data = await getApiRequest<GetPostSessionDetailResponse>("/page/section/" + postId + "?" + sessionIds + isPreviewParam, {
+        vLang: await getLang(),
+        noCache: isPreview && isPreview.length > 0 ? true : false,
+        next: {
+            revalidate: 1800,
+        },
+    });
+
+    if (!data || !data.success || data.error != 0 || !data.data || !data.data.sessions) {
+        return {} as IPostSession;
+    }
+
+    return data.data.sessions;
 };
 
 export const getPostByCategory = async (cateogryId: string, limit: number = 500, child: number = 0) => {
