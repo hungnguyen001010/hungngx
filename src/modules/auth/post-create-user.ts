@@ -3,7 +3,7 @@ import { postApiRequest } from "@/utils/make-api-request";
 
 export const postCreateUser = async (email: string, password: string) => {
 
-    const data = await postApiRequest<GetUserInfoResponse>("/users", {
+    const data = await postApiRequest<GetUserInfoResponse>("/action/users", {
         body: {
             roles: ["public"],
             email: email,

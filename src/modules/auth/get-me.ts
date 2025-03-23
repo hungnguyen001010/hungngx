@@ -4,7 +4,7 @@ import { makeApiRequest, postApiRequest } from "@/utils/make-api-request";
 
 export const getMe = async (token: string) => {
 
-  const data = await makeApiRequest<GetUserInfoResponse>("/users/me", {
+  const data = await makeApiRequest<GetUserInfoResponse>("/action/users/me", {
     headers: {
       Authorization: `JWT ${token}`,
     },
@@ -21,11 +21,11 @@ export const getMe = async (token: string) => {
 
 export const fetchProfile = (token: string) => {
   if (!token) {
-    return makeApiRequest<GetUserInfoResponse>("/user/me", {
+    return makeApiRequest<GetUserInfoResponse>("/action/user/me", {
       cache: 'no-cache'
     });
   }
-  return makeApiRequest<GetUserInfoResponse>("/user/me", {
+  return makeApiRequest<GetUserInfoResponse>("/action/user/me", {
     headers: {
       Authorization: `Bearer ${token}`,
     },
@@ -34,7 +34,7 @@ export const fetchProfile = (token: string) => {
 };
 
 export const postUpdateProfile = (profile: IAuthor) => {
-  return postApiRequest<GetUserInfoResponse>(`/user/profile`, {
+  return postApiRequest<GetUserInfoResponse>(`/action/user/profile`, {
     body: profile
     , cache: 'no-cache'
   });

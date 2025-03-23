@@ -3,7 +3,7 @@ import { postApiRequest } from "@/utils/make-api-request";
 
 export const postLogout = async () => {
 
-    const data = await postApiRequest<GetUserInfoResponse>("/user/logout");
+    const data = await postApiRequest<GetUserInfoResponse>("/action/user/logout");
 
     if (!data.success || !data.data) {
         return null;
