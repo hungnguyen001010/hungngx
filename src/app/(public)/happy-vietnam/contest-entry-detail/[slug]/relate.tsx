@@ -10,11 +10,18 @@ import { formatDate } from "@/utils/dayutils";
 import { cn } from "@/lib/utils";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { useAuth } from "@/providers/auth";
+import { useState } from "react";
+import { Button } from "antd";
 
 const RelatedSubmissions = ({ submission }) => {
     const dispatch = useAppDispatch();
-    const { useOpen } = useAuth();
+    const { useOpen, t } = useAuth();
+    const pageSize = 18;
     const relatedSubmissions = useSelector((state: RootState) => state.happy.submissions) || [];
+    const [visiblePosts, setVisiblePosts] = useState(9);
+    const handleLoadMore = () => {
+        setVisiblePosts(visiblePosts => visiblePosts + 3);
+    };
 
     useEffect(() => {
         if (submission) {
@@ -29,7 +36,7 @@ const RelatedSubmissions = ({ submission }) => {
                         random: 1,
                     },
                     page: 0,
-                    pageSize: 13,
+                    pageSize: pageSize,
                     more: false,
                 }),
             );
@@ -42,7 +49,7 @@ const RelatedSubmissions = ({ submission }) => {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-y-10 md:gap-x-3">
                 {relatedSubmissions
                     .filter(submissionItem => submissionItem.submissionId !== submission.submissionId)
-                    .slice(0, 12)
+                    .slice(0, visiblePosts)
                     .map((submissionItem, index) => (
                         <div
                             key={index}
@@ -79,6 +86,11 @@ const RelatedSubmissions = ({ submission }) => {
                         </div>
                     ))}
             </div>
+            {visiblePosts < pageSize && (
+                <Button color="primary" variant="filled" className="px-4 py-2 rounded-md flex mx-auto justify-center mt-5" onClick={handleLoadMore}>
+                    {t("share.seen_more")}
+                </Button>
+            )}
         </div>
     );
 };
