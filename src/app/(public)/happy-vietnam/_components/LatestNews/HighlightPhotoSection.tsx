@@ -119,7 +119,7 @@ const HighlightPhotosSection = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                                             className={`w-full object-cover cursor-pointer rounded-[4px] ${isMobile ? "h-[250px]" : "h-auto"} `}
                                         />
                                     }
-                                    onClick={() => dispatch(setPopupSubmission({ open: true, submission: outstands?.[3] }))}
+                                    onClick={() => dispatch(setPopupSubmission({ open: true, submission: outstands?.[2] }))}
                                     className="shadow-lg bg-transparent rounded-[4px]"
                                     styles={{
                                         body: {
@@ -155,7 +155,7 @@ const HighlightPhotosSection = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                                                 className={`w-full object-cover cursor-pointer rounded-[4px] ${isMobile ? "h-[250px]" : "h-auto"} `}
                                             />
                                         }
-                                        onClick={() => dispatch(setPopupSubmission({ open: true, submission: outstand.submissionId }))}
+                                        onClick={() => dispatch(setPopupSubmission({ open: true, submission: outstand }))}
                                         className="shadow-lg bg-transparent rounded-[4px]"
                                         styles={{
                                             body: {
