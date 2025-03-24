@@ -50,7 +50,7 @@ const DestinationGallerySlide: React.FC<DestinationGallerySlideProps> = ({ galle
                                 <ImageWithTextForward
                                     thumbnail={galleyData.thumbnailUrl}
                                     title={galleyData.title}
-                                    slug={`${destination.userName}/category/${galleyData.slug}`}
+                                    slug={`${destination.slug}/category/${galleyData.slug}`}
                                 />
                             </LinkHref>
                         </Col>

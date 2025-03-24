@@ -34,14 +34,14 @@ export const SectionCard2 = ({ event, height = 96 }: { event: IEvent; height?: n
                         alt={event?.author?.displayName}
                         className={`h-[24px] w-[24px] object-cover cp-hover`}
                         onClick={() => {
-                            useOpen(MAP_WEB_DOMAIN.ORGANIZATION, event.author?.userName, "_self");
+                            useOpen(MAP_WEB_DOMAIN.ORGANIZATION, event.author?.slug, "_self");
                         }}
                     />
                     <div
                         className="mr-3 cursor-pointer cp-hover"
                         style={{ color: "#0B0C0D" }}
                         onClick={() => {
-                            useOpen(MAP_WEB_DOMAIN.ORGANIZATION, event.author?.userName, "_self");
+                            useOpen(MAP_WEB_DOMAIN.ORGANIZATION, event.author?.slug, "_self");
                         }}
                     >
                         {event?.author?.displayName}

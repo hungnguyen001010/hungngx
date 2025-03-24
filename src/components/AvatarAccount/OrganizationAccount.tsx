@@ -11,7 +11,7 @@ export default function OrganizationAccount({ author, className }: { author: IAu
 
     return (
         <a
-            href={getLink(MAP_WEB_DOMAIN.ORGANIZATION, author?.userName)}
+            href={getLink(MAP_WEB_DOMAIN.ORGANIZATION, author?.slug)}
             title={author?.displayName}
             className={cn("flex-items-center gap-2 v-link", className)}
         >
@@ -20,7 +20,7 @@ export default function OrganizationAccount({ author, className }: { author: IAu
                 <img
                     loading="lazy"
                     src={getS3URL(author?.avatarUrl)}
-                    alt={author?.userName}
+                    alt={author?.slug}
                     className="min-w-6 min-h-6 w-6 h-6 rounded-full"
                     style={{
                         border: "0.96px solid #D1D5DB",

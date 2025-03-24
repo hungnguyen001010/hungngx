@@ -21,7 +21,7 @@ export async function GET() {
             ?.map(
                 author => `
             <url>
-                <loc>${getLinkByLang(`/authors/${author.userName}`, vlang)}</loc>
+                <loc>${getLinkByLang(`/authors/${author.slug}`, vlang)}</loc>
                 <lastmod>${date.toISOString()}</lastmod>
                 <changefreq>always</changefreq>
                 <priority>1.0</priority>

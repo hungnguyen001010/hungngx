@@ -24,11 +24,11 @@ const CategoryInfo = ({ author, posts }: { author: IAuthor; posts: IPost[] }) =>
     const { t } = useAuth();
 
     const handleFetchMoreItem = () => {
-        dispatch(fetchPostsByAuthorIdAsync({ authorId: author.userName, page: page, pageSize: pageSize, more: true }));
+        dispatch(fetchPostsByAuthorIdAsync({ authorId: author.slug, page: page, pageSize: pageSize, more: true }));
     };
 
     useEffect(() => {
-        // dispatch(fetchPostsByAuthorIdAsync({ authorId: author.userName, page: 0, pageSize: 24, more: false }));
+        // dispatch(fetchPostsByAuthorIdAsync({ authorId: author.slug, page: 0, pageSize: 24, more: false }));
         dispatch(updatePosts({ more: posts?.length < 24, page: 1, pageSize: 24 }));
     }, [dispatch, posts]);
 

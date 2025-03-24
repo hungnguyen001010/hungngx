@@ -66,7 +66,7 @@ const ListItem = ({ post, type, isShowBottomIcon = true, newTab = false }: { pos
                             <div
                                 className="flex flex-row flex-items-center gap-2 cp-hover"
                                 onClick={() => {
-                                    useOpen(MAP_WEB_DOMAIN.AUTHOR, post?.author?.userName, newTab ? "_blank" : "_self");
+                                    useOpen(MAP_WEB_DOMAIN.AUTHOR, post?.author?.slug, newTab ? "_blank" : "_self");
                                 }}
                             >
                                 <img loading="lazy" src={getS3URL(post.author?.avatarUrl)} className="w-6 h-6" alt="" />

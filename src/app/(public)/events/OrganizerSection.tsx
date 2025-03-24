@@ -42,13 +42,13 @@ const OrganizerItem = ({ organizer }: { organizer: IAuthor }) => {
                         alt={organizer.displayName}
                         className="cp-hover bg-white border-[#EBEBEB] rounded-[88px] md:rounded-[120px] w-[88px] h-[88px] md:w-[120px] md:h-[120px] border-[0.73px] md:border-[1px]"
                         onClick={() => {
-                            useOpen(MAP_WEB_DOMAIN.ORGANIZATION, organizer?.userName, "_self");
+                            useOpen(MAP_WEB_DOMAIN.ORGANIZATION, organizer?.slug, "_self");
                         }}
                     />
                 </picture>
                 <div className="flex flex-col gap-[2px] flex-items-center text-center">
                     <h4 className="v-link-title font-inter-body-2-trong">
-                        <a className="v-link-title" title={organizer.displayName} href={getLink(MAP_WEB_DOMAIN.ORGANIZATION, organizer?.userName)}>
+                        <a className="v-link-title" title={organizer.displayName} href={getLink(MAP_WEB_DOMAIN.ORGANIZATION, organizer?.slug)}>
                             {organizer.displayName}
                         </a>
                     </h4>

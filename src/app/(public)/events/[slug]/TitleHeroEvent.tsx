@@ -38,7 +38,7 @@ export default function TitleHeroEvent({ detailEvent }: { detailEvent: IEventDet
                     alt={detailEvent.author.displayName}
                     className={`h-[32px] w-[32px] object-cover cp-hover`}
                     onClick={() => {
-                        useOpen(MAP_WEB_DOMAIN.ORGANIZATION, detailEvent.author.userName, "_self");
+                        useOpen(MAP_WEB_DOMAIN.ORGANIZATION, detailEvent.author.slug, "_self");
                     }}
                 />
                 <div className={`flex items-center gap-event`}>
@@ -46,7 +46,7 @@ export default function TitleHeroEvent({ detailEvent }: { detailEvent: IEventDet
                     <span
                         className="font-inter-body-2-trong sm-basis-full text-gray-900 cp-hover"
                         onClick={() => {
-                            useOpen(MAP_WEB_DOMAIN.ORGANIZATION, detailEvent.author.userName, "_self");
+                            useOpen(MAP_WEB_DOMAIN.ORGANIZATION, detailEvent.author.slug, "_self");
                         }}
                     >
                         {detailEvent.author.displayName}

@@ -40,7 +40,7 @@ const ContentPost = ({ postDetail }: { postDetail: IPostDetail }) => {
             <ActionBar fetchData={true} postId={postDetail?.id} type="POST" link={link} comment={commentCount} hashtag={hashtag}></ActionBar>
             <div className="container post-detail-body">
                 <div
-                    className={`ql-editor text-content content-auth-${postDetail?.author?.userName}`}
+                    className={`ql-editor text-content content-auth-${postDetail?.author?.slug}`}
                     dangerouslySetInnerHTML={{
                         __html: postDetail.layout.content
                         .replaceAll("https://www.vietnam.vn/wp-content/", "https://cdn.vietnam.vn/wp-content/")

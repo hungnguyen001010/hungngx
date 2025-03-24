@@ -49,7 +49,7 @@ const ShowDetailPost = ({ author }: { author: IAuthor }) => {
     }
 
     const handleFetchMoreItem = () => {
-        dispatch(fetchMorePostsByAuthorAsync({ authorName: author?.userName, page: page, pageSize: 18 }));
+        dispatch(fetchMorePostsByAuthorAsync({ authorName: author?.slug, page: page, pageSize: 18 }));
     };
 
     return (

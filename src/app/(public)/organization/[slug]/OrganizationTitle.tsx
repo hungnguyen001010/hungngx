@@ -28,7 +28,7 @@ export default function OrganizationTitle({ author }: { author: IAuthor }) {
         }
         dispatch(fetchRelationAuthorEventAsync({ id: author?.userId }));
         dispatch(fetchEventsByAuthorAsync({ authorId: author?.userId, page: 0, pageSize: 18 }));
-        dispatch(fetchPostsByAuthorAsync({ authorName: author?.userName, page: 0, pageSize: 18 }));
+        dispatch(fetchPostsByAuthorAsync({ authorName: author?.slug, page: 0, pageSize: 18 }));
     }, [statusUser, author, dispatch]);
 
     if (!userId) {

@@ -39,7 +39,7 @@ const LDJson = ({ author }: { author: IAuthor }) => {
                 position: 2,
                 item: {
                     name: author?.meta?.title,
-                    "@id": getLink(MAP_WEB_DOMAIN.AUTHOR, author.userName, "_blank"),
+                    "@id": getLink(MAP_WEB_DOMAIN.AUTHOR, author.slug, "_blank"),
                 },
                 "@type": "ListItem",
             },
@@ -52,18 +52,18 @@ const LDJson = ({ author }: { author: IAuthor }) => {
         };
         return (
             <React.Fragment>
-                <link rel="canonical" href={getLink(MAP_WEB_DOMAIN.AUTHOR, author.userName, "_blank")} />
-                <link rel="alternate" hrefLang="vi" href={PUBLIC_DOMAIN_WEB + "/authors/" + author.userName} />
-                <link rel="alternate" hrefLang="en" href={PUBLIC_DOMAIN_WEB + "/en" + "/authors/" + author.userName} />
-                <link rel="alternate" hrefLang="ar" href={PUBLIC_DOMAIN_WEB + "/ar" + "/authors/" + author.userName} />
-                <link rel="alternate" hrefLang="de" href={PUBLIC_DOMAIN_WEB + "/de" + "/authors/" + author.userName} />
-                <link rel="alternate" hrefLang="es" href={PUBLIC_DOMAIN_WEB + "/es" + "/authors/" + author.userName} />
-                <link rel="alternate" hrefLang="fr" href={PUBLIC_DOMAIN_WEB + "/fr" + "/authors/" + author.userName} />
-                <link rel="alternate" hrefLang="ja" href={PUBLIC_DOMAIN_WEB + "/ja" + "/authors/" + author.userName} />
-                <link rel="alternate" hrefLang="km" href={PUBLIC_DOMAIN_WEB + "/km" + "/authors/" + author.userName} />
-                <link rel="alternate" hrefLang="ko" href={PUBLIC_DOMAIN_WEB + "/ko" + "/authors/" + author.userName} />
-                <link rel="alternate" hrefLang="ru" href={PUBLIC_DOMAIN_WEB + "/ru" + "/authors/" + author.userName} />
-                <link rel="alternate" hrefLang="th" href={PUBLIC_DOMAIN_WEB + "/th" + "/authors/" + author.userName} />
+                <link rel="canonical" href={getLink(MAP_WEB_DOMAIN.AUTHOR, author.slug, "_blank")} />
+                <link rel="alternate" hrefLang="vi" href={PUBLIC_DOMAIN_WEB + "/authors/" + author.slug} />
+                <link rel="alternate" hrefLang="en" href={PUBLIC_DOMAIN_WEB + "/en" + "/authors/" + author.slug} />
+                <link rel="alternate" hrefLang="ar" href={PUBLIC_DOMAIN_WEB + "/ar" + "/authors/" + author.slug} />
+                <link rel="alternate" hrefLang="de" href={PUBLIC_DOMAIN_WEB + "/de" + "/authors/" + author.slug} />
+                <link rel="alternate" hrefLang="es" href={PUBLIC_DOMAIN_WEB + "/es" + "/authors/" + author.slug} />
+                <link rel="alternate" hrefLang="fr" href={PUBLIC_DOMAIN_WEB + "/fr" + "/authors/" + author.slug} />
+                <link rel="alternate" hrefLang="ja" href={PUBLIC_DOMAIN_WEB + "/ja" + "/authors/" + author.slug} />
+                <link rel="alternate" hrefLang="km" href={PUBLIC_DOMAIN_WEB + "/km" + "/authors/" + author.slug} />
+                <link rel="alternate" hrefLang="ko" href={PUBLIC_DOMAIN_WEB + "/ko" + "/authors/" + author.slug} />
+                <link rel="alternate" hrefLang="ru" href={PUBLIC_DOMAIN_WEB + "/ru" + "/authors/" + author.slug} />
+                <link rel="alternate" hrefLang="th" href={PUBLIC_DOMAIN_WEB + "/th" + "/authors/" + author.slug} />
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{

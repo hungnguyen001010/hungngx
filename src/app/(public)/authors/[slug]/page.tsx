@@ -44,7 +44,7 @@ export default async function Page({ params: { slug = "home" } }) {
 
     const avatar = getS3URL(author.meta?.image);
 
-    const posts = await getPostByAuthor(author?.userName, 24);
+    const posts = await getPostByAuthor(author?.slug, 24);
 
     return (
         <LayoutMain>

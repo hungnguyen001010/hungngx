@@ -75,11 +75,11 @@ const DestinationGallery: React.FC<IDestinationGalleryProps> = ({ galleyDatas, g
                 {galleyDatas?.map((galleyData, index) => {
                     return (
                         <Col key={index} {...colSpan} style={columnInRow === 5 ? { maxWidth: "20%" } : {}}>
-                            <LinkHref type={MAP_WEB_DOMAIN.DESTINATION} href={galleyData?.userName} target="_self">
+                            <LinkHref type={MAP_WEB_DOMAIN.DESTINATION} href={galleyData?.slug} target="_self">
                                 <ImageWithTextForward
                                     thumbnail={getS3URL(galleyData.banner || galleyData.avatar || galleyData.avatarUrl)}
                                     title={galleyData.displayName}
-                                    slug={galleyData.userName}
+                                    slug={galleyData.slug}
                                 />
                             </LinkHref>
                         </Col>

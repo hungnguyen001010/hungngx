@@ -45,7 +45,7 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
     const submissions = await getSubmissions(
         {
             sort: "day",
-            location: destination.destination?.userName,
+            location: destination.destination?.slug,
             order: "asc",
             type: "PHOTO",
             text: "",

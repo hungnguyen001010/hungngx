@@ -51,7 +51,7 @@ const EventCalendarItem = ({ event }: { event: IEvent }) => {
                         </picture>
                         <div className={`w-full ${isMobile ? "gap-[2px] flex flex-col" : "flex-items-center gap-2"}`}>
                             <a
-                                href={getLink(MAP_WEB_DOMAIN.ORGANIZATION, event?.author?.userName)}
+                                href={getLink(MAP_WEB_DOMAIN.ORGANIZATION, event?.author?.slug)}
                                 title={event?.author?.displayName}
                                 className={"flex-items-center v-link"}
                             >

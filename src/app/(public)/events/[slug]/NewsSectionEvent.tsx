@@ -19,7 +19,7 @@ const NewsSectionEvent = ({ author }: { author?: IAuthor }) => {
         if (!author || !author?.userId) {
             return;
         }
-        dispatch(fetchPostsByAuthorIdAsync({ authorId: author?.userName, page: 0, pageSize: 8, more: false }));
+        dispatch(fetchPostsByAuthorIdAsync({ authorId: author?.slug, page: 0, pageSize: 8, more: false }));
     }, [author, dispatch]);
 
 

@@ -111,11 +111,11 @@ const ClientCommopment = ({ destination, category, listGroupCategory }: { destin
     const { t, isMobile } = useAuth();
 
     useEffect(() => {
-        dispatch(fetchEventsByDestinationAsync({ location: destination?.userName, page: 0, pageSize: 6 }));
+        dispatch(fetchEventsByDestinationAsync({ location: destination?.slug, page: 0, pageSize: 6 }));
     }, [dispatch, destination]);
 
     const handleFetchMoreItem = () => {
-        dispatch(fetchMoreEventsByDestinationAsync({ location: destination?.userName, page: page, pageSize: 6 }));
+        dispatch(fetchMoreEventsByDestinationAsync({ location: destination?.slug, page: page, pageSize: 6 }));
     };
 
     const sectionData: SectionInfo[] = [

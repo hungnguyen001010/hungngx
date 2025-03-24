@@ -56,7 +56,7 @@ export const ImageGrid = ({ posts }: { posts: IPost[] }) => {
                             name={post.figure?.displayName}
                             role={getLabelJob(post.figure?.job)}
                             onClick={() => {
-                                useOpen(MAP_WEB_DOMAIN.FIGURE, post.figure?.userName, "_self");
+                                useOpen(MAP_WEB_DOMAIN.FIGURE, post.figure?.slug, "_self");
                             }}
                         />
                         <div
@@ -116,13 +116,13 @@ export const ImageHero = ({ post }: { post: IPost }) => {
                             alt={post.author?.displayName}
                             className="h-[24px] w-[24px] object-cover cp-hover"
                             onClick={() => {
-                                useOpen(MAP_WEB_DOMAIN.AUTHOR, post.author?.userName, "_self");
+                                useOpen(MAP_WEB_DOMAIN.AUTHOR, post.author?.slug, "_self");
                             }}
                         />
                         <div
                             className="mr-3 cursor-pointer font-inter-body-caption cp-hover text-white"
                             onClick={() => {
-                                useOpen(MAP_WEB_DOMAIN.AUTHOR, post.author?.userName, "_self");
+                                useOpen(MAP_WEB_DOMAIN.AUTHOR, post.author?.slug, "_self");
                             }}
                         >
                             {post.author?.displayName}
@@ -142,7 +142,7 @@ export const CelebrityCard = ({ celebrity }: { celebrity: IAuthor }) => {
         <div
             className="flex flex-col flex-1 shrink basis-0 cp-hover"
             onClick={() => {
-                useOpen(MAP_WEB_DOMAIN.FIGURE, celebrity?.userName, "_self");
+                useOpen(MAP_WEB_DOMAIN.FIGURE, celebrity?.slug, "_self");
             }}
         >
             <img
