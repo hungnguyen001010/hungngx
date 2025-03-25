@@ -42,7 +42,7 @@ const RelatedSubmissions = ({ submission }) => {
                 }),
             );
         }
-    }, [dispatch, submission]);
+    }, [dispatch, submission, random]);
 
     return (
         <div className="container mx-auto p-4">
