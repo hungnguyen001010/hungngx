@@ -10,7 +10,7 @@ import { IMenuSidebar } from "@/models/types";
 import { getPageBySlug } from "@/modules/pages/get-page";
 
 export async function generateMetadata() {
-    const category = await getCategoryBySlug("data");
+    const category = await getCategoryBySlug("product");
 
     if (!category) {
         return getMetaSeo();
