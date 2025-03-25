@@ -3,13 +3,12 @@ import { notFound } from "next/navigation";
 import { LayoutMain, NewsSection } from "../layout";
 import { getMetaSeo } from "@/utils/metaseo-utils";
 import { getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
-import { getPostByCategories } from "@/modules/pages/get-post";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { IMenuSidebar } from "@/models/types";
 import { getPageBySlug } from "@/modules/pages/get-page";
 
 export async function generateMetadata() {
-    const category = await getCategoryBySlug("news");
+    const category = await getCategoryBySlug("topics");
 
     if (!category) {
         return getMetaSeo();
@@ -44,12 +43,6 @@ export default async function Page() {
     }
 
     const categoryChild = await getCategoryChildByParentId(category?.categoryId);
-
-    const categoryIds = [category.categoryId]?.concat(categoryChild?.map(e => e.categoryId) || []);
-
-    const posts = await getPostByCategories(categoryIds, 12);
-
-    const hero = ["a3fbc08eae814f6bab4ddc7937e226c8"];
 
     const menuSidebar: IMenuSidebar = {
         name: "Chủ đề",
