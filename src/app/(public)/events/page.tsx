@@ -69,7 +69,14 @@ export default async function Page() {
                 <div className="min-h-hero w-full max-h-hero d-flex">
                     <HeroSectionEvent type={0} events={events} />
                 </div>
-                <div className="v-container mt-6 md:mt-10">
+                <div className="v-container">
+                    <div className="text-center pt-6 md:pt-8 lg:pt-10 px-4 md:px-20 lg:px-60 pb-10 md:pb-14">
+                        <div className="font-merr-h2-strong color-title">Sự kiện</div>
+                        <div className="font-merr-body-1 cinfo mt-2">
+                            Những sự kiện nổi bật trong cả nước được cập nhật đầy đủ, phản ánh đa chiều về đời sống chính trị, kinh tế, văn hóa – xã hội hết sức
+                            sôi động và giàu bản sắc của Việt Nam.
+                        </div>
+                    </div>
                     <div className="w-full px-4">
                         <HeaderSection />
                     </div>

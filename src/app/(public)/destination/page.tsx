@@ -6,6 +6,7 @@ import { LayoutMain, NewsSection } from "../layout";
 import { getLinkVietnamPage } from "@/utils/url-utils";
 import { getPageSEO } from "@/modules/globals/get-setting";
 import { getPageBySlug } from "@/modules/pages/get-page";
+import { getCategoryBySlug } from "@/modules/categories/get-category";
 
 export async function generateMetadata() {
     const slug = "destination";
@@ -24,7 +25,11 @@ export async function generateMetadata() {
 
 export default async function Page({ params: { slug = "" } }: { params: any }) {
     const page = await getPageBySlug("destination");
+    const category = await getCategoryBySlug("destination");
 
+    if (!category) {
+        return notFound();
+    }
     const topDestination = await getTopDestination();
     if (!topDestination) {
         return notFound();
@@ -35,8 +40,9 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
     return (
         <LayoutMain pageSidebar={page?.setting?.sidebar}>
             <div className="v-page">
-                <h1 className="mt-5 text-center text-[#142A6C] font-merriweather text-3xl leading-[49.5px] font-bold">Địa phương</h1>
                 <div className="w-full session-width">
+                    <h1 className="mt-5 text-center text-[#142A6C] font-merriweather text-3xl leading-[49.5px] font-bold">{category?.label}</h1>
+                    <h2 className="text-center font-merr-body-1 cinfo px-4 md:px-20 lg:px-60 pb-4 md:pb-8">{category?.description}</h2>
                     <NewsSection slug="hotspot" type="category" limit={24} />
                 </div>
                 <ClientCommopment topDestination={topDestination} />

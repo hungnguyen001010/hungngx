@@ -50,19 +50,26 @@ export default async function Home() {
             <LDJson />
             <div className="v-page">
                 <div className="v-container">
-                    <CarouselEvent events={events} />
+                    <div className="text-center pt-6 md:pt-8 lg:pt-10 px-4 md:px-20 lg:px-60 pb-10 md:pb-14">
+                        <h1 className="font-merr-h2-strong color-title">Vietnam.vn – Nền tảng quảng bá hình ảnh Việt Nam</h1>
+                        <h2 className="font-merr-body-1 cinfo mt-">
+                            Cung cấp thông tin chính thức về Việt Nam; thông tin tình hình thế giới vào Việt Nam; thông tin quảng bá hình ảnh Việt Nam; tích hợp
+                            mạng xã hội và cơ sở dữ liệu thông tin đối ngoại. Hỗ trợ người dùng trải nghiệm một Việt Nam thực trên không gian số.
+                        </h2>
+                    </div>
                     <NewsSection slug="50-nam-thong-nhat-dat-nuoc" type="tag" limit={30} />
                     <NewsSection slug="nam-du-lich-quoc-gia-hue-2025" type="tag" limit={30} />
                     <NewsSection slug="ky-nguyen-vuon-minh" type="tag" limit={30} />
                     <NewsSection slug="news" type="category" limit={30} tick={1} />
                     <NewsSection slug="political-activities" type="page" child={1} limit={30} />
+                    <NewsSection slug="destination" type="page" child={1} limit={30} />
+                    <CarouselEvent events={events} />
                 </div>
                 <div className="w-full">
                     <HappyVietNameSection></HappyVietNameSection>
                 </div>
                 <div className="w-full session-width">
                     <NewsSection slug="ai-semiconductors" type={"category"} child={1} limit={30} />
-                    <NewsSection slug="destination" type="page" child={1} limit={30} />
                     <NewsSection slug="enterprise" type="page" child={1} limit={30} />
                     <NewsSection slug="product" type={"category"} child={1} limit={30} />
                     <NewsSection slug="di-san" type={"category"} child={1} limit={30} />

@@ -46,7 +46,7 @@ const LocalDestination: React.FC = () => {
     return (
         <div className="w-full">
             <Typography.Title level={3} style={{ color: "#142A6C" }} className="mb-4">
-                {"Tin tức"}
+                {"Tin địa phương"}
             </Typography.Title>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-y-10 md:gap-x-3">
                 {posts.map((item, index) => {

@@ -49,6 +49,8 @@ export default async function Page() {
     return (
         <LayoutMain menuSidebar={menuSidebar} pageSidebar={page?.setting?.sidebar}>
             <div className="v-page">
+                <h1 className="mt-5 text-center text-[#142A6C] font-merriweather text-3xl leading-[49.5px] font-bold">{category?.label}</h1>
+                <h2 className="text-center font-merr-body-1 cinfo px-4 md:px-20 lg:px-60 pb-10 md:pb-14">{category?.description}</h2>
                 <ClientCommopment listData={listData} />
                 <div className="v-container">
                     <NewsSection slug="documents" id="aa56b7e5430c4152b707acf674c13379" type={"category"} child={1} limit={24} />
