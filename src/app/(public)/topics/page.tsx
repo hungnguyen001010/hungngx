@@ -2,13 +2,16 @@ import { getCategoryBySlug, getCategoryChildByParentId } from "@/modules/categor
 import { notFound } from "next/navigation";
 import { LayoutMain, NewsSection } from "../layout";
 import { getMetaSeo } from "@/utils/metaseo-utils";
-import { getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
+import { getLinkByLang, getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { IMenuSidebar } from "@/models/types";
 import { getPageBySlug } from "@/modules/pages/get-page";
+import LDJson from "./lgjson";
+import { getLang } from "@/utils/vlang";
 
 export async function generateMetadata() {
     const category = await getCategoryBySlug("topics");
+    const vlang = getLang();
 
     if (!category) {
         return getMetaSeo();
@@ -19,7 +22,7 @@ export async function generateMetadata() {
             title: category.label,
             description: category?.description,
             image: category?.thumbUrl,
-            url: getLinkVietnamPage("category/topics"),
+            url: getLinkByLang("topics", vlang),
             type: "article",
             other: {
                 "article:publisher": "https://www.facebook.com/congthongtinvietnam",
@@ -53,6 +56,7 @@ export default async function Page() {
     console.log(menuSidebar, "menuSidebar");
     return (
         <LayoutMain menuSidebar={menuSidebar} pageSidebar={page?.setting?.sidebar}>
+            <LDJson slug="topics" category={category} />
             <div
                 style={{
                     background: category?.thumbUrl

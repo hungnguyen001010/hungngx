@@ -3,27 +3,30 @@ import { notFound } from "next/navigation";
 import AuthorInfo from "./AuthorInfo";
 import { LayoutMain } from "../../layout";
 import { getMetaSeo } from "@/utils/metaseo-utils";
-import { getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
+import { getLinkByLang, getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
 import { getAuthorByUsername } from "@/modules/authors/get-author";
 import { getDateSEO } from "@/utils/dayutils";
 import { getPostByAuthor } from "@/modules/pages/get-post";
 import LDJson from "./lgjson";
+import { getLang } from "@/utils/vlang";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
     if (!slug) {
         return getMetaSeo();
     }
+
     const author = await getAuthorByUsername(slug);
 
     if (!author) {
         return getMetaSeo();
     }
+    const vlang = getLang();
 
     const metaSeo = getMetaSeo({
         title: author.displayName,
         description: author.displayName,
         image: getS3URL(author.avatarUrl || author.avatar),
-        url: getLinkVietnamPage("authors/" + slug),
+        url: getLinkByLang("authors/" + slug, vlang),
         type: "article",
         other: {
             "article:publisher": "https://www.facebook.com/congthongtinvietnam",

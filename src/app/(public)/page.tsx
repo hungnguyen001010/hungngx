@@ -9,19 +9,21 @@ import HappyVietNameSection from "@/layouts/HomeLayout/components/HappyVietNam";
 import HomeVideoGallery from "@/layouts/HomeLayout/components/HomeVideoGallery";
 import Multimedia from "@/layouts/HomeLayout/components/Multimedia";
 import { getMetaSeo } from "@/utils/metaseo-utils";
-import { getLinkVietnamPage } from "@/utils/url-utils";
+import { getLinkByLang, getLinkVietnamPage } from "@/utils/url-utils";
 import { getPageSEO } from "@/modules/globals/get-setting";
 import { getTagBySlug } from "@/modules/tags/get-tag";
 import { getPageBySlug } from "@/modules/pages/get-page";
 import LDJson from "./lgjson";
+import { getLang } from "@/utils/vlang";
 
 export async function generateMetadata() {
     const slug = "";
     const pageSEO = await getPageSEO("/" + slug);
+    const vlang = getLang();
 
     const metaSeo = getMetaSeo({
         ...pageSEO,
-        url: getLinkVietnamPage(slug),
+        url: getLinkByLang(slug, vlang),
         type: "website",
     });
 

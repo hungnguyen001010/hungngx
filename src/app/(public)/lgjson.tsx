@@ -28,7 +28,7 @@ const LDJson = () => {
 
         return (
             <React.Fragment>
-                <link rel="canonical" href={getLink(MAP_WEB_DOMAIN.POST, "", "_blank")} />
+                <link rel="canonical" href={getLink(MAP_WEB_DOMAIN.VIETNAM, "", "_blank")} />
                 <link rel="alternate" hrefLang="vi" href={PUBLIC_DOMAIN_WEB + "/"} />
                 <link rel="alternate" hrefLang="en" href={PUBLIC_DOMAIN_WEB + "/en/"} />
                 <link rel="alternate" hrefLang="ar" href={PUBLIC_DOMAIN_WEB + "/ar/"} />

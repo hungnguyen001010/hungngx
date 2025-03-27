@@ -3,14 +3,17 @@ import { notFound } from "next/navigation";
 import CategoryInfo from "./CategoryInfo";
 import { LayoutMain } from "../layout";
 import { getMetaSeo } from "@/utils/metaseo-utils";
-import { getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
+import { getLinkByLang, getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
 import { getPostByCategories } from "@/modules/pages/get-post";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { IMenuSidebar } from "@/models/types";
 import { getPageBySlug } from "@/modules/pages/get-page";
+import LDJson from "./lgjson";
+import { getLang } from "@/utils/vlang";
 
 export async function generateMetadata() {
     const category = await getCategoryBySlug("multimedia");
+    const vlang = getLang();
 
     if (!category) {
         return getMetaSeo();
@@ -21,7 +24,7 @@ export async function generateMetadata() {
             title: category.label,
             description: category?.description,
             image: category?.thumbUrl,
-            url: getLinkVietnamPage("category/multimedia"),
+            url: getLinkByLang("multimedia", vlang),
             type: "article",
             other: {
                 "article:publisher": "https://www.facebook.com/congthongtinvietnam",
@@ -58,6 +61,7 @@ export default async function Page() {
     };
     return (
         <LayoutMain menuSidebar={menuSidebar} pageSidebar={page?.setting?.sidebar}>
+            <LDJson category={category} />
             <div
                 style={{
                     background: category?.thumbUrl

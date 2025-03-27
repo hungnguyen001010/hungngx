@@ -3,17 +3,19 @@ import { notFound } from "next/navigation";
 import CategoryInfo from "./CategoryInfo";
 import { LayoutMain } from "../layout";
 import { getMetaSeo } from "@/utils/metaseo-utils";
-import { getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
+import { getLinkByLang, getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
 import { getPageSEO } from "@/modules/globals/get-setting";
 import { getPostByCategories } from "@/modules/pages/get-post";
 import { IMenuSidebar } from "@/models/types";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { getPageBySlug } from "@/modules/pages/get-page";
 import LDJson from "./lgjson";
+import { getLang } from "@/utils/vlang";
 
 export async function generateMetadata() {
     const slug = "political-activities";
     const category = await getCategoryBySlug(slug);
+    const vlang = getLang();
 
     if (!category) {
         return getMetaSeo();
@@ -23,7 +25,7 @@ export async function generateMetadata() {
     const metaSeo = getMetaSeo(
         {
             ...pageSEO,
-            url: getLinkVietnamPage(slug),
+            url: getLinkByLang(slug, vlang),
             type: "website",
         },
         category?.meta,

@@ -8,15 +8,18 @@ import CategoryInfo from "./CategoryInfo";
 import { getPostByCategories, getPostByCategory } from "@/modules/pages/get-post";
 import { getPageSEO } from "@/modules/globals/get-setting";
 import { getMetaSeo } from "@/utils/metaseo-utils";
-import { getLinkVietnamPage } from "@/utils/url-utils";
+import { getLinkByLang, getLinkVietnamPage } from "@/utils/url-utils";
+import LDJson from "./lgjson";
+import { getLang } from "@/utils/vlang";
 
 export async function generateMetadata() {
     const slug = "moi-xa-mot-san-pham-ocop";
     const pageSEO = await getPageSEO("/" + slug);
+    const vlang = getLang();
 
     const metaSeo = getMetaSeo({
         ...pageSEO,
-        url: getLinkVietnamPage(slug),
+        url: getLinkByLang(slug, vlang),
         type: "website",
     });
 
@@ -50,6 +53,7 @@ export default async function Page() {
 
     return (
         <LayoutMain menuSidebar={menuSidebar} pageSidebar={page?.setting?.sidebar}>
+            <LDJson category={category} />
             <div
                 style={{
                     minHeight: "900px",

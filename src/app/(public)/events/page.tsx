@@ -10,19 +10,21 @@ import EventTopSection from "./EventTopSection";
 import { getTopOrganization } from "@/modules/authors/get-author";
 import { getPageSEO } from "@/modules/globals/get-setting";
 import { getMetaSeo } from "@/utils/metaseo-utils";
-import { getLinkVietnamPage } from "@/utils/url-utils";
+import { getLinkByLang, getLinkVietnamPage } from "@/utils/url-utils";
 import "./page.css";
 import { IMenuSidebar } from "@/models/types";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { getPageBySlug } from "@/modules/pages/get-page";
+import { getLang } from "@/utils/vlang";
 
 export async function generateMetadata() {
     const slug = "events";
     const pageSEO = await getPageSEO("/" + slug);
+    const vlang = getLang();
 
     const metaSeo = getMetaSeo({
         ...pageSEO,
-        url: getLinkVietnamPage(slug),
+        url: getLinkByLang(slug, vlang),
         type: "website",
     });
 

@@ -3,18 +3,21 @@ import ClientCommopment from "./client";
 import { notFound } from "next/navigation";
 import { getTopDestination } from "@/modules/authors/get-author";
 import { LayoutMain, NewsSection } from "../layout";
-import { getLinkVietnamPage } from "@/utils/url-utils";
+import { getLinkByLang, getLinkVietnamPage } from "@/utils/url-utils";
 import { getPageSEO } from "@/modules/globals/get-setting";
 import { getPageBySlug } from "@/modules/pages/get-page";
 import { getCategoryBySlug } from "@/modules/categories/get-category";
+import { getLang } from "@/utils/vlang";
+import LDJson from "./lgjson";
 
 export async function generateMetadata() {
     const slug = "destination";
     const pageSEO = await getPageSEO("/" + slug);
+    const vlang = getLang();
 
     const metaSeo = getMetaSeo({
         ...pageSEO,
-        url: getLinkVietnamPage(slug),
+        url: getLinkByLang(slug, vlang),
         type: "website",
     });
 
@@ -39,6 +42,7 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
 
     return (
         <LayoutMain pageSidebar={page?.setting?.sidebar}>
+            <LDJson category={category} />
             <div className="v-page">
                 <div className="w-full session-width">
                     <h1 className="mt-5 text-center text-[#142A6C] font-merriweather text-3xl leading-[49.5px] font-bold">{category?.label}</h1>

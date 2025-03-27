@@ -54,7 +54,7 @@ const LDJson = ({ slug, category }: { slug: string; category: ICategory }) => {
         return (
             <React.Fragment>
                 <link rel="canonical" href={getLink(MAP_WEB_DOMAIN.VIETNAM, slug, "_blank")} />
-                <link rel="alternate" hrefLang="vi" href={PUBLIC_DOMAIN_WEB + "/" + category.slug} />
+                <link rel="alternate" hrefLang="vi" href={PUBLIC_DOMAIN_WEB + "/" + slug} />
                 <link rel="alternate" hrefLang="en" href={PUBLIC_DOMAIN_WEB + "/en/" + slug} />
                 <link rel="alternate" hrefLang="ar" href={PUBLIC_DOMAIN_WEB + "/ar/" + slug} />
                 <link rel="alternate" hrefLang="de" href={PUBLIC_DOMAIN_WEB + "/de/" + slug} />

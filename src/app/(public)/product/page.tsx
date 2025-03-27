@@ -3,14 +3,17 @@ import { notFound } from "next/navigation";
 import CategoryInfo from "./CategoryInfo";
 import { LayoutMain } from "../layout";
 import { getMetaSeo } from "@/utils/metaseo-utils";
-import { getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
+import { getLinkByLang, getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
 import { getPostByCategories } from "@/modules/pages/get-post";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { IMenuSidebar } from "@/models/types";
 import { getPageBySlug } from "@/modules/pages/get-page";
+import { getLang } from "@/utils/vlang";
+import LDJson from "./lgjson";
 
 export async function generateMetadata() {
     const category = await getCategoryBySlug("product");
+    const vlang = getLang();
 
     if (!category) {
         return getMetaSeo();
@@ -21,7 +24,7 @@ export async function generateMetadata() {
             title: category.label,
             description: category?.description,
             image: category?.thumbUrl,
-            url: getLinkVietnamPage("category/product"),
+            url: getLinkByLang("product", vlang),
             type: "article",
             other: {
                 "article:publisher": "https://www.facebook.com/congthongtinvietnam",
@@ -36,9 +39,10 @@ export async function generateMetadata() {
 }
 
 export default async function Page() {
-    const page = await getPageBySlug("product");
+    const slug = "product";
+    const page = await getPageBySlug(slug);
 
-    const category = await getCategoryBySlug("product");
+    const category = await getCategoryBySlug(slug);
 
     if (!category) {
         return notFound();
@@ -58,6 +62,7 @@ export default async function Page() {
     };
     return (
         <LayoutMain menuSidebar={menuSidebar} pageSidebar={page?.setting?.sidebar}>
+            <LDJson slug={slug} category={category} />
             <div
                 style={{
                     background: category?.thumbUrl

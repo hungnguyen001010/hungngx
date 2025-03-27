@@ -1,3 +1,5 @@
+import { IMetaSEO } from "./metaseo";
+
 export interface ITag {
     tagId: string;
     label: string;
@@ -5,4 +7,5 @@ export interface ITag {
     thumbUrl: string;
     description: string;
     tsUpdated: number;
+    meta: IMetaSEO;
 }

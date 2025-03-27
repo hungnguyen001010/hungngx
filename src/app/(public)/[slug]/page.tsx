@@ -18,7 +18,7 @@ import { getDateSEO } from "@/utils/dayutils";
 import { getMetaSeo } from "@/utils/metaseo-utils";
 import { LayoutMain, NewsSection } from "../layout";
 import ContentPost from "./ContentPost";
-import { getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
+import { getLinkByLang, getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
 import HeroSection from "@/layouts/original/components/HeroSection/HeroSection";
 import CarouselEvent from "@/components/client/pages/home/carousel-event";
 import HappyVietNameSection from "@/layouts/HomeLayout/components/HappyVietNam";
@@ -32,12 +32,14 @@ import { META_DATA, PUBLIC_DOMAIN_BASE } from "@/common/constant";
 import LDJson from "./lgjson";
 import TitlePost from "./TitlePost";
 import { IPostSession } from "@/models/post";
+import { getLang } from "@/utils/vlang";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
     if (!slug) {
         return getMetaSeo();
     }
     const postDetail = await getPostBySlug(slug);
+    const vlang = getLang();
 
     if (!postDetail) {
         return getMetaSeo();
@@ -48,7 +50,7 @@ export async function generateMetadata({ params: { slug = "" } }: { params: { sl
             title: postDetail.title,
             description: postDetail?.description,
             image: postDetail?.thumbUrl,
-            url: getLinkVietnamPage(slug),
+            url: getLinkByLang(slug, vlang),
             keywords: postDetail?.tags?.map(e => e.label).join(","),
             type: "article",
             other: {

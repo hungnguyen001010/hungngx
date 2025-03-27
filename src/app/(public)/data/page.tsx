@@ -3,11 +3,13 @@ import { notFound } from "next/navigation";
 import CategoryInfo from "./CategoryInfo";
 import { LayoutMain } from "../layout";
 import { getMetaSeo } from "@/utils/metaseo-utils";
-import { getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
+import { getLinkByLang, getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
 import { getPostByCategories } from "@/modules/pages/get-post";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { IMenuSidebar } from "@/models/types";
 import { getPageBySlug } from "@/modules/pages/get-page";
+import { getLang } from "@/utils/vlang";
+import LDJson from "./lgjson";
 
 export async function generateMetadata() {
     const category = await getCategoryBySlug("data");
@@ -15,13 +17,14 @@ export async function generateMetadata() {
     if (!category) {
         return getMetaSeo();
     }
+    const vlang = getLang();
 
     const metaSeo = getMetaSeo(
         {
             title: category.label,
             description: category?.description,
             image: category?.thumbUrl,
-            url: getLinkVietnamPage("category/news"),
+            url: getLinkByLang("data", vlang),
             type: "article",
             other: {
                 "article:publisher": "https://www.facebook.com/congthongtinvietnam",
@@ -37,7 +40,7 @@ export async function generateMetadata() {
 
 export default async function Page() {
     const page = await getPageBySlug("data");
-    
+
     const category = await getCategoryBySlug("data");
 
     if (!category) {
@@ -58,6 +61,7 @@ export default async function Page() {
     };
     return (
         <LayoutMain menuSidebar={menuSidebar} pageSidebar={page?.setting?.sidebar}>
+            <LDJson category={category} />
             <div
                 style={{
                     background: category?.thumbUrl

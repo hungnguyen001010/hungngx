@@ -3,11 +3,12 @@ import { notFound } from "next/navigation";
 import CategoryInfo from "./CategoryInfo";
 import { LayoutMain } from "../../layout";
 import { getMetaSeo } from "@/utils/metaseo-utils";
-import { getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
+import { getLinkByLang, getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
 import { getPostByCategories } from "@/modules/pages/get-post";
 import { IMenuSidebar } from "@/models/types";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import LDJson from "./lgjson";
+import { getLang } from "@/utils/vlang";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
     if (!slug) {
@@ -18,13 +19,14 @@ export async function generateMetadata({ params: { slug = "" } }: { params: { sl
     if (!category) {
         return getMetaSeo();
     }
+    const vlang = getLang();
 
     const metaSeo = getMetaSeo(
         {
             title: category.label,
             description: category?.description,
             image: category?.thumbUrl,
-            url: getLinkVietnamPage("category/" + slug),
+            url: getLinkByLang("category/" + slug, vlang),
             type: "article",
             other: {
                 "article:publisher": "https://www.facebook.com/congthongtinvietnam",
@@ -60,7 +62,7 @@ export default async function Page({ params: { slug = "home" } }) {
 
     return (
         <LayoutMain menuSidebar={menuSidebar}>
-            <LDJson category={category}/>
+            <LDJson category={category} />
             <div
                 style={{
                     background: category?.thumbUrl
