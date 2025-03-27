@@ -15,9 +15,13 @@ export default function ClientCommopment({ posts, celebrities }: { posts: IPost[
     return (
         <div className="w-full section-full">
             <div className="w-full flex-center">
-                <div className="w-full flex flex-col justify-between mt-6 gap-6 session-width">
-                    <div className="w-full flex justify-between items-center">
-                        <div className="font-merr-slice text-[#142A6C]">Figure</div>
+                <div className="w-full flex flex-col justify-between gap-6 session-width">
+                    <div className="text-center pt-6 md:pt-8 lg:pt-10 px-4 md:px-20 lg:px-60 pb-4 md:pb-10">
+                        <div className="font-merr-h2-strong color-title">Nhân vật</div>
+                        <div className="font-merr-body-1 cinfo mt-2">
+                            Nơi quy tụ và tôn vinh những nhân vật tiêu biểu, có thành tích vượt trội trên mọi lĩnh vực, được Đảng, Nhà nước và các tổ chức trong
+                            nước và quốc tế vinh danh vì những cống hiến cho nhân loại, đất nước và cộng đồng.
+                        </div>
                     </div>
                     <ImageHero post={posts[0]} />
 
