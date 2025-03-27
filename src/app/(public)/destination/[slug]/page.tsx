@@ -6,13 +6,16 @@ import ClientCommopment from "./client";
 import { getDestinationBySlug } from "@/modules/destination/get-destination";
 import HeroSection from "../HeroSection/HeroSection";
 import { getSubmissions } from "@/modules/hpvn/get-hpvn";
-import { getLinkVietnamPage } from "@/utils/url-utils";
+import { getLinkByLang, getLinkVietnamPage } from "@/utils/url-utils";
+import { getLang } from "@/utils/vlang";
+import LDJson from "./lgjson";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
     if (!slug) {
         return getMetaSeo();
     }
     const destination = await getDestinationBySlug(slug);
+    const vlang = getLang();
 
     if (!destination) {
         return getMetaSeo();
@@ -23,7 +26,7 @@ export async function generateMetadata({ params: { slug = "" } }: { params: { sl
             title: destination?.destination?.displayName || destination?.category?.label,
             description: destination?.destination?.displayName || destination?.category?.description,
             image: destination?.destination?.avatar || destination?.destination?.avatarUrl || destination?.category?.thumbUrl,
-            url: getLinkVietnamPage("destination/" + slug),
+            url: getLinkByLang("destination/" + slug, vlang),
             type: "website",
         },
         destination?.destination?.meta || destination?.category?.meta,
@@ -56,6 +59,7 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
 
     return (
         <LayoutMain customHero={submissions && submissions.length > 0 ? <HeroSection submissions={submissions} /> : null}>
+            <LDJson destination={destination.destination} />
             <div className="w-full flex-center">
                 <div className="w-full max-w-[1192px]">
                     <ClientCommopment destination={destination.destination} category={destination.category} listGroupCategory={destination.listGroupCategory} />
