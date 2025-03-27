@@ -5,6 +5,7 @@ import { getMetaSeo } from "@/utils/metaseo-utils";
 import { getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
 import { LayoutMain } from "@/app/(public)/layout";
 import { getDestinationBySlug } from "@/modules/destination/get-destination";
+import LDJson from "./lgjson";
 
 export async function generateMetadata({ params: { slug = "", slug2 = "" } }: { params: { slug: string; slug2: string } }) {
     if (!slug2) {
@@ -53,6 +54,7 @@ export default async function Page({ params: { slug = "", slug2 = "" } }) {
 
     return (
         <LayoutMain>
+            <LDJson category={category} destination={destination.destination} />
             <div
                 style={{
                     background: category?.thumbUrl

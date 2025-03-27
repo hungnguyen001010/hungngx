@@ -24,10 +24,16 @@ export const getPostsByFigure = async (userId: number, page: number, pageSize: n
     return data.data;
 };
 
-export const getPostsByCategory = async (cateogryId: string, type: number, page: number, pageSize: number) => {
+export const getPostsByCategory = async (cateogryId: string, type: number, page: number, pageSize: number, destinationId?: string) => {
     const lang = getLangClient();
 
-    const data = await getApiRequest<GetListPostResponse>(`/page/category/${cateogryId}?type=${type}&page=${page}&limit=${pageSize}`, { vLang: lang });
+    let param = "";
+
+    if (destinationId !== undefined && destinationId !== null) {
+        param = "&destinationId=" + destinationId;
+    }
+
+    const data = await getApiRequest<GetListPostResponse>(`/page/category/${cateogryId}?type=${type}&page=${page}&limit=${pageSize}${param}`, { vLang: lang });
 
     if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {
         return [];
@@ -88,7 +94,7 @@ export const getPostsByTag = async (tagId: string, page: number, pageSize: numbe
 export const getPostsBySearchText = async (search: string, time: string, category: string, thumbType: string, page: number, pageSize: number) => {
     const lang = getLangClient();
 
-    if(thumbType && thumbType.length > 0 && thumbType != "VIDEO" && thumbType != "IMAGE") {
+    if (thumbType && thumbType.length > 0 && thumbType != "VIDEO" && thumbType != "IMAGE") {
         thumbType = "";
     }
 

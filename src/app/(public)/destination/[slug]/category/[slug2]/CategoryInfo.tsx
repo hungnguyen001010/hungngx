@@ -19,12 +19,12 @@ const CategoryInfo = ({ category, destination = null }: { category: ICategory; d
     const { t } = useAuth();
 
     const handleFetchMoreItem = () => {
-        dispatch(fetchPostsByCategoryIdAsync({ categoryId: category.categoryId, page: page, pageSize, more: true }));
+        dispatch(fetchPostsByCategoryIdAsync({ categoryId: category.categoryId, page: page, pageSize, more: true, destinationId: destination?.categoryId }));
     };
 
     useEffect(() => {
-        dispatch(fetchPostsByCategoryIdAsync({ categoryId: category.categoryId, page: 0, pageSize: 6, more: false }));
-    }, [category, dispatch]);
+        dispatch(fetchPostsByCategoryIdAsync({ categoryId: category.categoryId, page: 0, pageSize: 6, more: false, destinationId: destination?.categoryId }));
+    }, [category, destination, dispatch]);
 
     return (
         <div className="w-full max-w-[1192px]">

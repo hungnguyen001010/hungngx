@@ -45,17 +45,17 @@ const initialState: PostState = {
     },
 };
 
-export const fetchPostsByCategoryIdAsync = createAsyncThunk<IPost[], { categoryId: string; page: number; pageSize: number; more: boolean }>(
-    "category/fetchPostByCategoryId",
-    async ({ categoryId, page, pageSize }, thunkApi) => {
-        try {
-            const data = await getPostsByCategory(categoryId, 0, page, pageSize);
-            return data;
-        } catch (err: any) {
-            return thunkApi.rejectWithValue({ error: err.data });
-        }
-    },
-);
+export const fetchPostsByCategoryIdAsync = createAsyncThunk<
+    IPost[],
+    { categoryId: string; page: number; pageSize: number; more: boolean; destinationId?: string }
+>("category/fetchPostByCategoryId", async ({ categoryId, page, pageSize, destinationId: destination }, thunkApi) => {
+    try {
+        const data = await getPostsByCategory(categoryId, 0, page, pageSize, destination);
+        return data;
+    } catch (err: any) {
+        return thunkApi.rejectWithValue({ error: err.data });
+    }
+});
 
 export const fetchPostsByCategoryTypeAsync = createAsyncThunk<IPost[], { categoryType: string; page: number; pageSize: number; more: boolean }>(
     "category/fetchPostsByCategoryTypeAsync",
@@ -127,7 +127,7 @@ export const fetchPostBySearchText = createAsyncThunk<GetListPostResponse, { sea
     "search/fetchPostBySearchText",
     async ({ search, page, pageSize }, thunkApi) => {
         try {
-            const data = await getPostsBySearchText(search?.text, search?.time, search?.category,search?.type, page, pageSize);
+            const data = await getPostsBySearchText(search?.text, search?.time, search?.category, search?.type, page, pageSize);
             if (data == null) {
                 return {
                     listNewsPage: [],
