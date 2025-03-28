@@ -60,7 +60,7 @@ const CategoryInfo = ({ category, categoryChild }: { category: ICategory; catego
                     })}
                 </div>
             </section>
-            <section
+            {/* <section
                 className={`relative container mx-auto text-center py-8 flex-center w-full bg-blue-50  ${
                     isMobile ? "px-[24px] h-[220px]" : "px-[110px] h-[230px]"
                 }`}
@@ -75,8 +75,8 @@ const CategoryInfo = ({ category, categoryChild }: { category: ICategory; catego
                         zIndex: -1,
                     }}
                 ></div>
-            </section>
-            <section className="container mx-auto py-8">
+            </section> */}
+            <section className="container mx-auto">
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-y-10 md:gap-x-3">
                     {posts?.slice(6, 12)?.map((item, index) => {
                         return <PostAuthorSectionCard key={index} post={item} />;

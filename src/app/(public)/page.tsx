@@ -52,11 +52,10 @@ export default async function Home() {
             <LDJson />
             <div className="v-page">
                 <div className="v-container">
-                    <div className="text-center pt-6 md:pt-8 lg:pt-10 px-4 md:px-20 lg:px-60 pb-10 md:pb-14">
-                        <h1 className="font-merr-h2-strong color-title">Vietnam.vn – Nền tảng quảng bá hình ảnh Việt Nam</h1>
-                        <h2 className="font-merr-body-1 cinfo mt-">
-                            Cung cấp thông tin chính thức về Việt Nam; thông tin tình hình thế giới vào Việt Nam; thông tin quảng bá hình ảnh Việt Nam; tích hợp
-                            mạng xã hội và cơ sở dữ liệu thông tin đối ngoại. Hỗ trợ người dùng trải nghiệm một Việt Nam thực trên không gian số.
+                    <div className="text-center lg:pt-10 px-4 md:px-20 lg:px-60 pb-10 md:pb-14">
+                        <h1 className="text-center text-[#142A6C] font-merriweather text-3xl leading-[49.5px] font-bold">{page.title}</h1>
+                        <h2 className="font-merr-body-1 cinfo">
+                            {page.description}
                         </h2>
                     </div>
                     <NewsSection slug="50-nam-thong-nhat-dat-nuoc" type="tag" limit={30} />

@@ -7,6 +7,7 @@ import { getHpvnOutstands } from "@/modules/hpvn/get-hpvn";
 import { IMenuSidebar } from "@/models/types";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { getPageBySlug } from "@/modules/pages/get-page";
+import { getCategoryBySlug } from "@/modules/categories/get-category";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
     const metaSeo = getMetaSeo({
@@ -22,6 +23,7 @@ export async function generateMetadata({ params: { slug = "" } }: { params: { sl
 
 export default async function Page({ params: { slug = "" } }: { params: any }) {
     const page = await getPageBySlug("happy-vietnam");
+    const category = await getCategoryBySlug("happy-vietnam");
 
     const hpvn2024: IHpvnEvent = {
         eventId: "123",
@@ -51,7 +53,7 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
     const hpvnEvents = [hpvn2024];
 
     return (
-        <LayoutHappy pageSidebar={page?.setting?.sidebar}>
+        <LayoutHappy pageSidebar={page?.setting?.sidebar} category={category}>
             <ClientCommopment hpvnEvents={hpvnEvents} />
         </LayoutHappy>
     );

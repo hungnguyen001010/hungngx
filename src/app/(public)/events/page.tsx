@@ -37,6 +37,7 @@ export default async function Page() {
     const topOrganization = await getTopOrganization();
     const events = (await getEventTops())?.slice(0, 12) || [];
     const page = await getPageBySlug("events");
+    console.log("events", events)
 
     const menuSidebar: IMenuSidebar = {
         name: "Sự kiện",
