@@ -42,7 +42,13 @@ function DetailEventInfo({ event }: { event: IEventDetail }) {
                 >
                     <CalendarOutlined />
                     <div className="ml-2" suppressHydrationWarning>
-                        {_.capitalize(formatDate(event.tsStart || event.tsEnd, "dddd, [ngày] DD [tháng] MM, YYYY [vào lúc] HH:mm", true))}
+                        <div className="ml-2" suppressHydrationWarning>
+                            {formatDate(event.tsStart, "dddd, [ngày] DD [tháng] MM, YYYY") === formatDate(event.tsEnd, "dddd, [ngày] DD [tháng] MM, YYYY")
+                                ? _.capitalize(formatDate(event.tsStart, "dddd, [ngày] DD [tháng] MM, YYYY", true))
+                                : _.capitalize(formatDate(event.tsStart, "dddd, [ngày] DD [tháng] MM, YYYY", true)) +
+                                  " - " +
+                                  _.capitalize(formatDate(event.tsEnd, "dddd, [ngày] DD [tháng] MM, YYYY", true))}
+                        </div>
                     </div>
                 </div>
             </div>
