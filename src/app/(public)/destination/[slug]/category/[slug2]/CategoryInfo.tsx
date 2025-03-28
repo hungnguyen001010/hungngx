@@ -23,7 +23,7 @@ const CategoryInfo = ({ category, destination = null }: { category: ICategory; d
     };
 
     useEffect(() => {
-        dispatch(fetchPostsByCategoryIdAsync({ categoryId: category.categoryId, page: 0, pageSize: 6, more: false, destinationId: destination?.categoryId }));
+        dispatch(fetchPostsByCategoryIdAsync({ categoryId: category.categoryId, page: 0, pageSize: 18, more: false, destinationId: destination?.categoryId }));
     }, [category, destination, dispatch]);
 
     return (

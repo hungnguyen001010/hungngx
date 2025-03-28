@@ -70,7 +70,6 @@ export const PostAuthorSectionCard = ({
                         </div>
                     </React.Fragment>
                 )}
-
             </div>
             <div className="w-full flex-col flex gap-2">
                 <h3 className="font-inter-body-2-trong cursor-pointer v-link-title overflow-hidden mb-0" style={{ maxHeight: "44px" }}>
@@ -80,7 +79,7 @@ export const PostAuthorSectionCard = ({
                 </h3>
                 <div className="w-full flex-items-center gap-2">
                     <AuthorAccount author={post?.author} className="gap-2 text-gray-900" />
-                    <div className="bg-gray-400 rounded-[4px] w-1 min-w-1 h-1 min-h-1"></div> 
+                    <div className="bg-gray-400 rounded-[4px] w-1 min-w-1 h-1 min-h-1"></div>
                     <span className="font-inter-time min-w-[80px] text-[#000000B2]" suppressHydrationWarning>
                         {formatDate(post.tsPublished)}
                     </span>

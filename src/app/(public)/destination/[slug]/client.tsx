@@ -118,6 +118,9 @@ const ClientCommopment = ({ destination, category, listGroupCategory }: { destin
         dispatch(fetchMoreEventsByDestinationAsync({ location: destination?.slug, page: page, pageSize: 6 }));
     };
 
+    const customOrder = ["destination-tin-tuc", "thoi-su-dia-phuong", "kinh-te-dia-phuong", "van-hoa-dia-phuong", "du-lich-dia-phuong", "san-pham-dia-phuong"];
+    const orderMap = new Map(customOrder.map((slug, index) => [slug, index]));
+
     const sectionData: SectionInfo[] = [
         {
             icon: <VitriIcon />,
@@ -211,14 +214,18 @@ const ClientCommopment = ({ destination, category, listGroupCategory }: { destin
                     <DestinationGallerySlide
                         key={idx}
                         destination={destination}
-                        galleyDatas={groupCategory?.children?.map(e => {
-                            return {
+                        galleyDatas={groupCategory?.children
+                            ?.map(e => ({
                                 title: e.category?.label,
                                 thumbnailUrl: getS3URL(e.thumbUrl || e.category?.thumbUrl),
                                 targetThumbnail: e.category?.slug,
                                 slug: e.category?.slug,
-                            };
-                        })}
+                            }))
+                            ?.sort((a, b) => {
+                                const aIndex = orderMap.get(a.slug) ?? 999;
+                                const bIndex = orderMap.get(b.slug) ?? 999;
+                                return aIndex - bIndex;
+                            })}
                         galleryTitle={groupCategory.title}
                         columnInRow={groupCategory?.children?.length}
                     />
