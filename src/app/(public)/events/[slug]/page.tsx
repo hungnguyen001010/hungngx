@@ -84,9 +84,9 @@ export default async function Page({ params: { slug = "home" } }) {
                         </div>
                     </div>
                 </Layout>
-                <div className="w-full">
+                {/* <div className="w-full">
                     <NewsSectionEvent author={detailEvent?.author} />
-                </div>
+                </div> */}
                 <div className="w-full  bg-[#142A6C]">
                     <EventRecomendSection author={detailEvent?.author} />
                 </div>
