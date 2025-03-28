@@ -4,6 +4,7 @@ import { ICategory } from "@/models/category";
 import { IComment } from "@/models/comment";
 import { IGroupCategory } from "@/models/destination";
 import { IEvent, IEventDetail } from "@/models/event";
+import { IHpvnEvent } from "@/models/hpvn";
 import { IMetaSEO } from "@/models/metaseo";
 import { IPageDetail } from "@/models/page";
 import { IPost, IPostDetail, IPostSession } from "@/models/post";
@@ -142,6 +143,10 @@ export type ListCommentResponse = {
 
 export type PostCommentResponse = {
     comment: IComment;
+};
+
+export type GetHpvnHomeResponse = {
+    happyEvents: IHpvnEvent[];
 };
 
 export type GetHpvnOutstandResponse = {

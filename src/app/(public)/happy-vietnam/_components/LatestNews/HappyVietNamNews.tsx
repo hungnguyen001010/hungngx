@@ -26,7 +26,7 @@ const HappyVietNamNews = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const status = useSelector((state: RootState) => state.posts.status);
     const { t, useOpen, isMobile, getLink } = useAuth();
     useEffect(() => {
-        dispatch(fetchPostsByTagIdAsync({ tagId: happyEvent.categoryId, page: 0, pageSize: 3, more: false }));
+        dispatch(fetchPostsByCategoryIdAsync({ categoryId: happyEvent.categoryId, page: 0, pageSize: 3, more: false }));
     }, [dispatch, happyEvent.categoryId]);
 
     if (status == "loading" || status == "init") {
@@ -34,9 +34,13 @@ const HappyVietNamNews = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     }
 
     const hardCode =
-        "Cuộc thi ảnh và video mang tên “Việt Nam Hạnh phúc - Happy Vietnam 2024”" +
+        "Cuộc thi ảnh và video mang tên “Việt Nam Hạnh phúc - Happy Vietnam " +
+        happyEvent.name +
+        "”" +
         "do Bộ Thông tin và Truyền thông cùng với Hội Nghệ sĩ Nhiếp ảnh Cuộc thi ảnh " +
-        "và video mang tên “Việt Nam Hạnh phúc - Happy Vietnam 2024” do Bộ Thông tin và Truyền thông cùng với Hội Nghệ sĩ Nhiếp ảnh";
+        "và video mang tên “Việt Nam Hạnh phúc - Happy Vietnam " +
+        happyEvent.name +
+        "” do Bộ Thông tin và Truyền thông cùng với Hội Nghệ sĩ Nhiếp ảnh";
 
     return (
         <div className="w-full bg-[#EFF6FF] flex-center flex-col">
@@ -44,7 +48,9 @@ const HappyVietNamNews = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                 <Layout className="py-10 px-4 flex flex-col gap-6 bg-[#EFF6FF]">
                     <Header className="bg-[#EFF6FF] px-0 flex flex-col gap-2 h-full">
                         <h1 className="font-merr-h1 text-[#142A6C] mb-0">Happy Vietnam news</h1>
-                        <p className="finter-body-1-happy mb-0" suppressHydrationWarning>Thời hạn nộp tác phẩm: {formatDate(happyEvent.tsEnd, "", true)}</p>
+                        <p className="finter-body-1-happy mb-0" suppressHydrationWarning>
+                            Thời hạn nộp tác phẩm: {formatDate(happyEvent.tsEnd, "", true)}
+                        </p>
                     </Header>
                     <Content className="">
                         <Row gutter={24}>

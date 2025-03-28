@@ -144,7 +144,7 @@ const HighlightPhotosSection = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                                     </div>
                                 </Card>
                             </Col>
-                            {outstands.slice(3).map((outstand, index) => (
+                            {outstands?.slice(3).map((outstand, index) => (
                                 <Col span={isMobile ? 24 : 12} key={index}>
                                     <Card
                                         hoverable

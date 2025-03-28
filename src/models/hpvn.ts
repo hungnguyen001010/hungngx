@@ -1,5 +1,13 @@
 import { ISubmission } from "./submission";
 
+export interface IHappyEventAwards {
+    grand?: ISubmission[];
+    first?: ISubmission[];
+    second?: ISubmission[];
+    third?: ISubmission[];
+    consolation?: ISubmission[];
+}
+
 export interface IHpvnEvent {
     eventId: string;
     slug: string;
@@ -9,5 +17,6 @@ export interface IHpvnEvent {
     tsStart: number;
     tsEnd: number;
     categoryId: string;
-    outstands: ISubmission[];
+    outstands?: ISubmission[];
+    awards?: IHappyEventAwards;
 }

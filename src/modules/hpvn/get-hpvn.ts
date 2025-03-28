@@ -1,13 +1,29 @@
 import {
+    GetHpvnHomeResponse,
     GetHpvnOutstandResponse,
     GetListSubmissionResponse,
     GetSubmissionResponse,
     PostSubmissionResponse,
     RelationResponse,
 } from "@/app/interfaces/api-response/api-response";
+import { IHpvnEvent } from "@/models/hpvn";
 import { ISubmission, ISubmissionAdd, ISubmissionSearch } from "@/models/submission";
 import { getApiRequest, postApiRequest } from "@/utils/make-api-request";
 import { getLang } from "@/utils/vlang";
+
+export const getHpvnHome = async (): Promise<IHpvnEvent[]> => {
+    const lang = await getLang();
+
+    const data = await getApiRequest<GetHpvnHomeResponse>(`/happy/home`, {
+        vLang: lang,
+    });
+
+    if (!data || data.error != 0 || !data.data || !data.data) {
+        return [];
+    }
+
+    return data.data.happyEvents;
+};
 
 export const getHpvnOutstands = async (slug: string, type: string): Promise<ISubmission[]> => {
     const lang = await getLang();
