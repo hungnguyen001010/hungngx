@@ -17,7 +17,6 @@ const RelatedSubmissions = ({ submission }) => {
     const dispatch = useAppDispatch();
     const { useOpen, t } = useAuth();
     const pageSize = 18;
-    const random = Math.floor(Math.random() * 9);
     const relatedSubmissions = useSelector((state: RootState) => state.happy.submissions) || [];
     const [visiblePosts, setVisiblePosts] = useState(9);
     const handleLoadMore = () => {
@@ -34,7 +33,7 @@ const RelatedSubmissions = ({ submission }) => {
                         sort: "random",
                         order: "desc",
                         text: "",
-                        random: random,
+                        random: Math.floor(Math.random() * 9),
                     },
                     page: 0,
                     pageSize: pageSize,

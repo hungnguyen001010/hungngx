@@ -24,7 +24,7 @@ const ImageWithTextForward: React.FC<IImageWithTextForwardProps> = ({ thumbnail,
         >
             <img alt="thumbnail" src={thumbnail} className="w-full h-full object-cover opacity-80" />
 
-            <div className="absolute flex-items-center justify-between bottom-0 w-full text-white p-5">
+            <div className="absolute bg-gradient-to-t from-black to-transparent flex-items-center justify-between bottom-0 w-full text-white p-5">
                 <div className="font-merr-title">{title}</div>
                 <ArrowRightIcon color="white" width={20} height={20} />
             </div>

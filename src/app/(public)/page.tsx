@@ -72,7 +72,7 @@ export default async function Home() {
                 </div>
                 <div className="w-full session-width">
                     <NewsSection slug="ai-semiconductors" type={"category"} child={1} limit={30} />
-                    <NewsSection slug="enterprise" type="page" child={1} limit={30} />
+                    <NewsSection slug="enterprise" type={"category"} child={2} limit={30} />
                     <NewsSection slug="product" type={"category"} child={1} limit={30} />
                     <NewsSection slug="di-san" type={"category"} child={1} limit={30} />
                     {/* <NewsSection slug="education" type="category" /> */}
