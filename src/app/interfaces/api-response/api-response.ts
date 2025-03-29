@@ -149,6 +149,10 @@ export type GetHpvnHomeResponse = {
     happyEvents: IHpvnEvent[];
 };
 
+export type GetHpvnDetailResponse = {
+    happyEvent: IHpvnEvent;
+};
+
 export type GetHpvnOutstandResponse = {
     outstands: ISubmission[];
 };

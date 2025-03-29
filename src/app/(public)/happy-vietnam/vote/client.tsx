@@ -16,6 +16,7 @@ import { ISubmission, ISubmissionSearch } from "@/models/submission";
 import { AsyncThunkAction, ThunkDispatch } from "@reduxjs/toolkit";
 import { UnknownAction } from "redux";
 import { useAuth } from "@/providers/auth";
+import { IHpvnEvent } from "@/models/hpvn";
 
 const { Option } = Select;
 
@@ -81,7 +82,7 @@ const VoteSubmission = () => {
     );
 };
 
-const ClientCommopment = () => {
+const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const dispatch = useAppDispatch();
     const pageSize = useSelector((state: RootState) => state.happy.pageSize);
     const search = useSelector((state: RootState) => state.happy.search);
@@ -91,7 +92,7 @@ const ClientCommopment = () => {
         if (statusUser == "init" || statusUser == "loading") {
             return;
         }
-        dispatch(fetchSubmissionsAsync({ search, page: 0, pageSize: 6, more: false }));
+        dispatch(fetchSubmissionsAsync({ search: { ...search, eventId: happyEvent.eventId }, page: 0, pageSize: 6, more: false }));
     }, [statusUser, search, dispatch]);
 
     const handleFindText = () => {
@@ -114,7 +115,9 @@ const ClientCommopment = () => {
         <div className="w-full">
             <div className="text-center m-auto w-full max-w-[792px]">
                 <div className="p-4 w-full flex-col flex gap-4">
-                    <h4 className="mb-0 font-merr-h2-strong text-[#142A6C]">{t("thaonk.title")}</h4>
+                    <h4 className="mb-0 font-merr-h2-strong text-[#142A6C]">
+                        {t("thaonk.title")} {happyEvent.name}
+                    </h4>
                     <div className="flex justify-center items-center h-10 gap-2">
                         <div className="w-full flex justify-center items-center">
                             <Select

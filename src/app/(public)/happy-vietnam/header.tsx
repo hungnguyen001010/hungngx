@@ -35,8 +35,8 @@ export default function HeaderHPVN() {
                 <Menu.Item key="/happy-vietnam/contest-entry">
                     <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={"/contest-entry/photo-contest"} target="_router" title={t("hpvn.contest")} />
                 </Menu.Item>
-                <Menu.Item key="/happy-vietnam/vote">
-                    <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={"/vote"} target="_router" title={t("share.vote")} />
+                <Menu.Item key="/happy-vietnam/vote/happy-2024">
+                    <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={"/vote/happy-2024"} target="_router" title={t("share.vote")} />
                 </Menu.Item>
             </Menu>
         </Layout.Header>

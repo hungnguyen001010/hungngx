@@ -17,6 +17,20 @@ export const getCategoryBySlug = async (slug: string) => {
     return data.data.category;
 };
 
+export const getCategoryById = async (id: string) => {
+    if (!id) {
+        return null;
+    }
+    const lang = await getLang();
+
+    const data = await getApiRequest<GetCategoryResponse>("/category/id/" + id, { vLang: lang });
+
+    if (!data || !data.success || !data.data || !data.data.category || !data.data.category.categoryId) {
+        return null;
+    }
+    return data.data.category;
+};
+
 export const getCategoryChildByParentId = async (categoryId: string) => {
     if (!categoryId) {
         return [];

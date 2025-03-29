@@ -103,7 +103,7 @@ const HappyVietNamNews = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                                 <Button
                                     color="primary"
                                     variant="filled"
-                                    onClick={() => useOpen(MAP_WEB_DOMAIN.HAPPY_NEW, "", "_blank")}
+                                    onClick={() => useOpen(MAP_WEB_DOMAIN.HAPPY_NEW, happyEvent.slug, "_blank")}
                                     className="px-4 py-2 rounded-md flex mx-auto justify-center"
                                 >
                                     {t("share.seen_more")}

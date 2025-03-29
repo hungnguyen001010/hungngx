@@ -101,7 +101,9 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
                                 {linkDetail}
                             </Link>
                         </p>
-                        <Button className="bg-[#EFF6FF]">{"#HappyVietnam2024"}</Button>
+                        <Button className="bg-[#EFF6FF]">
+                            {submission?.eventId == "9de21a8a328d41dda9db54415ebee696" ? "#HappyVietnam2024" : "#HappyVietnam2023"}
+                        </Button>
                     </div>
                     <hr className="mt-4 mb-4"></hr>
                     <Row className="grid grid-cols-3" gutter={16}>

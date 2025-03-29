@@ -72,7 +72,9 @@ const PostPage = (props: IPostPage) => {
                         title={
                             <div>
                                 <Text className="font-bold">{submission?.author?.displayName}</Text>
-                                <p className="font-normal" suppressHydrationWarning>{formatDate(submission?.tsPublished)}</p>
+                                <p className="font-normal" suppressHydrationWarning>
+                                    {formatDate(submission?.tsPublished)}
+                                </p>
                             </div>
                         }
                     ></Meta>
@@ -100,7 +102,9 @@ const PostPage = (props: IPostPage) => {
                                 {linkDetail}
                             </Link>
                         </p>
-                        <Button className="bg-[#EFF6FF]">{"#HappyVietnam2024"}</Button>
+                        <Button className="bg-[#EFF6FF]">
+                            {submission?.eventId == "9de21a8a328d41dda9db54415ebee696" ? "#HappyVietnam2024" : "#HappyVietnam2023"}
+                        </Button>
                     </div>
                     <hr className="mt-4 mb-4"></hr>
                     <Row justify="space-between" gutter={16}>

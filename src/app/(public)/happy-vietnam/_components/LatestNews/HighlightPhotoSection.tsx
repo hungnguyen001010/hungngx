@@ -19,7 +19,7 @@ const HighlightPhotosSection = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const dispatch = useAppDispatch();
 
     const handleVote = () => {
-        useOpen(MAP_WEB_DOMAIN.HAPPY, "vote");
+        useOpen(MAP_WEB_DOMAIN.HAPPY, "vote/" + happyEvent.eventId);
     };
 
     const handleJoin = () => {

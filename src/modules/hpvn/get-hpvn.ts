@@ -1,4 +1,5 @@
 import {
+    GetHpvnDetailResponse,
     GetHpvnHomeResponse,
     GetHpvnOutstandResponse,
     GetListSubmissionResponse,
@@ -23,6 +24,21 @@ export const getHpvnHome = async (): Promise<IHpvnEvent[]> => {
     }
 
     return data.data.happyEvents;
+};
+
+
+export const getHpvnEventDetail = async (slug: string): Promise<IHpvnEvent> => {
+    const lang = await getLang();
+
+    const data = await getApiRequest<GetHpvnDetailResponse>(`/happy/detail/${slug}`, {
+        vLang: lang,
+    });
+
+    if (!data || data.error != 0 || !data.data || !data.data) {
+        return null;
+    }
+
+    return data.data.happyEvent;
 };
 
 export const getHpvnOutstands = async (slug: string, type: string): Promise<ISubmission[]> => {

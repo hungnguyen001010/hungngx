@@ -36,6 +36,7 @@ export interface ISubmission {
     author: IAuthor;
     content: string;
     voted: boolean;
+    eventId: string;
     voteCounter: number;
     commentCounter: number;
     sharedCounter: number;
