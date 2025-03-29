@@ -2,6 +2,7 @@
 import { fetchSubmissionsHomeAsync } from "@/action/happySlice";
 import HappyHomeIcon from "@/app/(public)/_components/icon/HappyHomeIcon";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
+import { ISubmission } from "@/models/submission";
 import { useAuth } from "@/providers/auth";
 import { RootState, useAppDispatch } from "@/store/store";
 import { getLinkAuthor, getS3URL } from "@/utils/url-utils";
@@ -10,20 +11,25 @@ import { useEffect } from "react";
 import { useSelector } from "react-redux";
 import Slider from "react-slick";
 
-const HappyVietNameSection = () => {
+const HappyVietNameSection = ({ submissionsServer }: { submissionsServer?: ISubmission[] }) => {
+    const hasServer = submissionsServer && submissionsServer.length > 0;
     const dispatch = useAppDispatch();
     const status = useSelector((state: RootState) => state.happy.home["PHOTO"])?.status;
-    const submissions = useSelector((state: RootState) => state.happy.home["PHOTO"])?.submissions;
+    const submissionClients = useSelector((state: RootState) => state.happy.home["PHOTO"])?.submissions;
     const { statusUser, useRedirectPermisson, isMobile, useOpen, getLink } = useAuth();
+
+    const submissions = hasServer ? submissionsServer : submissionClients;
 
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {
             return;
         }
-        dispatch(fetchSubmissionsHomeAsync({ type: "PHOTO", pageSize: 4, eventId: "9de21a8a328d41dda9db54415ebee696" }));
-    }, [statusUser, dispatch]);
+        if (!hasServer) {
+            dispatch(fetchSubmissionsHomeAsync({ type: "PHOTO", pageSize: 4, eventId: "9de21a8a328d41dda9db54415ebee696" }));
+        }
+    }, [statusUser, submissionsServer, dispatch]);
 
-    const loading = !status || status == "init" || status == "loading";
+    const loading = !hasServer && (!status || status == "init" || status == "loading");
 
     if (loading || !submissions) {
         return <div className="w-full h-[200px]"></div>;
