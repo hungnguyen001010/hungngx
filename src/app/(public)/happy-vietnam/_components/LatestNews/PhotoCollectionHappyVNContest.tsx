@@ -1,12 +1,10 @@
 "use client";
 
 import { fetchSubmissionsHomeAsync } from "@/action/happySlice";
-import EmptyData from "@/components/EmptyData";
 import LoadingData from "@/components/LoadingData";
 import { useAuth } from "@/providers/auth";
 import { RootState, useAppDispatch } from "@/store/store";
-import { getLinkHpvnEnry, getS3URL } from "@/utils/url-utils";
-import { RightOutlined } from "@ant-design/icons";
+import { getS3URL } from "@/utils/url-utils";
 import { Button, Col, Row, Typography } from "antd";
 import { Content } from "antd/es/layout/layout";
 import { useEffect } from "react";
@@ -28,7 +26,7 @@ const PhotoCollectionHappyVNContest = ({ happyEvent }: { happyEvent: IHpvnEvent 
         if (statusUser == "init" || statusUser == "loading") {
             return;
         }
-        dispatch(fetchSubmissionsHomeAsync({ type: "PHOTO_ALBUM", pageSize: 3 }));
+        dispatch(fetchSubmissionsHomeAsync({ type: "PHOTO_ALBUM", pageSize: 3, eventId: happyEvent.eventId }));
     }, [statusUser, dispatch]);
 
     const loading = !status || status == "init" || status == "loading";

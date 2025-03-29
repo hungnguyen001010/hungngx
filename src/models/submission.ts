@@ -7,6 +7,7 @@ export interface ISubmissionSearch {
     sort: string;
     order: string;
     text: string;
+    eventId: string;
     random?: number;
 }
 export interface ISubmissionResourceData {

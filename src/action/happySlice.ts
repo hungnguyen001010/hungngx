@@ -18,7 +18,7 @@ interface SubmissionState {
         NEW: {
             status?: IStatus;
             submissions: ISubmission[];
-        }
+        };
         PHOTO: {
             status?: IStatus;
             submissions: ISubmission[];
@@ -82,6 +82,7 @@ const initialState: SubmissionState = {
         sort: "day",
         order: "desc",
         text: "",
+        eventId: "9de21a8a328d41dda9db54415ebee696",
         random: 0,
     },
     submissionModel: {
@@ -105,9 +106,9 @@ export const fetchSubmissionsAsync = createAsyncThunk<ISubmission[], { search: I
     },
 );
 
-export const fetchSubmissionsHomeAsync = createAsyncThunk<ISubmission[], { type: string; pageSize: number }>(
+export const fetchSubmissionsHomeAsync = createAsyncThunk<ISubmission[], { type: string; pageSize: number; eventId: string }>(
     "submissions/fetchSubmissionsHomeAsync",
-    async ({ type, pageSize }, thunkApi) => {
+    async ({ type, pageSize, eventId }, thunkApi) => {
         try {
             const search: ISubmissionSearch = {
                 type: type == "NEW" ? "PHOTO" : type,
@@ -115,7 +116,8 @@ export const fetchSubmissionsHomeAsync = createAsyncThunk<ISubmission[], { type:
                 sort: "random",
                 order: "desc",
                 text: "",
-                random: new Date().getTime() % 10000
+                eventId: eventId,
+                random: new Date().getTime() % 10000,
             };
             const data = await getSubmissions(search, 0, pageSize);
             return data;
@@ -186,14 +188,13 @@ const happySlice = createSlice({
             state.submissions = [];
             state.page = 0;
             state.search = { ...action.payload };
-            if(state.search) {
-                if (state.search?.sort == 'random') {
+            if (state.search) {
+                if (state.search?.sort == "random") {
                     state.search.random = new Date().getTime() % 10000;
                 } else {
                     state.search.random = 0;
                 }
             }
- 
         },
         setPopupSubmission: (state, action) => {
             state.submissionModel.open = action.payload?.open;

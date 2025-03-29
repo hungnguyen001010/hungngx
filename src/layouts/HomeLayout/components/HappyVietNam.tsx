@@ -20,7 +20,7 @@ const HappyVietNameSection = () => {
         if (statusUser == "init" || statusUser == "loading") {
             return;
         }
-        dispatch(fetchSubmissionsHomeAsync({ type: "PHOTO", pageSize: 4 }));
+        dispatch(fetchSubmissionsHomeAsync({ type: "PHOTO", pageSize: 4, eventId: "9de21a8a328d41dda9db54415ebee696" }));
     }, [statusUser, dispatch]);
 
     const loading = !status || status == "init" || status == "loading";

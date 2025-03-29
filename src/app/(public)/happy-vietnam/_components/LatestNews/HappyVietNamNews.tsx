@@ -2,9 +2,6 @@
 
 import React, { useEffect } from "react";
 import { Layout, Typography, Row, Col, Card, Button } from "antd";
-import { Link } from "react-router-dom";
-import { RightOutlined } from "@ant-design/icons";
-import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import { IHpvnEvent } from "@/models/hpvn";
 import { fetchPostsByCategoryIdAsync, fetchPostsByTagIdAsync } from "@/action/postSlice";
 import { RootState, useAppDispatch } from "@/store/store";
@@ -12,8 +9,6 @@ import { useSelector } from "react-redux";
 import { formatDate } from "@/utils/dayutils";
 import { useAuth } from "@/providers/auth";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
-import { fetchSubmissionsHomeAsync } from "@/action/happySlice";
-import PostPage from "./PostPageNews";
 
 const { Header, Content } = Layout;
 const { Title, Paragraph } = Typography;

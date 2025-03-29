@@ -32,6 +32,7 @@ const RelatedSubmissions = ({ submission }) => {
                         type: submission.type,
                         sort: "random",
                         order: "desc",
+                        eventId: submission.eventId,
                         text: "",
                         random: Math.floor(Math.random() * 9),
                     },

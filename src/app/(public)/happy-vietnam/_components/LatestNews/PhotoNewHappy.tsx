@@ -30,7 +30,7 @@ const PhotoNewHappy = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
         if (statusUser == "init" || statusUser == "loading") {
             return;
         }
-        dispatch(fetchSubmissionsHomeAsync({ type: "NEW", pageSize: 4 }));
+        dispatch(fetchSubmissionsHomeAsync({ type: "NEW", pageSize: 4, eventId: happyEvent.eventId }));
     }, [statusUser, dispatch, happyEvent.categoryId]);
 
     if (status == "loading" || status == "init") {
