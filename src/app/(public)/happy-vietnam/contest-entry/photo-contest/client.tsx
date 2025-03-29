@@ -6,16 +6,17 @@ import UploadPhoto from "./UploadPhoto";
 import { useAppDispatch } from "@/store/store";
 import { useAuth } from "@/providers/auth";
 import LoadingData from "@/components/LoadingData";
+import { IHappyEventAwards, IHpvnEvent } from "@/models/hpvn";
 
-const ClientCommopment = () => {
+const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const { t } = useAuth();
     return (
-        <ContestEntryLayout title={t('thaonk.par_photo_hp2024')} imgLabel={t('thaonk.photo_title')} locationLabel={t('share.location')}>
+        <ContestEntryLayout happyEvent={happyEvent} title={t("thaonk.par_photo_hp2024")} imgLabel={t("thaonk.photo_title")} locationLabel={t("share.location")}>
             <Form.Item name="type" initialValue="PHOTO" hidden>
                 <Input />
             </Form.Item>
-            <Form.Item name="resources" label={t('thaonk.photo_sub')} valuePropName="fileList" required>
-                <UploadPhoto />
+            <Form.Item name="resources" label={t("thaonk.photo_sub")} valuePropName="fileList" required>
+                <UploadPhoto happyEvent={happyEvent} />
             </Form.Item>
         </ContestEntryLayout>
     );

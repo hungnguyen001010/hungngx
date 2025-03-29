@@ -1,5 +1,11 @@
 import { getMetaSeo } from "@/utils/metaseo-utils";
 import ClientCommopment from "./client";
+import { getHpvnEventDetail } from "@/modules/hpvn/get-hpvn";
+import { notFound } from "next/navigation";
+import { LayoutMain } from "../../../layout";
+import HeaderHPVN from "../../header";
+import MenuContestEntry from "./../menu-contest";
+
 export async function generateMetadata() {
     const metaSeo = getMetaSeo({});
     return {
@@ -8,5 +14,20 @@ export async function generateMetadata() {
 }
 
 export default async function Page() {
-    return <ClientCommopment />;
+    const happyEvent = await getHpvnEventDetail("happy-2024");
+
+    if (!happyEvent) {
+        return notFound();
+    }
+
+    return (
+        <LayoutMain>
+            <div className="w-full">
+                <HeaderHPVN />
+                <MenuContestEntry happyEvent={happyEvent}>
+                    <ClientCommopment happyEvent={happyEvent} />
+                </MenuContestEntry>
+            </div>
+        </LayoutMain>
+    );
 }

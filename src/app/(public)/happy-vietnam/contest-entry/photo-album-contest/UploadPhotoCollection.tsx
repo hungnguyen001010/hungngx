@@ -9,28 +9,27 @@ import { IResource } from "@/models/resource";
 import { getLinkStatic, getS3URL } from "@/utils/url-utils";
 import { ISubmissionResourceData } from "@/models/submission";
 import { useAuth } from "@/providers/auth";
+import { IHpvnEvent } from "@/models/hpvn";
 
 const { Dragger } = Upload;
 
-interface IUploadPhotoCollectionProps {
-    resetPhotoCollection: boolean;
-}
-
-const UploadPhotoCollection: React.FC<IUploadPhotoCollectionProps> = ({
+const UploadPhotoCollection = ({
     fileList,
     resetPhotoCollection,
     onChange,
+    happyEvent,
 }: {
     fileList?: ISubmissionResourceData[];
     resetPhotoCollection?: any;
     onChange?: any;
+    happyEvent?: IHpvnEvent;
 }) => {
     useEffect(() => {
         if (resetPhotoCollection) {
             onChange(null);
         }
     }, [onChange, resetPhotoCollection]);
-    const {  t} = useAuth();
+    const { t } = useAuth();
     const generateThumbnailFromImage = (imageFile: File): Promise<File> => {
         return new Promise((resolve, reject) => {
             const image = new Image();
@@ -122,13 +121,13 @@ const UploadPhotoCollection: React.FC<IUploadPhotoCollectionProps> = ({
                 return;
             }
 
-            const resourceThumbnail = await postUploadResource(thumbnailFile, "thump");
+            const resourceThumbnail = await postUploadResource(happyEvent.slug, thumbnailFile, "thump");
             if (resourceThumbnail == null) {
                 message.error(`${file.name} file upload failed.`);
                 return;
             }
 
-            const resource = await postUploadResource(file, "image");
+            const resource = await postUploadResource(happyEvent.slug, file, "image");
             if (!resource) {
                 message.error(`${file.name} file upload failed.`);
                 return;
@@ -163,7 +162,6 @@ const UploadPhotoCollection: React.FC<IUploadPhotoCollectionProps> = ({
     };
 
     const renderUploadItem = (label: string, index: number) => (
-        
         <Col span={4} key={index} style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
             {fileList[index] && fileList[index].resource ? (
                 <div style={{ position: "relative" }}>
@@ -215,13 +213,13 @@ const UploadPhotoCollection: React.FC<IUploadPhotoCollectionProps> = ({
                         <UploadImageIcon />
                     </p>
                     <p className="ant-upload-text">
-                        <span style={{ color: "#1890ff", cursor: "pointer" }}>{label}</span> {t('thaonk.drag_drop')}
+                        <span style={{ color: "#1890ff", cursor: "pointer" }}>{label}</span> {t("thaonk.drag_drop")}
                     </p>
                     <p className="ant-upload-hint">PNG, JPG, GIF up to 10MB</p>
                 </Dragger>
             )}
             <Button type="link" className="text-[#9CA3AF]">
-                + {t('thaonk.add_des')}
+                + {t("thaonk.add_des")}
             </Button>
         </Col>
     );
@@ -229,9 +227,9 @@ const UploadPhotoCollection: React.FC<IUploadPhotoCollectionProps> = ({
     return (
         <div>
             <Row gutter={[16, 16]}>
-                {renderUploadItem(t('share.avatar'), 0)}
+                {renderUploadItem(t("share.avatar"), 0)}
                 {Array.from({ length: fileList?.length + 1 }, (_, index) => {
-                    return renderUploadItem(t('share.photo') + ` ${index + 2}`, index + 1);
+                    return renderUploadItem(t("share.photo") + ` ${index + 2}`, index + 1);
                 })}
             </Row>
         </div>

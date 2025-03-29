@@ -7,11 +7,20 @@ import { IResource } from "@/models/resource";
 import { getLinkStatic, getS3URL } from "@/utils/url-utils";
 import { ISubmissionResourceData } from "@/models/submission";
 import { useAuth } from "@/providers/auth";
+import { IHpvnEvent } from "@/models/hpvn";
 
 const { Dragger } = Upload;
 
-const UploadPhoto = ({ fileList = null, onChange = null }: { fileList?: ISubmissionResourceData[]; onChange?: any }) => {
-    const {  t} = useAuth();
+const UploadPhoto = ({
+    fileList = null,
+    onChange = null,
+    happyEvent = null,
+}: {
+    fileList?: ISubmissionResourceData[];
+    onChange?: any;
+    happyEvent?: IHpvnEvent;
+}) => {
+    const { t } = useAuth();
     const generateThumbnailFromImage = (imageFile: File): Promise<File> => {
         return new Promise((resolve, reject) => {
             const image = new Image();
@@ -109,14 +118,14 @@ const UploadPhoto = ({ fileList = null, onChange = null }: { fileList?: ISubmiss
                     return;
                 }
 
-                const resourceThumbnail = await postUploadResource(thumbnailFile, "thump");
+                const resourceThumbnail = await postUploadResource(happyEvent.slug, thumbnailFile, "thump");
                 if (resourceThumbnail == null) {
                     onError("Upload failed");
                     message.error(`${file.name} file upload failed.`);
                     return;
                 }
 
-                const resource = await postUploadResource(file, "image");
+                const resource = await postUploadResource(happyEvent.slug, file, "image");
                 if (resource == null) {
                     onError("Upload failed");
                     message.error(`${file.name} file upload failed.`);
@@ -196,7 +205,7 @@ const UploadPhoto = ({ fileList = null, onChange = null }: { fileList?: ISubmiss
                         <UploadImageIcon />
                     </p>
                     <p className="ant-upload-text">
-                        <span style={{ color: "#1890ff", cursor: "pointer" }}>{t('thaonk.upl_file')}</span> {t('thaonk.drag_drop')}
+                        <span style={{ color: "#1890ff", cursor: "pointer" }}>{t("thaonk.upl_file")}</span> {t("thaonk.drag_drop")}
                     </p>
                     <p className="ant-upload-hint">PNG, JPG, GIF up to 10MB</p>
                 </Dragger>

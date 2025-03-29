@@ -4,6 +4,7 @@ import { Content } from "antd/es/layout/layout";
 import { postContestEntryClient } from "@/modules/hpvn/post-contest-entry-client";
 import { LOCATION_OPTIONS, ORG_TYPE_OPTIONS } from "@/common/options";
 import { useAuth } from "@/providers/auth";
+import { IHpvnEvent } from "@/models/hpvn";
 
 const { TextArea } = Input;
 const { Option } = Select;
@@ -13,11 +14,12 @@ interface ContestEntryLayoutProps {
     imgLabel?: string;
     locationLabel?: string;
     children: React.ReactNode;
+    happyEvent: IHpvnEvent;
 }
 
-const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel, locationLabel, children }) => {
+const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel, locationLabel, happyEvent, children }) => {
     const [form] = Form.useForm();
-const {  t} = useAuth();
+    const { t } = useAuth();
     const onFinish = async (values: any) => {
         try {
             // Gửi dữ liệu lên server
@@ -63,23 +65,23 @@ const {  t} = useAuth();
             </Typography.Title>
             <Form name="photo_contest" layout="vertical" form={form} onFinish={onFinish} onFinishFailed={onFinishFailed}>
                 {children}
-                <Form.Item name="title" label={imgLabel || "Tên ảnh"} rules={[{ required: true, message: t('thaonk.noti_name_title') }]}>
+                <Form.Item name="title" label={imgLabel || "Tên ảnh"} rules={[{ required: true, message: t("thaonk.noti_name_title") }]}>
                     <Input />
                 </Form.Item>
 
                 <Form.Item
                     name="introduction"
-                    label={t('thaonk.intro')}
-                    rules={[{ required: true, message: t('thaonk.noti_intro') }]}
-                    extra={<Typography.Text className="text-[#6B7280]">{t('thaonk.write_brief')}</Typography.Text>}
+                    label={t("thaonk.intro")}
+                    rules={[{ required: true, message: t("thaonk.noti_intro") }]}
+                    extra={<Typography.Text className="text-[#6B7280]">{t("thaonk.write_brief")}</Typography.Text>}
                 >
                     <TextArea rows={4} />
                 </Form.Item>
 
                 <Row gutter={[16, 16]} className="mb-4">
                     <Col span={12}>
-                        <Form.Item name="unit" label={t('thaonk.division')} rules={[{ required: true, message: t('thaonk.noti_division') }]}>
-                            <Select placeholder={t('thaonk.choose_division')}>
+                        <Form.Item name="unit" label={t("thaonk.division")} rules={[{ required: true, message: t("thaonk.noti_division") }]}>
+                            <Select placeholder={t("thaonk.choose_division")}>
                                 {ORG_TYPE_OPTIONS.map(e => {
                                     return (
                                         <Option key={e.value} value={e.value}>
@@ -92,12 +94,8 @@ const {  t} = useAuth();
                     </Col>
 
                     <Col span={12}>
-                        <Form.Item
-                            name="location"
-                            label={locationLabel || "Địa điểm chụp"}
-                            rules={[{ required: true, message: t('thaonk.noti_shoot_loca') }]}
-                        >
-                            <Select placeholder={t('thaonk.choose')}>
+                        <Form.Item name="location" label={locationLabel || "Địa điểm chụp"} rules={[{ required: true, message: t("thaonk.noti_shoot_loca") }]}>
+                            <Select placeholder={t("thaonk.choose")}>
                                 {LOCATION_OPTIONS.filter(e => e.value != "all").map(e => {
                                     return (
                                         <Option key={e.value} value={e.value}>
@@ -112,7 +110,7 @@ const {  t} = useAuth();
 
                 <Form.Item className="text-right">
                     <Button type="primary" htmlType="submit" className="text-white bg-primary">
-                        {t('share.submit')}
+                        {t("share.submit")}
                     </Button>
                 </Form.Item>
             </Form>

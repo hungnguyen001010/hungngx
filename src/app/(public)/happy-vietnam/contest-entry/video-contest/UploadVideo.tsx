@@ -7,11 +7,20 @@ import { IResource } from "@/models/resource";
 import { getS3URL } from "@/utils/url-utils";
 import { ISubmissionResource, ISubmissionResourceData } from "@/models/submission";
 import { useAuth } from "@/providers/auth";
+import { IHpvnEvent } from "@/models/hpvn";
 
 const { Dragger } = Upload;
 
-const UploadVideo = ({ fileList = null, onChange = null }: { fileList?: ISubmissionResourceData[]; onChange?: any }) => {
-    const {  t} = useAuth();
+const UploadVideo = ({
+    fileList = null,
+    onChange = null,
+    happyEvent = null,
+}: {
+    fileList?: ISubmissionResourceData[];
+    onChange?: any;
+    happyEvent: IHpvnEvent;
+}) => {
+    const { t } = useAuth();
     const generateThumbnail = (videoFile: File): Promise<File> => {
         return new Promise((resolve, reject) => {
             const video = document.createElement("video");
@@ -68,14 +77,14 @@ const UploadVideo = ({ fileList = null, onChange = null }: { fileList?: ISubmiss
                     return;
                 }
 
-                const resourceThumbnail = await postUploadResource(thumbnailFile, "thump");
+                const resourceThumbnail = await postUploadResource(happyEvent.slug, thumbnailFile, "thump");
                 if (resourceThumbnail == null) {
                     message.error("You can only upload MP4 or MOV files!");
                     onError("You can only upload MP4 or MOV files!");
                     return;
                 }
 
-                const resource = await postUploadResource(file, "video");
+                const resource = await postUploadResource(happyEvent.slug, file, "video");
                 if (resource == null) {
                     message.error("You can only upload MP4 or MOV files!");
                     onError("You can only upload MP4 or MOV files!");
@@ -160,7 +169,7 @@ const UploadVideo = ({ fileList = null, onChange = null }: { fileList?: ISubmiss
                         <VideoCameraIcon />
                     </p>
                     <p className="ant-upload-text">
-                        <span style={{ color: "#1890ff", cursor: "pointer" }}>{t('thaonk.upl_file')}</span> {t('thaonk.drag_drop')}
+                        <span style={{ color: "#1890ff", cursor: "pointer" }}>{t("thaonk.upl_file")}</span> {t("thaonk.drag_drop")}
                     </p>
                     <p className="ant-upload-hint">MP4, MOV up to 10MB</p>
                 </Dragger>
