@@ -41,7 +41,7 @@ const HighlightPhotosSection = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                             cover={
                                 <img
                                     alt={outstands?.[0]?.title}
-                                    src={getS3URL(outstands?.[0]?.data?.resources?.[0]?.thumpId)}
+                                    src={getS3URL(outstands?.[0]?.data?.resources?.[0]?.resourceId)}
                                     className={`w-full object-cover cursor-pointer rounded-[4px] ${isMobile ? "h-[250px]" : "h-auto"} `}
                                 />
                             }
