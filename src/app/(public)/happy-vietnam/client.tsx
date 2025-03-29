@@ -6,14 +6,24 @@ import { Tabs, TabsProps } from "antd";
 import { IHpvnEvent } from "@/models/hpvn";
 
 const ClientCommopment = ({ hpvnEvents }: { hpvnEvents: IHpvnEvent[] }) => {
+    const [activeKey, setActiveKey] = useState(hpvnEvents?.[0]?.slug || "2024");
+
     return (
         <div className="w-full flex-center">
             <div className="w-full">
                 <div className="custom-tabs">
-                    <Tabs className="menu-happy" defaultActiveKey="2024" onChange={() => {}} tabBarStyle={{ borderBottom: "none" }}>
+                    <Tabs
+                        className="menu-happy"
+                        key={activeKey}
+                        defaultActiveKey={activeKey}
+                        onChange={key => {
+                            setActiveKey(key);
+                        }}
+                        tabBarStyle={{ borderBottom: "none" }}
+                    >
                         {hpvnEvents.map((hpvnEvent, idx) => {
                             return (
-                                <Tabs.TabPane key={idx} tab={<div className="custom-tab">{hpvnEvent.name}</div>}>
+                                <Tabs.TabPane key={hpvnEvent.slug} tab={<div className="custom-tab">{hpvnEvent.name}</div>}>
                                     <LatestNews happyEvent={hpvnEvent} />
                                 </Tabs.TabPane>
                             );
