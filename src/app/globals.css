@@ -1039,3 +1039,16 @@ h6 {
     height: 38px !important;
     width: 100% !important;
 }
+
+.v-upload-mutil > .ant-upload-list-text {
+    margin-top: -36px;
+}
+
+.text-multi-line-2 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: normal;
+    -webkit-line-clamp: 2;
+}

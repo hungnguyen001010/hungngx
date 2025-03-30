@@ -70,62 +70,68 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
     };
 
     return (
-        <Content className="p-4 w-[70%] m-auto">
-            <Typography.Title level={2} style={{ color: "#142A6C", textAlign: "center" }}>
-                {title}
-            </Typography.Title>
-            <Form name="photo_contest" layout="vertical" form={form} onFinish={onFinish} onFinishFailed={onFinishFailed}>
-                {children}
-                <Form.Item name="title" label={imgLabel || "Tên ảnh"} rules={[{ required: true, message: t("thaonk.noti_name_title") }]}>
-                    <Input />
-                </Form.Item>
+        <div className="w-full flex-center max-w-[792px] p-4">
+            <Content className="w-full m-auto">
+                <Typography.Title level={2} style={{ color: "#142A6C", textAlign: "center" }}>
+                    {title}
+                </Typography.Title>
+                <Form name="photo_contest" layout="vertical" form={form} onFinish={onFinish} onFinishFailed={onFinishFailed}>
+                    {children}
+                    <Form.Item name="title" label={imgLabel || "Tên ảnh"} rules={[{ required: true, message: t("thaonk.noti_name_title") }]}>
+                        <Input />
+                    </Form.Item>
 
-                <Form.Item
-                    name="introduction"
-                    label={t("thaonk.intro")}
-                    rules={[{ required: true, message: t("thaonk.noti_intro") }]}
-                    extra={<Typography.Text className="text-[#6B7280]">{t("thaonk.write_brief")}</Typography.Text>}
-                >
-                    <TextArea rows={4} />
-                </Form.Item>
+                    <Form.Item
+                        name="introduction"
+                        label={t("thaonk.intro")}
+                        rules={[{ required: true, message: t("thaonk.noti_intro") }]}
+                        extra={<Typography.Text className="text-[#6B7280]">{t("thaonk.write_brief")}</Typography.Text>}
+                    >
+                        <TextArea rows={4} />
+                    </Form.Item>
 
-                <Row gutter={[16, 16]} className="mb-4">
-                    <Col span={12}>
-                        <Form.Item name="unit" label={t("thaonk.division")} rules={[{ required: true, message: t("thaonk.noti_division") }]}>
-                            <Select placeholder={t("thaonk.choose_division")}>
-                                {ORG_TYPE_OPTIONS.map(e => {
-                                    return (
-                                        <Option key={e.value} value={e.value}>
-                                            {e.label}
-                                        </Option>
-                                    );
-                                })}
-                            </Select>
-                        </Form.Item>
-                    </Col>
+                    <Row gutter={[16, 16]} className="mb-4">
+                        <Col span={12}>
+                            <Form.Item name="unit" label={t("thaonk.division")} rules={[{ required: true, message: t("thaonk.noti_division") }]}>
+                                <Select placeholder={t("thaonk.choose_division")}>
+                                    {ORG_TYPE_OPTIONS.map(e => {
+                                        return (
+                                            <Option key={e.value} value={e.value}>
+                                                {e.label}
+                                            </Option>
+                                        );
+                                    })}
+                                </Select>
+                            </Form.Item>
+                        </Col>
 
-                    <Col span={12}>
-                        <Form.Item name="location" label={locationLabel || "Địa điểm chụp"} rules={[{ required: true, message: t("thaonk.noti_shoot_loca") }]}>
-                            <Select placeholder={t("thaonk.choose")}>
-                                {LOCATION_OPTIONS.filter(e => e.value != "all").map(e => {
-                                    return (
-                                        <Option key={e.value} value={e.value}>
-                                            {e.label}
-                                        </Option>
-                                    );
-                                })}
-                            </Select>
-                        </Form.Item>
-                    </Col>
-                </Row>
+                        <Col span={12}>
+                            <Form.Item
+                                name="location"
+                                label={locationLabel || "Địa điểm chụp"}
+                                rules={[{ required: true, message: t("thaonk.noti_shoot_loca") }]}
+                            >
+                                <Select placeholder={t("thaonk.choose")}>
+                                    {LOCATION_OPTIONS.filter(e => e.value != "all").map(e => {
+                                        return (
+                                            <Option key={e.value} value={e.value}>
+                                                {e.label}
+                                            </Option>
+                                        );
+                                    })}
+                                </Select>
+                            </Form.Item>
+                        </Col>
+                    </Row>
 
-                <Form.Item className="text-right">
-                    <Button type="primary" htmlType="submit" className="text-white bg-primary">
-                        {t("share.submit")}
-                    </Button>
-                </Form.Item>
-            </Form>
-        </Content>
+                    <Form.Item className="text-right">
+                        <Button type="primary" htmlType="submit" className="text-white bg-primary">
+                            {t("share.submit")}
+                        </Button>
+                    </Form.Item>
+                </Form>
+            </Content>
+        </div>
     );
 };
 

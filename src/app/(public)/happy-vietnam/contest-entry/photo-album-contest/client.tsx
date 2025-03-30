@@ -40,6 +40,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                         return {
                             resourceId: e.resource?.resourceId,
                             thumpId: e.thump?.resourceId,
+                            desc: e.desc,
                         };
                     }) || [],
             },
@@ -67,80 +68,82 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     };
 
     return (
-        <Content className="p-4 w-[70%] m-auto">
-            <Title level={2} style={{ color: "#142A6C", textAlign: "center" }}>
-                {t("thaonk.par_album_hp2024")}
-            </Title>
-            <Form
-                form={form}
-                name="photo_contest"
-                layout="vertical"
-                initialValues={{
-                    title: "",
-                    introduction: "",
-                    resources: [],
-                    unit: undefined,
-                    location: undefined,
-                }}
-                onFinish={onFinish}
-                onFinishFailed={onFinishFailed}
-            >
-                <Form.Item name="type" initialValue="PHOTO_ALBUM" hidden>
-                    <Input />
-                </Form.Item>
-                <Form.Item name="title" label={t("thaonk.album_title")} rules={[{ required: true, message: t("thaonk.noti_name_title") }]}>
-                    <Input />
-                </Form.Item>
-
-                <div className="flex flex-col">
-                    <Form.Item name="introduction" label={t("thaonk.intro")} rules={[{ required: true, message: t("thaonk.noti_intro") }]}>
-                        <TextArea rows={4} />
+        <div className="w-full flex-center max-w-[792px] p-4">
+            <Content className="w-full">
+                <Title level={2} style={{ color: "#142A6C", textAlign: "center" }}>
+                    {t("thaonk.par_album_hp2024")}
+                </Title>
+                <Form
+                    form={form}
+                    name="photo_contest"
+                    layout="vertical"
+                    initialValues={{
+                        title: "",
+                        introduction: "",
+                        resources: [],
+                        unit: undefined,
+                        location: undefined,
+                    }}
+                    onFinish={onFinish}
+                    onFinishFailed={onFinishFailed}
+                >
+                    <Form.Item name="type" initialValue="PHOTO_ALBUM" hidden>
+                        <Input />
+                    </Form.Item>
+                    <Form.Item name="title" label={t("thaonk.album_title")} rules={[{ required: true, message: t("thaonk.noti_name_title") }]}>
+                        <Input />
                     </Form.Item>
 
-                    <Text className="text-[#6B7280] mt-[-10px] mb-6">{t("thaonk.write_brief")}</Text>
-                </div>
-
-                <Form.Item name="resources" label={t("thaonk.photo_sub")} valuePropName="fileList" required>
-                    <UploadPhotoCollection resetPhotoCollection={resetPhotoCollection} happyEvent={happyEvent}></UploadPhotoCollection>
-                </Form.Item>
-
-                <Row gutter={[16, 16]} className="mb-4">
-                    <Col span={12}>
-                        <Form.Item name="unit" label={t("thaonk.division")} rules={[{ required: true, message: t("thaonk.noti_division") }]}>
-                            <Select placeholder={t("thaonk.choose_division")}>
-                                {ORG_TYPE_OPTIONS.map(e => {
-                                    return (
-                                        <Option key={e.value} value={e.value}>
-                                            {e.label}
-                                        </Option>
-                                    );
-                                })}
-                            </Select>
+                    <div className="flex flex-col">
+                        <Form.Item name="introduction" label={t("thaonk.intro")} rules={[{ required: true, message: t("thaonk.noti_intro") }]}>
+                            <TextArea rows={4} />
                         </Form.Item>
-                    </Col>
 
-                    <Col span={12}>
-                        <Form.Item name="location" label={t("share.location")} rules={[{ required: true, message: t("thaonk.noti_shoot_loca") }]}>
-                            <Select placeholder={t("thaonk.choose")}>
-                                {LOCATION_OPTIONS.filter(e => e.value != "all").map(e => {
-                                    return (
-                                        <Option key={e.value} value={e.value}>
-                                            {e.label}
-                                        </Option>
-                                    );
-                                })}
-                            </Select>
-                        </Form.Item>
-                    </Col>
-                </Row>
+                        <Text className="text-[#6B7280] mt-[-10px] mb-6">{t("thaonk.write_brief")}</Text>
+                    </div>
 
-                <Form.Item className="text-right">
-                    <Button type="primary" htmlType="submit" className="text-white bg-primary">
-                        {t("share.submit")}
-                    </Button>
-                </Form.Item>
-            </Form>
-        </Content>
+                    <Form.Item name="resources" label={t("thaonk.photo_sub")} valuePropName="fileList" required>
+                        <UploadPhotoCollection resetPhotoCollection={resetPhotoCollection} happyEvent={happyEvent}></UploadPhotoCollection>
+                    </Form.Item>
+
+                    <Row gutter={[16, 16]} className="mb-4">
+                        <Col span={12}>
+                            <Form.Item name="unit" label={t("thaonk.division")} rules={[{ required: true, message: t("thaonk.noti_division") }]}>
+                                <Select placeholder={t("thaonk.choose_division")}>
+                                    {ORG_TYPE_OPTIONS.map(e => {
+                                        return (
+                                            <Option key={e.value} value={e.value}>
+                                                {e.label}
+                                            </Option>
+                                        );
+                                    })}
+                                </Select>
+                            </Form.Item>
+                        </Col>
+
+                        <Col span={12}>
+                            <Form.Item name="location" label={t("share.location")} rules={[{ required: true, message: t("thaonk.noti_shoot_loca") }]}>
+                                <Select placeholder={t("thaonk.choose")}>
+                                    {LOCATION_OPTIONS.filter(e => e.value != "all").map(e => {
+                                        return (
+                                            <Option key={e.value} value={e.value}>
+                                                {e.label}
+                                            </Option>
+                                        );
+                                    })}
+                                </Select>
+                            </Form.Item>
+                        </Col>
+                    </Row>
+
+                    <Form.Item className="text-right">
+                        <Button type="primary" htmlType="submit" className="text-white bg-primary">
+                            {t("share.submit")}
+                        </Button>
+                    </Form.Item>
+                </Form>
+            </Content>
+        </div>
     );
 };
 

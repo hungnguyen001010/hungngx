@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Upload, message, Button, Row, Col } from "antd";
+import { Upload, message, Button, Row, Col, Modal, Input, Typography } from "antd";
 import UploadImageIcon from "@/components/Icons/UploadImageIcon";
 import { CloseCircleOutlined } from "@ant-design/icons";
 import { postUploadResource } from "@/modules/hpvn/post-image-client";
@@ -10,6 +10,7 @@ import { getLinkStatic, getS3URL } from "@/utils/url-utils";
 import { ISubmissionResourceData } from "@/models/submission";
 import { useAuth } from "@/providers/auth";
 import { IHpvnEvent } from "@/models/hpvn";
+import { sleep } from "@/common/sleep";
 
 const { Dragger } = Upload;
 
@@ -29,7 +30,9 @@ const UploadPhotoCollection = ({
             onChange(null);
         }
     }, [onChange, resetPhotoCollection]);
-    const { t } = useAuth();
+    const { t, isMobile } = useAuth();
+    const [showIndex, setShowIndex] = useState<number>(-1);
+    const [desc, setDesc] = useState<string>("");
     const generateThumbnailFromImage = (imageFile: File): Promise<File> => {
         return new Promise((resolve, reject) => {
             const image = new Image();
@@ -113,38 +116,35 @@ const UploadPhotoCollection = ({
         });
     };
 
-    const handleUpload = async (file: File, index: number) => {
-        try {
-            const thumbnailFile = await generateThumbnailFromImage(file);
-            if (thumbnailFile == null) {
-                message.error("file upload failed!");
-                return;
-            }
+    const handleUpload = (file: File, index: number) => {
+        return new Promise(async (resolve, reject) => {
+            try {
+                const thumbnailFile = await generateThumbnailFromImage(file);
+                if (thumbnailFile == null) {
+                    reject("file upload failed!");
+                    return;
+                }
 
-            const resourceThumbnail = await postUploadResource(happyEvent.slug, thumbnailFile, "thump");
-            if (resourceThumbnail == null) {
-                message.error(`${file.name} file upload failed.`);
-                return;
-            }
+                const resourceThumbnail = await postUploadResource(happyEvent.slug, thumbnailFile, "thump");
+                if (resourceThumbnail == null) {
+                    reject(`${file.name} file upload failed.`);
+                    return;
+                }
 
-            const resource = await postUploadResource(happyEvent.slug, file, "image");
-            if (!resource) {
-                message.error(`${file.name} file upload failed.`);
-                return;
-            }
+                const resource = await postUploadResource(happyEvent.slug, file, "image");
+                if (!resource) {
+                    reject(`${file.name} file upload failed.`);
+                    return;
+                }
 
-            const newfileList = [...fileList];
-            newfileList[index] = {
-                resource: resource,
-                thump: resourceThumbnail,
-            };
-            if (onChange) {
-                onChange(newfileList);
+                resolve({
+                    resource: resource,
+                    thump: resourceThumbnail,
+                });
+            } catch (error) {
+                reject(`${file.name} file upload failed.`);
             }
-            message.success(`${file.name} file uploaded successfully.`);
-        } catch (error) {
-            message.error(`${file.name} file upload failed.`);
-        }
+        });
     };
 
     const handleRemoveImage = (index: number) => {
@@ -161,77 +161,140 @@ const UploadPhotoCollection = ({
         message.success("Image removed successfully.");
     };
 
-    const renderUploadItem = (label: string, index: number) => (
-        <Col span={4} key={index} style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-            {fileList[index] && fileList[index].resource ? (
-                <div style={{ position: "relative" }}>
-                    <img src={getS3URL(fileList[index]?.resource?.resourceId)} alt="Uploaded" style={{ width: "100%", height: "auto" }} />
-                    <CloseCircleOutlined
-                        onClick={() => handleRemoveImage(index)}
-                        style={{
-                            position: "absolute",
-                            top: 20,
-                            right: 20,
-                            fontSize: "30px",
-                            color: "white",
-                            background: "none",
-                            borderRadius: "50%",
-                            cursor: "pointer",
-                            zIndex: 10,
+    const renderUploadItem = (label: string, index: number) => {
+        return (
+            <Col span={isMobile ? 12 : 6} key={index} style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+                {fileList[index] && fileList[index].resource ? (
+                    <div style={{ position: "relative" }} className="w-full h-[150px]">
+                        <img src={getS3URL(fileList[index]?.resource?.resourceId)} alt="Uploaded" className="w-full h-full object-cover" />
+                        <CloseCircleOutlined
+                            onClick={() => handleRemoveImage(index)}
+                            style={{
+                                position: "absolute",
+                                top: 20,
+                                right: 20,
+                                fontSize: "30px",
+                                color: "white",
+                                background: "none",
+                                borderRadius: "50%",
+                                cursor: "pointer",
+                                zIndex: 10,
+                            }}
+                        />
+                    </div>
+                ) : (
+                    <Dragger
+                        name="file"
+                        multiple={false}
+                        accept=".png,.jpg,.jpeg,.gif"
+                        maxCount={1}
+                        className="w-full min-h-[150px] v-upload-mutil"
+                        customRequest={async (options: any) => {
+                            const { file, onSuccess, onError } = options;
+                            try {
+                                const resource = await handleUpload(file, index);
+                                const newfileList = [...fileList];
+                                newfileList[index] = resource;
+                                if (onChange) {
+                                    onChange(newfileList);
+                                }
+                                console.log("newfileList", newfileList);
+                                message.success(`${file.name} file uploaded successfully.`);
+                                onSuccess(null, file);
+                            } catch (error) {
+                                onError(error);
+                            }
                         }}
-                    />
-                </div>
-            ) : (
-                <Dragger
-                    name="file"
-                    multiple={false}
-                    accept=".png,.jpg,.jpeg,.gif"
-                    maxCount={1}
-                    customRequest={async (options: any) => {
-                        const { file, onSuccess, onError } = options;
-                        try {
-                            await handleUpload(file, index);
-                            onSuccess(null, file);
-                        } catch (error) {
-                            onError(error);
+                        beforeUpload={(file: File) => {
+                            const isImage = file.type === "image/png" || file.type === "image/jpeg" || file.type === "image/jpg" || file.type === "image/gif";
+                            if (!isImage) {
+                                message.error("You can only upload PNG, JPG, JPEG, or GIF files!");
+                            }
+                            const isLt10M = file.size / 1024 / 1024 < 10;
+                            if (!isLt10M) {
+                                message.error("Image must be smaller than 10MB!");
+                            }
+                            return isImage && isLt10M;
+                        }}
+                        style={{ border: "1px dashed #d9d9d9", padding: 16 }}
+                    >
+                        <p className="flex flex-row justify-center">
+                            <UploadImageIcon />
+                        </p>
+                        <p className="ant-upload-text">
+                            <span style={{ color: "#1890ff", cursor: "pointer" }}>{label}</span>
+                        </p>
+                    </Dragger>
+                )}
+                <Button
+                    type="link"
+                    className="text-[#9CA3AF] px-0"
+                    onClick={() => {
+                        if (fileList[index] && fileList[index].resource && fileList[index].resource.resourceId) {
+                            setShowIndex(index);
+                        } else {
+                            message.error("Vui lòng upload ảnh trước");
                         }
                     }}
-                    beforeUpload={(file: File) => {
-                        const isImage = file.type === "image/png" || file.type === "image/jpeg" || file.type === "image/jpg" || file.type === "image/gif";
-                        if (!isImage) {
-                            message.error("You can only upload PNG, JPG, JPEG, or GIF files!");
-                        }
-                        const isLt10M = file.size / 1024 / 1024 < 10;
-                        if (!isLt10M) {
-                            message.error("Image must be smaller than 10MB!");
-                        }
-                        return isImage && isLt10M;
-                    }}
-                    style={{ border: "1px dashed #d9d9d9", padding: 16 }}
                 >
-                    <p className="flex flex-row justify-center">
-                        <UploadImageIcon />
-                    </p>
-                    <p className="ant-upload-text">
-                        <span style={{ color: "#1890ff", cursor: "pointer" }}>{label}</span> {t("thaonk.drag_drop")}
-                    </p>
-                    <p className="ant-upload-hint">PNG, JPG, GIF up to 10MB</p>
-                </Dragger>
-            )}
-            <Button type="link" className="text-[#9CA3AF]">
-                + {t("thaonk.add_des")}
-            </Button>
-        </Col>
-    );
+                    {fileList[index] && fileList[index].resource && fileList[index].desc ? (
+                        <div className="text-multi-line-2 mt-3 text-gray-500 finter-tech text-left">
+                            <React.Fragment>{fileList[index].desc}</React.Fragment>
+                        </div>
+                    ) : (
+                        <div className="text-multi-line-2 mt-3 text-gray-400 font-inter-menu">
+                            <React.Fragment>+ {t("thaonk.add_des")}</React.Fragment>
+                        </div>
+                    )}
+                </Button>
+            </Col>
+        );
+    };
+
+    const handleClose = () => {
+        setDesc("");
+        setShowIndex(-1);
+    };
 
     return (
         <div>
             <Row gutter={[16, 16]}>
                 {renderUploadItem(t("share.avatar"), 0)}
-                {Array.from({ length: fileList?.length + 1 }, (_, index) => {
+                {Array.from({ length: fileList?.length == 0 ? 1 : fileList?.length }, (_, index) => {
                     return renderUploadItem(t("share.photo") + ` ${index + 2}`, index + 1);
                 })}
             </Row>
+            <Modal closeIcon={false} open={showIndex >= 0} onClose={handleClose} onCancel={handleClose} width={"312px"} footer={null}>
+                <div className="flex flex-col flex-center">
+                    <h2 className="modal-title finter-6-mediun text-gray-900 text-center">Mô tả</h2>
+                    <div className="modal-content finter-left text-gray-500 text-center w-full mb-8">
+                        <Input.TextArea rows={6} placeholder="Nhập mô tả tác phẩm..." value={desc} onChange={e => setDesc(e.target.value)}></Input.TextArea>
+                    </div>
+                    <div className="modal-footer flex gap-3 w-full">
+                        <Button className="cancel-btn w-full" style={{ width: "100%" }} onClick={handleClose}>
+                            Hủy
+                        </Button>
+                        <Button
+                            className="login-btn w-full"
+                            style={{ width: "100%" }}
+                            type="primary"
+                            onClick={() => {
+                                const newfileList = [...fileList];
+                                newfileList[showIndex] = {
+                                    ...newfileList[showIndex],
+                                    desc: desc,
+                                };
+                                if (onChange) {
+                                    onChange(newfileList);
+                                }
+                                handleClose();
+                            }}
+                        >
+                            Xác nhận
+                        </Button>
+                    </div>
+                </div>
+            </Modal>
         </div>
     );
 };

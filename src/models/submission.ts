@@ -14,6 +14,7 @@ export interface ISubmissionSearch {
 export interface ISubmissionResourceData {
     resource?: IResource;
     thump?: IResource;
+    desc?: string;
 }
 
 export interface ISubmissionResource {
@@ -23,7 +24,7 @@ export interface ISubmissionResource {
 
 export interface ISubmissionData {
     resourceIds?: string[];
-    resources?: ISubmissionResource[]
+    resources?: ISubmissionResource[];
 }
 
 export interface ISubmission {
