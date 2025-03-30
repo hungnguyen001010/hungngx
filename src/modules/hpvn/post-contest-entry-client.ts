@@ -21,7 +21,9 @@ export const getSubmissions = async (search: ISubmissionSearch, page: number, pa
     const lang = getLangClient();
 
     const data = await getApiRequest<GetListSubmissionResponse>(
-        `/happy/submission/list?eventId=${search.eventId}&type=${search.type}&location=${search.location}&sort=${search.sort}&order=${search.order}&random=${search.random}&page=${page}&limit=${pageSize}&text=${encodeURIComponent(search.text)}`,
+        `/happy/submission/list?eventId=${search.eventId}&type=${search.type}&authorId=${search.authorId ? search.authorId : ""}&location=${
+            search.location
+        }&sort=${search.sort}&order=${search.order}&random=${search.random}&page=${page}&limit=${pageSize}&text=${encodeURIComponent(search.text)}`,
         {
             vLang: lang,
         },
@@ -36,12 +38,9 @@ export const getSubmissions = async (search: ISubmissionSearch, page: number, pa
 export const getSubmissionBySlug = async (slug: string) => {
     const lang = getLangClient();
 
-    const data = await getApiRequest<GetSubmissionResponse>(
-        `/happy/happy-2024/submission/${slug}`,
-        {
-            vLang: lang,
-        },
-    );
+    const data = await getApiRequest<GetSubmissionResponse>(`/happy/happy-2024/submission/${slug}`, {
+        vLang: lang,
+    });
 
     if (!data || data.error != 0 || !data.data || !data.data) {
         return null;
@@ -53,12 +52,9 @@ export const getSubmissionBySlug = async (slug: string) => {
 export const getHpvnDashboard = async (slug: string) => {
     const lang = getLangClient();
 
-    const data = await getApiRequest<GetSubmissionResponse>(
-        `/happy/${slug}/dashboard`,
-        {
-            vLang: lang,
-        },
-    );
+    const data = await getApiRequest<GetSubmissionResponse>(`/happy/${slug}/dashboard`, {
+        vLang: lang,
+    });
 
     if (!data || data.error != 0 || !data.data || !data.data) {
         return null;
@@ -66,7 +62,6 @@ export const getHpvnDashboard = async (slug: string) => {
 
     return data.data.submission;
 };
-
 
 export const postVoteSubmissions = (submissionId: string) => {
     return postApiRequest<RelationResponse>(`/happy/submission/vote/${submissionId}`);

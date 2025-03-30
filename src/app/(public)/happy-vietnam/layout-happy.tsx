@@ -6,7 +6,17 @@ import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { IPageSidebarSetting } from "@/models/page";
 import { ICategory } from "@/models/category";
 
-export default function LayoutHappy({ children, menu = true, pageSidebar = null, category }: { children?: any; menu?: boolean; pageSidebar?: IPageSidebarSetting; category?: ICategory }) {
+export default function LayoutHappy({
+    children,
+    menu = true,
+    pageSidebar = null,
+    category,
+}: {
+    children?: any;
+    menu?: boolean;
+    pageSidebar?: IPageSidebarSetting;
+    category?: ICategory;
+}) {
     const menuSidebar: IMenuSidebar = {
         name: "Việt Nam Hạnh Phúc",
         value: "/",
@@ -31,10 +41,12 @@ export default function LayoutHappy({ children, menu = true, pageSidebar = null,
     return (
         <LayoutMain menuSidebar={menuSidebar} pageSidebar={pageSidebar}>
             <div className="w-full">
-                <div className="text-center pt-6 md:pt-8 lg:pt-10 px-4 md:px-20 lg:px-60 pb-10 md:pb-14">
-                    <div className="font-merr-h2-strong color-title">{category?.label}</div>
-                    <div className="font-merr-body-1 cinfo mt-2">{category?.description}</div>
-                </div>
+                {category && (
+                    <div className="text-center pt-6 md:pt-8 lg:pt-10 px-4 md:px-20 lg:px-60 pb-10 md:pb-14">
+                        <div className="font-merr-h2-strong color-title">{category?.label}</div>
+                        <div className="font-merr-body-1 cinfo mt-2">{category?.description}</div>
+                    </div>
+                )}
                 {menu && <HeaderHPVN />}
                 {children}
             </div>
