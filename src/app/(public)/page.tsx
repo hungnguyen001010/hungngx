@@ -66,8 +66,8 @@ export default async function Home() {
             <div className="v-page">
                 <div className="v-container">
                     <div className="text-center lg:pt-10 px-4 md:px-20 lg:px-60 pb-10 md:pb-14">
-                        <h1 className="text-center text-[#142A6C] font-merriweather text-3xl leading-[49.5px] font-bold">{page.title}</h1>
-                        <h2 className="font-merr-body-1 cinfo">{page.description}</h2>
+                        <h1 className="text-center text-[#142A6C] font-merriweather text-3xl leading-[49.5px] font-bold">{page?.title}</h1>
+                        <h2 className="font-merr-body-1 cinfo">{page?.description}</h2>
                     </div>
                     <NewsSection slug="50-nam-thong-nhat-dat-nuoc" type="tag" limit={30} />
                     <NewsSection slug="nam-du-lich-quoc-gia-hue-2025" type="tag" limit={30} />
