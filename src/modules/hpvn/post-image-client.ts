@@ -3,10 +3,13 @@ import { getApiRequest, postApiRequest } from "@/utils/make-api-request";
 import { getLang } from "@/utils/vlang";
 
 // Main function to handle the upload process
-export const postUploadResource = async (happySlug: string, file: File, type: string) => {
+export const postUploadResource = async (happySlug: string, file: File, type: string, meta?: string) => {
     const formData = new FormData();
     formData.append("file", file);
     formData.append("type", type);
+    if (meta) {
+        formData.append("meta", meta);
+    }
 
     const data = await postApiRequest<PostResourceResponse>(`/happy/resource/${happySlug}`, {
         body: formData,

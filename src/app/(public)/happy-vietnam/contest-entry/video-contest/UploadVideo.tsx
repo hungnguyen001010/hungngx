@@ -21,7 +21,12 @@ const UploadVideo = ({
     happyEvent: IHpvnEvent;
 }) => {
     const { t } = useAuth();
-    const generateThumbnail = (videoFile: File): Promise<File> => {
+    const generateThumbnail = (
+        videoFile: File,
+    ): Promise<{
+        thumbnail: File;
+        duration: number; // Trả về thời lượng video
+    }> => {
         return new Promise((resolve, reject) => {
             const video = document.createElement("video");
             const canvas = document.createElement("canvas");
@@ -49,7 +54,10 @@ const UploadVideo = ({
                         const thumbnailFile = new File([blob], thumbnailName, {
                             type: "image/jpeg",
                         });
-                        resolve(thumbnailFile);
+                        resolve({
+                            thumbnail: thumbnailFile,
+                            duration: video.duration, // Trả về thời lượng video
+                        });
                     } else {
                         reject(new Error("Failed to create thumbnail blob."));
                     }
@@ -71,20 +79,22 @@ const UploadVideo = ({
             const { file, onSuccess, onError } = options;
             try {
                 const thumbnailFile = await generateThumbnail(file); // Generate thumbnail from video
-                if (thumbnailFile == null) {
+                if (thumbnailFile == null || thumbnailFile.thumbnail == null) {
                     message.error("You can only upload MP4 or MOV files!");
                     onError("You can only upload MP4 or MOV files!");
                     return;
                 }
 
-                const resourceThumbnail = await postUploadResource(happyEvent.slug, thumbnailFile, "thump");
+                const resourceThumbnail = await postUploadResource(happyEvent.slug, thumbnailFile.thumbnail, "thump");
                 if (resourceThumbnail == null) {
                     message.error("You can only upload MP4 or MOV files!");
                     onError("You can only upload MP4 or MOV files!");
                     return;
                 }
 
-                const resource = await postUploadResource(happyEvent.slug, file, "video");
+                const meta = { duration: thumbnailFile.duration };
+
+                const resource = await postUploadResource(happyEvent.slug, file, "video", JSON.stringify(meta));
                 if (resource == null) {
                     message.error("You can only upload MP4 or MOV files!");
                     onError("You can only upload MP4 or MOV files!");

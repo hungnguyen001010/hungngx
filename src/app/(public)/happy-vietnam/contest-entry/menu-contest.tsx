@@ -6,7 +6,7 @@ import LoadingData from "@/components/LoadingData";
 import { IHpvnEvent } from "@/models/hpvn";
 import { useAuth } from "@/providers/auth";
 import { useAppDispatch } from "@/store/store";
-import { Radio } from "antd";
+import { Button, Radio } from "antd";
 import { usePathname } from "next/navigation";
 import React from "react";
 import { Link } from "react-router-dom";
@@ -38,6 +38,33 @@ const MenuChild = ({ children, happyEvent }: { happyEvent: IHpvnEvent; children 
         useActionPermisson("", () => {});
         return;
     }
+    if (
+        !profile.info ||
+        !profile.displayName ||
+        !profile.info?.fullname ||
+        !profile.info?.gender ||
+        !profile?.info?.phone ||
+        !profile?.info?.cccd ||
+        !profile?.info?.address
+    ) {
+        return (
+            <div className="w-full h-[250px] flex-center flex-col gap-10">
+                <div className="flex items-center" style={{ fontSize: "48px" }}>
+                    Vui lòng vào profile cập nhập đầy đủ thông tin
+                </div>
+                <Button
+                    color="primary"
+                    variant="solid"
+                    onClick={() => {
+                        useOpen(MAP_WEB_DOMAIN.PROFILE, "", "_self");
+                    }}
+                >
+                    Cập nhập ngay
+                </Button>
+            </div>
+        );
+    }
+
     return <React.Fragment>{children}</React.Fragment>;
 };
 
