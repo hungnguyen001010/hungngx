@@ -77,8 +77,10 @@ const UploadPhoto = ({
                     const baseName = originalName.replace(/\.[^/.]+$/, ""); // Loại bỏ đuôi nếu có
                     const thumbnailName = `${baseName}.jpg`; // Đổi thành đuôi .jpg
 
+                    console.log('vao day ma sadsadsad laod')
                     canvas.toBlob(
                         blob => {
+                            console.log('vao sadsa laod')
                             if (blob) {
                                 const thumbnailFile = new File([blob], thumbnailName, {
                                     type: "image/jpeg",
@@ -94,6 +96,7 @@ const UploadPhoto = ({
                 };
 
                 watermark.onerror = error => {
+                    console.log('vao day ma watermark', error)
                     reject(new Error("Failed to load watermark image."));
                 };
             };
@@ -111,7 +114,10 @@ const UploadPhoto = ({
         customRequest: async (options: any) => {
             const { file, onSuccess, onError } = options;
             try {
+                console.log('asdas')
                 const thumbnailFile = await generateThumbnailFromImage(file);
+                console.log('asdasasd', thumbnailFile)
+
                 if (thumbnailFile == null) {
                     message.error("file upload failed!");
                     onError("file upload failed!");

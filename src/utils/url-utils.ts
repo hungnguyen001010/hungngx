@@ -7,13 +7,8 @@ import {
     NEXT_PUBLIC_CDN_STATIC,
 } from "@/common/constant";
 
-
 export function decodeTitle(title?: string): string {
-    return title.replace(/&/g, "&amp;")
-                    .replace(/</g, "&lt;")
-                    .replace(/>/g, "&gt;")
-                    .replace(/"/g, "&quot;")
-                    .replace(/'/g, "&apos;");
+    return title.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
 }
 
 export function getS3URL(url?: string): string {
@@ -56,6 +51,9 @@ export function getLinkStatic(slug: string) {
     }
     if (!slug?.startsWith("/")) {
         slug = "/" + slug;
+    }
+    if (process.env.NODE_ENV == "development") {
+        return slug;
     }
     const baseUrl = NEXT_PUBLIC_CDN_STATIC || PUBLIC_DOMAIN_WEB;
     return `${baseUrl}${slug}`;

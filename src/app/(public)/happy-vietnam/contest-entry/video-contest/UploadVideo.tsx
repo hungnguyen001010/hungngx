@@ -124,9 +124,9 @@ const UploadVideo = ({
             if (!isVideo) {
                 message.error("You can only upload MP4 or MOV files!");
             }
-            const isLt10M = file.size / 1024 / 1024 < 10;
+            const isLt10M = file.size / 1024 / 1024 < 500;
             if (!isLt10M) {
-                message.error("Video must be smaller than 10MB!");
+                message.error("Video must be smaller than 500MB!");
             }
             return isVideo && isLt10M;
         },

@@ -22,6 +22,17 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
     const { t } = useAuth();
     const onFinish = async (values: any) => {
         try {
+            if (
+                !values.resources ||
+                !values.resources[0] ||
+                values.resources.length > 1 ||
+                !values.resources[0].resource ||
+                !values.resources[0].thump ||
+                !values.resources[0].resource.resourceId ||
+                !values.resources[0].thump.resourceId
+            ) {
+                throw new Error("Vui lòng chọn ảnh upload!");
+            }
             // Gửi dữ liệu lên server
             const response = await postContestEntryClient({
                 title: values.title,

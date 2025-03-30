@@ -18,16 +18,8 @@ export async function GET(req: Request, { params }: { params: { page: string } }
     const currentDate = new Date();
     currentDate.setHours(0, 0, 0, 0);
 
-    console.log(currentDate.getTime() == startDate.getTime(), currentDate.getTime(), startDate.getTime());
-    const pages = await getPostAll(
-        0,
-        1500,
-        startDate.getTime(),
-        lastUpdate.getTime(),
-        currentDate.getTime() == startDate.getTime() ? 120 : 3600,
-        "",
-        "tsUpdated",
-    );
+    const curDay = currentDate.getTime() == startDate.getTime();
+    const pages = await getPostAll(0, 2000, startDate.getTime(), curDay ? -1 : lastUpdate.getTime(), curDay ? 120 : 3600, "", "tsUpdated");
     const vlang = getLang();
 
     const xsl = `<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type="text/xsl" href="/sitemap/default-sitemap.xsl"?>
