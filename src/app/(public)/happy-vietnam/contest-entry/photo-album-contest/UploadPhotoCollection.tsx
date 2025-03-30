@@ -123,33 +123,35 @@ const UploadPhotoCollection = ({
         resource: IResource;
         thump: IResource;
     }> => {
-        return new Promise(async (resolve, reject) => {
-            try {
-                const thumbnailFile = await generateThumbnailFromImage(file);
-                if (thumbnailFile == null) {
-                    reject("file upload failed!");
-                    return;
-                }
+        return new Promise((resolve, reject) => {
+            (async () => {
+                try {
+                    const thumbnailFile = await generateThumbnailFromImage(file);
+                    if (thumbnailFile == null) {
+                        reject("file upload failed!");
+                        return;
+                    }
 
-                const resourceThumbnail = await postUploadResource(happyEvent.slug, thumbnailFile, "thump");
-                if (resourceThumbnail == null) {
+                    const resourceThumbnail = await postUploadResource(happyEvent.slug, thumbnailFile, "thump");
+                    if (resourceThumbnail == null) {
+                        reject(`${file.name} file upload failed.`);
+                        return;
+                    }
+
+                    const resource = await postUploadResource(happyEvent.slug, file, "image");
+                    if (!resource) {
+                        reject(`${file.name} file upload failed.`);
+                        return;
+                    }
+
+                    resolve({
+                        resource: resource,
+                        thump: resourceThumbnail,
+                    });
+                } catch (error) {
                     reject(`${file.name} file upload failed.`);
-                    return;
                 }
-
-                const resource = await postUploadResource(happyEvent.slug, file, "image");
-                if (!resource) {
-                    reject(`${file.name} file upload failed.`);
-                    return;
-                }
-
-                resolve({
-                    resource: resource,
-                    thump: resourceThumbnail,
-                });
-            } catch (error) {
-                reject(`${file.name} file upload failed.`);
-            }
+            })();
         });
     };
 
