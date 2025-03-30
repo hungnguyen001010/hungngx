@@ -116,7 +116,13 @@ const UploadPhotoCollection = ({
         });
     };
 
-    const handleUpload = async (file: File, index: number) => {
+    const handleUpload = async (
+        file: File,
+        index: number,
+    ): Promise<{
+        resource: IResource;
+        thump: IResource;
+    }> => {
         return new Promise(async (resolve, reject) => {
             try {
                 const thumbnailFile = await generateThumbnailFromImage(file);
