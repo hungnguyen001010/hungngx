@@ -60,7 +60,7 @@ export default async function Page({ params: { slug = "", slug2 = "" } }) {
             <div
                 style={{
                     background: category?.thumbUrl
-                        ? `linear-gradient(rgb(255 255 255 / 30%), rgb(255 255 255 / 100%)), url(${getS3URL(category?.thumbUrl)})`
+                        ? `linear-gradient(rgb(255 255 255 / 75%), rgb(255 255 255 / 100%)), url(${getS3URL(category?.thumbUrl)})`
                         : "",
                     backgroundSize: "100% 900px",
                     backgroundRepeat: "no-repeat",

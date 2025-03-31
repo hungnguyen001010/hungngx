@@ -65,12 +65,12 @@ export default async function Home() {
             <LDJson />
             <div className="v-page">
                 <div className="v-container">
-                    <div className="text-center lg:pt-10 px-4 md:px-20 lg:px-60 pb-10 md:pb-14">
+                    <div className="text-center pt-4 lg:pt-10 px-4 md:px-20 lg:px-60 pb-10 md:pb-14">
                         <h1 className="text-center text-[#142A6C] font-merriweather text-3xl leading-[49.5px] font-bold">{page?.title}</h1>
                         <h2 className="font-merr-body-1 cinfo">{page?.description}</h2>
                     </div>
+                    <NewsSection slug="gio-to-hung-vuong" type="tag" limit={30} />
                     <NewsSection slug="50-nam-thong-nhat-dat-nuoc" type="tag" limit={30} />
-                    <NewsSection slug="nam-du-lich-quoc-gia-hue-2025" type="tag" limit={30} />
                     <NewsSection slug="ky-nguyen-vuon-minh" type="tag" limit={30} />
                     <NewsSection slug="news" type="category" limit={30} tick={1} />
                     <NewsSection slug="political-activities" type="page" child={1} limit={30} />

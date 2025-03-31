@@ -995,16 +995,16 @@ h6 {
 
 @media (max-width: 768px) {
     .h-hero {
-        height: calc(100vh - 176px) !important;
-        background-size: auto calc(100vh - 176px);
+        height: calc(100svh - 146px) !important;
+        background-size: auto calc(100svh - 146px);
     }
 
     .max-h-hero {
-        max-height: calc(100vh - 176px) !important;
+        max-height: calc(100svh - 146px) !important;
     }
 
     .min-h-hero {
-        min-height: calc(100vh - 176px) !important;
+        min-height: calc(100svh - 146px) !important;
     }
 }
 
@@ -1040,7 +1040,7 @@ h6 {
     width: 100% !important;
 }
 
-.v-upload-mutil > .ant-upload-list-text {
+.v-upload-mutil>.ant-upload-list-text {
     margin-top: -36px;
 }
 
