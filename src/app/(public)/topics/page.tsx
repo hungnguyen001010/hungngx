@@ -72,6 +72,9 @@ export default async function Page() {
                     <div className="w-full session-width">
                         <h1 className="mt-5 text-center text-[#142A6C] font-merriweather text-3xl leading-[49.5px] font-bold">{category?.label}</h1>
                         <h2 className="text-center font-merr-body-1 cinfo px-4 md:px-20 lg:px-56 pb-8 md:pb-10">{category?.description}</h2>
+                        <NewsSection slug="gio-to-hung-vuong" type="tag" limit={18} />
+                        <NewsSection slug="50-nam-thong-nhat-dat-nuoc" type="tag" limit={18} />
+                        <NewsSection slug="nam-du-lich-quoc-gia-hue-2025" type="tag" limit={18} />
                         <NewsSection slug="chuong-trinh-khuyen-mai-tap-trung-quoc-gia-2024" type="tag" limit={18} />
                         <NewsSection slug="festival-hoa-me-linh" type="tag" limit={18} />
                         <NewsSection slug="quan-doi-nhan-dan-viet-nam" type="tag" limit={18} />
