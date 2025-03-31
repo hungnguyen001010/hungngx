@@ -15,7 +15,7 @@ export async function generateMetadata() {
 }
 
 export default async function Page() {
-    const happyEvent = await getHpvnEventDetail("happy-2024");
+    const happyEvent = await getHpvnEventDetail("happy-2025");
 
     if (!happyEvent) {
         return notFound();

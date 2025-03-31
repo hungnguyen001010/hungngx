@@ -24,6 +24,12 @@ export default function LayoutHappy({
         target: "_blank",
         children: [
             {
+                name: "Happy Vietnam 2025",
+                value: "/#happy-2025",
+                domain: MAP_WEB_DOMAIN.HAPPY,
+                target: "_blank",
+            },
+            {
                 name: "Happy Vietnam 2024",
                 value: "/#happy-2024",
                 domain: MAP_WEB_DOMAIN.HAPPY,
