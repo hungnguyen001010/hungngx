@@ -5,18 +5,19 @@ import { IMenuSidebar } from "@/models/types";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { IPageSidebarSetting } from "@/models/page";
 import { ICategory } from "@/models/category";
+import { getCategoryBySlug } from "@/modules/categories/get-category";
 
-export default function LayoutHappy({
+export default async function LayoutHappy({
     children,
     menu = true,
     pageSidebar = null,
-    category,
 }: {
     children?: any;
     menu?: boolean;
     pageSidebar?: IPageSidebarSetting;
-    category?: ICategory;
 }) {
+    const category = await getCategoryBySlug("happy-vietnam");
+
     const menuSidebar: IMenuSidebar = {
         name: "Việt Nam Hạnh Phúc",
         value: "/",

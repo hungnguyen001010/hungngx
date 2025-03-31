@@ -6,7 +6,7 @@ import { Tabs, TabsProps } from "antd";
 import { IHpvnEvent } from "@/models/hpvn";
 
 const ClientCommopment = ({ hpvnEvents }: { hpvnEvents: IHpvnEvent[] }) => {
-    const [activeKey, setActiveKey] = useState(hpvnEvents?.[0]?.slug || "2024");
+    const [activeKey, setActiveKey] = useState(hpvnEvents?.[0]?.slug || "happy-2025");
 
     return (
         <div className="w-full flex-center">

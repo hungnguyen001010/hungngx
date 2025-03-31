@@ -23,11 +23,10 @@ export async function generateMetadata({ params: { slug = "" } }: { params: { sl
 
 export default async function Page({ params: { slug = "" } }: { params: any }) {
     const page = await getPageBySlug("happy-vietnam");
-    const category = await getCategoryBySlug("happy-vietnam");
     const hpvnEvents = await getHpvnHome();
 
     return (
-        <LayoutHappy pageSidebar={page?.setting?.sidebar} category={category}>
+        <LayoutHappy pageSidebar={page?.setting?.sidebar}>
             <ClientCommopment hpvnEvents={hpvnEvents} />
         </LayoutHappy>
     );
