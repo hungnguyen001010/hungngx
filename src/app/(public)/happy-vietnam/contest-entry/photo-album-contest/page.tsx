@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { LayoutMain } from "../../../layout";
 import HeaderHPVN from "../../header";
 import MenuContestEntry from "./../menu-contest";
+import LayoutHappy from "../../layout-happy";
 
 export async function generateMetadata() {
     const metaSeo = getMetaSeo({});
@@ -21,13 +22,12 @@ export default async function Page() {
     }
 
     return (
-        <LayoutMain>
+        <LayoutHappy>
             <div className="w-full">
-                <HeaderHPVN />
                 <MenuContestEntry happyEvent={happyEvent}>
                     <ClientCommopment happyEvent={happyEvent} />
                 </MenuContestEntry>
             </div>
-        </LayoutMain>
+        </LayoutHappy>
     );
 }

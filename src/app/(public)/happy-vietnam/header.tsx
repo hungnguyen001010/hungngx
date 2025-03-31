@@ -27,7 +27,7 @@ export default function HeaderHPVN() {
     }, [pathname]);
 
     return (
-        <div className="w-full flex-center mb-5 mt-0 sm:mt-10">
+        <div className="w-full flex-center mb-5 mt-0">
             <div className="w-full max-w-[792px] px-4">
                 <div
                     className={`${isMobile ? "" : "flex-center"}`}

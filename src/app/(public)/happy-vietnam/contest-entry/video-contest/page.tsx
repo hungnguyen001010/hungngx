@@ -3,9 +3,10 @@ import { getAuthorById } from "@/modules/authors/get-author";
 import { getMetaSeo } from "@/utils/metaseo-utils";
 import ClientCommopment from "./client";
 import { getHpvnEventDetail } from "@/modules/hpvn/get-hpvn";
-import { LayoutMain } from '../../../layout';
-import HeaderHPVN from '../../header';
-import MenuContestEntry from './../menu-contest';
+import { LayoutMain } from "../../../layout";
+import HeaderHPVN from "../../header";
+import MenuContestEntry from "./../menu-contest";
+import LayoutHappy from "../../layout-happy";
 
 export async function generateMetadata() {
     const metaSeo = getMetaSeo({});
@@ -22,13 +23,12 @@ export default async function Page() {
     }
 
     return (
-        <LayoutMain>
+        <LayoutHappy>
             <div className="w-full">
-                <HeaderHPVN />
                 <MenuContestEntry happyEvent={happyEvent}>
                     <ClientCommopment happyEvent={happyEvent} />
                 </MenuContestEntry>
             </div>
-        </LayoutMain>
+        </LayoutHappy>
     );
 }
