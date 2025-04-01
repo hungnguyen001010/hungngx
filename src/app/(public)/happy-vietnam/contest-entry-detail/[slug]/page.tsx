@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation";
 import { getMetaSeo } from "@/utils/metaseo-utils";
-import { getSubmissionBySlug } from "@/modules/hpvn/post-contest-entry-client";
 import LayoutHappy from "../../layout-happy";
 import ContestEntryDetail from "./ContestEntryDetail";
 import RelatedSubmissions from "./relate";
 import { getS3URL } from "@/utils/url-utils";
+import { getSubmissionBySlug } from "@/modules/hpvn/get-hpvn";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
     if (!slug) {

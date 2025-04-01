@@ -38,7 +38,7 @@ export const getSubmissions = async (search: ISubmissionSearch, page: number, pa
 export const getSubmissionBySlug = async (slug: string) => {
     const lang = getLangClient();
 
-    const data = await getApiRequest<GetSubmissionResponse>(`/happy/happy-2024/submission/${slug}`, {
+    const data = await getApiRequest<GetSubmissionResponse>(`/happy/submission/detail/${slug}?isViewUser=true`, {
         vLang: lang,
     });
 

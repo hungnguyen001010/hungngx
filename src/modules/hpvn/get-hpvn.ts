@@ -71,3 +71,17 @@ export const getSubmissions = async (search: ISubmissionSearch, page: number, pa
     }
     return data.data.submission;
 };
+
+export const getSubmissionBySlug = async (slug: string) => {
+    const lang = getLang();
+
+    const data = await getApiRequest<GetSubmissionResponse>(`/happy/submission/detail/${slug}`, {
+        vLang: lang,
+    });
+
+    if (!data || data.error != 0 || !data.data || !data.data) {
+        return null;
+    }
+
+    return data.data.submission;
+};
