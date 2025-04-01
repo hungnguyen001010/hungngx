@@ -3,6 +3,14 @@ import relativeTime from "dayjs/plugin/relativeTime";
 import "dayjs/locale/vi";
 import "dayjs/locale/en";
 import "dayjs/locale/fr";
+import "dayjs/locale/ar";
+import "dayjs/locale/de";
+import "dayjs/locale/es";
+import "dayjs/locale/ja";
+import "dayjs/locale/km";
+import "dayjs/locale/ko";
+import "dayjs/locale/ru";
+import "dayjs/locale/th";
 
 // Mở rộng plugin relativeTime cho dayjs
 dayjs.extend(relativeTime);
