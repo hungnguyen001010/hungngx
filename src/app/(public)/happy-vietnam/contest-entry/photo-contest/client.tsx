@@ -11,7 +11,12 @@ import { IHappyEventAwards, IHpvnEvent } from "@/models/hpvn";
 const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const { t } = useAuth();
     return (
-        <ContestEntryLayout happyEvent={happyEvent} title={t("thaonk.par_photo_hp2024") + happyEvent.title} imgLabel={t("thaonk.photo_title")} locationLabel={t("share.location")}>
+        <ContestEntryLayout
+            happyEvent={happyEvent}
+            title={t("thaonk.par_photo_hp2024") + " " + happyEvent.title}
+            imgLabel={t("thaonk.photo_title")}
+            locationLabel={t("share.location")}
+        >
             <Form.Item name="type" initialValue="PHOTO" hidden>
                 <Input />
             </Form.Item>

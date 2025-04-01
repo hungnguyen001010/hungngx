@@ -11,7 +11,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     return (
         <ContestEntryLayout
             happyEvent={happyEvent}
-            title={t("thaonk.par_video_hp2024") + happyEvent.title}
+            title={t("thaonk.par_video_hp2024") + " " + happyEvent.title}
             imgLabel={t("thaonk.video_title")}
             locationLabel={t("share.location")}
         >
