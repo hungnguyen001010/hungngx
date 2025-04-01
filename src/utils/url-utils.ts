@@ -59,6 +59,20 @@ export function getLinkStatic(slug: string) {
     return `${baseUrl}${slug}`;
 }
 
+export function getHappyStatic(slug: string) {
+    if (slug?.startsWith("http://") || slug?.startsWith("https://")) {
+        return slug;
+    }
+    if (!slug?.startsWith("/")) {
+        slug = "/" + slug;
+    }
+    if (process.env.NODE_ENV == "development") {
+        return slug;
+    }
+    const baseUrl = NEXT_PUBLIC_CDN_STATIC || NEXT_PUBLIC_DOMAIN_HAPPY;
+    return `${baseUrl}${slug}`;
+}
+
 export function getLinkByLang(slug: string, lang: string = "vi") {
     if (slug?.startsWith("http://") || slug?.startsWith("https://")) {
         return slug;

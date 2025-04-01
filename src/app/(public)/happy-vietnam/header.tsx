@@ -36,7 +36,7 @@ export default function HeaderHPVN() {
                     <Menu
                         theme="light"
                         mode="horizontal"
-                        className={`bg-white mb-[1px] ${isMobile ? "min-w-[560px]" : ""}`}
+                        className={`bg-white mb-[1px] ${isMobile ? "min-w-[560px]" : "w-full justify-center"}`}
                         selectedKeys={[selectedKey]}
                         style={{
                             borderBottom: "0",

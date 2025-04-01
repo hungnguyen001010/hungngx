@@ -6,7 +6,7 @@ import UploadImageIcon from "@/components/Icons/UploadImageIcon";
 import { CloseCircleOutlined } from "@ant-design/icons";
 import { postUploadResource } from "@/modules/hpvn/post-image-client";
 import { IResource } from "@/models/resource";
-import { getLinkStatic, getS3URL } from "@/utils/url-utils";
+import { getHappyStatic, getLinkStatic, getS3URL } from "@/utils/url-utils";
 import { ISubmissionResourceData } from "@/models/submission";
 import { useAuth } from "@/providers/auth";
 import { IHpvnEvent } from "@/models/hpvn";
@@ -65,7 +65,7 @@ const UploadPhotoCollection = ({
                 context?.drawImage(image, 0, 0, targetWidth, targetHeight);
 
                 // Tải watermark sau khi ảnh chính đã sẵn sàng
-                watermark.src = getLinkStatic("images/happy-vietnam-logo.png");
+                watermark.src = getHappyStatic("images/happy-vietnam-logo.png");
                 watermark.crossOrigin = "anonymous"; 
                 watermark.onload = () => {
                     const watermarkWidth = targetWidth * 0.2; // Watermark chiếm 20% chiều rộng ảnh
