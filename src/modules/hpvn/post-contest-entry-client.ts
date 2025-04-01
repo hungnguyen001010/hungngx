@@ -5,8 +5,8 @@ import { getLang } from "@/utils/vlang";
 import { getLangClient } from "@/utils/vlang-client";
 
 // Main function to handle the upload process
-export const postContestEntryClient = async (body: ISubmissionAdd) => {
-    const data = await postApiRequest<PostSubmissionResponse>(`/happy/happy-2024/submission`, {
+export const postContestEntryClient = async (body: ISubmissionAdd, slug: string) => {
+    const data = await postApiRequest<PostSubmissionResponse>(`/happy/${slug}/submission`, {
         body: body,
     });
 

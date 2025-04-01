@@ -34,22 +34,25 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
                 throw new Error("Vui lòng chọn ảnh upload!");
             }
             // Gửi dữ liệu lên server
-            const response = await postContestEntryClient({
-                title: values.title,
-                type: values.type,
-                content: values.introduction,
-                data: {
-                    resources:
-                        values.resources?.map(e => {
-                            return {
-                                resourceId: e.resource?.resourceId,
-                                thumpId: e.thump?.resourceId,
-                            };
-                        }) || [],
+            const response = await postContestEntryClient(
+                {
+                    title: values.title,
+                    type: values.type,
+                    content: values.introduction,
+                    data: {
+                        resources:
+                            values.resources?.map(e => {
+                                return {
+                                    resourceId: e.resource?.resourceId,
+                                    thumpId: e.thump?.resourceId,
+                                };
+                            }) || [],
+                    },
+                    location: values.location,
+                    orgType: values.unit,
                 },
-                location: values.location,
-                orgType: values.unit,
-            });
+                happyEvent.slug,
+            );
 
             // Kiểm tra nếu phản hồi lỗi
             if (!response) {

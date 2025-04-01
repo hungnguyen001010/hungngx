@@ -30,23 +30,26 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
             message.error("Phải có ảnh đại diện và ít nhất 1 ảnh dự thi");
             throw new Error("Phải có ảnh đại diện và ít nhất 1 ảnh dự thi");
         }
-        const response = await postContestEntryClient({
-            title: values.title,
-            type: values.type,
-            content: values.introduction,
-            data: {
-                resources:
-                    values.resources?.map(e => {
-                        return {
-                            resourceId: e.resource?.resourceId,
-                            thumpId: e.thump?.resourceId,
-                            desc: e.desc,
-                        };
-                    }) || [],
+        const response = await postContestEntryClient(
+            {
+                title: values.title,
+                type: values.type,
+                content: values.introduction,
+                data: {
+                    resources:
+                        values.resources?.map(e => {
+                            return {
+                                resourceId: e.resource?.resourceId,
+                                thumpId: e.thump?.resourceId,
+                                desc: e.desc,
+                            };
+                        }) || [],
+                },
+                location: values.location,
+                orgType: values.unit,
             },
-            location: values.location,
-            orgType: values.unit,
-        });
+            happyEvent.slug,
+        );
 
         // Kiểm tra nếu phản hồi lỗi
         if (!response) {
