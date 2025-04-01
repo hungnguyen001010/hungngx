@@ -9,7 +9,12 @@ import { IHpvnEvent } from "@/models/hpvn";
 const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const { t } = useAuth();
     return (
-        <ContestEntryLayout happyEvent={happyEvent} title={t("thaonk.par_video_hp2024")} imgLabel={t("thaonk.video_title")} locationLabel={t("share.location")}>
+        <ContestEntryLayout
+            happyEvent={happyEvent}
+            title={t("thaonk.par_video_hp2024") + happyEvent.title}
+            imgLabel={t("thaonk.video_title")}
+            locationLabel={t("share.location")}
+        >
             <Form.Item name="type" initialValue="VIDEO" hidden>
                 <Input />
             </Form.Item>

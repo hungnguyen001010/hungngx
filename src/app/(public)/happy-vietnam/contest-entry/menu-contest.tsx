@@ -49,7 +49,7 @@ const MenuChild = ({ children, happyEvent }: { happyEvent: IHpvnEvent; children 
     ) {
         return (
             <div className="w-full h-[250px] flex-center flex-col gap-10">
-                <div className="flex items-center" style={{ fontSize: "48px" }}>
+                <div className="flex items-center mt-4" style={{ fontSize: "48px" }}>
                     Vui lòng vào profile cập nhập đầy đủ thông tin
                 </div>
                 <Button

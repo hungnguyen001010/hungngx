@@ -165,7 +165,8 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
                                             handleShareLinkClick(linkDetail);
                                         }}
                                     ></ActionBar>
-                                    <TagSection tag={submission?.eventId == "9de21a8a328d41dda9db54415ebee696" ? "#HappyVietnam2024" : "#HappyVietnam2023"} />
+                                
+                                    <TagSection tag={"#HappyVietnam" + submission?.title} />
                                     <PostComment
                                         postId={submission?.submissionId}
                                         type={"SUBMISSION"}
