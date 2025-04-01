@@ -8,7 +8,7 @@ import { CloseOutlined, FullscreenOutlined, LeftOutlined, RightOutlined, ZoomInO
 import { useAuth } from "@/providers/auth";
 import { RootState, useAppDispatch } from "@/store/store";
 import { useSelector } from "react-redux";
-import { fetchSubmissionBySlugAsync, setPopupSubmission } from "@/action/happySlice";
+import { fetchSubmissionBySlugAsync, fetchSubmissionByTrackingAsync, setPopupSubmission } from "@/action/happySlice";
 import { getS3URL } from "@/utils/url-utils";
 import { fetchCommentSubmissionAsync } from "@/action/commentSlice";
 
@@ -28,7 +28,7 @@ const ContestEntryDetailPost = () => {
         setCurrentImageIndex(0);
         setIsFullScreen(false);
         setZoom(1);
-        dispatch(fetchSubmissionBySlugAsync({ slug: submission.submissionId }));
+        dispatch(fetchSubmissionByTrackingAsync({ slug: submission.submissionId }));
         dispatch(fetchCommentSubmissionAsync({ id: submission.submissionId, type: "SUBMISSION" }));
     }, [dispatch, open, submission?.submissionId, setIsFullScreen, setCurrentImageIndex, setZoom]);
 

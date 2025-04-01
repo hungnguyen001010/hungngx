@@ -139,6 +139,18 @@ export const fetchSubmissionBySlugAsync = createAsyncThunk<ISubmission, { slug: 
     },
 );
 
+export const fetchSubmissionByTrackingAsync = createAsyncThunk<ISubmission, { slug: string }>(
+    "submissions/fetchSubmissionByTrackingAsync",
+    async ({ slug }, thunkApi) => {
+        try {
+            const data = await getSubmissionBySlug(slug);
+            return data;
+        } catch (err: any) {
+            return thunkApi.rejectWithValue({ error: err.data });
+        }
+    },
+);
+
 export const postVoteSubmissionAsync = createAsyncThunk<IResponseState<any>, { id: string; vote: boolean }>(
     "happy/postVoteSubmissionAsync",
     async ({ id, vote }, thunkApi) => {
