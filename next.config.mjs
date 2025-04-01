@@ -1,12 +1,7 @@
 /** @type {import('next').NextConfig} */
-let packageJson = null;
+const packageJson = await import("./package.json", { assert: { type: "json" } });
 
-if (process.env.NEXT_PUBLIC_CORE_WORKER) {
-    packageJson = await import("./package.json", { assert: { type: "json" } });
-    console.log("start build with version", packageJson.name, packageJson.version);
-} else {
-    console.log("start build without version");
-}
+console.log("start build with version", packageJson.name, packageJson.version, process.env.NEXT_PUBLIC_CORE_WORKER);
 
 
 const nextConfig = {
