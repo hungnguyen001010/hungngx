@@ -103,11 +103,12 @@ const PostPage = (props: IPostPage) => {
                             </Link>
                         </p>
                         <Button className="bg-[#EFF6FF]">
-                            {"#HappyVietnam" + submission?.eventId == "9de21a8a328d41dda9db54415ebee696"
-                                ? "2024"
-                                : submission?.eventId == "b20e8c96368b4e5c87130444e558b731"
-                                ? "2023"
-                                : "2025"}
+                            {"#HappyVietnam" +
+                                (submission?.eventId == "9de21a8a328d41dda9db54415ebee696"
+                                    ? "2024"
+                                    : submission?.eventId == "b20e8c96368b4e5c87130444e558b731"
+                                    ? "2023"
+                                    : "2025")}
                         </Button>
                     </div>
                     <hr className="mt-4 mb-4"></hr>

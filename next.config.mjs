@@ -7,7 +7,7 @@ console.log("start build with version", packageJson.name, packageJson.version, p
 const nextConfig = {
     reactStrictMode: false,
     assetPrefix: process.env.NEXT_PUBLIC_CDN_STATIC ? process.env.NEXT_PUBLIC_CDN_STATIC : undefined,
-    distDir: process.env.NEXT_PUBLIC_CORE_WORKER ? `dist/${packageJson.version}/_next` : ".next",
+    distDir: process.env.NEXT_PUBLIC_CORE_WORKER ? `dist/1.3.3.6/_next` : ".next",
     experimental: process.env.NEXT_PUBLIC_CORE_WORKER
         ? {
               workerThreads: true,

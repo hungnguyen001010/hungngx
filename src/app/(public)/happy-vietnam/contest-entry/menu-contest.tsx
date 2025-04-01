@@ -10,11 +10,14 @@ import { Button, Radio } from "antd";
 import { usePathname } from "next/navigation";
 import React from "react";
 import { Link } from "react-router-dom";
+import { useSearchParams } from "next/navigation";
 
 const MenuChild = ({ children, happyEvent }: { happyEvent: IHpvnEvent; children }) => {
     const { statusUser, useActionPermisson, profile, t, useOpen } = useAuth();
+    const searchParams = useSearchParams();
+    const isPreview = searchParams.get("isPreview");
 
-    if (happyEvent.tsStart > new Date().getTime() && !happyEvent.running) {
+    if (!isPreview && happyEvent.tsStart > new Date().getTime() && !happyEvent.running) {
         return (
             <div className="w-full h-[250px] flex-center">
                 <div className="flex flex-col items-center" style={{ fontSize: "48px" }}>
@@ -24,7 +27,7 @@ const MenuChild = ({ children, happyEvent }: { happyEvent: IHpvnEvent; children 
         );
     }
 
-    if (happyEvent.tsEnd < new Date().getTime() || !happyEvent.running) {
+    if ((!isPreview && happyEvent.tsEnd < new Date().getTime()) || !happyEvent.running) {
         return (
             <div className="w-full h-[250px] flex-center">
                 <div className="flex flex-col items-center" style={{ fontSize: "48px" }}>

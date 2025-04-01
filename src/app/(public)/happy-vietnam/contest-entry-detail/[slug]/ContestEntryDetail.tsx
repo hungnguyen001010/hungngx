@@ -129,7 +129,14 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
                                         type="SUBMISSION"
                                         comment={commentCount}
                                         link={linkDetail}
-                                        hashtag={["HappyVietnam2024"]}
+                                        hashtag={[
+                                            "#HappyVietnam" +
+                                                (submission?.eventId == "9de21a8a328d41dda9db54415ebee696"
+                                                    ? "2024"
+                                                    : submission?.eventId == "b20e8c96368b4e5c87130444e558b731"
+                                                    ? "2023"
+                                                    : "2025"),
+                                        ]}
                                         onShared={() => {
                                             handleShareLinkClick(linkDetail);
                                         }}
@@ -160,7 +167,14 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
                                         type="SUBMISSION"
                                         comment={commentCount}
                                         link={linkDetail}
-                                        hashtag={["HappyVietnam2024"]}
+                                        hashtag={[
+                                            "#HappyVietnam" +
+                                                (submission?.eventId == "9de21a8a328d41dda9db54415ebee696"
+                                                    ? "2024"
+                                                    : submission?.eventId == "b20e8c96368b4e5c87130444e558b731"
+                                                    ? "2023"
+                                                    : "2025"),
+                                        ]}
                                         onShared={() => {
                                             handleShareLinkClick(linkDetail);
                                         }}
@@ -168,11 +182,12 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
 
                                     <TagSection
                                         tag={
-                                            "#HappyVietnam" + submission?.eventId == "9de21a8a328d41dda9db54415ebee696"
+                                            "#HappyVietnam" +
+                                            (submission?.eventId == "9de21a8a328d41dda9db54415ebee696"
                                                 ? "2024"
                                                 : submission?.eventId == "b20e8c96368b4e5c87130444e558b731"
                                                 ? "2023"
-                                                : "2025"
+                                                : "2025")
                                         }
                                     />
                                     <PostComment
