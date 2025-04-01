@@ -27,7 +27,7 @@ const MenuChild = ({ children, happyEvent }: { happyEvent: IHpvnEvent; children 
         );
     }
 
-    if ((!isPreview && happyEvent.tsEnd < new Date().getTime()) || !happyEvent.running) {
+    if (!isPreview && (happyEvent.tsEnd < new Date().getTime() || !happyEvent.running)) {
         return (
             <div className="w-full h-[250px] flex-center">
                 <div className="flex flex-col items-center" style={{ fontSize: "48px" }}>
