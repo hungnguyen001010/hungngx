@@ -30,8 +30,8 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
 
                     {/* Nội dung bài viết */}
                     <div className="w-full">
-                        <span className="block ant-typography font-semibold leading-5 text-blue-950 mb-4">{post.description}</span>
-                        <div dangerouslySetInnerHTML={{ __html: post.layout.content }} />
+                        <span className="block ant-typography font-semibold leading-5 text-blue-950 mb-4">{post?.description}</span>
+                        <div dangerouslySetInnerHTML={{ __html: post?.layout?.content }} />
                     </div>
                 </div>
             </div>

@@ -145,9 +145,7 @@ export default async function Page({
                             <NewsSectionHome posts={postSessions?.category} type="category" customName="new.same_category" />
                         )}
                         <HomeVideoGallery postsVideo={postsVideo}></HomeVideoGallery>
-                        {postSessions?.author?.length > 0 && (
-                            <NewsSectionHome posts={postSessions?.author} type="author" customName="new.same_author" />
-                        )}
+                        {postSessions?.author?.length > 0 && <NewsSectionHome posts={postSessions?.author} type="author" customName="new.same_author" />}
                     </div>
                 </div>
                 <div className="min-h-hero w-full max-h-hero d-flex">
