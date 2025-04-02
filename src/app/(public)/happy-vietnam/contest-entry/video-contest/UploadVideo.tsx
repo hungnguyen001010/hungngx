@@ -181,7 +181,7 @@ const UploadVideo = ({
                     <p className="ant-upload-text">
                         <span style={{ color: "#1890ff", cursor: "pointer" }}>{t("thaonk.upl_file")}</span> {t("thaonk.drag_drop")}
                     </p>
-                    <p className="ant-upload-hint">MP4, MOV up to 10MB</p>
+                    <p className="ant-upload-hint">MP4, MOV up to 500MB</p>
                 </Dragger>
             )}
         </div>
