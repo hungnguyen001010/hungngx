@@ -1,10 +1,10 @@
 "use client";
 
-import { Card, Col, Row } from "antd";
+import { Button, Card, Col, Row } from "antd";
 import { Fragment } from "react/jsx-runtime";
 import { RootState, useAppDispatch } from "@/store/store";
 import { useEffect } from "react";
-import { fetchEventsByDateAsync, reSetEvents } from "@/action/eventSlice";
+import { fetchEventsByDateAsync, fetchMoreEventsByDateAsync, reSetEvents } from "@/action/eventSlice";
 import { useSelector } from "react-redux";
 import TimeEvent from "./TimeEvent";
 import { getS3URL } from "@/utils/url-utils";
@@ -20,7 +20,21 @@ const EventListSection = () => {
     const dispatch = useAppDispatch();
     const events = useSelector((state: RootState) => state.events.events);
     const status = useSelector((state: RootState) => state.events.status);
+    const page = useSelector((state: RootState) => state.events.page);
+    const pageSize = useSelector((state: RootState) => state.events.pageSize);
+    const statusMore = useSelector((state: RootState) => state.events.statusMore);
+
     const { t, useOpen, getLink } = useAuth();
+
+    const handleFetchMoreItem = () => {
+        dispatch(
+            fetchMoreEventsByDateAsync({
+                date: 0,
+                page: page + 1,
+                pageSize: pageSize,
+            }),
+        );
+    };
 
     useEffect(() => {
         dispatch(reSetEvents());
@@ -95,6 +109,17 @@ const EventListSection = () => {
                     </Col>
                 ))}
             </Row>
+            {page < 4 && (
+                <Button
+                    color="primary"
+                    variant="filled"
+                    className="px-4 py-2 rounded-md flex mx-auto justify-center mb-6"
+                    loading={statusMore === "loading"}
+                    onClick={handleFetchMoreItem}
+                >
+                    {t("share.seen_more")}
+                </Button>
+            )}
         </Fragment>
     );
 };
