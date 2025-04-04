@@ -78,13 +78,15 @@ function SubmissionResource({ type, resources }: { type: string; resources: ISub
     if (type == "PHOTO_ALBUM") {
         return resources?.map((id, idx) => {
             return (
-                <img
-                    loading="lazy"
-                    key={idx}
-                    alt={getS3URL(id.thumpId)}
-                    src={getS3URL(id.resourceId)}
-                    className="w-full shadow-lg mb-6 object-cover hover:scale-105 transition-transform duration-300"
-                />
+                <div key={idx} className="mb-8">
+                    <img
+                        loading="lazy"
+                        alt={getS3URL(id.thumpId)}
+                        src={getS3URL(id.resourceId)}
+                        className="w-full shadow-lg mb-2 object-cover hover:scale-105 transition-transform duration-300"
+                    />
+                    {id.desc && <p className="font-normal text-center pt-2">{id.desc}</p>}
+                </div>
             );
         });
     }

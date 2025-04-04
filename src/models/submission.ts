@@ -20,6 +20,7 @@ export interface ISubmissionResourceData {
 export interface ISubmissionResource {
     resourceId?: string;
     thumpId?: string;
+    desc?: string;
 }
 
 export interface ISubmissionData {
