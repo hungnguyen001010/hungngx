@@ -44,6 +44,10 @@ const RelatedSubmissions = ({ submission }) => {
         }
     }, [dispatch, submission]);
 
+    if (!relatedSubmissions || relatedSubmissions.length <= 1) {
+        return null;
+    }
+
     return (
         <div className="container mx-auto p-4">
             <h2 className="text-2xl font-bold mb-4 text-[#142A6C]">Tác phẩm liên quan</h2>
