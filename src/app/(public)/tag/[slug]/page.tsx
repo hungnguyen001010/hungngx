@@ -19,16 +19,19 @@ export async function generateMetadata({ params: { slug = "" } }: { params: { sl
         return getMetaSeo();
     }
 
-    const metaSeo = getMetaSeo({
-        title: tag.label,
-        description: tag.description,
-        image: tag.label,
-        url: getLinkByLang("tag/" + slug, vlang),
-        type: "article",
-        other: {
-            "article:publisher": "https://www.facebook.com/congthongtinvietnam",
+    const metaSeo = getMetaSeo(
+        {
+            title: tag.label,
+            description: tag.description,
+            image: tag.label,
+            url: getLinkByLang("tag/" + slug, vlang),
+            type: "article",
+            other: {
+                "article:publisher": "https://www.facebook.com/congthongtinvietnam",
+            },
         },
-    });
+        tag?.meta,
+    );
 
     return {
         ...metaSeo,

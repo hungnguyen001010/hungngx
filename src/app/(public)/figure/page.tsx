@@ -5,10 +5,40 @@ import { LayoutMain } from "../layout";
 import { getTopFigure } from "@/modules/authors/get-author";
 import { getPageBySlug } from "@/modules/pages/get-page";
 import { getCategoryBySlug } from "@/modules/categories/get-category";
+import { getMetaSeo } from "@/utils/metaseo-utils";
+import { getLang } from "@/utils/vlang";
+import { getLinkByLang, getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
+
+export async function generateMetadata() {
+    const category = await getCategoryBySlug("figure");
+
+    if (!category) {
+        return getMetaSeo();
+    }
+    const vlang = getLang();
+
+    const metaSeo = getMetaSeo(
+        {
+            title: category.label,
+            description: category?.description,
+            image: category?.thumbUrl,
+            url: getLinkByLang("figure", vlang),
+            type: "article",
+            other: {
+                "article:publisher": "https://www.facebook.com/congthongtinvietnam",
+            },
+        },
+        category?.meta,
+    );
+
+    return {
+        ...metaSeo,
+    };
+}
 
 export default async function Page({}) {
     const page = await getPageBySlug("figure");
-    const category = await getCategoryBySlug("figure")
+    const category = await getCategoryBySlug("figure");
 
     const topFigure = await getPostTopFigure(0, 17);
 

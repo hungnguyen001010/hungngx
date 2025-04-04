@@ -11,15 +11,28 @@ import { getLang } from "@/utils/vlang";
 import LDJson from "./lgjson";
 
 export async function generateMetadata() {
-    const slug = "destination";
-    const pageSEO = await getPageSEO("/" + slug);
+    const category = await getCategoryBySlug("destination");
+
+    if (!category) {
+        return getMetaSeo();
+    }
     const vlang = getLang();
 
-    const metaSeo = getMetaSeo({
-        ...pageSEO,
-        url: getLinkByLang(slug, vlang),
-        type: "website",
-    });
+    const metaSeo = getMetaSeo(
+        {
+            title: category.label,
+            description: category?.description,
+            image: category?.thumbUrl,
+            url: getLinkByLang("figure", vlang),
+            type: "article",
+            other: {
+                "article:publisher": "https://www.facebook.com/congthongtinvietnam",
+            },
+        },
+        category?.meta,
+    );
+
+    console.log("Destination seo", metaSeo);
 
     return {
         ...metaSeo,

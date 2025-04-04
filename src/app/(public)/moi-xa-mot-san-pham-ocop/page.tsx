@@ -13,15 +13,26 @@ import LDJson from "./lgjson";
 import { getLang } from "@/utils/vlang";
 
 export async function generateMetadata() {
-    const slug = "moi-xa-mot-san-pham-ocop";
-    const pageSEO = await getPageSEO("/" + slug);
+    const category = await getCategoryBySlug("moi-xa-mot-san-pham-ocop");
+
+    if (!category) {
+        return getMetaSeo();
+    }
     const vlang = getLang();
 
-    const metaSeo = getMetaSeo({
-        ...pageSEO,
-        url: getLinkByLang(slug, vlang),
-        type: "website",
-    });
+    const metaSeo = getMetaSeo(
+        {
+            title: category.label,
+            description: category?.description,
+            image: category?.thumbUrl,
+            url: getLinkByLang("figure", vlang),
+            type: "article",
+            other: {
+                "article:publisher": "https://www.facebook.com/congthongtinvietnam",
+            },
+        },
+        category?.meta,
+    );
 
     return {
         ...metaSeo,
