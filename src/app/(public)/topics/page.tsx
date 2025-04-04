@@ -75,6 +75,7 @@ export default async function Page() {
                         <NewsSection slug="gio-to-hung-vuong" type="tag" limit={18} />
                         <NewsSection slug="50-nam-thong-nhat-dat-nuoc" type="tag" limit={18} />
                         <NewsSection slug="nam-du-lich-quoc-gia-hue-2025" type="tag" limit={18} />
+                        <NewsSection slug="tet-at-ty-2025" type="tag" limit={18} />
                         <NewsSection slug="chuong-trinh-khuyen-mai-tap-trung-quoc-gia-2024" type="tag" limit={18} />
                         <NewsSection slug="festival-hoa-me-linh" type="tag" limit={18} />
                         <NewsSection slug="quan-doi-nhan-dan-viet-nam" type="tag" limit={18} />
@@ -103,6 +104,7 @@ export default async function Page() {
                         <NewsSection slug="70-nam-chien-thang-dien-bien-phu" type="category" child={1} limit={18} />
                         <NewsSection slug="trien-lam-sach-online" type="category" child={1} limit={18} />
                         <NewsSection slug="grand-prix-of-binh-dinh-2024" type="category" child={1} limit={18} />
+                        <NewsSection slug="tet-giap-thin-2024" type="category" child={1} limit={18} />
                         <NewsSection slug="vietnam-laos-special-friendship-festival-2023" type="category" child={1} limit={18} />
                         <NewsSection slug="amri16" type="category" child={1} limit={18} />
                         <NewsSection slug="nghi-si-tre-toan-cau" type="category" child={1} limit={18} />
