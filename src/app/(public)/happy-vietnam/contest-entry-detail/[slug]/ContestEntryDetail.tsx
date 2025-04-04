@@ -77,7 +77,15 @@ function SubmissionResource({ type, resources }: { type: string; resources: ISub
     }
     if (type == "PHOTO_ALBUM") {
         return resources?.map((id, idx) => {
-            return <img loading="lazy" key={idx} alt={getS3URL(id.thumpId)} src={getS3URL(id.resourceId)} className="w-full" />;
+            return (
+                <img
+                    loading="lazy"
+                    key={idx}
+                    alt={getS3URL(id.thumpId)}
+                    src={getS3URL(id.resourceId)}
+                    className="w-full shadow-lg mb-6 object-cover hover:scale-105 transition-transform duration-300"
+                />
+            );
         });
     }
     return <React.Fragment></React.Fragment>;
