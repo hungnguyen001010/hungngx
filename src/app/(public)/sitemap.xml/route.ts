@@ -16,8 +16,6 @@ export async function GET() {
     const date = new Date(getDateTimeDay());
     const currentDate = new Date();
 
-    const postTotals = await getPostAll(0, 10, date.getTime(), -1, 180, "", "tsUpdated");
-
     const sitemaps: { url: string; lastUpdate: Date }[] = [];
     const current = new Date(startDate);
     let lastUpdate = current;
@@ -40,21 +38,14 @@ export async function GET() {
         sitemaps.pop();
     }
 
-    if (
-        postTotals &&
-        postTotals.listNewsPage &&
-        postTotals.listNewsPage.length > 0 &&
-        postTotals.listNewsPage[0]?.tsUpdated >= date.getTime() &&
-        postTotals.listNewsPage[0]?.tsUpdated <= currentDate.getTime()
-    ) {
-        const dateInVietnam = moment(currentDate).format("YYYY-MM-DD");
+    const dateInVietnam = moment(currentDate).format("YYYY-MM-DD");
 
-        sitemaps.push({
-            url: getLinkByLang(`/sitemap/sitemap-post/${dateInVietnam}.xml`, vlang),
-            lastUpdate: new Date(postTotals.listNewsPage[0]?.tsUpdated),
-        });
-        lastUpdate = new Date(postTotals.listNewsPage[0]?.tsUpdated);
-    }
+    lastUpdate = new Date((currentDate.getTime() / 120000) * 120000);
+
+    sitemaps.push({
+        url: getLinkByLang(`/sitemap/sitemap-post/${dateInVietnam}.xml`, vlang),
+        lastUpdate: lastUpdate,
+    });
 
     sitemaps.sort((a: { url: string; lastUpdate: Date }, b: { url: string; lastUpdate: Date }) => b.lastUpdate.getTime() - a.lastUpdate.getTime());
 
