@@ -3,7 +3,7 @@ import LayoutHappy from "../layout-happy";
 import Image from "next/image";
 import anhrule from "@/assests/images/happy-vietnam/anhrule_happy.jpg";
 import { ClientCompment } from "./client";
-import { getPostBySlug } from "@/modules/pages/get-post-client";
+import { getPostBySlug } from "@/modules/pages/get-post";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
     const metaSeo = getMetaSeo({});
