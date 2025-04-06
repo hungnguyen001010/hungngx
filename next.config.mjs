@@ -3,10 +3,12 @@ const packageJson = await import("./package.json", { assert: { type: "json" } })
 
 console.log("start build with version", packageJson.name, packageJson.version, process.env.NEXT_PUBLIC_CORE_WORKER);
 
+const version = packageJson.version || '1.3.4.1';
+
 const nextConfig = {
     reactStrictMode: false,
     assetPrefix: process.env.NEXT_PUBLIC_CDN_STATIC ? process.env.NEXT_PUBLIC_CDN_STATIC : undefined,
-    distDir: process.env.NEXT_PUBLIC_CORE_WORKER ? `dist/1.3.3.9.6/_next` : ".next",
+    distDir: process.env.NEXT_PUBLIC_CORE_WORKER ? `dist/${version}/_next` : ".next",
     experimental: process.env.NEXT_PUBLIC_CORE_WORKER
         ? {
               workerThreads: true,
