@@ -121,8 +121,15 @@ const EditableInputWithAvatar: React.FC<EditableInputWithAvatarProps> = ({ value
                                     }
                                 }}
                             >
-                                {avatar ? (
-                                    <img src={getS3URL(avatar)} alt="avatar" style={{ width: "100%" }} />
+                                {avatar && !loading ? (
+                                    <img
+                                        src={getS3URL(avatar)}
+                                        alt="avatar"
+                                        className="w-full h-full "
+                                        style={{
+                                            borderRadius: "50%",
+                                        }}
+                                    />
                                 ) : (
                                     <button style={{ border: 0, background: "none" }} type="button">
                                         {loading ? <LoadingOutlined /> : <PlusOutlined />}
