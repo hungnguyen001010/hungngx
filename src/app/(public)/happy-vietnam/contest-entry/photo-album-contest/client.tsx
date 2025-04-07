@@ -1,13 +1,16 @@
 "use client";
 
-import React from "react";
+import React, { useMemo } from "react";
 import { Form, Input, Button, Select, Row, Typography, Col, message } from "antd";
 import { Content } from "antd/es/layout/layout";
 import UploadPhotoCollection from "./UploadPhotoCollection";
 import { postContestEntryClient } from "@/modules/hpvn/post-contest-entry-client";
-import { LOCATION_OPTIONS, ORG_TYPE_OPTIONS } from "@/common/options";
+import { COUNTRY_OPTIONS, LOCATION_OPTIONS, ORG_TYPE_OPTIONS } from "@/common/options";
 import { useAuth } from "@/providers/auth";
 import { IHpvnEvent } from "@/models/hpvn";
+import { textIncludes } from "@/utils/common-utils";
+import { PROVINCE_OPTIONS } from "@/common/location";
+import { getCountryList } from "@/utils/dayutils";
 
 const { TextArea } = Input;
 const { Option } = Select;
@@ -22,8 +25,16 @@ interface ContestEntryLayoutProps {
 
 const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const [form] = Form.useForm();
+    const country = Form.useWatch("country", form);
+    const province = Form.useWatch("province", form);
+
     const [resetPhotoCollection, setResetPhotoCollection] = React.useState(false);
-    const { t } = useAuth();
+    const { t, lang } = useAuth();
+
+    const defaultCountry = "vn";
+
+    const isVN = !country || country === defaultCountry;
+
     const onFinish = async (values: any) => {
         console.log("Success:", values);
         if (values.resources?.length < 2 || !values.resources?.[0]?.resource || !values.resources?.[1]?.resource) {
@@ -45,7 +56,11 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                             };
                         }) || [],
                 },
-                location: values.location,
+                location: values.country && values.country != defaultCountry ? values.country : values.province,
+                country: values.country,
+                province: values.province,
+                district: values.district,
+                address: values.address,
                 orgType: values.unit,
             },
             happyEvent.slug,
@@ -70,6 +85,10 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
         message.error("Dự thi thất bại!");
     };
 
+    const countryMap = useMemo(() => {
+        return getCountryList(lang);
+    }, [lang]);
+
     return (
         <div className="w-full flex-center max-w-[792px] p-4">
             <Content className="w-full">
@@ -84,8 +103,12 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                         title: "",
                         introduction: "",
                         resources: [],
-                        unit: undefined,
+                        unit: ORG_TYPE_OPTIONS[0].value,
                         location: undefined,
+                        country: defaultCountry,
+                        province: undefined,
+                        district: undefined,
+                        address: undefined,
                     }}
                     onFinish={onFinish}
                     onFinishFailed={onFinishFailed}
@@ -125,20 +148,79 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                         </Col>
 
                         <Col span={12}>
-                            <Form.Item name="location" label={t("share.location")} rules={[{ required: true, message: t("thaonk.noti_shoot_loca") }]}>
-                                <Select placeholder={t("thaonk.choose")}>
-                                    {LOCATION_OPTIONS.filter(e => e.value != "all").map(e => {
-                                        return (
-                                            <Option key={e.value} value={e.value}>
-                                                {e.label}
-                                            </Option>
-                                        );
-                                    })}
-                                </Select>
+                            <Form.Item name="country" label={"Quốc gia"} rules={[{ required: true, message: "Vui lòng chọn quốc gia" }]}>
+                                <Select
+                                    placeholder={t("thaonk.choose")}
+                                    showSearch
+                                    filterOption={(input, option) => textIncludes(option.label, input) || textIncludes(option.value, input)}
+                                    defaultValue={defaultCountry}
+                                    options={countryMap.filter(e => e.value != "all")}
+                                />
                             </Form.Item>
                         </Col>
                     </Row>
-
+                    {isVN && (
+                        <Row gutter={[16, 16]} className="mb-4">
+                            <Col span={12}>
+                                <Form.Item
+                                    name="province"
+                                    label={"Tỉnh / Thành phố"}
+                                    rules={[
+                                        {
+                                            validator: async (_, value) => {
+                                                const country = form.getFieldValue("country");
+                                                if ((!country || country === "vi") && !value) {
+                                                    throw new Error("Vui lòng chọn tỉnh / thành phố");
+                                                }
+                                            },
+                                        },
+                                    ]}
+                                >
+                                    <Select
+                                        placeholder={t("thaonk.choose")}
+                                        showSearch
+                                        filterOption={(input, option) => textIncludes(option.label, input) || textIncludes(option.value, input)}
+                                        options={LOCATION_OPTIONS.filter(e => e.value != "all")}
+                                    />
+                                </Form.Item>
+                            </Col>
+                            <Col span={12}>
+                                <Form.Item
+                                    name="district"
+                                    label={"Quận / Huyện"}
+                                    rules={[
+                                        {
+                                            validator: async (_, value) => {
+                                                const country = form.getFieldValue("country");
+                                                if ((!country || country === "vi") && !value) {
+                                                    throw new Error("Vui lòng chọn quận / huyện");
+                                                }
+                                            },
+                                        },
+                                    ]}
+                                >
+                                    <Select
+                                        placeholder={t("thaonk.choose")}
+                                        showSearch
+                                        filterOption={(input, option) => textIncludes(option.label, input) || textIncludes(option.value, input)}
+                                        options={PROVINCE_OPTIONS.find(e => e.value == province)
+                                            ?.districts?.sort((a, b) => a?.name?.localeCompare(b?.name))
+                                            .map(e => ({
+                                                label: e.name,
+                                                value: e.codename,
+                                            }))}
+                                    />
+                                </Form.Item>
+                            </Col>
+                        </Row>
+                    )}
+                    <Row gutter={[16, 16]} className="mb-4">
+                        <Col span={24}>
+                            <Form.Item name="address" label={"Địa chỉ"} rules={[{ required: false }]}>
+                                <TextArea rows={2} />
+                            </Form.Item>
+                        </Col>
+                    </Row>
                     <Form.Item className="text-right">
                         <Button type="primary" htmlType="submit" className="text-white bg-primary">
                             {t("share.submit")}

@@ -1,10 +1,15 @@
-import React from "react";
+"use client";
+
+import React, { useMemo } from "react";
 import { Form, Input, Button, Upload, Select, Row, Typography, Col, message } from "antd";
 import { Content } from "antd/es/layout/layout";
 import { postContestEntryClient } from "@/modules/hpvn/post-contest-entry-client";
-import { LOCATION_OPTIONS, ORG_TYPE_OPTIONS } from "@/common/options";
+import { COUNTRY_OPTIONS, LOCATION_OPTIONS, ORG_TYPE_OPTIONS } from "@/common/options";
 import { useAuth } from "@/providers/auth";
 import { IHpvnEvent } from "@/models/hpvn";
+import { textIncludes } from "@/utils/common-utils";
+import { PROVINCE_OPTIONS } from "@/common/location";
+import { getCountryList } from "@/utils/dayutils";
 
 const { TextArea } = Input;
 const { Option } = Select;
@@ -12,14 +17,20 @@ const { Option } = Select;
 interface ContestEntryLayoutProps {
     title: string;
     imgLabel?: string;
-    locationLabel?: string;
     children: React.ReactNode;
     happyEvent: IHpvnEvent;
 }
 
-const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel, locationLabel, happyEvent, children }) => {
+const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel, happyEvent, children }) => {
     const [form] = Form.useForm();
-    const { t } = useAuth();
+    const country = Form.useWatch("country", form);
+    const province = Form.useWatch("province", form);
+
+    const defaultCountry = "vn";
+
+    const isVN = !country || country === defaultCountry;
+
+    const { t, lang } = useAuth();
     const onFinish = async (values: any) => {
         try {
             if (
@@ -48,7 +59,11 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
                                 };
                             }) || [],
                     },
-                    location: values.location,
+                    location: values.country && values.country != defaultCountry ? values.country : values.province,
+                    country: values.country,
+                    province: values.province,
+                    district: values.district,
+                    address: values.address,
                     orgType: values.unit,
                 },
                 happyEvent.slug,
@@ -72,13 +87,34 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
         console.log("Failed:", errorInfo);
     };
 
+    const countryMap = useMemo(() => {
+        return getCountryList(lang);
+    }, [lang]);
+
     return (
         <div className="w-full flex-center max-w-[792px] p-4">
             <Content className="w-full m-auto">
                 <Typography.Title level={2} style={{ color: "#142A6C", textAlign: "center" }}>
                     {title}
                 </Typography.Title>
-                <Form name="photo_contest" layout="vertical" form={form} onFinish={onFinish} onFinishFailed={onFinishFailed}>
+                <Form
+                    name="photo_contest"
+                    layout="vertical"
+                    form={form}
+                    initialValues={{
+                        title: "",
+                        introduction: "",
+                        resources: [],
+                        unit: ORG_TYPE_OPTIONS[0].value,
+                        location: undefined,
+                        country: defaultCountry,
+                        province: undefined,
+                        district: undefined,
+                        address: undefined,
+                    }}
+                    onFinish={onFinish}
+                    onFinishFailed={onFinishFailed}
+                >
                     {children}
                     <Form.Item name="title" label={imgLabel || "Tên ảnh"} rules={[{ required: true, message: t("thaonk.noti_name_title") }]}>
                         <Input />
@@ -96,7 +132,7 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
                     <Row gutter={[16, 16]} className="mb-4">
                         <Col span={12}>
                             <Form.Item name="unit" label={t("thaonk.division")} rules={[{ required: true, message: t("thaonk.noti_division") }]}>
-                                <Select placeholder={t("thaonk.choose_division")}>
+                                <Select placeholder={t("thaonk.choose_division")} defaultValue={ORG_TYPE_OPTIONS[1].value}>
                                     {ORG_TYPE_OPTIONS.map(e => {
                                         return (
                                             <Option key={e.value} value={e.value}>
@@ -107,26 +143,81 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
                                 </Select>
                             </Form.Item>
                         </Col>
-
                         <Col span={12}>
-                            <Form.Item
-                                name="location"
-                                label={locationLabel || "Địa điểm chụp"}
-                                rules={[{ required: true, message: t("thaonk.noti_shoot_loca") }]}
-                            >
-                                <Select placeholder={t("thaonk.choose")}>
-                                    {LOCATION_OPTIONS.filter(e => e.value != "all").map(e => {
-                                        return (
-                                            <Option key={e.value} value={e.value}>
-                                                {e.label}
-                                            </Option>
-                                        );
-                                    })}
-                                </Select>
+                            <Form.Item name="country" label={"Quốc gia"} rules={[{ required: true, message: "Vui lòng chọn quốc gia" }]}>
+                                <Select
+                                    placeholder={t("thaonk.choose")}
+                                    showSearch
+                                    filterOption={(input, option) => textIncludes(option.label, input) || textIncludes(option.value, input)}
+                                    defaultValue={defaultCountry}
+                                    options={countryMap.filter(e => e.value != "all")}
+                                />
                             </Form.Item>
                         </Col>
                     </Row>
 
+                    {isVN && (
+                        <Row gutter={[16, 16]} className="mb-4">
+                            <Col span={12}>
+                                <Form.Item
+                                    name="province"
+                                    label={"Tỉnh / Thành phố"}
+                                    rules={[
+                                        {
+                                            validator: async (_, value) => {
+                                                const country = form.getFieldValue("country");
+                                                if ((!country || country === "vi") && !value) {
+                                                    throw new Error("Vui lòng chọn tỉnh / thành phố");
+                                                }
+                                            },
+                                        },
+                                    ]}
+                                >
+                                    <Select
+                                        placeholder={t("thaonk.choose")}
+                                        showSearch
+                                        filterOption={(input, option) => textIncludes(option.label, input) || textIncludes(option.value, input)}
+                                        options={LOCATION_OPTIONS.filter(e => e.value != "all")}
+                                    />
+                                </Form.Item>
+                            </Col>
+                            <Col span={12}>
+                                <Form.Item
+                                    name="district"
+                                    label={"Quận / Huyện"}
+                                    rules={[
+                                        {
+                                            validator: async (_, value) => {
+                                                const country = form.getFieldValue("country");
+                                                if ((!country || country === "vi") && !value) {
+                                                    throw new Error("Vui lòng chọn quận / huyện");
+                                                }
+                                            },
+                                        },
+                                    ]}
+                                >
+                                    <Select
+                                        placeholder={t("thaonk.choose")}
+                                        showSearch
+                                        filterOption={(input, option) => textIncludes(option.label, input) || textIncludes(option.value, input)}
+                                        options={PROVINCE_OPTIONS.find(e => e.value == province)
+                                            ?.districts?.sort((a, b) => a?.name?.localeCompare(b?.name))
+                                            .map(e => ({
+                                                label: e.name,
+                                                value: e.codename,
+                                            }))}
+                                    />
+                                </Form.Item>
+                            </Col>
+                        </Row>
+                    )}
+                    <Row gutter={[16, 16]} className="mb-4">
+                        <Col span={24}>
+                            <Form.Item name="address" label={"Địa chỉ"} rules={[{ required: false }]}>
+                                <TextArea rows={2} />
+                            </Form.Item>
+                        </Col>
+                    </Row>
                     <Form.Item className="text-right">
                         <Button type="primary" htmlType="submit" className="text-white bg-primary">
                             {t("share.submit")}

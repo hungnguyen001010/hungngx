@@ -33,6 +33,11 @@ export interface ISubmission {
     title: string;
     type: string;
     location: string;
+    country: string;
+    province: string;
+    district: string;
+    commune?: string;
+    address?: string;
     orgType: string;
     data: ISubmissionData;
     tsPublished: number;
@@ -49,6 +54,11 @@ export interface ISubmissionAdd {
     title: string;
     type: string;
     location: string;
+    country: string;
+    province: string;
+    district: string;
+    commune?: string;
+    address?: string;
     orgType: string;
     data: ISubmissionData;
     content: string;

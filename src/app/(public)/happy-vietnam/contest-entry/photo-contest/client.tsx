@@ -15,7 +15,6 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
             happyEvent={happyEvent}
             title={t("thaonk.par_photo_hp2024") + " " + happyEvent.title}
             imgLabel={t("thaonk.photo_title")}
-            locationLabel={t("share.location")}
         >
             <Form.Item name="type" initialValue="PHOTO" hidden>
                 <Input />

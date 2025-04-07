@@ -6,6 +6,7 @@ export const LOCATION_OPTIONS = [
     { value: "da-nang", label: "Đà Nẵng" },
     { value: "can-tho", label: "Cần Thơ" },
     { value: "an-giang", label: "An Giang" },
+    { value: "ba-ria-vung-tau", label: "Bà Rịa - Vũng Tàu" },
     { value: "bac-giang", label: "Bắc Giang" },
     { value: "bac-kan", label: "Bắc Kạn" },
     { value: "bac-lieu", label: "Bạc Liêu" },
@@ -64,6 +65,13 @@ export const LOCATION_OPTIONS = [
     { value: "yen-bai", label: "Yên Bái" },
 ];
 
+export const COUNTRY_OPTIONS = [
+    { value: "all", label: "Tất cả", default: true },
+    { value: "vn", label: "Việt Nam" },
+    { value: "usa", label: "Mỹ" },
+    { value: "en", label: "Anh" },
+    { value: "ko", label: "Nhật" },
+];
 export const ORG_TYPE_OPTIONS = [
     { value: "INDIVIDUAL", label: "Cá nhân", default: true },
     { value: "ORGANIZATION", label: "Tổ chức" },

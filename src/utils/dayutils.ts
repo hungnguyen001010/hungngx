@@ -1,4 +1,7 @@
 import dayjs from "dayjs";
+import countries from "i18n-iso-countries";
+import vi from "i18n-iso-countries/langs/vi.json";
+import en from "i18n-iso-countries/langs/en.json";
 import relativeTime from "dayjs/plugin/relativeTime";
 import "dayjs/locale/vi";
 import "dayjs/locale/en";
@@ -15,9 +18,11 @@ import "dayjs/locale/th";
 // Mở rộng plugin relativeTime cho dayjs
 dayjs.extend(relativeTime);
 dayjs.locale("vi");
+countries.registerLocale(vi);
 
 export const setLocale = lang => {
     dayjs.locale(lang);
+    countries.registerLocale(lang != 'vi'? en: vi);
 };
 
 export const getDateTimeDay = () => {
@@ -74,6 +79,13 @@ export const getTimeStatus = (tsStart: string | number, tsEnd: string | number) 
             return { type: 5, msg: startDate.format("DD/MM/YYYY") };
         }
     }
+};
+
+export const getCountryList = (lang: string) => {
+    return Object.entries(countries.getNames(lang, { select: "official" })).map(([code, name]) => ({
+        label: name,
+        value: code.toLowerCase(),
+    }));
 };
 
 export default dayjs;
