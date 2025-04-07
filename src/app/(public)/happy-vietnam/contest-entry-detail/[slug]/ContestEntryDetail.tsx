@@ -5,15 +5,15 @@ import { Header as AntdHeader } from "antd/lib/layout/layout";
 import { ISubmission, ISubmissionData, ISubmissionResource } from "@/models/submission";
 import { useAuth } from "@/providers/auth";
 import { RootState, useAppDispatch } from "@/store/store";
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useSelector } from "react-redux";
-import { formatDate } from "@/utils/dayutils";
-import { getLabelLocation, getLabelOriType } from "@/common/options";
+import { formatDate, getCountryList, getFullDate } from "@/utils/dayutils";
+import { getLabelLocation, getLabelOriType, LOCATION_OPTIONS } from "@/common/options";
 import ActionBar from "@/app/(public)/_components/ActionBar";
 import { fetchSubmissionBySlugAsync, postShareLinkSubmissionAsync } from "@/action/happySlice";
 import { popupShareLink } from "@/action/popupModalSlice";
 import { getLinkSubmissionDetail, getS3URL } from "@/utils/url-utils";
-import { Button, Typography } from "antd";
+import { Button, Tooltip, Typography } from "antd";
 import PostComment from "@/components/PostComment/PostComment";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 const { Title, Paragraph, Text, Link } = Typography;
@@ -31,9 +31,11 @@ const AuthorPost = ({ submission }: { submission: ISubmission }) => {
                 <span className="flex items-center gap-2">
                     <span className="finter-caption text-gray-900">{submission?.author?.displayName}</span>
                     <span className="finter-caption text-gray-500">•</span>
-                    <span className="finter-caption text-gray-500" suppressHydrationWarning>
-                        {formatDate(submission?.tsPublished)}
-                    </span>
+                    <Tooltip title={getFullDate(submission?.tsPublished)}>
+                        <span className="finter-caption text-gray-500" suppressHydrationWarning>
+                            {formatDate(submission?.tsPublished)}
+                        </span>
+                    </Tooltip>
                     <span className="finter-caption text-gray-500">•</span>
                     <span className="finter-caption text-gray-500">{getLabelLocation(submission?.location)}</span>
                 </span>
@@ -98,7 +100,7 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
     const records = useSelector((state: RootState) => state.comment.records);
     const submission = useSelector((state: RootState) => state.happy.submissionModel.submission) || submissionServer;
     const commentCount = records[submissionServer?.submissionId]?.commentCounter || 0;
-    const { statusUser, t, getLink } = useAuth();
+    const { statusUser, t, lang, getLink } = useAuth();
 
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {
@@ -112,6 +114,34 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
     };
 
     const linkDetail = getLink(MAP_WEB_DOMAIN.SUBMISSION, submission?.submissionId, "_blank");
+
+    const countryMap = useMemo(() => {
+        
+        return getCountryList(lang);
+    }, [lang]);
+
+    const getAddress = () => {
+        if (!submission) {
+            return "";
+        }
+        if (!submission.country) {
+            return getLabelLocation(submission.location);
+        }
+        let address = [];
+        if (submission.address) {
+            address.push(submission.address);
+        }
+        if (submission.commune) {
+            address.push(submission.commune);
+        }
+        if (submission.province) {
+            address.push(LOCATION_OPTIONS.find(e => e.value == submission.province)?.label || submission.province);
+        }
+        if (submission.country) {
+            address.push(countryMap.find(e => e.value == submission.country)?.label || submission.country);
+        }
+        return address.join(", ");
+    };
 
     return (
         <div className="w-full">
@@ -161,6 +191,11 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
                                             <Title level={5}>
                                                 <Text className="font-normal">
                                                     {t("share.unit")}: {getLabelOriType(submission.orgType)}
+                                                </Text>
+                                            </Title>
+                                            <Title level={5}>
+                                                <Text className="font-normal">
+                                                    {t("share.capture_at")}: {getAddress()}
                                                 </Text>
                                             </Title>
                                             <Title level={5}>

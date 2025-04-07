@@ -1,17 +1,18 @@
 "use client";
 
-import React, { useState } from "react";
-import { Layout, Card, Row, Col, Avatar, Typography, Button, notification, message } from "antd";
+import React, { useMemo, useState } from "react";
+import { Layout, Card, Row, Col, Avatar, Typography, Button, notification, message, Tooltip } from "antd";
 import { LikeOutlined, CommentOutlined, ShareAltOutlined, LinkOutlined } from "@ant-design/icons";
 import { ISubmission } from "@/models/submission";
 import { getLabelLocation, getLabelOriType, LOCATION_OPTIONS } from "@/common/options";
-import { formatDate } from "@/utils/dayutils";
+import { formatDate, getCountryList, getFullDate } from "@/utils/dayutils";
 import { getS3URL, getLinkSubmissionDetail, getLinkHpvnVote } from "@/utils/url-utils";
 import { useAppDispatch } from "@/store/store";
 import { postShareLinkSubmissionAsync, postVoteSubmissionAsync, setPopupSubmission } from "@/action/happySlice";
 import { useAuth } from "@/providers/auth";
 import { useRouter } from "next/navigation";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
+import { PROVINCE_OPTIONS } from "@/common/location";
 
 const { Header, Content } = Layout;
 const { Title, Paragraph, Text, Link } = Typography;
@@ -21,7 +22,7 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
     const dispatch = useAppDispatch();
     // const pageSize = useSelector((state: RootState) => state.happy.pageSize);
     // const search = useSelector((state: RootState) => state.happy.search);
-    const { useActionPermisson, usePopupShareLink, getLink, t } = useAuth();
+    const { useActionPermisson, usePopupShareLink, getLink, t, lang } = useAuth();
     const router = useRouter();
 
     const handleVoteClick = (vote: boolean) => {
@@ -40,6 +41,33 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
 
     const authorUrl = getS3URL(submission?.author?.avatarUrl);
 
+    const countryMap = useMemo(() => {
+        return getCountryList(lang);
+    }, [lang]);
+
+    const getAddress = () => {
+        if (!submission) {
+            return "";
+        }
+        if (!submission.country) {
+            return getLabelLocation(submission.location);
+        }
+        let address = [];
+        if (submission.address) {
+            address.push(submission.address);
+        }
+        if (submission.commune) {
+            address.push(submission.commune);
+        }
+        if (submission.province) {
+            address.push(LOCATION_OPTIONS.find(e => e.value == submission.province)?.label || submission.province);
+        }
+        if (submission.country) {
+            address.push(countryMap.find(e => e.value == submission.country)?.label || submission.country);
+        }
+        return address.join(", ");
+    };
+
     return (
         <Content className={contentClassName ?? "py-4 w-[70%] m-auto"}>
             <Card hoverable>
@@ -49,9 +77,17 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
                         title={
                             <div>
                                 <Text className="font-bold">{submission?.author?.displayName}</Text>
-                                <p className="font-normal text-[#808080]" suppressHydrationWarning>
-                                    {formatDate(submission?.tsPublished)}
-                                </p>
+                                <Tooltip title={getFullDate(submission?.tsPublished)}>
+                                    <p
+                                        className="font-normal text-[#808080]"
+                                        suppressHydrationWarning
+                                        style={{
+                                            width: "fit-content",
+                                        }}
+                                    >
+                                        {formatDate(submission?.tsPublished)}
+                                    </p>
+                                </Tooltip>
                             </div>
                         }
                     ></Meta>
@@ -87,7 +123,7 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
                             {t("share.creation")}: <Text className="font-normal">{submission.title}</Text>
                         </Title>
                         <Title level={5}>
-                            {t("share.capture_at")}: <Text className="font-normal">{getLabelLocation(submission.location)}</Text>
+                            {t("share.capture_at")}: <Text className="font-normal">{getAddress()}</Text>
                         </Title>
                         <Title level={5}>
                             {t("share.unit")}: <Text className="font-normal">{getLabelOriType(submission.orgType)}</Text>

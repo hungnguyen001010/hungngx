@@ -1,12 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
-import { Layout, Card, Row, Col, Avatar, Typography, Button, notification, message } from "antd";
+import React, { useMemo, useState } from "react";
+import { Layout, Card, Row, Col, Avatar, Typography, Button, notification, message, Tooltip } from "antd";
 import { LikeOutlined, CommentOutlined, ShareAltOutlined, LinkOutlined } from "@ant-design/icons";
 import { ISubmission } from "@/models/submission";
-import { formatDate } from "@/utils/dayutils";
+import { formatDate, getCountryList, getFullDate } from "@/utils/dayutils";
 import { getLinkSubmissionDetail, getS3URL } from "@/utils/url-utils";
-import { LOCATION_OPTIONS } from "@/common/options";
+import { getLabelLocation, LOCATION_OPTIONS } from "@/common/options";
 import { useAuth } from "@/providers/auth";
 import { postShareLinkSubmissionAsync, postVoteSubmissionAsync } from "@/action/happySlice";
 import { RootState, useAppDispatch } from "@/store/store";
@@ -27,7 +27,7 @@ const PostPage = (props: IPostPage) => {
     const dispatch = useAppDispatch();
     const submission = props.submission;
     const comments = props.comments;
-    const { profile, usePopupShareLink, t } = useAuth();
+    const { profile, usePopupShareLink, t, lang } = useAuth();
     const records = useSelector((state: RootState) => state.comment.records);
     const commentCount = records[submission?.submissionId]?.commentCounter || 0;
 
@@ -57,6 +57,33 @@ const PostPage = (props: IPostPage) => {
     }
     const authorUrl = getS3URL(submission?.author?.avatarUrl);
 
+    const countryMap = useMemo(() => {
+        return getCountryList(lang);
+    }, [lang]);
+
+    const getAddress = () => {
+        if (!submission) {
+            return "";
+        }
+        if (!submission.country) {
+            return getLabelLocation(submission.location);
+        }
+        let address = [];
+        if (submission.address) {
+            address.push(submission.address);
+        }
+        if (submission.commune) {
+            address.push(submission.commune);
+        }
+        if (submission.province) {
+            address.push(LOCATION_OPTIONS.find(e => e.value == submission.province)?.label || submission.province);
+        }
+        if (submission.country) {
+            address.push(countryMap.find(e => e.value == submission.country)?.label || submission.country);
+        }
+        return address.join(", ");
+    };
+
     return (
         <Content className={props.contentClassName ?? "py-4 w-[70%] m-auto"}>
             <Card
@@ -72,9 +99,17 @@ const PostPage = (props: IPostPage) => {
                         title={
                             <div>
                                 <Text className="font-bold">{submission?.author?.displayName}</Text>
-                                <p className="font-normal" suppressHydrationWarning>
-                                    {formatDate(submission?.tsPublished)}
-                                </p>
+                                <Tooltip title={getFullDate(submission?.tsPublished)}>
+                                    <p
+                                        className="font-normal"
+                                        suppressHydrationWarning
+                                        style={{
+                                            width: "fit-content",
+                                        }}
+                                    >
+                                        {formatDate(submission?.tsPublished)}
+                                    </p>
+                                </Tooltip>
                             </div>
                         }
                     ></Meta>
@@ -88,7 +123,7 @@ const PostPage = (props: IPostPage) => {
                             {t("share.creation")}: <Text className="font-normal">{submission.title}</Text>
                         </Title>
                         <Title level={5}>
-                            {t("share.capture_at")}: <Text className="font-normal">{LOCATION_OPTIONS.find(e => e.value == submission.location)?.label}</Text>
+                            {t("share.capture_at")}: <Text className="font-normal">{getAddress()}</Text>
                         </Title>
                         <Title level={5}>
                             {t("share.unit")}: <Text className="font-normal">{submission.orgType}</Text>
