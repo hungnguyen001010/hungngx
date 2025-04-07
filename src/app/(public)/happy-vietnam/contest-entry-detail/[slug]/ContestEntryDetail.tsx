@@ -45,6 +45,7 @@ const AuthorPost = ({ submission }: { submission: ISubmission }) => {
 };
 
 const TagSection = ({ tag }: { tag: string }) => {
+    const { t } = useAuth();
     return (
         <div className="flex flex-wrap flex-items-center gap-2">
             <span
@@ -55,7 +56,7 @@ const TagSection = ({ tag }: { tag: string }) => {
                     fontSize: "12px",
                 }}
             >
-                Chủ đề:{" "}
+                {t("page.manager_tag.tag")}:{" "}
             </span>
             <Button
                 style={{
@@ -116,7 +117,6 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
     const linkDetail = getLink(MAP_WEB_DOMAIN.SUBMISSION, submission?.submissionId, "_blank");
 
     const countryMap = useMemo(() => {
-        
         return getCountryList(lang);
     }, [lang]);
 
@@ -127,7 +127,8 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
         if (!submission.country) {
             return getLabelLocation(submission.location);
         }
-        let address = [];
+        const address = [];
+
         if (submission.address) {
             address.push(submission.address);
         }

@@ -53,7 +53,7 @@ export default async function Page() {
         domain: MAP_WEB_DOMAIN.VIETNAM,
         children: categoryChild?.map(c => ({ domain: MAP_WEB_DOMAIN.CATEGORY, name: c.label, value: c.slug })),
     };
-    console.log(menuSidebar, "menuSidebar");
+
     return (
         <LayoutMain menuSidebar={menuSidebar} pageSidebar={page?.setting?.sidebar}>
             <LDJson slug="topics" category={category} />

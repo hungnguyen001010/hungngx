@@ -68,7 +68,8 @@ const PostPage = (props: IPostPage) => {
         if (!submission.country) {
             return getLabelLocation(submission.location);
         }
-        let address = [];
+        const address = [];
+
         if (submission.address) {
             address.push(submission.address);
         }

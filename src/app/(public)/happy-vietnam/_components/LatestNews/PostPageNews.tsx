@@ -52,7 +52,8 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
         if (!submission.country) {
             return getLabelLocation(submission.location);
         }
-        let address = [];
+        const address = [];
+
         if (submission.address) {
             address.push(submission.address);
         }
