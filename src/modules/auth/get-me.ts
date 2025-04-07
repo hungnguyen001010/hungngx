@@ -1,4 +1,4 @@
-import { GetUserInfoResponse } from "@/app/interfaces/api-response/api-response";
+import { GetUserInfoResponse, PostResourceResponse } from "@/app/interfaces/api-response/api-response";
 import { IAuthor } from "@/models/author";
 import { makeApiRequest, postApiRequest } from "@/utils/make-api-request";
 
@@ -39,6 +39,16 @@ export const postUpdateProfile = (profile: IAuthor) => {
     , cache: 'no-cache'
   });
 };
+
+
+export const postUpdateAvatar = (file: File) => {
+  const formData = new FormData();
+  formData.append("avatar", file);
+  return postApiRequest<GetUserInfoResponse>(`/action/user/avatar`, {
+      body: formData,
+  });
+};
+
 
 export const sendMailContact = (profile) => {
   return postApiRequest<GetUserInfoResponse>(`/user/send-mail`, {

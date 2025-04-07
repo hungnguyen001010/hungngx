@@ -18,7 +18,7 @@ import { useSelector } from "react-redux";
 import EditableInputWithAvatar from "@/components/EditableInputWithAvatar";
 import { validateCCCDCMND, validateVietnamPhone } from "@/utils/common-utils";
 import { DateRangeOutlined } from "@mui/icons-material";
-import { postProfileInfoAsync } from "@/action/userSlice";
+import { postProfileInfoAsync, setAvatar } from "@/action/userSlice";
 
 const { Title } = Typography;
 
@@ -39,7 +39,7 @@ const ProfileInfo = () => {
         return <LoadingData className="h-[400px]" />;
     }
 
-    if (typeof window !== 'undefined') {
+    if (typeof window !== "undefined") {
         if (!profile || !profile.displayName) {
             window.open(getLoginURL(), "_self");
             return;
@@ -57,6 +57,9 @@ const ProfileInfo = () => {
                             return "";
                         }
                         return "Error";
+                    }}
+                    onChangeAvatar={e => {
+                        setAvatar(e);
                     }}
                     onChange={e => {
                         useActionPermisson("", () =>
