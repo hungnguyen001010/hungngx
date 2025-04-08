@@ -56,7 +56,7 @@ const TagSection = ({ tag }: { tag: string }) => {
                     fontSize: "12px",
                 }}
             >
-                {t("page.manager_tag.tag")}:{" "}
+                {t("page.manager_tag.key")}:{" "}
             </span>
             <Button
                 style={{
