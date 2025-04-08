@@ -109,6 +109,11 @@ const ContestEntryDetailPost = () => {
                                     style={{ width: "100%", objectFit: "cover", transform: `scale(${zoom})`, height: isFullScreen ? "100vh" : "100%" }}
                                 />
                             )}
+                            {submission?.type === "PHOTO_ALBUM" && submission?.data?.resources?.[currentImageIndex]?.desc && (
+                                <div className="absolute bottom-0 w-full text-center text-lg md:text-2xl font-semibold text-white bg-gradient-to-t from-black/70 to-transparent py-3 drop-shadow-md ">
+                                    {submission?.data?.resources?.[currentImageIndex]?.desc}
+                                </div>
+                            )}
 
                             {/* Add close, zoom in, zoom out, and fullscreen buttons for contest entry detail post*/}
                             <Button onClick={handleClose} icon={<CloseOutlined />} className="absolute top-2 left-2 bg-white text-black" shape="circle" />
