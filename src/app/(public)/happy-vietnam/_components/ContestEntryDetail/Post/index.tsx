@@ -110,7 +110,7 @@ const ContestEntryDetailPost = () => {
                                 />
                             )}
                             {submission?.type === "PHOTO_ALBUM" && submission?.data?.resources?.[currentImageIndex]?.desc && (
-                                <div className="absolute bottom-0 w-full text-center text-lg md:text-2xl font-semibold text-white bg-gradient-to-t from-black/70 to-transparent py-3 drop-shadow-md ">
+                                <div className="absolute bottom-0 w-full text-center text-lg md:text-2xl font-semibold text-white bg-gradient-to-t from-black to-transparent py-3 drop-shadow-md ">
                                     {submission?.data?.resources?.[currentImageIndex]?.desc}
                                 </div>
                             )}
