@@ -116,26 +116,43 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                     <Form.Item name="type" initialValue="PHOTO_ALBUM" hidden>
                         <Input />
                     </Form.Item>
-                    <Form.Item name="title" label={t("thaonk.album_title")} rules={[{ required: true, message: t("thaonk.noti_name_title") }]}>
+                    <Form.Item
+                        name="title"
+                        label={<span className="text-gray-700 font-inter-menu">{t("thaonk.album_title")}</span>}
+                        rules={[{ required: true, message: t("thaonk.noti_name_title") }]}
+                    >
                         <Input />
                     </Form.Item>
 
                     <div className="flex flex-col">
-                        <Form.Item name="introduction" label={t("thaonk.intro")} rules={[{ required: true, message: t("thaonk.noti_intro") }]}>
+                        <Form.Item
+                            name="introduction"
+                            label={<span className="text-gray-700 font-inter-menu">{t("thaonk.intro")}</span>}
+                            rules={[{ required: true, message: t("thaonk.noti_intro") }]}
+                        >
                             <TextArea rows={4} />
                         </Form.Item>
 
-                        <Text className="text-[#6B7280] mt-[-10px] mb-6">{t("thaonk.write_brief")}</Text>
+                        <Text className="text-gray-500 finter-left mt-[-10px] mb-6">{t("thaonk.write_brief")}</Text>
                     </div>
 
-                    <Form.Item name="resources" label={t("thaonk.photo_sub")} valuePropName="fileList" required>
+                    <Form.Item
+                        name="resources"
+                        label={<span className="text-gray-700 font-inter-menu">{t("thaonk.photo_sub")}</span>}
+                        valuePropName="fileList"
+                        required
+                    >
                         <UploadPhotoCollection resetPhotoCollection={resetPhotoCollection} happyEvent={happyEvent}></UploadPhotoCollection>
                     </Form.Item>
 
-                    <Row gutter={[16, 16]} className="mb-4">
-                        <Col span={12}>
-                            <Form.Item name="unit" label={t("thaonk.division")} rules={[{ required: true, message: t("thaonk.noti_division") }]}>
-                                <Select placeholder={t("thaonk.choose_division")}>
+                    <Row gutter={[16, 16]}>
+                        <Col span={24}>
+                            <Form.Item
+                                name="unit"
+                                label={<span className="text-gray-700 font-inter-menu">{t("thaonk.division")}</span>}
+                                rules={[{ required: true, message: t("thaonk.noti_division") }]}
+                            >
+                                <Select placeholder={t("thaonk.choose_division")} defaultValue={ORG_TYPE_OPTIONS[1].value}>
                                     {ORG_TYPE_OPTIONS.map(e => {
                                         return (
                                             <Option key={e.value} value={e.value}>
@@ -146,9 +163,21 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                                 </Select>
                             </Form.Item>
                         </Col>
+                    </Row>
+                    <Row gutter={[16, 16]} className="mb-2">
+                        <Col span={24}>
+                            <span className="text-gray-700 font-inter-menu">Địa điểm sáng tác</span>
+                        </Col>
+                    </Row>
 
-                        <Col span={12}>
-                            <Form.Item name="country" label={"Quốc gia"} rules={[{ required: true, message: "Vui lòng chọn quốc gia" }]}>
+                    <Row gutter={[16, 16]}>
+                        <Col md={8} sm={24} xs={24}>
+                            <Form.Item
+                                className="mb-0"
+                                label={<span className="text-gray-500 finter-left">{"Quốc gia"}</span>}
+                                name="country"
+                                rules={[{ required: true, message: "Vui lòng chọn quốc gia" }]}
+                            >
                                 <Select
                                     placeholder={t("thaonk.choose")}
                                     showSearch
@@ -158,13 +187,12 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                                 />
                             </Form.Item>
                         </Col>
-                    </Row>
-                    {isVN && (
-                        <Row gutter={[16, 16]} className="mb-4">
-                            <Col span={12}>
+                        {isVN && (
+                            <Col md={8} sm={24} xs={24}>
                                 <Form.Item
+                                    className="mb-0"
                                     name="province"
-                                    label={"Tỉnh / Thành phố"}
+                                    label={<span className="text-gray-500 finter-left">{"Tỉnh / Thành phố"}</span>}
                                     rules={[
                                         {
                                             validator: async (_, value) => {
@@ -184,10 +212,13 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                                     />
                                 </Form.Item>
                             </Col>
-                            <Col span={12}>
+                        )}
+                        {isVN && (
+                            <Col md={8} sm={24} xs={24}>
                                 <Form.Item
+                                    className="mb-0"
                                     name="district"
-                                    label={"Quận / Huyện"}
+                                    label={<span className="text-gray-500 finter-left">{"Quận / Huyện"}</span>}
                                     rules={[
                                         {
                                             validator: async (_, value) => {
@@ -212,11 +243,9 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                                     />
                                 </Form.Item>
                             </Col>
-                        </Row>
-                    )}
-                    <Row gutter={[16, 16]} className="mb-4">
+                        )}
                         <Col span={24}>
-                            <Form.Item name="address" label={"Địa chỉ"} rules={[{ required: false }]}>
+                            <Form.Item name="address" label={<span className="text-gray-500 finter-left">{"Địa chỉ"}</span>} rules={[{ required: false }]}>
                                 <TextArea rows={2} />
                             </Form.Item>
                         </Col>

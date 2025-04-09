@@ -71,7 +71,6 @@ const EditableInputWithAvatar: React.FC<EditableInputWithAvatarProps> = ({ value
                                 listType="picture-circle"
                                 className="avatar-uploader"
                                 showUploadList={false}
-                                action="https://660d2bd96ddfa2943b33731c.mockapi.io/api/upload"
                                 customRequest={async (options: any) => {
                                     const { file, onSuccess, onError } = options;
                                     try {
