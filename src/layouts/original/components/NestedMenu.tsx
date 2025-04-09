@@ -54,7 +54,8 @@ export function NestedMenu({ item }: { item: IMenu }) {
 
     let url = "/";
     if (item && item.linkUrl) {
-        url = getLink(MAP_WEB_DOMAIN.VIETNAM, item.linkUrl, item.openNewTab ? "_blank" : "_self");
+        // url = getLink(MAP_WEB_DOMAIN.VIETNAM, item.linkUrl, item.openNewTab ? "_blank" : "_self");
+        url = getLink(MAP_WEB_DOMAIN.VIETNAM, item.linkUrl, "_blank");
     }
 
     if (!item.children || item.children.length == 0) {
