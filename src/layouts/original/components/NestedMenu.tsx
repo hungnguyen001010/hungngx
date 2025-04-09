@@ -21,7 +21,7 @@ const LinkTitle = (props: LinkTitleProps) => {
 
 export function NestedMenu({ item }: { item: IMenu }) {
     const [open, setOpen] = useState<boolean>(false);
-    const { useOpen, getLink } = useAuth();
+    const { useOpen } = useAuth();
 
     const router = useRouter();
 
@@ -52,14 +52,15 @@ export function NestedMenu({ item }: { item: IMenu }) {
         return <LinkTitle />;
     }
 
-    let url = "/";
-    if (item && item.linkUrl) {
-        url = getLink(MAP_WEB_DOMAIN.VIETNAM, item.linkUrl, item.openNewTab ? "_blank" : "_self");
-    }
-
     if (!item.children || item.children.length == 0) {
         return (
-            <a className={`pb-4 flex items-center cursor-pointer text-menu ${item.active ? "border-active" : ""}`} href={url}>
+            <a
+                className={`pb-4 flex items-center cursor-pointer text-menu ${item.active ? "border-active" : ""}`}
+                onClick={e => {
+                    e.preventDefault();
+                    handleClick(item);
+                }}
+            >
                 <div className={`cursor-pointer text-menu ${item.active ? "menu-active" : ""} `}>{item.label}</div>
             </a>
         );
@@ -76,8 +77,16 @@ export function NestedMenu({ item }: { item: IMenu }) {
             onOpenChange={handleOpenChange}
             open={open}
         >
-            <a className={`pb-4 flex items-center cursor-pointer text-menu ${item.active ? "border-active" : ""}`} href={url}>
-                <div className={`cursor-pointer mr-2 text-menu ${item.active ? "menu-active" : ""}`}>{item.label}</div>
+            <a className={`pb-4 flex items-center cursor-pointer text-menu ${item.active ? "border-active" : ""}`} onClick={e => e.preventDefault()}>
+                <div
+                    className={`cursor-pointer mr-2 text-menu ${item.active ? "menu-active" : ""}`}
+                    onClick={e => {
+                        e.preventDefault();
+                        handleClick(item);
+                    }}
+                >
+                    {item.label}
+                </div>
                 <DownOutlined style={{ color: "#808080" }} />
             </a>
         </Dropdown>
