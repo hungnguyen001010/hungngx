@@ -54,7 +54,7 @@
         "submissionId": "Teilnahmecode für den Wettbewerb",
         "work": "Arbeiten",
         "creation": "Schaffung",
-        "capture_at": "Aufnahme bei",
+        "capture_at": "Ort der Entstehung",
         "unit": "Einheit",
         "introduction": "Einführung",
         "sort": "Sortieren",
@@ -414,7 +414,8 @@
         "multimedia": "Multimedia",
         "ev_calendar": "Veranstaltungskalender",
         "coop_intro": "Ein Dorf, ein Produkt (OCOP) Lokale Essenz, die globale Märkte erreicht. Präsentation vietnamesischer Spezialitäten für Freunde im In- und Ausland!",
-        "coop_contact": "Für OCOP-Produkte, die auf Vietnam.vn beworben werden möchten, kontaktieren Sie uns bitte"
+        "coop_contact": "Für OCOP-Produkte, die auf Vietnam.vn beworben werden möchten, kontaktieren Sie uns bitte",
+        "data_intro": "Um ein Dokument zu suchen und herunterzuladen, können Sie ein Stichwort in das Suchfeld eingeben. Klicken Sie anschließend auf den Dokumentnamen, um es direkt anzusehen, oder wählen Sie das Download-Symbol, um das Dokument auf Ihrem Gerät zu speichern."
     },
     "new": {
         "same_category": "Gleiche Kategorie",

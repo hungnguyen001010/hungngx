@@ -54,7 +54,7 @@
         "submissionId": "Mã bài dự thi",
         "work": "Tác phẩm",
         "creation": "Tác phẩm",
-        "capture_at": "Chụp tại",
+        "capture_at": "Địa điểm sáng tác",
         "unit": "Đơn vị",
         "introduction": "Lời giới thiệu",
         "sort": "Sắp xếp",
@@ -413,7 +413,8 @@
         "multimedia": "Đa phương tiện",
         "ev_calendar": "Lịch sự kiện",
         "coop_intro": "Mỗi xã một sản phẩm OCOP - Tinh hoa địa phương, vươn tầm quốc tế. Giới thiệu đặc sản Việt Nam đến bạn bè trong nước và thế giới!",
-        "coop_contact": "Sản phẩm OCOP có nhu cầu quảng bá trên Vietnam.vn vui lòng liên hệ"
+        "coop_contact": "Sản phẩm OCOP có nhu cầu quảng bá trên Vietnam.vn vui lòng liên hệ",
+        "data_intro": "Để tìm và tải văn bản, bạn có thể nhập từ khóa vào ô tìm kiếm. Sau đó, nhấp vào tên văn bản để xem trực tiếp hoặc chọn biểu tượng tải xuống để lưu văn bản về thiết bị của bạn."
     },
     "new": {
         "same_category": "Cùng chuyên mục",

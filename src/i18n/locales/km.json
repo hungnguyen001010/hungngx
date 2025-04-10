@@ -54,7 +54,7 @@
         "submissionId": "Teilnahmecode für den Wettbewerb",
         "work": "Arbeiten",
         "creation": "Schaffung",
-        "capture_at": "Aufnahme bei",
+        "capture_at": "Standort",
         "unit": "Einheit",
         "introduction": "Einführung",
         "sort": "Sortieren",
@@ -414,7 +414,8 @@
         "multimedia": "មេឌៀពហុ",
         "ev_calendar": "ប្រតិទិនព្រឹត្តិការណ៍",
         "coop_intro": "មួយសង្កាត់ មួយផលិតផល (OCOP) - សារសំខាន់មូលដ្ឋាន ទៅទីផ្សារពិភពលោក។ ណែនាំផលិតផលពិសេសរបស់វៀតណាមដល់មិត្តភក្តិក្នុងស្រុកនិងអន្តរជាតិ!",
-        "coop_contact": "សម្រាប់ផលិតផល OCOP ដែលចង់ផ្សព្វផ្សាយលើ Vietnam.vn សូមទាក់ទងមកយើងខ្ញុំ"
+        "coop_contact": "សម្រាប់ផលិតផល OCOP ដែលចង់ផ្សព្វផ្សាយលើ Vietnam.vn សូមទាក់ទងមកយើងខ្ញុំ",
+        "data_intro": "ដើម្បីស្វែងរក និងទាញយកឯកសារ អ្នកអាចបញ្ចូលពាក្យគន្លឹះក្នុងប្រអប់ស្វែងរក។ បន្ទាប់មក ចុចលើឈ្មោះឯកសារដើម្បីមើលដោយផ្ទាល់ ឬជ្រើសរើសនិមិត្តសញ្ញាដើម្បីទាញយកឯកសារទៅកាន់ឧបករណ៍របស់អ្នក។"
     },
     "new": {
         "same_category": "ប្រភេទដូចគ្នា",

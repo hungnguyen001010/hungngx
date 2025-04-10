@@ -12,6 +12,9 @@ export default function HeaderHPVN() {
     const pathname = usePathname();
     const { t, isMobile } = useAuth();
     const getPathName = (pathname: string) => {
+        if (pathname.startsWith("/happy-vietnam/contest-entry-detail")) {
+            return "/happy-vietnam/vote";
+        }
         if (pathname.startsWith("/happy-vietnam/contest-entry")) {
             return "/happy-vietnam/contest-entry";
         }

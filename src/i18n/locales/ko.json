@@ -54,7 +54,7 @@
         "submissionId": "출품 번호",
         "work": "작품",
         "creation": "창작물",
-        "capture_at": "촬영 장소",
+        "capture_at": "창작 장소",
         "unit": "단위",
         "introduction": "소개",
         "sort": "정렬",
@@ -413,7 +413,8 @@
         "multimedia": "멀티미디어",
         "ev_calendar": "이벤트 캘린더",
         "coop_intro": "한 마을, 한 제품 (OCOP) - 지역의 정수를 세계 시장으로. 베트남 특산품을 국내외 친구들에게 소개합니다!",
-        "coop_contact": "Vietnam.vn에서 OCOP 제품 홍보를 원하시면 문의해주세요"
+        "coop_contact": "Vietnam.vn에서 OCOP 제품 홍보를 원하시면 문의해주세요",
+        "data_intro": "문서를 찾고 다운로드하려면 검색창에 키워드를 입력하세요. 그런 다음 문서 이름을 클릭하여 바로 보거나, 다운로드 아이콘을 선택하여 기기에 저장할 수 있습니다."
     },
     "new": {
         "same_category": "같은 카테고리",

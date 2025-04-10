@@ -54,7 +54,7 @@
         "submissionId": "コンテストエントリーコード",
         "work": "仕事",
         "creation": "創造",
-        "capture_at": "でキャプチャします",
+        "capture_at": "制作場所",
         "unit": "ユニット",
         "introduction": "導入",
         "sort": "選別",
@@ -414,7 +414,8 @@
         "multimedia": "マルチメディア",
         "ev_calendar": "イベントカレンダー",
         "coop_intro": "一村一品 (OCOP) - 地域の特産品を世界市場へ。ベトナムの特産品を国内外の友人に紹介！",
-        "coop_contact": "OCOP製品をVietnam.vnで宣伝したい場合は、お問い合わせください"
+        "coop_contact": "OCOP製品をVietnam.vnで宣伝したい場合は、お問い合わせください",
+        "data_intro": "文書を検索してダウンロードするには、検索ボックスにキーワードを入力してください。その後、文書名をクリックして直接閲覧するか、ダウンロードアイコンを選択してデバイスに保存してください。"
     },
     "new": {
         "same_category": "同じカテゴリー",
