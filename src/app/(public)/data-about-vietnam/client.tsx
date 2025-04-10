@@ -8,12 +8,14 @@ import DocumentList from "./Document/DocumentList";
 import DocCard from "./Document/DocumentList/DocCard";
 import { ITreeData } from "@/models/treeData";
 import ModelViewer from "./ModelViewer";
+import { useAuth } from "@/providers/auth";
 
 const ClientCommopment = ({ listData }: { listData: ITreeData[] }) => {
     const listColorTitle = ["#D5F1E1", "#d1dff0", "#dacff0", "#D5F1E1", "#fff3d1", "#EEEEEE", "#d1dff0"];
     const listColorBody = ["#f7fffb", "#f6faff", "#f9f6fe", "#f7fffb", "#fffaec", "#ffffff", "#f6faff"];
     const listColorBoder = ["#D5F1E1", "#D1DFF0", "#D1DFF0", "#D5F1E1", "#FFF3D1", "#E2E2E2", "#f6faff"];
 
+    const { t } = useAuth();
     return (
         <div className="w-full flex-center">
             <div className="w-full max-w-[1192px] flex-center">
@@ -29,10 +31,7 @@ const ClientCommopment = ({ listData }: { listData: ITreeData[] }) => {
                         }}
                     >
                         <ExclamationCircleIcon className="w-6 h-6 text-gray-500 mr-2" />
-                        <Typography.Text className="finter-body-1-new text-[#4B4C4E]">
-                            Để tìm và tải văn bản, bạn có thể nhập từ khóa vào ô tìm kiếm. Sau đó, nhấp vào tên văn bản để xem trực tiếp hoặc chọn biểu tượng
-                            tải xuống để lưu văn bản về thiết bị của bạn.
-                        </Typography.Text>
+                        <Typography.Text className="finter-body-1-new text-[#4B4C4E]">{t("tund.data_intro")}</Typography.Text>
                     </div>
                     <Row gutter={[16, 16]}>
                         {/* Sản phẩm TTĐN */}

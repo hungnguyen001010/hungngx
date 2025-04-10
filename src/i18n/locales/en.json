@@ -54,7 +54,7 @@
         "submissionId": "Contest Entry Code",
         "work": "Work",
         "creation": "Creation",
-        "capture_at": "Capture at",
+        "capture_at": "Place of creation",
         "unit": "Unit",
         "introduction": "Introduction",
         "sort": "Sort",
@@ -414,7 +414,8 @@
         "multimedia": "Multimedia",
         "ev_calendar": "Event calendar",
         "coop_intro": "One Commune One Product (OCOP) - Local essence, reaching global markets. Showcasing Vietnam's specialties to friends at home and abroad!",
-        "coop_contact": "For OCOP products seeking promotion on Vietnam.vn, please contact us"
+        "coop_contact": "For OCOP products seeking promotion on Vietnam.vn, please contact us",
+        "data_intro": "To search for and download a document, you can enter a keyword in the search box. Then, click on the document name to view it directly or select the download icon to save the document to your device."
     },
     "new": {
         "same_category": "Same category",

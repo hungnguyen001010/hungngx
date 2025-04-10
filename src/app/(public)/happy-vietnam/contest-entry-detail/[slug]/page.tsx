@@ -38,7 +38,7 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
     }
 
     return (
-        <LayoutHappy menu={false}>
+        <LayoutHappy>
             <ContestEntryDetail submissionServer={submission} />
             <RelatedSubmissions submission={submission} />
         </LayoutHappy>

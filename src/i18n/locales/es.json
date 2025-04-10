@@ -54,7 +54,7 @@
         "submissionId": "Teilnahmecode für den Wettbewerb",
         "work": "Arbeiten",
         "creation": "Schaffung",
-        "capture_at": "Aufnahme bei",
+        "capture_at": "Lugar de creación",
         "unit": "Einheit",
         "introduction": "Einführung",
         "sort": "Sortieren",
@@ -414,7 +414,8 @@
         "multimedia": "Multimedia",
         "ev_calendar": "Calendario de eventos",
         "coop_intro": "Un municipio, un producto (OCOP) - Esencia local, alcanzando mercados globales. ¡Mostrando las especialidades de Vietnam a amigos dentro y fuera del país!",
-        "coop_contact": "Para productos OCOP que buscan promoción en Vietnam.vn, ¡contáctenos"
+        "coop_contact": "Para productos OCOP que buscan promoción en Vietnam.vn, ¡contáctenos",
+        "data_intro": "Para buscar y descargar un documento, puedes ingresar una palabra clave en el cuadro de búsqueda. Luego, haz clic en el nombre del documento para verlo directamente o selecciona el ícono de descarga para guardarlo en tu dispositivo."
     },
     "new": {
         "same_category": "Misma categoría",

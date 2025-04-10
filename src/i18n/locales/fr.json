@@ -265,7 +265,7 @@
         "alt": "Alt",
         "avatar": "Avatar",
         "cancel": "Cancel",
-        "capture_at": "Capture at",
+        "capture_at": "Lieu de création",
         "confirm_password": "Confirm Password",
         "confirm_title": "Confirmation Alert!",
         "contact": "Contact",
@@ -420,7 +420,8 @@
         "multimedia": "Multimédia",
         "ev_calendar": "Calendrier des événements",
         "coop_intro": "Un village, un produit (OCOP) - L’essence locale à la conquête des marchés mondiaux. Présentation des spécialités vietnamiennes aux amis du pays et de l’étranger !",
-        "coop_contact": "Pour les produits OCOP souhaitant être promus sur Vietnam.vn, veuillez nous contacter"
+        "coop_contact": "Pour les produits OCOP souhaitant être promus sur Vietnam.vn, veuillez nous contacter",
+        "data_intro": "Pour rechercher et télécharger un document, vous pouvez saisir un mot-clé dans la barre de recherche. Ensuite, cliquez sur le nom du document pour le consulter directement ou sélectionnez l'icône de téléchargement pour l'enregistrer sur votre appareil."
     },
     "new": {
         "same_category": "Même catégorie",
