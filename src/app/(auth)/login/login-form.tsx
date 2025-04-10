@@ -32,6 +32,7 @@ const LoginForm: React.FC = () => {
                         message: "Login Error",
                         description: data.message || `Đã có lỗi xảy ra`,
                     });
+                    setLoading(false);
                 } else {
                     notification.success({
                         message: "Login success",
