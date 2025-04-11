@@ -75,6 +75,7 @@ export default async function Home() {
                     <NewsSection slug="political-activities" type="page" child={1} limit={30} />
                     <NewsSection slug="destination" type="page" child={1} limit={30} />
                     <CarouselEvent events={events} />
+                    <NewsSection slug="du-lich" type={"category"} child={1} limit={30} />
                 </div>
                 <div className="w-full">
                     <HappyVietNameSection submissionsServer={submissions}></HappyVietNameSection>
