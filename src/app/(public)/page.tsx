@@ -1,7 +1,7 @@
 import NewsSectionHome from "@/layouts/original/components/NewsSectionHome";
 import { getPostByCategory, getPostByTag, getPostByTags } from "@/modules/pages/get-post";
 import React from "react";
-import { LayoutMain, NewsSection } from "./layout";
+import { LayoutMain, NewsSection, VietnamStoreIframe } from "./layout";
 import CarouselEvent from "@/components/client/pages/home/carousel-event";
 import { getEvents, getEventTops } from "@/modules/events/get-event";
 import { getCategoryBySlug } from "@/modules/categories/get-category";
@@ -95,6 +95,7 @@ export default async function Home() {
                 <div className="w-full session-width">
                     <NewsSection slug="data" type={"category"} child={1} limit={30} />
                 </div>
+                <VietnamStoreIframe />
             </div>
         </LayoutMain>
     );
