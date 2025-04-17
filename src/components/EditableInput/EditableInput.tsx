@@ -1,22 +1,24 @@
 "use client";
 
 import React, { useState } from "react";
-import { Input, Button, Form, DatePicker, Radio } from "antd";
+import { Input, Button, Form, DatePicker, Radio, Select } from "antd";
 import moment from "moment";
 import dayjs from "@/utils/dayutils";
 import { useAuth } from "@/providers/auth";
+import { textIncludes } from "@/utils/common-utils";
 
 interface EditableInputProps {
     label: string;
     value: string;
-    type?: "input" | "date" | "radio";
+    type?: "input" | "date" | "radio" | "select";
     icon: React.ReactNode;
-    options?: { value: string; lable: string }[];
+    allowClear?: boolean;
+    options?: { value: string; label: string }[];
     checkValid?: (text: string) => string;
     onChange?: (text: string) => void;
 }
 
-const EditableInput: React.FC<EditableInputProps> = ({ label, value, icon, type = "input", options = null, checkValid, onChange }) => {
+const EditableInput: React.FC<EditableInputProps> = ({ label, value, icon, type = "input", options = null, checkValid, onChange, allowClear = false }) => {
     const [isEditable, setIsEditable] = useState(false);
     const [inputValue, setInputValue] = useState(value);
     const [tempValue, setTempValue] = useState(value);
@@ -61,8 +63,8 @@ const EditableInput: React.FC<EditableInputProps> = ({ label, value, icon, type 
         setTempValue(dateString);
         setError("");
     };
-    const handleChangeRadio = e => {
-        console.log("e", e);
+
+    const handleChangeValue = e => {
         setTempValue(e);
         setError("");
     };
@@ -102,15 +104,34 @@ const EditableInput: React.FC<EditableInputProps> = ({ label, value, icon, type 
                             className={isEditable ? "" : "readonly-input"}
                             value={tempValue}
                             onChange={e => {
-                                handleChangeRadio(e.target.value);
+                                handleChangeValue(e.target.value);
                             }}
                         >
                             {options?.map((e, idx) => (
                                 <Radio key={idx} value={e.value}>
-                                    {e.lable}
+                                    {e.label}
                                 </Radio>
                             ))}
                         </Radio.Group>
+                    )}
+                     {type == "select" && (
+                        <Select
+                            disabled={!isEditable}
+                            className={isEditable ? "" : "readonly-input"}
+                            value={tempValue}
+                            allowClear={allowClear}
+                            showSearch
+                            filterOption={(input, option) => textIncludes(option.label, input) || textIncludes(option.value, input)}
+                            onChange={e => {
+                                handleChangeValue(e);
+                            }}
+                            options={options?.map((e ,idx) => ({
+                                value: e.value,
+                                label: e.label,
+                                text: e.label
+                            }))}
+                        >
+                        </Select>
                     )}
                     {!isEditable && (
                         <Button type="default" onClick={handleEditClick} className="ml-2">

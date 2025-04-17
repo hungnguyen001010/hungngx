@@ -1,8 +1,18 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useMemo } from "react";
 import { Form, Input, Button, Select, DatePicker, Avatar, Typography, Space, Radio, notification } from "antd";
-import { UserOutlined, MailOutlined, PhoneOutlined, IdcardOutlined, HomeOutlined, GoogleOutlined, AppleOutlined } from "@ant-design/icons";
+import {
+    UserOutlined,
+    MailOutlined,
+    PhoneOutlined,
+    IdcardOutlined,
+    HomeOutlined,
+    GoogleOutlined,
+    AppleOutlined,
+    GlobalOutlined,
+    EnvironmentOutlined,
+} from "@ant-design/icons";
 import GoogleIcon from "@/components/Icons/GoogleIcon";
 import AppleIcon from "@/components/Icons/AppleIcon";
 import EditableInput from "@/components/EditableInput/EditableInput";
@@ -19,6 +29,9 @@ import EditableInputWithAvatar from "@/components/EditableInputWithAvatar";
 import { validateCCCDCMND, validateVietnamPhone } from "@/utils/common-utils";
 import { DateRangeOutlined } from "@mui/icons-material";
 import { postProfileInfoAsync, setAvatar } from "@/action/userSlice";
+import { getCountryList } from "@/utils/dayutils";
+import { LOCATION_OPTIONS } from "@/common/options";
+import { PROVINCE_OPTIONS } from "@/common/location";
 
 const { Title } = Typography;
 
@@ -27,13 +40,17 @@ const ProfileInfo = () => {
     const comments = useSelector((state: RootState) => state.comment.comments);
     const status = useSelector((state: RootState) => state.comment.status);
 
-    const { profile, statusUser, useActionPermisson, isMobile } = useAuth();
+    const { profile, statusUser, useActionPermisson, isMobile, lang } = useAuth();
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {
             return;
         }
         dispatch(fetchCommentByMeAsync({}));
     }, [statusUser, dispatch]);
+
+    const countryMap = useMemo(() => {
+        return getCountryList(lang);
+    }, [lang]);
 
     if (statusUser == "init" || statusUser == "loading" || status == "init" || status == "loading") {
         return <LoadingData className="h-[400px]" />;
@@ -45,6 +62,8 @@ const ProfileInfo = () => {
             return;
         }
     }
+
+    const isVN = !profile?.info?.country || profile?.info?.country == "vn";
 
     return (
         <div style={{ margin: "16px", marginLeft: isMobile ? "16px" : "-240px" }} className="max-w-[760px] w-full">
@@ -173,11 +192,11 @@ const ProfileInfo = () => {
                         options={[
                             {
                                 value: "nam",
-                                lable: "Nam",
+                                label: "Nam",
                             },
                             {
                                 value: "nu",
-                                lable: "Nữ",
+                                label: "Nữ",
                             },
                         ]}
                         checkValid={e => {
@@ -255,6 +274,96 @@ const ProfileInfo = () => {
                         icon={<IdcardOutlined />}
                     />
                     <hr />
+                    <EditableInput
+                        label="Quốc gia"
+                        type={"select"}
+                        value={profile?.info?.country || "vn"}
+                        options={countryMap}
+                        checkValid={e => {
+                            return "";
+                        }}
+                        onChange={e => {
+                            useActionPermisson("", () => {
+                                return postProfileInfoAsync({
+                                    profile: {
+                                        ...profile,
+                                        info: {
+                                            ...profile?.info,
+                                            country: e,
+                                            province: "",
+                                            district: "",
+                                        },
+                                    },
+                                });
+                            });
+                        }}
+                        icon={<GlobalOutlined className="h-5 w-5" />}
+                    />
+                    {isVN && (
+                        <EditableInput
+                            label="Tỉnh / Thành phố"
+                            type={"select"}
+                            value={profile?.info?.province}
+                            allowClear={true}
+                            options={LOCATION_OPTIONS.filter(e => e.value != "all")}
+                            checkValid={e => {
+                                return "";
+                            }}
+                            onChange={e => {
+                                if (e == profile?.info?.province) {
+                                    return;
+                                }
+                                useActionPermisson("", () => {
+                                    return postProfileInfoAsync({
+                                        profile: {
+                                            ...profile,
+                                            info: {
+                                                ...profile?.info,
+                                                province: e,
+                                                district: "",
+                                            },
+                                        },
+                                    });
+                                });
+                            }}
+                            icon={<EnvironmentOutlined className="h-5 w-5" />}
+                        />
+                    )}
+                    {isVN && (
+                        <EditableInput
+                            label="Quận / Huyện"
+                            type={"select"}
+                            value={
+                                PROVINCE_OPTIONS.find(e => e.value == profile?.info?.province)?.districts?.filter(e => e.codename == profile?.info?.district)
+                                    ? profile?.info?.district
+                                    : ""
+                            }
+                            allowClear={true}
+                            options={PROVINCE_OPTIONS.find(e => e.value == profile?.info?.province)
+                                ?.districts?.sort((a, b) => a?.name?.localeCompare(b?.name))
+                                .map(e => ({
+                                    label: e.name,
+                                    value: e.codename,
+                                }))}
+                            checkValid={e => {
+                                return "";
+                            }}
+                            onChange={e => {
+                                useActionPermisson("", () => {
+                                    return postProfileInfoAsync({
+                                        profile: {
+                                            ...profile,
+                                            info: {
+                                                ...profile?.info,
+                                                district: e,
+                                            },
+                                        },
+                                    });
+                                });
+                            }}
+                            icon={<EnvironmentOutlined className="h-5 w-5" />}
+                        />
+                    )}
                     <EditableInput
                         label="Địa chỉ"
                         value={profile?.info?.address}

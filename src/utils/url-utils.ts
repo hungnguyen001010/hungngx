@@ -5,6 +5,7 @@ import {
     PUBLIC_DOMAIN_WEB,
     NEXT_PUBLIC_S3_URL,
     NEXT_PUBLIC_CDN_STATIC,
+    NEXT_PUBLIC_S3_HAPPY_URL,
 } from "@/common/constant";
 
 export function decodeTitle(title?: string): string {
@@ -30,7 +31,7 @@ export function getS3URL(url?: string): string {
     }
 
     if (url.startsWith("happy/")) {
-        return url.replace("happy/", NEXT_PUBLIC_S3_URL + "/happy/");
+        return url.replace("happy/", NEXT_PUBLIC_S3_HAPPY_URL + "/happy/");
     }
     if (url.startsWith("http")) {
         return url;

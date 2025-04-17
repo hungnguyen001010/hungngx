@@ -35,6 +35,10 @@ export interface IUserProfileInfo {
     gender: string | null
     address?: string | null
     gioithieu?: string | null
+    country?: string | null
+    province?: string | null
+    district?: string | null
+    commune?: string | null
     hoatdongnoibat?: { name: string; value: string }[] | null
 }
 
