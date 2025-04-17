@@ -139,3 +139,19 @@ export default async function LandingLayout({ children }: { children: React.Reac
         </main>
     );
 }
+
+export const VietnamStoreIframe = () => {
+    return (
+        <div className="w-full session-width">
+            <a href="https://www.vietnam.vn/store/">
+                <h2 className="font-merr-title color-title mx-6">Viet Nam Store</h2>
+            </a>
+            <iframe
+                src="https://www.vietnam.vn/store/box-vietnam/"
+                title="Vietnam Store"
+                loading="lazy"
+                className="w-full border-none h-[850px] md:h-[1350px] lg:h-[900px]"
+            />
+        </div>
+    );
+};
