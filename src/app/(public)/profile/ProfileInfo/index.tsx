@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo } from "react";
-import { Form, Input, Button, Select, DatePicker, Avatar, Typography, Space, Radio, notification } from "antd";
+import { Form, Input, Button, Select, DatePicker, Avatar, Typography, Space, Radio, notification, Row, Col } from "antd";
 import {
     UserOutlined,
     MailOutlined,
@@ -132,237 +132,263 @@ const ProfileInfo = () => {
                             <Typography.Text>Sau khi liên kết, bạn có thể đăng nhập bằng tài khoản mạng xã hội </Typography.Text>
                         </div>
                     </Form.Item>
-
-                    {/* Personal Information */}
                     <Title level={5} style={{ color: "#142A6C" }}>
                         Thông tin cá nhân
                     </Title>
-                    <EditableInput
-                        label="Họ và tên"
-                        value={profile?.info?.fullname}
-                        onChange={e => {
-                            useActionPermisson("", () => {
-                                return postProfileInfoAsync({
-                                    profile: {
-                                        ...profile,
-                                        info: {
-                                            ...profile?.info,
-                                            fullname: e,
-                                        },
-                                    },
-                                });
-                            });
-                        }}
-                        icon={<UserIcon />}
-                    />
-                    <hr />
-                    <EditableInput
-                        label="Ngày sinh"
-                        value={profile?.info?.date}
-                        type="date"
-                        checkValid={e => {
-                            if (!e) {
-                                return "";
-                            }
-                            // if (validateVietnamPhone(e)) {
-                            //     return "";
-                            // }
-                            // return "Số điện thoại không hợp lệ";
-                        }}
-                        onChange={e => {
-                            useActionPermisson("", () => {
-                                return postProfileInfoAsync({
-                                    profile: {
-                                        ...profile,
-                                        info: {
-                                            ...profile?.info,
-                                            date: e,
-                                        },
-                                    },
-                                });
-                            });
-                        }}
-                        icon={<DateRangeOutlined />}
-                    />
-                    <hr />
-                    <EditableInput
-                        label="Giới tính"
-                        type={"radio"}
-                        value={profile?.info?.gender}
-                        options={[
-                            {
-                                value: "nam",
-                                label: "Nam",
-                            },
-                            {
-                                value: "nu",
-                                label: "Nữ",
-                            },
-                        ]}
-                        checkValid={e => {
-                            return "";
-                        }}
-                        onChange={e => {
-                            useActionPermisson("", () => {
-                                return postProfileInfoAsync({
-                                    profile: {
-                                        ...profile,
-                                        info: {
-                                            ...profile?.info,
-                                            gender: e,
-                                        },
-                                    },
-                                });
-                            });
-                        }}
-                        icon={<UsersIcon className="h-5 w-5" />}
-                    />
-                    <hr />
-                    <EditableInput
-                        label="Số điện thoại"
-                        value={profile?.info?.phone}
-                        checkValid={e => {
-                            if (!e) {
-                                return "";
-                            }
-                            if (validateVietnamPhone(e)) {
-                                return "";
-                            }
-                            return "Số điện thoại không hợp lệ";
-                        }}
-                        onChange={e => {
-                            useActionPermisson("", () => {
-                                return postProfileInfoAsync({
-                                    profile: {
-                                        ...profile,
-                                        info: {
-                                            ...profile?.info,
-                                            phone: e,
-                                        },
-                                    },
-                                });
-                            });
-                        }}
-                        icon={<PhoneOutlined />}
-                    />
-                    <hr />
-                    <EditableInput
-                        label="CCCD/CMND"
-                        value={profile?.info?.cccd}
-                        checkValid={e => {
-                            if (!e) {
-                                return "";
-                            }
-                            if (validateCCCDCMND(e)) {
-                                return "";
-                            }
-                            return "CCCD/CMND không hợp lệ";
-                        }}
-                        onChange={e => {
-                            useActionPermisson("", () => {
-                                return postProfileInfoAsync({
-                                    profile: {
-                                        ...profile,
-                                        info: {
-                                            ...profile?.info,
-                                            cccd: e,
-                                        },
-                                    },
-                                });
-                            });
-                        }}
-                        icon={<IdcardOutlined />}
-                    />
-                    <hr />
-                    <EditableInput
-                        label="Quốc gia"
-                        type={"select"}
-                        value={profile?.info?.country || "vn"}
-                        options={countryMap}
-                        checkValid={e => {
-                            return "";
-                        }}
-                        onChange={e => {
-                            useActionPermisson("", () => {
-                                return postProfileInfoAsync({
-                                    profile: {
-                                        ...profile,
-                                        info: {
-                                            ...profile?.info,
-                                            country: e,
-                                            province: "",
-                                            district: "",
-                                        },
-                                    },
-                                });
-                            });
-                        }}
-                        icon={<GlobalOutlined className="h-5 w-5" />}
-                    />
-                    {isVN && (
-                        <EditableInput
-                            label="Tỉnh / Thành phố"
-                            type={"select"}
-                            value={profile?.info?.province}
-                            allowClear={true}
-                            options={LOCATION_OPTIONS.filter(e => e.value != "all")}
-                            checkValid={e => {
-                                return "";
-                            }}
-                            onChange={e => {
-                                if (e == profile?.info?.province) {
-                                    return;
-                                }
-                                useActionPermisson("", () => {
-                                    return postProfileInfoAsync({
-                                        profile: {
-                                            ...profile,
-                                            info: {
-                                                ...profile?.info,
-                                                province: e,
-                                                district: "",
+                    <Row>
+                        <Col xs={24} sm={24} md={11}>
+                            <EditableInput
+                                label="Họ và tên"
+                                value={profile?.info?.fullname}
+                                onChange={e => {
+                                    useActionPermisson("", () => {
+                                        return postProfileInfoAsync({
+                                            profile: {
+                                                ...profile,
+                                                info: {
+                                                    ...profile?.info,
+                                                    fullname: e,
+                                                },
                                             },
-                                        },
+                                        });
                                     });
-                                });
-                            }}
-                            icon={<EnvironmentOutlined className="h-5 w-5" />}
-                        />
-                    )}
-                    {isVN && (
-                        <EditableInput
-                            label="Quận / Huyện"
-                            type={"select"}
-                            value={
-                                PROVINCE_OPTIONS.find(e => e.value == profile?.info?.province)?.districts?.filter(e => e.codename == profile?.info?.district)
-                                    ? profile?.info?.district
-                                    : ""
-                            }
-                            allowClear={true}
-                            options={PROVINCE_OPTIONS.find(e => e.value == profile?.info?.province)
-                                ?.districts?.sort((a, b) => a?.name?.localeCompare(b?.name))
-                                .map(e => ({
-                                    label: e.name,
-                                    value: e.codename,
-                                }))}
-                            checkValid={e => {
-                                return "";
-                            }}
-                            onChange={e => {
-                                useActionPermisson("", () => {
-                                    return postProfileInfoAsync({
-                                        profile: {
-                                            ...profile,
-                                            info: {
-                                                ...profile?.info,
-                                                district: e,
+                                }}
+                                icon={<UserIcon />}
+                            />
+                        </Col>
+                        <Col xs={24} sm={24} md={2}></Col>
+                        <Col xs={24} sm={24} md={11}>
+                            <EditableInput
+                                label="Ngày sinh"
+                                value={profile?.info?.date}
+                                type="date"
+                                checkValid={e => {
+                                    if (!e) {
+                                        return "";
+                                    }
+                                    // if (validateVietnamPhone(e)) {
+                                    //     return "";
+                                    // }
+                                    // return "Số điện thoại không hợp lệ";
+                                }}
+                                onChange={e => {
+                                    useActionPermisson("", () => {
+                                        return postProfileInfoAsync({
+                                            profile: {
+                                                ...profile,
+                                                info: {
+                                                    ...profile?.info,
+                                                    date: e,
+                                                },
                                             },
-                                        },
+                                        });
                                     });
-                                });
-                            }}
-                            icon={<EnvironmentOutlined className="h-5 w-5" />}
-                        />
+                                }}
+                                icon={<DateRangeOutlined />}
+                            />
+                        </Col>
+                    </Row>
+                    {/* Personal Information */}
+                    <hr />
+                    <Row>
+                        <Col xs={24} sm={24} md={11}>
+                            <EditableInput
+                                label="Giới tính"
+                                type={"radio"}
+                                value={profile?.info?.gender}
+                                options={[
+                                    {
+                                        value: "nam",
+                                        label: "Nam",
+                                    },
+                                    {
+                                        value: "nu",
+                                        label: "Nữ",
+                                    },
+                                ]}
+                                checkValid={e => {
+                                    return "";
+                                }}
+                                onChange={e => {
+                                    useActionPermisson("", () => {
+                                        return postProfileInfoAsync({
+                                            profile: {
+                                                ...profile,
+                                                info: {
+                                                    ...profile?.info,
+                                                    gender: e,
+                                                },
+                                            },
+                                        });
+                                    });
+                                }}
+                                icon={<UsersIcon className="h-5 w-5" />}
+                            />
+                        </Col>
+                        <Col xs={24} sm={24} md={2}></Col>
+                        <Col xs={24} sm={24} md={11}>
+                            <EditableInput
+                                label="Số điện thoại"
+                                value={profile?.info?.phone}
+                                checkValid={e => {
+                                    if (!e) {
+                                        return "";
+                                    }
+                                    if (validateVietnamPhone(e)) {
+                                        return "";
+                                    }
+                                    return "Số điện thoại không hợp lệ";
+                                }}
+                                onChange={e => {
+                                    useActionPermisson("", () => {
+                                        return postProfileInfoAsync({
+                                            profile: {
+                                                ...profile,
+                                                info: {
+                                                    ...profile?.info,
+                                                    phone: e,
+                                                },
+                                            },
+                                        });
+                                    });
+                                }}
+                                icon={<PhoneOutlined />}
+                            />
+                        </Col>
+                    </Row>
+                    <hr />
+                    <Row>
+                        <Col xs={24} sm={24} md={11}>
+                            <EditableInput
+                                label="CCCD/CMND"
+                                value={profile?.info?.cccd}
+                                checkValid={e => {
+                                    if (!e) {
+                                        return "";
+                                    }
+                                    if (validateCCCDCMND(e)) {
+                                        return "";
+                                    }
+                                    return "CCCD/CMND không hợp lệ";
+                                }}
+                                onChange={e => {
+                                    useActionPermisson("", () => {
+                                        return postProfileInfoAsync({
+                                            profile: {
+                                                ...profile,
+                                                info: {
+                                                    ...profile?.info,
+                                                    cccd: e,
+                                                },
+                                            },
+                                        });
+                                    });
+                                }}
+                                icon={<IdcardOutlined />}
+                            />
+                        </Col>
+                        <Col xs={24} sm={24} md={2}></Col>
+                        <Col xs={24} sm={24} md={11}>
+                            <EditableInput
+                                label="Quốc gia"
+                                type={"select"}
+                                value={profile?.info?.country || "vn"}
+                                options={countryMap}
+                                checkValid={e => {
+                                    return "";
+                                }}
+                                onChange={e => {
+                                    useActionPermisson("", () => {
+                                        return postProfileInfoAsync({
+                                            profile: {
+                                                ...profile,
+                                                info: {
+                                                    ...profile?.info,
+                                                    country: e,
+                                                    province: "",
+                                                    district: "",
+                                                },
+                                            },
+                                        });
+                                    });
+                                }}
+                                icon={<GlobalOutlined className="h-5 w-5" />}
+                            />
+                        </Col>
+                    </Row>
+                    <hr />
+
+                    {isVN && (
+                        <Row>
+                            <Col xs={24} sm={24} md={11}>
+                                <EditableInput
+                                    label="Tỉnh / Thành phố"
+                                    type={"select"}
+                                    value={profile?.info?.province}
+                                    allowClear={true}
+                                    options={LOCATION_OPTIONS.filter(e => e.value != "all")}
+                                    checkValid={e => {
+                                        return "";
+                                    }}
+                                    onChange={e => {
+                                        if (e == profile?.info?.province) {
+                                            return;
+                                        }
+                                        useActionPermisson("", () => {
+                                            return postProfileInfoAsync({
+                                                profile: {
+                                                    ...profile,
+                                                    info: {
+                                                        ...profile?.info,
+                                                        province: e,
+                                                        district: "",
+                                                    },
+                                                },
+                                            });
+                                        });
+                                    }}
+                                    icon={<EnvironmentOutlined className="h-5 w-5" />}
+                                />
+                            </Col>
+                            <Col xs={24} sm={24} md={2}></Col>
+                            <Col xs={24} sm={24} md={11}>
+                                <EditableInput
+                                    label="Quận / Huyện"
+                                    type={"select"}
+                                    value={
+                                        PROVINCE_OPTIONS.find(e => e.value == profile?.info?.province)?.districts?.filter(
+                                            e => e.codename == profile?.info?.district,
+                                        )
+                                            ? profile?.info?.district
+                                            : ""
+                                    }
+                                    allowClear={true}
+                                    options={PROVINCE_OPTIONS.find(e => e.value == profile?.info?.province)
+                                        ?.districts?.sort((a, b) => a?.name?.localeCompare(b?.name))
+                                        .map(e => ({
+                                            label: e.name,
+                                            value: e.codename,
+                                        }))}
+                                    checkValid={e => {
+                                        return "";
+                                    }}
+                                    onChange={e => {
+                                        useActionPermisson("", () => {
+                                            return postProfileInfoAsync({
+                                                profile: {
+                                                    ...profile,
+                                                    info: {
+                                                        ...profile?.info,
+                                                        district: e,
+                                                    },
+                                                },
+                                            });
+                                        });
+                                    }}
+                                    icon={<EnvironmentOutlined className="h-5 w-5" />}
+                                />
+                            </Col>
+                        </Row>
                     )}
                     <EditableInput
                         label="Địa chỉ"

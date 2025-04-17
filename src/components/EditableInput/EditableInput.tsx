@@ -70,7 +70,7 @@ const EditableInput: React.FC<EditableInputProps> = ({ label, value, icon, type 
     };
     return (
         <Form.Item
-            className="mt-6"
+            className="mt-6 w-full"
             label={
                 <div className="flex items-center">
                     {icon && <div className="mr-2">{icon}</div>}
@@ -95,7 +95,7 @@ const EditableInput: React.FC<EditableInputProps> = ({ label, value, icon, type 
                             value={tempValue ? dayjs(tempValue) : undefined}
                             onChange={handleChangeDate}
                             readOnly={!isEditable}
-                            className={isEditable ? "" : "readonly-input"}
+                            className={isEditable ? "w-full" : "readonly-input"}
                         />
                     )}
                     {type == "radio" && (
