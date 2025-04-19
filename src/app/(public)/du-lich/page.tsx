@@ -54,8 +54,8 @@ export default async function Page() {
     const posts = await getPostByCategories(categoryIds, 24);
 
     const menuSidebar: IMenuSidebar = {
-        name: "Di sản",
-        value: "/di-san",
+        name: "Du lịch",
+        value: "/du-lich",
         domain: MAP_WEB_DOMAIN.VIETNAM,
         children: categoryChild?.map(c => ({ domain: MAP_WEB_DOMAIN.CATEGORY, name: c.label, value: c.slug })),
     };

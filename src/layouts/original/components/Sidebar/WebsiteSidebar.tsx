@@ -283,7 +283,7 @@ const WebsiteSidebar = ({ isOpen, onClose, vLang, menu }: { isOpen?: boolean; on
                             <div className="flex-items-center w-full gap-2 mb-2">
                                 <NewspaperIcon
                                     className="h-6 w-6"
-                                    onClick={() => useOpen(menu?.domain || MAP_WEB_DOMAIN.CATEGORY, menu?.name, menu?.target || "_self")}
+                                    onClick={() => useOpen(menu?.domain || MAP_WEB_DOMAIN.CATEGORY, menu?.value, menu?.target || "_self")}
                                 />
                                 <div
                                     className={`justify-between ${isHovered ? "flex" : "hidden"} `}
