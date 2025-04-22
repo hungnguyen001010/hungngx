@@ -70,6 +70,7 @@ export default async function Home() {
                         <h2 className="font-merr-body-1 cinfo">{page?.description}</h2>
                     </div>
                     <NewsSection slug="50-nam-thong-nhat-dat-nuoc" type="tag" limit={30} />
+                    <NewsSection slug="trien-lam-sach-online" type={"category"} child={1} limit={30} />
                     <NewsSection slug="ky-nguyen-vuon-minh" type="tag" limit={30} />
                     <NewsSection slug="news" type="category" limit={30} tick={1} />
                     <NewsSection slug="political-activities" type="page" child={1} limit={30} />
