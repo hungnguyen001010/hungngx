@@ -144,7 +144,7 @@ export const VietnamStoreIframe = () => {
     return (
         <div className="w-full session-width">
             <a href="https://www.vietnam.vn/store/">
-                <h2 className="font-merr-title color-title mx-6">Viet Nam Store</h2>
+                <h2 className="font-merr-title color-title mx-6">Book Store</h2>
             </a>
             <iframe
                 src="https://www.vietnam.vn/store/box-vietnam/"
