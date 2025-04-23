@@ -10,7 +10,7 @@ import { Button, notification } from "antd";
 import { validateEmail, validateOtp } from "@/utils/common-utils";
 import { postLogin, postRegister, postChangePassword } from "@/modules/auth/post-login";
 import { MAP_WEB_DOMAIN, PUBLIC_DOMAIN_WEB, TOKEN_COOKIE_NAME } from "@/common/constant";
-import { getHomeVietnam,  getS3URL } from "@/utils/url-utils";
+import { getHomeVietnam, getS3URL } from "@/utils/url-utils";
 import { CheckCircleFilled, CheckCircleOutlined } from "@ant-design/icons";
 import { useRouter } from "next/navigation";
 
