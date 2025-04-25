@@ -5,8 +5,8 @@ import { LayoutMain } from "../../layout";
 import HeaderHPVN from "../header";
 import Vote from "./client";
 import LayoutHappy from "../layout-happy";
-import ClientCommopment from "./client";
-import { getHpvnEventDetail } from "@/modules/hpvn/get-hpvn";
+import ClientTab from "./client";
+import { getHpvnHome } from "@/modules/hpvn/get-hpvn";
 
 export async function generateMetadata() {
     const metaSeo = getMetaSeo({});
@@ -16,15 +16,15 @@ export async function generateMetadata() {
 }
 
 export default async function Page() {
-    const happyEvent = await getHpvnEventDetail("happy-2025");
+    const hpvnEvents = await getHpvnHome();
 
-    if (!happyEvent) {
+    if (!hpvnEvents) {
         return notFound();
     }
 
     return (
         <LayoutHappy>
-            <ClientCommopment happyEvent={happyEvent} />
+            <ClientTab hpvnEvents={hpvnEvents} />
         </LayoutHappy>
     );
 }
