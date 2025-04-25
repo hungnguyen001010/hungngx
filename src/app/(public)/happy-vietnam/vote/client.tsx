@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Input, Select, Button, Radio, SelectProps } from "antd";
+import { Input, Select, Button, Radio, SelectProps, Tabs } from "antd";
 import { SearchOutlined, FilterOutlined, CheckOutlined, ArrowUpOutlined } from "@ant-design/icons";
 import Title from "antd/es/typography/Title";
 import PostPage from "../_components/LatestNews/PostPageNews";
@@ -205,4 +205,34 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     );
 };
 
-export default ClientCommopment;
+const ClientTab = ({ hpvnEvents }: { hpvnEvents: IHpvnEvent[] }) => {
+    const [activeKey, setActiveKey] = useState(hpvnEvents?.[0]?.slug || "happy-2025");
+
+    return (
+        <div className="w-full flex-center">
+            <div className="w-full">
+                <div className="custom-tabs">
+                    <Tabs
+                        className="menu-happy"
+                        key={activeKey}
+                        defaultActiveKey={activeKey}
+                        onChange={key => {
+                            setActiveKey(key);
+                        }}
+                        tabBarStyle={{ borderBottom: "none" }}
+                    >
+                        {hpvnEvents.map((hpvnEvent, idx) => {
+                            return (
+                                <Tabs.TabPane key={hpvnEvent.slug} tab={<div className="custom-tab">{hpvnEvent.name}</div>}>
+                                    <ClientCommopment happyEvent={hpvnEvent} />
+                                </Tabs.TabPane>
+                            );
+                        })}
+                    </Tabs>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default ClientTab;
