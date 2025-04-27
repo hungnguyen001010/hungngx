@@ -13,10 +13,10 @@ import { getFooter } from "@/modules/globals/get-setting";
 import ModelVideoLink from "@/components/client/ModelVideoLink";
 import { IMenuSidebar } from "@/models/types";
 import Navigation from "@/layouts/original/components/Navigation";
-import { IPageSidebarSetting } from "@/models/page";
 import { getTagBySlug } from "@/modules/tags/get-tag";
 import NewsSectionHome from "@/layouts/original/components/NewsSectionHome";
 import { getCategoryBySlug } from "@/modules/categories/get-category";
+import { IPageSidebarSetting } from "@/models/websetting";
 
 export async function NewsSectionTag({ slug, id, limit }: { slug: string; id?: string; child?: number; limit?: number }) {
     let postTag = null;

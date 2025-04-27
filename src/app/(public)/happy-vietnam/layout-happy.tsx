@@ -3,9 +3,9 @@ import HeaderHPVN from "./header";
 import ModelShareLink from "../../../components/client/ModelShareLink";
 import { IMenuSidebar } from "@/models/types";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
-import { IPageSidebarSetting } from "@/models/page";
 import { ICategory } from "@/models/category";
 import { getCategoryBySlug } from "@/modules/categories/get-category";
+import { IPageSidebarSetting } from "@/models/websetting";
 
 export default async function LayoutHappy({
     children,

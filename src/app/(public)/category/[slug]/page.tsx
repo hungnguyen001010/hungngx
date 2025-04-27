@@ -61,7 +61,7 @@ export default async function Page({ params: { slug = "home" } }) {
     };
 
     return (
-        <LayoutMain menuSidebar={menuSidebar}>
+        <LayoutMain menuSidebar={menuSidebar} pageSidebar={category?.setting?.sidebar}>
             <LDJson category={category} />
             <div
                 style={{

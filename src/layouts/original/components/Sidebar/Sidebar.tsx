@@ -8,7 +8,8 @@ import React from "react";
 import { IMenuSidebar } from "@/models/types";
 import { useSettings } from "@/providers/setting";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
-import { IPageSidebarSetting } from "@/models/page";
+import { IPageSidebarSetting } from "@/models/websetting";
+import { usePathname } from "next/navigation";
 
 const Sidebar = ({
     isOpen,
@@ -25,6 +26,16 @@ const Sidebar = ({
 }) => {
     const { isMobile, lang, setLang, useOpen, getLink } = useAuth();
     const { sidebar } = useSettings();
+    const pathname = usePathname();
+    const checkActiveDomain = (domain, linkUrl) => {
+        if (typeof window !== "undefined" && window.location.hostname.endsWith(".vn")) {
+            const origin = domain == "happy" ? MAP_WEB_DOMAIN.HAPPY : MAP_WEB_DOMAIN.VIETNAM;
+            if (window.location.origin == origin.domain) {
+                return linkUrl == pathname;
+            }
+        }
+        return linkUrl == pathname;
+    };
 
     if (isMobile && !isOpen) {
         return <React.Fragment />;
@@ -99,23 +110,44 @@ const Sidebar = ({
     let menuCustomSideMain = null;
     if (pageSidebar && pageSidebar.type && pageSidebar.type != "OFF") {
         if (pageSidebar.type == "CUSTOM") {
+            const pageSidebarChild = pageSidebar?.custom?.children?.map(e => {
+                const childChildren = e?.children?.map(c => {
+                    console.log("childChildren", c.label, c.linkUrl, checkActiveDomain(c.domain, c.linkUrl));
+
+                    return {
+                        name: c.label,
+                        value: c.linkUrl,
+                        target: c.openNewTab ? "_blank" : "_self",
+                        domain: c.domain == "happy" ? MAP_WEB_DOMAIN.HAPPY : MAP_WEB_DOMAIN.VIETNAM,
+                        active: checkActiveDomain(c.domain, c.linkUrl),
+                    };
+                });
+
+                const active = checkActiveDomain(e.domain, e.linkUrl) || childChildren.find(e => e.active == true)?.active;
+                console.log("activ2", e.label, e.linkUrl, active);
+
+                return {
+                    name: e.label,
+                    value: e.linkUrl,
+                    target: e.openNewTab ? "_blank" : "_self",
+                    domain: e.domain == "happy" ? MAP_WEB_DOMAIN.HAPPY : MAP_WEB_DOMAIN.VIETNAM,
+                    children: childChildren,
+                    active: active,
+                };
+            });
+
+            const activeMenu =
+                checkActiveDomain(pageSidebar?.custom?.domain, pageSidebar?.custom?.linkUrl) || pageSidebarChild.find(e => e.active == true)?.active;
+
+            console.log("activeMenu", activeMenu);
+
             menuCustomSideMain = {
                 name: pageSidebar?.custom?.label,
                 value: pageSidebar?.custom?.linkUrl,
                 domain: pageSidebar?.custom?.domain == "happy" ? MAP_WEB_DOMAIN.HAPPY : MAP_WEB_DOMAIN.VIETNAM,
                 target: pageSidebar?.custom?.openNewTab ? "_blank" : "_self",
-                children: pageSidebar?.custom?.children?.map(e => ({
-                    name: e.label,
-                    value: e.linkUrl,
-                    target: e.openNewTab ? "_blank" : "_self",
-                    domain: e.domain == "happy" ? MAP_WEB_DOMAIN.HAPPY : MAP_WEB_DOMAIN.VIETNAM,
-                    children: e?.children?.map(c => ({
-                        name: c.label,
-                        value: c.linkUrl,
-                        target: c.openNewTab ? "_blank" : "_self",
-                        domain: c.domain == "happy" ? MAP_WEB_DOMAIN.HAPPY : MAP_WEB_DOMAIN.VIETNAM,
-                    })),
-                })),
+                children: pageSidebarChild,
+                active: activeMenu,
             };
         } else {
             if (pageSidebar.type == "DEFAULT") {
@@ -131,6 +163,7 @@ const Sidebar = ({
             value: "/category/news",
             domain: MAP_WEB_DOMAIN.VIETNAM,
             target: "_self",
+            active: true,
             children: menuAll,
         };
 

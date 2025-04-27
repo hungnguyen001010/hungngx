@@ -31,7 +31,7 @@ type LanguageOption = {
 
 const ItemChild = () => {
     return (
-        <svg width={4} height={4} viewBox="0 0 4 4" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg className="min-w-1 min-h-1" width={4} height={4} viewBox="0 0 4 4" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx={2} cy={2} r="1.5" stroke="currentColor" />
         </svg>
     );
@@ -39,14 +39,14 @@ const ItemChild = () => {
 
 const WebsiteSidebarItem = ({ isHovered, item }: { isHovered: boolean; item: IMenuSidebar }) => {
     const { isMobile, lang, setLang, useOpen, getLink, t } = useAuth();
-    const [isNews, setIsNews] = useState<boolean>(false);
+    const [isNews, setIsNews] = useState<boolean>(item?.active);
 
     return (
         <div className="flex-items-center w-full flex-col hover:text-blue-900">
             <div className={`w-full justify-between items-center py-2 ${isHovered ? "flex" : "hidden"} `}>
-                <h3 className="mb-0 text-[#1E1E1E]">
+                <h3 className={`mb-0 ${item?.active ? 'text-blue-900': 'text-[#1E1E1E]'}`}>
                     <a
-                        className="v-link-title-new finter-news"
+                        className={`finter-news ${item?.active ? 'v-link-title-active': 'v-link-title-new'}`}
                         href={getLink(item.domain || MAP_WEB_DOMAIN.CATEGORY, item.value, "_blank")}
                         target={item.target || "_self"}
                     >
@@ -62,9 +62,9 @@ const WebsiteSidebarItem = ({ isHovered, item }: { isHovered: boolean; item: IMe
                     return (
                         <div key={idx} className="cp-hover flex-items-center gap-2 py-2 px-4 odd:bg-[#F5F5F5] even:bg-white">
                             <ItemChild />
-                            <h3 className="mb-0 text-[#1E1E1E]">
+                            <h3 className={`mb-0 ${e?.active ? 'text-blue-900': 'text-[#1E1E1E]'}`}>
                                 <a
-                                    className="v-link-title-new finter-news"
+                                    className={`finter-news ${e?.active ? 'v-link-title-active': 'v-link-title-new'}`}
                                     key={idx}
                                     href={getLink(e.domain || MAP_WEB_DOMAIN.CATEGORY, e.value, "_blank")}
                                     target={e.target || "_self"}
@@ -83,7 +83,7 @@ const WebsiteSidebarItem = ({ isHovered, item }: { isHovered: boolean; item: IMe
 const WebsiteSidebar = ({ isOpen, onClose, vLang, menu }: { isOpen?: boolean; onClose?: () => void; vLang?: string; menu?: IMenuSidebar }) => {
     const { isMobile, lang, setLang, useOpen, getLink, t } = useAuth();
     const [isHovered, setIsHovered] = useState<boolean>(false);
-    const [isNews, setIsNews] = useState<boolean>(true);
+    const [isNews, setIsNews] = useState<boolean>(menu?.active);
     const [dropdownOpen, setDropdownOpen] = useState(false);
 
     const LANGE_OPTIONS = [

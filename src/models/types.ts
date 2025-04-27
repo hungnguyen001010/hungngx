@@ -14,4 +14,5 @@ export interface IMenuSidebar {
     domain?: WebDomainType;
     target?: "_self" | "_blank" | "_router";
     children?: IMenuSidebar[];
+    active?: boolean;
 }

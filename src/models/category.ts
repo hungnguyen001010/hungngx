@@ -1,4 +1,5 @@
 import { IMetaSEO } from "./metaseo";
+import { IPageSetting } from "./websetting";
 
 export interface ICategory {
     categoryId: string;
@@ -12,4 +13,5 @@ export interface ICategory {
     meta: IMetaSEO;
     tsUpdated: number;
     parent: ICategory;
+    setting?: IPageSetting;
 }

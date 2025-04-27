@@ -47,7 +47,7 @@ export default async function Page({ params: { slug = "home" } }) {
     const posts = await getPostByTag(tag?.tagId, 24);
 
     return (
-        <LayoutMain>
+        <LayoutMain pageSidebar={tag?.setting?.sidebar}>
             <LDJson tag={tag} />
             <div
                 style={{

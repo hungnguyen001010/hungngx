@@ -10,8 +10,8 @@ import { useState } from "react";
 import Sidebar from "./Sidebar/Sidebar";
 import React from "react";
 import { IMenuSidebar } from "@/models/types";
-import { IPageSidebarSetting } from "@/models/page";
 import { useSettings } from "@/providers/setting";
+import { IPageSidebarSetting } from "@/models/websetting";
 
 function getPathname(url) {
     try {

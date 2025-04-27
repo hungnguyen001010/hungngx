@@ -1,4 +1,5 @@
 import { IMetaSEO } from "./metaseo";
+import { IPageSetting } from "./websetting";
 
 export interface ITag {
     tagId: string;
@@ -8,4 +9,5 @@ export interface ITag {
     description: string;
     tsUpdated: number;
     meta: IMetaSEO;
+    setting?: IPageSetting;
 }
