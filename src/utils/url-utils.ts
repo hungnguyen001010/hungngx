@@ -6,13 +6,14 @@ import {
     NEXT_PUBLIC_S3_URL,
     NEXT_PUBLIC_CDN_STATIC,
     NEXT_PUBLIC_S3_HAPPY_URL,
+    NEXT_PUBLIC_VPHOTO_URL,
 } from "@/common/constant";
 
 export function decodeTitle(title?: string): string {
     return title.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
 }
 
-export function getS3URL(url?: string): string {
+export function getS3URL(url?: string, WH?: string): string {
     if (!url) {
         return "";
     }
@@ -31,10 +32,16 @@ export function getS3URL(url?: string): string {
     }
 
     if (url.startsWith("happy/")) {
+        if(NEXT_PUBLIC_VPHOTO_URL && WH) {
+            return NEXT_PUBLIC_VPHOTO_URL+ "/thumb/" + WH + "/" + url;
+        }
         return url.replace("happy/", NEXT_PUBLIC_S3_HAPPY_URL + "/happy/");
     }
     if (url.startsWith("http")) {
         return url;
+    }
+    if(NEXT_PUBLIC_VPHOTO_URL && WH) {
+        return NEXT_PUBLIC_VPHOTO_URL + "/thumb/" + WH + "/" + url;
     }
     return NEXT_PUBLIC_S3_URL + "" + url;
 }
