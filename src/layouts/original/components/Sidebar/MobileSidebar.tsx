@@ -82,7 +82,7 @@ const WebsiteSidebarItem = ({ isHovered, item }: { isHovered: boolean; item: IMe
 
 const MobileSidebar = ({ isOpen, onClose, vLang, menu }: { isOpen?: boolean; onClose?: () => void; vLang?: string; menu?: IMenuSidebar }) => {
     const { isMobile, lang, setLang, useOpen, getLink, t } = useAuth();
-    const [isNews, setIsNews] = useState<boolean>(menu?.active);
+    const [isNews, setIsNews] = useState<boolean>(true);
     const [dropdownOpen, setDropdownOpen] = useState(false);
 
     const LANGE_OPTIONS = [
