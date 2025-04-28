@@ -123,7 +123,7 @@ const Sidebar = ({
                     };
                 });
 
-                const active = checkActiveDomain(e.domain, e.linkUrl) || childChildren.find(e => e.active == true)?.active;
+                const active = checkActiveDomain(e.domain, e.linkUrl) || childChildren?.find(e => e.active == true)?.active;
                 console.log("activ2", e.label, e.linkUrl, active);
 
                 return {
@@ -137,7 +137,7 @@ const Sidebar = ({
             });
 
             const activeMenu =
-                checkActiveDomain(pageSidebar?.custom?.domain, pageSidebar?.custom?.linkUrl) || pageSidebarChild.find(e => e.active == true)?.active;
+                checkActiveDomain(pageSidebar?.custom?.domain, pageSidebar?.custom?.linkUrl) || pageSidebarChild?.find(e => e.active == true)?.active;
 
             console.log("activeMenu", activeMenu);
 
