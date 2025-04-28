@@ -18,6 +18,9 @@ function getPathname(url) {
         if (!(url.startsWith("http://") || url.startsWith("https://"))) {
             return url;
         }
+        if (!url.includes("vietnam.vn")) {
+            return url;
+        }
         const urlObj = new URL(url);
         if (
             url == "https://happy.vrviet.vn" ||
