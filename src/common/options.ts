@@ -1,5 +1,6 @@
 export const LOCATION_OPTIONS = [
     { value: "all", label: "Tất cả", default: true },
+    { value: "toan-quoc", label: "Toàn Quốc" },
     { value: "ho-chi-minh", label: "Hồ Chí Minh" },
     { value: "ha-noi", label: "Hà Nội" },
     { value: "hai-phong", label: "Hải Phòng" },
