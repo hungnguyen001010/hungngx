@@ -18,7 +18,7 @@ export const SectionCard2 = ({ event, height = 96 }: { event: IEvent; height?: n
         <div className="bg-white shadow rounded overflow-hidden mb-4">
             <img
                 loading="lazy"
-                src={getS3URL(event.thumbUrl)}
+                src={getS3URL(event.thumbUrl, isMobile ? "395x232" : "315x177")}
                 alt={event.title}
                 className={`h-${height} w-full object-cover cursor-pointer`}
                 onClick={() => {
@@ -29,7 +29,7 @@ export const SectionCard2 = ({ event, height = 96 }: { event: IEvent; height?: n
                 <div className="text-sm text-gray-500" style={{ display: "flex", alignItems: "center" }}>
                     <img
                         loading="lazy"
-                        src={getS3URL(event?.author?.avatarUrl || event?.author?.avatar)}
+                        src={getS3URL(event?.author?.avatarUrl || event?.author?.avatar, "24x24")}
                         style={{ width: "24px", height: "24px", marginRight: "20px", borderRadius: "200px" }}
                         alt={event?.author?.displayName}
                         className={`h-[24px] w-[24px] object-cover cp-hover`}

@@ -21,7 +21,7 @@ export const SectionCard3 = ({ event }: { event: IEvent }) => {
             <div className="h-[198px] md:h-[226px] w-full overflow-hidden rounded-[8px]">
                 <img
                     loading="lazy"
-                    src={event.thumbUrl}
+                    src={getS3URL(event.thumbUrl, isMobile ? "353x193" : "402x226")}
                     alt={event.title}
                     className={`h-[198px] md:h-[226px] w-full object-cover cursor-pointer v-img`}
                     onClick={() => {

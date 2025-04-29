@@ -2,7 +2,7 @@
 
 import { Button, Flex, Input, Select } from "antd";
 import DatePickerDrawer from "./DatePickerDrawer";
-import { LOCATION_OPTIONS } from "@/common/options";
+import { LOCATION_OPTIONS_EVENTS } from "@/common/options";
 import { useAuth } from "@/providers/auth";
 import { SearchOutlined } from "@ant-design/icons";
 import { useSelector } from "react-redux";
@@ -29,7 +29,7 @@ const HeaderSection = () => {
                         dispatch(fetchEventsByDateAsync({ date: date, page: 0, pageSize: 10, location: e }));
                     }}
                 >
-                    {LOCATION_OPTIONS.filter(e => e.value != "all").map(e => {
+                    {LOCATION_OPTIONS_EVENTS.filter(e => e.value != "all").map(e => {
                         return (
                             <Select.Option key={e.value} value={e.value}>
                                 {e.label}

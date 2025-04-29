@@ -217,7 +217,7 @@ const ClientCommopment = ({ destination, category, listGroupCategory }: { destin
                         galleyDatas={groupCategory?.children
                             ?.map(e => ({
                                 title: e.category?.label,
-                                thumbnailUrl: getS3URL(e.thumbUrl || e.category?.thumbUrl),
+                                thumbnailUrl: getS3URL(e.thumbUrl || e.category?.thumbUrl, isMobile ? "384x288" : "180x288"),
                                 targetThumbnail: e.category?.slug,
                                 slug: e.category?.slug,
                             }))
