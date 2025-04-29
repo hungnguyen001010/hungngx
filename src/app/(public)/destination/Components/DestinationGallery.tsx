@@ -77,7 +77,7 @@ const DestinationGallery: React.FC<IDestinationGalleryProps> = ({ galleyDatas, g
                         <Col key={index} {...colSpan} style={columnInRow === 5 ? { maxWidth: "20%" } : {}}>
                             <LinkHref type={MAP_WEB_DOMAIN.DESTINATION} href={galleyData?.slug} target="_self">
                                 <ImageWithTextForward
-                                    thumbnail={getS3URL(galleyData.banner || galleyData.avatar || galleyData.avatarUrl, isMobile ? "384x288" : "180x288")}
+                                    thumbnail={getS3URL(galleyData.banner || galleyData.avatar || galleyData.avatarUrl)}
                                     title={galleyData.displayName}
                                     slug={galleyData.slug}
                                 />

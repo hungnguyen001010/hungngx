@@ -24,7 +24,7 @@ const ListItem = ({ event, type }: { event: IEvent; type: string }) => {
     const { isMobile, useOpen } = useAuth();
     const dispatch = useAppDispatch();
 
-    const { usePopupShareLink, getLink } = useAuth();
+    const { usePopupShareLink , getLink} = useAuth();
     const handleBookmark = () => {
         // if (event.followed) {
         //     dispatch(postDeleteBookmarkAsync({ id: event.eventId, type }));
@@ -39,7 +39,7 @@ const ListItem = ({ event, type }: { event: IEvent; type: string }) => {
                     className={`listcard ${isMobile ? "flex-col" : "flex-row"}`}
                     avatar={
                         <Avatar
-                            src={getS3URL(event.thumbUrl, "384x216")}
+                            src={getS3URL(event.thumbUrl)}
                             shape="square"
                             className={`object-cover cp-hover ${isMobile ? "w-full h-auto" : "w-[192px] h-[108px]"}`}
                             onClick={() => useOpen(MAP_WEB_DOMAIN.EVENTS, event.slug, "_blank")}
@@ -59,12 +59,7 @@ const ListItem = ({ event, type }: { event: IEvent; type: string }) => {
                     description={
                         <div className="flex items-center justify-between">
                             <LinkHref className="flex flex-row gap-2" type={MAP_WEB_DOMAIN.ORGANIZATION} href={event?.author?.slug} target="_blank">
-                                <img
-                                    loading="lazy"
-                                    src={getS3URL(event.author?.avatarUrl, "24x24")}
-                                    className="w-6 h-6 rounded-[200px]"
-                                    alt={getS3URL(event.author?.avatarUrl)}
-                                />
+                                <img loading="lazy" src={getS3URL(event.author?.avatarUrl)} className="w-6 h-6 rounded-[200px]" alt={getS3URL(event.author?.avatarUrl)} />
                                 <Text suppressHydrationWarning>
                                     {event.author?.displayName} • {formatDate(event.tsStart)}
                                 </Text>
@@ -75,10 +70,7 @@ const ListItem = ({ event, type }: { event: IEvent; type: string }) => {
                                 ) : (
                                     <StarIcon className="w-5 h-5 cursor-pointer" onClick={handleBookmark} />
                                 )}
-                                <ShareIcon
-                                    className="w-5 h-5 cp-hover"
-                                    onClick={() => usePopupShareLink(getLink(MAP_WEB_DOMAIN.EVENTS, event.slug, "_blank"))}
-                                />
+                                <ShareIcon className="w-5 h-5 cp-hover" onClick={() => usePopupShareLink(getLink(MAP_WEB_DOMAIN.EVENTS, event.slug, '_blank'))} />
                             </div>
                         </div>
                     }

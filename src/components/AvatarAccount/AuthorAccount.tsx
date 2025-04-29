@@ -12,10 +12,10 @@ export default function AuthorAccount({ author, className }: { author: IAuthor; 
     return (
         <a href={getLink(MAP_WEB_DOMAIN.AUTHOR, author?.slug)} title={author?.displayName} className={cn("flex-items-center gap-2 v-link", className)}>
             <picture>
-                <source srcSet={getS3URL(author?.avatarUrl, "24x24")} />
+                <source srcSet={getS3URL(author?.avatarUrl)} />
                 <img
                     loading="lazy"
-                    src={getS3URL(author?.avatarUrl, "24x24")}
+                    src={getS3URL(author?.avatarUrl)}
                     alt={author?.slug}
                     className="min-w-6 min-h-6 w-6 h-6 rounded-full"
                     style={{

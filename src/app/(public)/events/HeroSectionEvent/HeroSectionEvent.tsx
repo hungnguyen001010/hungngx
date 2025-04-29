@@ -57,10 +57,7 @@ const HeroSectionEvent = ({ type, events }: { type: number; events: IEvent[] }) 
                             className="relative h-hero"
                             style={{
                                 backgroundImage: eventHero?.thumbUrl
-                                    ? `linear-gradient(180deg, rgba(17, 24, 39, 0) 40%, rgba(17, 24, 39, 0.9) 100%), url(${getS3URL(
-                                          eventHero?.thumbUrl,
-                                          isMobile ? "382x610" : "1200x675",
-                                      )})`
+                                    ? `linear-gradient(180deg, rgba(17, 24, 39, 0) 40%, rgba(17, 24, 39, 0.9) 100%), url(${getS3URL(eventHero?.thumbUrl)})`
                                     : "linear-gradient(180deg, rgba(17, 24, 39, 0) 40%, rgba(17, 24, 39, 0.9) 100%)",
                             }}
                         >
