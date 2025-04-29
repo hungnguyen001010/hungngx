@@ -33,7 +33,7 @@ export default function TitleHeroEvent({ detailEvent }: { detailEvent: IEventDet
         <div className="mb-6 flex justify-between items-center">
             <div className="flex items-center">
                 <img
-                    src={getS3URL(detailEvent.author.avatarUrl, "24x24")}
+                    src={getS3URL(detailEvent.author.avatarUrl)}
                     style={{ width: "32px", height: "32px", marginRight: "4px", borderRadius: "200px" }}
                     alt={detailEvent.author.displayName}
                     className={`h-[32px] w-[32px] object-cover cp-hover`}
