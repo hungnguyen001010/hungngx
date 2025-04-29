@@ -16,11 +16,12 @@ import React, { useEffect } from "react";
 const HomeVideoGallery = ({ postsVideo }: { postsVideo: IPost[] }) => {
     const dispatch = useAppDispatch();
     const posts = postsVideo;
+    const { isMobile } = useAuth();
 
     const featuredVideoCard = {
         videos: [
             {
-                thumbUrl: posts[0]?.thumbUrl,
+                thumbUrl: getS3URL(posts[0]?.thumbUrl, isMobile ? "381x610" : "800x450"),
                 thumbVideo: getS3URL(posts[0]?.thumbVideo),
                 title: posts[0]?.title,
                 description: posts[0]?.description,
@@ -34,7 +35,7 @@ const HomeVideoGallery = ({ postsVideo }: { postsVideo: IPost[] }) => {
 
     const bottomGalleryVideoCard = {
         videos: posts.slice(1).map(post => ({
-            thumbUrl: post.thumbUrl,
+            thumbUrl: getS3URL(post.thumbUrl, isMobile ? "120x192" : "340x192"),
             thumbVideo: getS3URL(post.thumbVideo),
             title: post.title,
             slug: post.slug,

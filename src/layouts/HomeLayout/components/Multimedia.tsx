@@ -16,14 +16,14 @@ const Multimedia = () => {
     const dispatch = useAppDispatch();
     const posts = useSelector((state: RootState) => state.posts.posts);
     const categoryId = "0599256757e84a2b9506a0d7367f24a2";
-    const { t, useOpen } = useAuth();
+    const { t, useOpen, isMobile } = useAuth();
 
     useEffect(() => {
         dispatch(fetchPostsByCategoryIdAsync({ categoryId: categoryId, page: 1, pageSize: 6, more: false }));
     }, [dispatch]);
 
     const featuredVideos = posts.map(post => ({
-        thumbUrl: post.thumbUrl,
+        thumbUrl: getS3URL(post.thumbUrl, isMobile ? "382x610" : "1200x675"),
         thumbVideo: getS3URL(post.thumbVideo),
         title: post.title,
         slug: post.slug,
