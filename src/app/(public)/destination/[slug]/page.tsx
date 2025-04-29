@@ -39,6 +39,7 @@ export async function generateMetadata({ params: { slug = "" } }: { params: { sl
 
 export default async function Page({ params: { slug = "" } }: { params: any }) {
     const destination = await getDestinationBySlug(slug);
+    const category = await getCategoryBySlug(slug);
 
     if (!destination) {
         return notFound();
@@ -59,7 +60,7 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
     );
 
     return (
-        <LayoutMain customHero={submissions && submissions.length > 0 ? <HeroSection submissions={submissions} /> : null}>
+        <LayoutMain pageSidebar={category?.setting?.sidebar} customHero={submissions && submissions.length > 0 ? <HeroSection submissions={submissions} /> : null}>
             <LDJson destination={destination.destination} />
             <div className="w-full flex-center">
                 <div className="w-full max-w-[1192px]">
