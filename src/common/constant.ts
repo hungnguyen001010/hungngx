@@ -24,6 +24,8 @@ export const NEXT_PUBLIC_S3_URL = process.env.NEXT_PUBLIC_S3_URL || "https://www
 
 export const NEXT_PUBLIC_S3_HAPPY_URL = process.env.NEXT_PUBLIC_S3_HAPPY_URL || NEXT_PUBLIC_S3_URL;
 
+export const NEXT_PUBLIC_S3_BUCKET = process.env.NEXT_PUBLIC_S3_BUCKET || "vietnam";
+
 export const NEXT_PUBLIC_VPHOTO_URL = process.env.NEXT_PUBLIC_VPHOTO_URL || "";
 
 export const NEXT_PUBLIC_CDN_STATIC = process.env.NEXT_PUBLIC_CDN_STATIC || "";
