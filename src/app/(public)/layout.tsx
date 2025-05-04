@@ -156,16 +156,3 @@ export const VietnamStoreIframe = () => {
     );
 };
 
-export const VideoLive = () => {
-    return (
-        <div className="w-full session-width">
-            <h2 className="font-merr-title color-title">Lễ Kỷ niệm 50 năm Ngày Giải phóng miền Nam, thống nhất đất nước </h2>
-            <iframe
-                src="https://www.youtube.com/embed/a0rvnPdip0w?si=ksx8pzKhCiY8HYIw"
-                title="Vietnam Store"
-                loading="lazy"
-                className="w-full border-none h-[450px] md:h-[600px]"
-            />
-        </div>
-    );
-};
