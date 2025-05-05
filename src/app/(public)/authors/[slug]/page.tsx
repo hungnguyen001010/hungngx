@@ -25,7 +25,7 @@ export async function generateMetadata({ params: { slug = "" } }: { params: { sl
     const metaSeo = getMetaSeo({
         title: author.displayName,
         description: author.displayName,
-        image: getS3URL(author.avatarUrl || author.avatar, "128x128"),
+        image: getS3URL(author.avatarUrl || author.avatar),
         url: getLinkByLang("authors/" + slug, vlang),
         type: "article",
         other: {

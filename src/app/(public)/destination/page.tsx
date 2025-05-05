@@ -32,6 +32,8 @@ export async function generateMetadata() {
         category?.meta,
     );
 
+    console.log("Destination seo", metaSeo);
+
     return {
         ...metaSeo,
     };
