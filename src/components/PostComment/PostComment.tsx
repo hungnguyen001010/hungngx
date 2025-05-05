@@ -73,7 +73,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
             <Comment
                 key={reply.commentId}
                 author={<a>{reply.author?.displayName}</a>}
-                avatar={<Avatar src={getS3URL(reply.author?.avatar || reply.author?.avatarUrl)} alt={reply.author?.displayName} />}
+                avatar={<Avatar src={getS3URL(reply.author?.avatar || reply.author?.avatarUrl, "128x128")} alt={reply.author?.displayName} />}
                 content={reply.textComment}
                 datetime={<Tooltip title={getFullDate(reply.tsCreated)}>{formatDate(reply.tsCreated)}</Tooltip>}
                 actions={[
@@ -180,7 +180,9 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
                             <Comment
                                 key={comment.commentId}
                                 author={<a>{comment.author?.displayName}</a>}
-                                avatar={<Avatar src={getS3URL(comment.author?.avatar || comment.author?.avatarUrl)} alt={comment.author?.displayName} />}
+                                avatar={
+                                    <Avatar src={getS3URL(comment.author?.avatar || comment.author?.avatarUrl, "128x128")} alt={comment.author?.displayName} />
+                                }
                                 content={comment.textComment}
                                 datetime={
                                     <Tooltip title={getFullDate(comment.tsCreated)}>
@@ -246,7 +248,9 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
                             <Comment
                                 key={comment.commentId}
                                 author={<a>{comment.author?.displayName}</a>}
-                                avatar={<Avatar src={getS3URL(comment.author?.avatar || comment.author?.avatarUrl)} alt={comment.author?.displayName} />}
+                                avatar={
+                                    <Avatar src={getS3URL(comment.author?.avatar || comment.author?.avatarUrl, "128x128")} alt={comment.author?.displayName} />
+                                }
                                 content={comment.textComment}
                                 datetime={
                                     <Tooltip title={getFullDate(comment.tsCreated)}>

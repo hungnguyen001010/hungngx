@@ -36,14 +36,14 @@ export const Author: React.FC<AuthorProps> = ({ imageUrl, name, role, onClick })
 };
 
 export const ImageGrid = ({ posts }: { posts: IPost[] }) => {
-    const { useOpen } = useAuth();
+    const { useOpen, isMobile } = useAuth();
 
     return (
         <div className="grid grid-cols-1 md:grid-cols-4 gap-5 w-full">
             {posts.map((post, index) => (
                 <article key={index} className="flex flex-col bg-white rounded-lg cursor-pointer">
                     <img
-                        src={post.thumbUrl}
+                        src={getS3URL(post.thumbUrl, isMobile ? "363x227" : "300x168")}
                         alt={post.title}
                         className="object-cover flex-1 w-full rounded aspect-[1.68]"
                         onClick={() => {
@@ -52,7 +52,7 @@ export const ImageGrid = ({ posts }: { posts: IPost[] }) => {
                     />
                     <div className="flex flex-col w-full h-[113px]">
                         <Author
-                            imageUrl={getS3URL(post.figure?.avatarUrl)}
+                            imageUrl={getS3URL(post.figure?.avatarUrl, "128x128")}
                             name={post.figure?.displayName}
                             role={getLabelJob(post.figure?.job)}
                             onClick={() => {
@@ -75,7 +75,7 @@ export const ImageGrid = ({ posts }: { posts: IPost[] }) => {
 };
 
 export const ImageHero = ({ post }: { post: IPost }) => {
-    const { useOpen, getLink } = useAuth();
+    const { useOpen, getLink, isMobile } = useAuth();
     if (!post) {
         return <div className="flex flex-wrap gap-5 w-full h-[670px] max-md:max-w-full"></div>;
     }
@@ -83,7 +83,10 @@ export const ImageHero = ({ post }: { post: IPost }) => {
         <div className="flex flex-wrap gap-5 w-full h-[670px] max-md:max-w-full">
             <article className="relative flex flex-col bg-white rounded-lg max-w-full">
                 <img
-                    src={post.thumbUrl || "https://cdn.vietnam.vn/wp-content/uploads/2024/12/307174817-192089496555314-3083091698311674979-n-55633.jpg"}
+                    src={getS3URL(
+                        post.thumbUrl || "https://cdn.vietnam.vn/wp-content/uploads/2024/12/307174817-192089496555314-3083091698311674979-n-55633.jpg",
+                        isMobile ? "381x610" : "800x450",
+                    )}
                     alt={post.title}
                     className={`object-contain w-full rounded aspect-[1.78] h-[670px] bg-gradient-to-t from-black to-transparent opacity-75 max-md:max-w-full object-cover cursor-pointer`}
                     onClick={() => {
@@ -111,7 +114,7 @@ export const ImageHero = ({ post }: { post: IPost }) => {
                     </div>
                     <div className="flex text-sm text-gray-500" style={{ alignItems: "center" }}>
                         <img
-                            src={getS3URL(post.author?.avatarUrl)}
+                            src={getS3URL(post.author?.avatarUrl, "24x24")}
                             style={{ width: "24px", height: "24px", marginRight: "20px", borderRadius: "200px" }}
                             alt={post.author?.displayName}
                             className="h-[24px] w-[24px] object-cover cp-hover"
@@ -146,7 +149,7 @@ export const CelebrityCard = ({ celebrity }: { celebrity: IAuthor }) => {
             }}
         >
             <img
-                src={getS3URL(celebrity?.avatarUrl)}
+                src={getS3URL(celebrity?.avatarUrl, "128x128")}
                 alt={`${celebrity?.displayName}`}
                 className="object-cover self-center max-w-full aspect-square rounded-[68px] shadow-[0px_6px_23px_rgba(20,42,108,0.25)] w-[136px]"
             />

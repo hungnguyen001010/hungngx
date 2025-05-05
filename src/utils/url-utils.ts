@@ -32,25 +32,25 @@ export function getS3URL(url?: string, WH?: string): string {
         return match[1]; // Trả về giá trị của srcgi r
     }
 
-    if(url.startsWith("https://vstatic.vrviet.vn/") && NEXT_PUBLIC_VPHOTO_URL && WH) {
-        return url.replace("https://vstatic.vrviet.vn/", NEXT_PUBLIC_VPHOTO_URL  + "/thumb/" + WH + "/");
+    if (url.startsWith("https://vstatic.vrviet.vn/") && NEXT_PUBLIC_VPHOTO_URL && WH) {
+        return url.replace("https://vstatic.vrviet.vn/", NEXT_PUBLIC_VPHOTO_URL + "/thumb/" + WH + "/");
     }
 
-    if(url.startsWith("https://vstatic.vietnam.vn/") && NEXT_PUBLIC_VPHOTO_URL && WH) {
-        return url.replace("https://vstatic.vietnam.vn/", NEXT_PUBLIC_VPHOTO_URL  + "/thumb/" + WH + "/");
+    if (url.startsWith("https://vstatic.vietnam.vn/") && NEXT_PUBLIC_VPHOTO_URL && WH) {
+        return url.replace("https://vstatic.vietnam.vn/", NEXT_PUBLIC_VPHOTO_URL + "/thumb/" + WH + "/");
     }
 
     if (url.startsWith("happy/")) {
-        if(NEXT_PUBLIC_VPHOTO_URL&& NEXT_PUBLIC_S3_BUCKET && WH) {
-            return NEXT_PUBLIC_VPHOTO_URL+ "/thumb/" + WH + "/" + NEXT_PUBLIC_S3_BUCKET+"/" + url;
+        if (NEXT_PUBLIC_VPHOTO_URL && NEXT_PUBLIC_S3_BUCKET && WH) {
+            return NEXT_PUBLIC_VPHOTO_URL + "/thumb/" + WH + "/" + NEXT_PUBLIC_S3_BUCKET + "/" + url;
         }
         return url.replace("happy/", NEXT_PUBLIC_S3_HAPPY_URL + "/happy/");
     }
     if (url.startsWith("http")) {
         return url;
     }
-    if(NEXT_PUBLIC_VPHOTO_URL && NEXT_PUBLIC_S3_BUCKET && WH) {
-        return NEXT_PUBLIC_VPHOTO_URL + "/thumb/" + WH + "/" + NEXT_PUBLIC_S3_BUCKET+"/" + url;
+    if (NEXT_PUBLIC_VPHOTO_URL && NEXT_PUBLIC_S3_BUCKET && WH) {
+        return NEXT_PUBLIC_VPHOTO_URL + "/thumb/" + WH + "/" + NEXT_PUBLIC_S3_BUCKET + "/" + url;
     }
     return NEXT_PUBLIC_S3_URL + "" + url;
 }

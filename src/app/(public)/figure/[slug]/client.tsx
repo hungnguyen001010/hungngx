@@ -22,7 +22,7 @@ export const AuthorTitle = ({ author, relation }: { author: IAuthor; relation: I
         <div className="flex gap-1.5 items-start w-full text-xs leading-none text-[#0B0C0D]">
             <img
                 loading="lazy"
-                src={getS3URL(author.avatarUrl)}
+                src={getS3URL(author.avatarUrl, "128x128")}
                 alt={`Profile picture of ${author.displayName}`}
                 className="object-cover shrink-0 self-end -mt-6 w-12 aspect-square rounded-[50px] w-[96px] h-[96px] p-[8px]"
                 style={{
@@ -106,7 +106,7 @@ const ShowTitleFigureMobile = ({ author }: { author: IAuthor }) => {
                 <div className="flex gap-1.5 flex-col items-center w-full text-xs leading-none text-[#0B0C0D]">
                     <img
                         loading="lazy"
-                        src={getS3URL(author.avatarUrl)}
+                        src={getS3URL(author.avatarUrl, "128x128")}
                         alt={`Profile picture of ${author.displayName}`}
                         className="object-cover shrink-0  w-12 aspect-square rounded-[50px] w-[96px] h-[96px] p-[8px]"
                         style={{
@@ -261,7 +261,7 @@ export default function ClientCommopment({ author, posts }: { author: IAuthor; p
                 <div style={{ height: 515, width: "auto" }}>
                     <img
                         loading="lazy"
-                        src={getS3URL(author?.banner || author?.avatar || author?.avatarUrl)}
+                        src={getS3URL(author?.banner || author?.avatar || author?.avatarUrl, isMobile ? "458x610" : "800x450")}
                         style={{ width: "100%", height: "100%", objectFit: "cover" }}
                         alt={author.displayName}
                     />

@@ -54,7 +54,7 @@ const UploadPhoto = ({
 
                 // Tải watermark sau khi ảnh chính đã sẵn sàng
                 watermark.src = getHappyStatic("images/happy-vietnam-logo.png");
-                watermark.crossOrigin = "anonymous"; 
+                watermark.crossOrigin = "anonymous";
                 watermark.onload = () => {
                     const watermarkWidth = targetWidth * 0.2; // Watermark chiếm 20% chiều rộng ảnh
                     const aspectRatio = watermark.height / watermark.width;
@@ -78,10 +78,10 @@ const UploadPhoto = ({
                     const baseName = originalName.replace(/\.[^/.]+$/, ""); // Loại bỏ đuôi nếu có
                     const thumbnailName = `${baseName}.jpg`; // Đổi thành đuôi .jpg
 
-                    console.log('vao day ma sadsadsad laod')
+                    console.log("vao day ma sadsadsad laod");
                     canvas.toBlob(
                         blob => {
-                            console.log('vao sadsa laod')
+                            console.log("vao sadsa laod");
                             if (blob) {
                                 const thumbnailFile = new File([blob], thumbnailName, {
                                     type: "image/jpeg",
@@ -97,7 +97,7 @@ const UploadPhoto = ({
                 };
 
                 watermark.onerror = error => {
-                    console.log('vao day ma watermark', error)
+                    console.log("vao day ma watermark", error);
                     reject(new Error("Failed to load watermark image."));
                 };
             };
@@ -115,9 +115,9 @@ const UploadPhoto = ({
         customRequest: async (options: any) => {
             const { file, onSuccess, onError } = options;
             try {
-                console.log('asdas')
+                console.log("asdas");
                 const thumbnailFile = await generateThumbnailFromImage(file);
-                console.log('asdasasd', thumbnailFile)
+                console.log("asdasasd", thumbnailFile);
 
                 if (thumbnailFile == null) {
                     message.error("file upload failed!");

@@ -15,5 +15,5 @@ export interface IGroupCategory {
 export interface IDestination {
     destination: IAuthor;
     category: ICategory;
-    listGroupCategory?: IGroupCategory[]
+    listGroupCategory?: IGroupCategory[];
 }
