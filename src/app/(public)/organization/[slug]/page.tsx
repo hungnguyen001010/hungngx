@@ -19,7 +19,7 @@ export async function generateMetadata({ params: { slug = "" } }: { params: { sl
     const metaSeo = getMetaSeo({
         title: author.displayName,
         description: author.displayName,
-        image: getS3URL(author.avatarUrl || author.avatar),
+        image: getS3URL(author.avatarUrl || author.avatar, "24x24"),
         url: getLinkVietnamPage("organization/" + slug),
         type: "article",
         other: {

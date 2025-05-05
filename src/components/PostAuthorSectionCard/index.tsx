@@ -44,7 +44,7 @@ export const PostAuthorSectionCard = ({
             )}
             <div className="relative w-full overflow-hidden rounded-[8px]">
                 <img
-                    src={getS3URL(post.thumbUrl)}
+                    src={getS3URL(post.thumbUrl, isMobile ? "343x193" : "402x226")}
                     alt={post.title}
                     loading="lazy"
                     className={cn(
@@ -65,7 +65,7 @@ export const PostAuthorSectionCard = ({
                         <div className="absolute inset-0 flex items-center justify-center">
                             <PlayIcon
                                 className="text-white text-6xl opacity-75 cursor-pointer "
-                                onClick={() => dispatch(popupVideoLink({ open: true, link: getS3URL(post.thumbVideo) }))}
+                                onClick={() => dispatch(popupVideoLink({ open: true, link: getS3URL(post.thumbVideo, isMobile ? "343x193" : "402x226") }))}
                             />
                         </div>
                     </React.Fragment>
