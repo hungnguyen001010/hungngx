@@ -26,7 +26,7 @@ export async function generateMetadata({ params: { slug = "" } }: { params: { sl
         {
             title: detailEvent.title,
             description: detailEvent?.description || detailEvent?.content?.slice(0, 200) || detailEvent?.title,
-            image: getS3URL(detailEvent?.thumbUrl),
+            image: getS3URL(detailEvent?.thumbUrl, "640x360"),
             type: "article",
             other: {
                 "article:start_time": getDateSEO(detailEvent?.tsStart),

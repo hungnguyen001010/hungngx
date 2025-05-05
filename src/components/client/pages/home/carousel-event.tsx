@@ -22,10 +22,10 @@ const EventCalendarItem = ({ event }: { event: IEvent }) => {
         <div className="w-full min-w-[166px] md:min-w-[283px] max-w-[166px] md:max-w-[283px] mt-0 md:mt-[6px]">
             <div className="flex flex-col flex-items-center justify-between bg-white rounded-[7px] md:rounded-[12px] gap-2 md:gap-4">
                 <picture>
-                    <source srcSet={getS3URL(event.thumbUrl)} />
+                    <source srcSet={getS3URL(event.thumbUrl, isMobile ? "166x228" : "283x390")} />
                     <img
                         loading="lazy"
-                        src={getS3URL(event.thumbUrl)}
+                        src={getS3URL(event.thumbUrl, isMobile ? "166x228" : "283x390")}
                         alt={event.title}
                         className="cp-hover w-full h-[228px] md:h-[390px] object-cover rounded-[7px] md:rounded-[12px] cp-hover"
                         onClick={() => {
@@ -41,10 +41,10 @@ const EventCalendarItem = ({ event }: { event: IEvent }) => {
                     </h3>
                     <div className="w-full flex-items-center gap-2">
                         <picture>
-                            <source srcSet={getS3URL(event?.author?.avatarUrl)} />
+                            <source srcSet={getS3URL(event?.author?.avatarUrl, "24x24")} />
                             <img
                                 loading="lazy"
-                                src={getS3URL(event?.author?.avatarUrl)}
+                                src={getS3URL(event?.author?.avatarUrl, "24x24")}
                                 alt={event?.author?.displayName}
                                 className="min-w-6 min-h-6 w-6 h-6 bg-white rounded-[24px]"
                             />
@@ -58,7 +58,9 @@ const EventCalendarItem = ({ event }: { event: IEvent }) => {
                                 <span className="finter-caption">{event?.author?.displayName}</span>
                             </a>
                             <div className="bg-gray-400 rounded-[4px] w-1 min-w-1 h-1 min-h-1 sm-hidden"></div>
-                            <span className="font-inter-time min-w-[80px] text-gray-400" suppressHydrationWarning>{formatDate(event?.tsStart)}</span>
+                            <span className="font-inter-time min-w-[80px] text-gray-400" suppressHydrationWarning>
+                                {formatDate(event?.tsStart)}
+                            </span>
                         </div>
                     </div>
                 </div>
