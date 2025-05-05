@@ -22,7 +22,7 @@ import { IEvent } from "@/models/event";
 const HeroSectionEvent = ({ type, events }: { type: number; events: IEvent[] }) => {
     const settings = {
         dots: false,
-        infinite: true,
+        infinite: events.length > 1,
         speed: 500,
         slidesToShow: 1,
         slidesToScroll: 1,
