@@ -42,9 +42,9 @@ export default function OrganizationTitle({ author }: { author: IAuthor }) {
         <div className="w-full flex-col-center">
             <div className="flex-items-center flex-col justify-between gap-3 w-full md:max-w-[368px] py-6">
                 <picture>
-                    <source srcSet={getS3URL(author.avatarUrl)} />
+                    <source srcSet={getS3URL(author.avatarUrl, "128x128")} />
                     <img
-                        src={getS3URL(author.avatarUrl)}
+                        src={getS3URL(author.avatarUrl, "128x128")}
                         alt={author.displayName}
                         className="cp-hover bg-white border-[#EBEBEB] rounded-[120px] w-[120px] h-[120px] border-[1px]"
                     />

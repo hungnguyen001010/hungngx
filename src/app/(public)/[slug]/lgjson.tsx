@@ -28,7 +28,7 @@ const LDJson = ({ postDetail }: { postDetail: IPostDetail }) => {
             },
             headline: postDetail.title,
             image: {
-                url: getS3URL(postDetail.thumbUrl),
+                url: getS3URL(postDetail.thumbUrl, "640x360"),
                 "@context": "http://schema.org",
                 "@type": "ImageObject",
             },
@@ -36,7 +36,7 @@ const LDJson = ({ postDetail }: { postDetail: IPostDetail }) => {
             dateModified: new Date(postDetail.tsUpdated).toISOString(),
             author: {
                 name: postDetail?.author?.displayName,
-                url: getS3URL(postDetail?.author?.avatar || postDetail?.author?.avatarUrl),
+                url: getS3URL(postDetail?.author?.avatar || postDetail?.author?.avatarUrl, "24x24"),
                 "@context": "http://schema.org",
                 "@type": "Organization",
             },
