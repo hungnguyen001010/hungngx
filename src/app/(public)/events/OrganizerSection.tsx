@@ -32,11 +32,13 @@ const OrganizerItem = ({ organizer }: { organizer: IAuthor }) => {
 
     return (
         <div className="w-full min-w-[192px] md:min-w-[216px] max-w-[192px] md:max-w-[216px]">
-            <div className="flex flex-col flex-items-center justify-between bg-white rounded-[12px] px-4 py-6 gap-3">
+            <div
+                className="flex flex-col flex-items-center justify-between bg-white rounded-[12px] px-4 py-6 gap-3"
+            >
                 <picture>
-                    <source srcSet={getS3URL(organizer.avatarUrl, "128x128")} />
+                    <source srcSet={getS3URL(organizer.avatarUrl)} />
                     <img
-                        src={getS3URL(organizer.avatarUrl, "128x128")}
+                        src={getS3URL(organizer.avatarUrl)}
                         alt={organizer.displayName}
                         className="cp-hover bg-white border-[#EBEBEB] rounded-[88px] md:rounded-[120px] w-[88px] h-[88px] md:w-[120px] md:h-[120px] border-[0.73px] md:border-[1px]"
                         onClick={() => {

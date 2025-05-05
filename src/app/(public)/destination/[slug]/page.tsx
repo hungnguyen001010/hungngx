@@ -9,7 +9,6 @@ import { getSubmissions } from "@/modules/hpvn/get-hpvn";
 import { getLinkByLang, getLinkVietnamPage } from "@/utils/url-utils";
 import { getLang } from "@/utils/vlang";
 import LDJson from "./lgjson";
-import { Category } from "@mui/icons-material";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
     if (!slug) {
@@ -61,10 +60,7 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
     );
 
     return (
-        <LayoutMain
-            pageSidebar={category?.setting?.sidebar}
-            customHero={submissions && submissions.length > 0 ? <HeroSection submissions={submissions} /> : null}
-        >
+        <LayoutMain pageSidebar={category?.setting?.sidebar} customHero={submissions && submissions.length > 0 ? <HeroSection submissions={submissions} /> : null}>
             <LDJson destination={destination.destination} />
             <div className="w-full flex-center">
                 <div className="w-full max-w-[1192px]">

@@ -63,7 +63,7 @@ const EventListSection = () => {
                             cover={
                                 <img
                                     alt={event.title}
-                                    src={getS3URL(event.thumbUrl, "384x222")}
+                                    src={event.thumbUrl}
                                     className={`h-[222px] w-full object-cover cursor-pointer rounded-md`}
                                     onClick={() => {
                                         useOpen(MAP_WEB_DOMAIN.EVENTS, event.slug, "_self");
