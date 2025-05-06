@@ -8,6 +8,7 @@ import { getCategoryBySlug } from "@/modules/categories/get-category";
 import { getMetaSeo } from "@/utils/metaseo-utils";
 import { getLang } from "@/utils/vlang";
 import { getLinkByLang, getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
+import CategoryInfo from "./CategoryInfo";
 
 export async function generateMetadata() {
     const category = await getCategoryBySlug("figure");
@@ -40,6 +41,8 @@ export default async function Page({}) {
     const page = await getPageBySlug("figure");
     const category = await getCategoryBySlug("figure");
 
+    const post = await getPostByCategory(category.categoryId, 12);
+
     const topFigure = await getPostTopFigure(0, 17);
 
     const celebrities = await getTopFigure();
@@ -57,6 +60,9 @@ export default async function Page({}) {
                         <h2 className="text-center font-merr-body-1 cinfo">{category?.description}</h2>
                     </div>
                 </div>
+            </div>
+            <div className="w-full section-full flex-center ">
+                <CategoryInfo posts={post} category={category} categoryIds={[category.categoryId]} />
             </div>
             <ClientCommopment posts={topFigure} celebrities={celebrities} />
         </LayoutMain>

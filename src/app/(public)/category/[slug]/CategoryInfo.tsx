@@ -37,7 +37,7 @@ const CategoryInfo = ({ category, categoryIds, posts }: { category: ICategory; c
     }, [dispatch, posts]);
 
     return (
-        <div className="w-full max-w-[1192px]">
+        <div className="w-full flex-center">
             <section className="w-full p-4">
                 <h1 className="mt-5 text-center text-[#142A6C] font-merriweather text-3xl leading-[49.5px] font-bold">{category?.label}</h1>
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-y-10 md:gap-x-3">

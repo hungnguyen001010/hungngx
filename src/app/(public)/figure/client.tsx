@@ -16,7 +16,6 @@ export default function ClientCommopment({ posts, celebrities }: { posts: IPost[
         <div className="w-full section-full">
             <div className="w-full flex-center">
                 <div className="w-full flex flex-col justify-between gap-6 session-width">
-                
                     <ImageHero post={posts[0]} />
 
                     <ImageGrid posts={postFirst} />
