@@ -65,7 +65,7 @@ export const PostAuthorSectionCard = ({
                         <div className="absolute inset-0 flex items-center justify-center">
                             <PlayIcon
                                 className="text-white text-6xl opacity-75 cursor-pointer "
-                                onClick={() => dispatch(popupVideoLink({ open: true, link: getS3URL(post.thumbVideo, isMobile ? "343x193" : "402x226") }))}
+                                onClick={() => dispatch(popupVideoLink({ open: true, link: getS3URL(post.thumbVideo) }))}
                             />
                         </div>
                     </React.Fragment>
