@@ -165,6 +165,7 @@ export const VideoLive = () => {
                 title="TRỰC TIẾP: LỄ DUYỆT BINH KỶ NIỆM 80 NĂM NGÀY CHIẾN THẮNG TRONG CHIẾN TRANH VỆ QUỐC VĨ ĐẠI"
                 loading="lazy"
                 className="w-full border-none h-[450px] md:h-[600px]"
+                allowFullScreen
             />
         </div>
     );
