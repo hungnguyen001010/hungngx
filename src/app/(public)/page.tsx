@@ -1,7 +1,7 @@
 import NewsSectionHome from "@/layouts/original/components/NewsSectionHome";
 import { getPostByCategory, getPostByTag, getPostByTags } from "@/modules/pages/get-post";
 import React from "react";
-import { LayoutMain, NewsSection, VideoLive, VietnamStoreIframe } from "./layout";
+import { LayoutMain, NewsSection, VietnamStoreIframe } from "./layout";
 import CarouselEvent from "@/components/client/pages/home/carousel-event";
 import { getEvents, getEventTops } from "@/modules/events/get-event";
 import { getCategoryBySlug } from "@/modules/categories/get-category";
@@ -69,8 +69,6 @@ export default async function Home() {
                         <h1 className="text-center text-[#142A6C] font-merriweather text-3xl leading-[49.5px] font-bold">{page?.title}</h1>
                         <h2 className="font-merr-body-1 cinfo">{page?.description}</h2>
                     </div>
-                    <VideoLive />
-                    <NewsSection slug="dai-le-vesak-2025" type="tag" limit={30} />
                     <NewsSection slug="ky-nguyen-vuon-minh" type="tag" limit={30} />
                     <NewsSection slug="news" type="category" limit={30} tick={1} />
                     <NewsSection slug="political-activities" type="page" child={1} limit={30} />
