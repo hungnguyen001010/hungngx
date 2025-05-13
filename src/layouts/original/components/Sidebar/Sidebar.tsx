@@ -112,7 +112,6 @@ const Sidebar = ({
         if (pageSidebar.type == "CUSTOM") {
             const pageSidebarChild = pageSidebar?.custom?.children?.map(e => {
                 const childChildren = e?.children?.map(c => {
-                    console.log("childChildren", c.label, c.linkUrl, checkActiveDomain(c.domain, c.linkUrl));
 
                     return {
                         name: c.label,
@@ -124,7 +123,6 @@ const Sidebar = ({
                 });
 
                 const active = checkActiveDomain(e.domain, e.linkUrl) || childChildren?.find(e => e.active == true)?.active;
-                console.log("activ2", e.label, e.linkUrl, active);
 
                 return {
                     name: e.label,
@@ -138,8 +136,6 @@ const Sidebar = ({
 
             const activeMenu =
                 checkActiveDomain(pageSidebar?.custom?.domain, pageSidebar?.custom?.linkUrl) || pageSidebarChild?.find(e => e.active == true)?.active;
-
-            console.log("activeMenu", activeMenu);
 
             menuCustomSideMain = {
                 name: pageSidebar?.custom?.label,
