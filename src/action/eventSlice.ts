@@ -15,6 +15,7 @@ interface EventState {
     pageSize: number;
     date?: number | null;
     location?: string | null;
+    more?: boolean;
 }
 
 const initialState: EventState = {
@@ -27,6 +28,7 @@ const initialState: EventState = {
     pageSize: 6,
     date: 0,
     location: "",
+    more: true,
 };
 
 export const fetchEventsByDateAsync = createAsyncThunk<IEvent[], { date: number; page: number; pageSize: number; location: string }>(
@@ -52,7 +54,7 @@ export const fetchEventTopsAsync = createAsyncThunk<IEvent[], { date: number; pa
     },
 );
 
-export const fetchMoreEventsByDateAsync = createAsyncThunk<IEvent[], { date: number; page: number; pageSize: number }>(
+export const fetchMoreEventsByDateAsync = createAsyncThunk<IEvent[], { date: number; page: number; pageSize: number; more: true }>(
     "events/fetchMoreEventsByDateAsync",
     async ({ date, page, pageSize }, thunkApi) => {
         try {
@@ -95,9 +97,17 @@ const eventSlice = createSlice({
             })
             .addCase(fetchMoreEventsByDateAsync.fulfilled, (state, action) => {
                 state.statusMore = "succeeded";
-                state.events = [...state.events, ...action.payload];
-                state.page += 1;
+
+                if (action.meta.arg.more) {
+                    state.events = [...state.events, ...action.payload];
+                    state.page += 1;
+                } else {
+                    state.events = action.payload;
+                    state.page = action.meta.arg.page + 1;
+                }
+                state.more = action.payload.length != 0 && action.payload.length == action.meta.arg.pageSize;
             })
+
             .addCase(fetchMoreEventsByDateAsync.rejected, (state, action) => {
                 state.statusMore = "failed";
                 state.errorMore = action.error.message || null;

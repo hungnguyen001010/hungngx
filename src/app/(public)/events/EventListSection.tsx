@@ -23,6 +23,8 @@ const EventListSection = () => {
     const page = useSelector((state: RootState) => state.events.page);
     const pageSize = useSelector((state: RootState) => state.events.pageSize);
     const statusMore = useSelector((state: RootState) => state.events.statusMore);
+    const moreEvent = useSelector((state: RootState) => state.events.more);
+    const more = events?.length >= 12;
 
     const { t, useOpen, getLink } = useAuth();
 
@@ -30,8 +32,9 @@ const EventListSection = () => {
         dispatch(
             fetchMoreEventsByDateAsync({
                 date: 0,
-                page: page + 1,
+                page: page,
                 pageSize: pageSize,
+                more: true,
             }),
         );
     };
@@ -109,12 +112,12 @@ const EventListSection = () => {
                     </Col>
                 ))}
             </Row>
-            {page < 4 && (
+            {more && moreEvent && (
                 <Button
                     color="primary"
                     variant="filled"
                     className="px-4 py-2 rounded-md flex mx-auto justify-center mb-6"
-                    loading={statusMore === "loading"}
+                    loading={statusMore == "loading" || statusMore == "succeeded" || statusMore == "failed"}
                     onClick={handleFetchMoreItem}
                 >
                     {t("share.seen_more")}
