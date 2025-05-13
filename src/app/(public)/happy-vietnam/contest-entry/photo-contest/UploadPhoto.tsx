@@ -115,9 +115,7 @@ const UploadPhoto = ({
         customRequest: async (options: any) => {
             const { file, onSuccess, onError } = options;
             try {
-                console.log("asdas");
                 const thumbnailFile = await generateThumbnailFromImage(file);
-                console.log("asdasasd", thumbnailFile);
 
                 if (thumbnailFile == null) {
                     message.error("file upload failed!");

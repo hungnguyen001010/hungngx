@@ -46,6 +46,12 @@ export function getS3URL(url?: string, WH?: string): string {
         }
         return url.replace("happy/", NEXT_PUBLIC_S3_HAPPY_URL + "/happy/");
     }
+    if (url.startsWith("happy_tmp/")) {
+        if (NEXT_PUBLIC_VPHOTO_URL && NEXT_PUBLIC_S3_BUCKET && WH) {
+            return NEXT_PUBLIC_VPHOTO_URL + "/thumb/" + WH + "/" + NEXT_PUBLIC_S3_BUCKET + "/" + url;
+        }
+        return url.replace("happy_tmp/", NEXT_PUBLIC_S3_HAPPY_URL + "/happy_tmp/");
+    }
     if (url.startsWith("http")) {
         return url;
     }
