@@ -10,7 +10,7 @@ import { Button, Radio } from "antd";
 import { usePathname } from "next/navigation";
 import React from "react";
 import { Link } from "react-router-dom";
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 
 const MenuChild = ({ children, happyEvent }: { happyEvent: IHpvnEvent; children }) => {
     const { statusUser, useActionPermisson, profile, t, useOpen } = useAuth();
@@ -74,6 +74,7 @@ const MenuChild = ({ children, happyEvent }: { happyEvent: IHpvnEvent; children 
 const MenuContestEntry = ({ children, happyEvent }: { happyEvent: IHpvnEvent; children }) => {
     const pathname = usePathname();
     const dispatch = useAppDispatch();
+    const router = useRouter();
     const { statusUser, useActionPermisson, profile, t, useOpen } = useAuth();
 
     const getValueFromPath = (path: string) => {
@@ -91,24 +92,31 @@ const MenuContestEntry = ({ children, happyEvent }: { happyEvent: IHpvnEvent; ch
         );
     }
 
+    const handleTabChange = e => {
+        const value = e.target.value;
+        let subPath = "";
+
+        switch (value) {
+            case "Ảnh":
+                subPath = "/contest-entry/photo-contest";
+                break;
+            case "Video":
+                subPath = "/contest-entry/video-contest";
+                break;
+            case "Bộ ảnh":
+                subPath = "/contest-entry/photo-album-contest";
+                break;
+        }
+
+        router.push(`${MAP_WEB_DOMAIN.HAPPY.path}${subPath}`);
+    };
+
     return (
         <div className="flex flex-col items-center">
-            <Radio.Group defaultValue="Ảnh" value={getValueFromPath(pathname)} buttonStyle="solid">
-                <Radio.Button value="Ảnh">
-                    <LinkHref href="contest-entry/photo-contest" type={MAP_WEB_DOMAIN.HAPPY} target="_router">
-                        {t("thaonk.sub_photo")}
-                    </LinkHref>
-                </Radio.Button>
-                <Radio.Button value="Video">
-                    <LinkHref href="contest-entry/video-contest" type={MAP_WEB_DOMAIN.HAPPY} target="_router">
-                        {t("thaonk.sub_video")}
-                    </LinkHref>
-                </Radio.Button>
-                <Radio.Button value="Bộ ảnh">
-                    <LinkHref href="contest-entry/photo-album-contest" type={MAP_WEB_DOMAIN.HAPPY} target="_router">
-                        {t("thaonk.sub_album")}
-                    </LinkHref>
-                </Radio.Button>
+            <Radio.Group defaultValue="Ảnh" value={getValueFromPath(pathname)} buttonStyle="solid" onChange={handleTabChange}>
+                <Radio.Button value="Ảnh">{t("thaonk.sub_photo")}</Radio.Button>
+                <Radio.Button value="Video">{t("thaonk.sub_video")}</Radio.Button>
+                <Radio.Button value="Bộ ảnh">{t("thaonk.sub_album")}</Radio.Button>
             </Radio.Group>
             <MenuChild happyEvent={happyEvent}>{children}</MenuChild>
         </div>
