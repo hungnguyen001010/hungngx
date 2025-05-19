@@ -1,20 +1,18 @@
 import { GetListPostResponse, GetPostDetailResponse, GetPostSessionDetailResponse } from "@/app/interfaces/api-response/api-response";
 import { ListPostResponse } from "@/app/interfaces/api-response/api-success-response";
+import { DEFAULT_REVALIDATE } from "@/common/constant";
 import { IPostSession } from "@/models/post";
 import { getApiRequest } from "@/utils/make-api-request";
 import { getLang } from "@/utils/vlang";
 
-export const getPostBySlug = async (slug: string, isPreview?: string, sessions?: string[]) => {
-    const sessionIds = (sessions || []).map(value => `sessions=${value}`).join("&");
+export const getPostBySlug = async (slug: string, isPreview?: string) => {
     let isPreviewParam = isPreview == "true" ? `isPreview=${isPreview}` : "";
-    if (isPreviewParam && sessionIds) {
-        isPreviewParam = "&" + isPreviewParam;
-    }
-    const data = await getApiRequest<GetPostDetailResponse>("/page/" + slug + "?" + sessionIds + isPreviewParam, {
+    const data = await getApiRequest<GetPostDetailResponse>("/page/" + slug + "?" + isPreviewParam, {
         vLang: await getLang(),
         noCache: isPreview && isPreview.length > 0 ? true : false,
         next: {
             revalidate: 1800,
+            tags: ["all", "post", encodeURIComponent("/post-slug/" + slug)],
         },
     });
 
@@ -25,7 +23,7 @@ export const getPostBySlug = async (slug: string, isPreview?: string, sessions?:
     return data.data.newspage;
 };
 
-export const getPostSessionByPostId = async (postId: string, isPreview?: string, sessions?: string[]) => {
+export const getPostSessionByPostId = async (postId: string, slug: string, isPreview?: string, sessions?: string[]) => {
     const sessionIds = (sessions || []).map(value => `sessions=${value}`).join("&");
     let isPreviewParam = isPreview == "true" ? `isPreview=${isPreview}` : "";
     if (isPreviewParam && sessionIds) {
@@ -35,7 +33,8 @@ export const getPostSessionByPostId = async (postId: string, isPreview?: string,
         vLang: await getLang(),
         noCache: isPreview && isPreview.length > 0 ? true : false,
         next: {
-            revalidate: 1800,
+            revalidate: DEFAULT_REVALIDATE,
+            tags: ["all", "post", "/post-slug/" + slug],
         },
     });
 
@@ -46,12 +45,18 @@ export const getPostSessionByPostId = async (postId: string, isPreview?: string,
     return data.data.sessions;
 };
 
-export const getPostByCategory = async (cateogryId: string, limit: number = 500, child: number = 0) => {
-    if (!cateogryId) {
+export const getPostByCategory = async (categoryId: string, limit: number = 500, child: number = 0) => {
+    if (!categoryId) {
         return [];
     }
     limit = limit < 500 ? limit : 500;
-    const data = await getApiRequest<GetListPostResponse>(`/page/category/${cateogryId}?limit=${limit}`, { vLang: await getLang() });
+    const data = await getApiRequest<GetListPostResponse>(`/page/category/${categoryId}?limit=${limit}`, {
+        vLang: getLang(),
+        next: {
+            revalidate: DEFAULT_REVALIDATE,
+            tags: ["all", "category", "/category/" + categoryId],
+        },
+    });
 
     if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {
         return [];
@@ -60,12 +65,12 @@ export const getPostByCategory = async (cateogryId: string, limit: number = 500,
 };
 
 export const getPostByCategoryAndChild = async (
-    cateogryId: string,
+    categoryId: string,
     limit: number = 500,
     child: number = 0,
     tick: number = undefined,
 ): Promise<GetListPostResponse> => {
-    if (!cateogryId) {
+    if (!categoryId) {
         return {} as GetListPostResponse;
     }
     limit = limit < 500 ? limit : 500;
@@ -76,7 +81,13 @@ export const getPostByCategoryAndChild = async (
         param = "&tick=" + tick;
     }
 
-    const data = await getApiRequest<GetListPostResponse>(`/page/category/${cateogryId}?limit=${limit}&child=${child}${param}`, { vLang: await getLang() });
+    const data = await getApiRequest<GetListPostResponse>(`/page/category/${categoryId}?limit=${limit}&child=${child}${param}`, {
+        vLang: getLang(),
+        next: {
+            revalidate: DEFAULT_REVALIDATE,
+            tags: ["all", "category", "/category/" + categoryId],
+        },
+    });
 
     if (!data || data.error != 0 || !data.data || !data.data) {
         return {} as GetListPostResponse;
@@ -109,7 +120,11 @@ export const getPostByCategories = async (categories: string[], limit: number = 
     const paramNotIds = notIds && notIds.length > 0 ? "&" + notIds.map(value => `notIds=${value}`).join("&") : "";
 
     const data = await getApiRequest<GetListPostResponse>(`/page/category/multi?${ids}${paramNotIds}&page=${page}&limit=${limit}${param}`, {
-        vLang: await getLang(),
+        vLang: getLang(),
+        next: {
+            revalidate: DEFAULT_REVALIDATE,
+            tags: ["all", "category"].concat(categories.map(value => `/category/${value}`)),
+        },
     });
 
     if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {
@@ -123,7 +138,13 @@ export const getPostByTag = async (tagId: string, limit: number = 10) => {
         return [];
     }
     limit = limit < 48 ? limit : 48;
-    const data = await getApiRequest<GetListPostResponse>(`/page/tag/${tagId}?limit=${limit}`, { vLang: await getLang() });
+    const data = await getApiRequest<GetListPostResponse>(`/page/tag/${tagId}?limit=${limit}`, {
+        vLang: getLang(),
+        next: {
+            revalidate: DEFAULT_REVALIDATE,
+            tags: ["all", "tag", "/tag/" + tagId],
+        },
+    });
 
     if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {
         return [];
@@ -136,7 +157,13 @@ export const getPostByTagAndChild = async (tagId: string, limit: number = 10): P
         return {} as GetListPostResponse;
     }
     limit = limit < 48 ? limit : 48;
-    const data = await getApiRequest<GetListPostResponse>(`/page/tag/${tagId}?limit=${limit}`, { vLang: await getLang() });
+    const data = await getApiRequest<GetListPostResponse>(`/page/tag/${tagId}?limit=${limit}`, {
+        vLang: getLang(),
+        next: {
+            revalidate: DEFAULT_REVALIDATE,
+            tags: ["all", "tag", "/tag/" + tagId],
+        },
+    });
 
     if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {
         return {} as GetListPostResponse;
@@ -150,7 +177,13 @@ export const getPostByTags = async (tags: string[], limit: number = 10, notIds: 
 
     const paramNotIds = notIds && notIds.length > 0 ? "&" + notIds.map(value => `notIds=${value}`).join("&") : "";
 
-    const data = await getApiRequest<GetListPostResponse>(`/page/tag/multi?${ids}${paramNotIds}&page=0&limit=${limit}`, { vLang: await getLang() });
+    const data = await getApiRequest<GetListPostResponse>(`/page/tag/multi?${ids}${paramNotIds}&page=0&limit=${limit}`, {
+        vLang: getLang(),
+        next: {
+            revalidate: DEFAULT_REVALIDATE,
+            tags: ["all", "tag"].concat(tags.map(value => `/tag/${value}`)),
+        },
+    });
 
     if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {
         return [];
@@ -162,7 +195,13 @@ export const getPostByAuthor = async (author: string, limit: number = 10, notIds
 
     const paramNotIds = notIds && notIds.length > 0 ? "&" + notIds.map(value => `notIds=${value}`).join("&") : "";
 
-    const data = await getApiRequest<GetListPostResponse>(`/page/author/${author}?page=0&limit=${limit}${paramNotIds}`, { vLang: await getLang() });
+    const data = await getApiRequest<GetListPostResponse>(`/page/author/${author}?page=0&limit=${limit}${paramNotIds}`, {
+        vLang: getLang(),
+        next: {
+            revalidate: DEFAULT_REVALIDATE,
+            tags: ["all", "author", "/author/" + author],
+        },
+    });
 
     if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {
         return [];
@@ -174,7 +213,13 @@ export const getPostByAuthorId = async (authorId: number, limit: number = 10, no
     limit = limit < 48 ? limit : 48;
     const paramNotIds = notIds && notIds.length > 0 ? "&" + notIds.map(value => `notIds=${value}`).join("&") : "";
 
-    const data = await getApiRequest<GetListPostResponse>(`/page/author/id/${authorId}?page=0&limit=${limit}${paramNotIds}`, { vLang: await getLang() });
+    const data = await getApiRequest<GetListPostResponse>(`/page/author/id/${authorId}?page=0&limit=${limit}${paramNotIds}`, {
+        vLang: getLang(),
+        next: {
+            revalidate: DEFAULT_REVALIDATE,
+            tags: ["all", "author", "/author/" + authorId],
+        },
+    });
 
     if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {
         return [];
@@ -239,6 +284,7 @@ export const getPostAll = async (
         noCache: cacheTime <= 0 ? true : false,
         next: {
             revalidate: cacheTime,
+            tags: ["all", "post", "post-all"],
         },
     });
 

@@ -7,6 +7,7 @@ import {
 } from "@/app/interfaces/api-response/api-response";
 import { ListEventResponse, ListUserResponse } from "@/app/interfaces/api-response/api-success-response";
 import { UserInfoType } from "@/app/interfaces/types";
+import { DEFAULT_REVALIDATE } from "@/common/constant";
 import { IAuthor } from "@/models/author";
 import { getApiRequest } from "@/utils/make-api-request";
 import { getLang } from "@/utils/vlang";
@@ -23,9 +24,15 @@ export const getAuthorById = async (id: string) => {
 };
 
 export const getAuthorByUsername = async (username: string) => {
-    const lang = await getLang();
+    const lang = getLang();
 
-    const data = await getApiRequest<GetAuthorResponse>(`/user/author/${username}`, { vLang: lang });
+    const data = await getApiRequest<GetAuthorResponse>(`/user/author/${username}`, {
+        vLang: lang,
+        next: {
+            revalidate: DEFAULT_REVALIDATE,
+            tags: ["all", "author", "/author/" + username],
+        },
+    });
 
     if (!data || !data.success || !data.data) {
         return null;

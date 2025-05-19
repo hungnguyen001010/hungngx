@@ -3,6 +3,7 @@ import { Data } from "@react-google-maps/api";
 export const TOKEN_COOKIE_NAME = "vietnam-token";
 export const LANG_COOKIE_NAME = "vLang";
 export const DEFAULT_LANG = "vi";
+export const DEFAULT_REVALIDATE = 300;
 
 export const PUBLIC_DOMAIN = process.env.NEXT_PUBLIC_WEB_DOMAIN || "https://www.vietnam.vn";
 

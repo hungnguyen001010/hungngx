@@ -30,7 +30,8 @@ export const makeApiRequest = async <T>(endpoint: string, options: ApiRequestOpt
   if (process.env.NODE_ENV !== 'development') {
     if (!cache && !next && !noCache) {
       next = {
-        revalidate: 300
+        revalidate: 300,
+        tags: ["all"]
       }
     }
   }

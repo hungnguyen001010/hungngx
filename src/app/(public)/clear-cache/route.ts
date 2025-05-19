@@ -10,6 +10,7 @@ export async function GET(req: Request) {
         tags.forEach(tag => revalidateTag(tag));
     } else {
         revalidatePath("/"); // Xóa cache toàn bộ trang
+        revalidateTag("all");
         console.log('xoa all path')
     }
 
