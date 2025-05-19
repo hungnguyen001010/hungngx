@@ -6,7 +6,7 @@ import { getApiRequest } from "@/utils/make-api-request";
 import { getLang } from "@/utils/vlang";
 
 export const getPostBySlug = async (slug: string, isPreview?: string) => {
-    let isPreviewParam = isPreview == "true" ? `isPreview=${isPreview}` : "";
+    const isPreviewParam = isPreview == "true" ? `isPreview=${isPreview}` : "";
     const data = await getApiRequest<GetPostDetailResponse>("/page/" + slug + "?" + isPreviewParam, {
         vLang: await getLang(),
         noCache: isPreview && isPreview.length > 0 ? true : false,
