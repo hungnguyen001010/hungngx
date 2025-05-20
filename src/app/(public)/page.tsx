@@ -69,7 +69,6 @@ export default async function Home() {
                         <h1 className="text-center text-[#142A6C] font-merriweather text-3xl leading-[49.5px] font-bold">{page?.title}</h1>
                         <h2 className="font-merr-body-1 cinfo">{page?.description}</h2>
                     </div>
-                    <NewsSection slug="135-nam-ngay-sinh-chu-tich-ho-chi-minh" type="tag" limit={30} />
                     <NewsSection slug="ky-nguyen-vuon-minh" type="tag" limit={30} />
                     <NewsSection slug="news" type="category" limit={30} tick={1} />
                     <NewsSection slug="political-activities" type="page" child={1} limit={30} />
