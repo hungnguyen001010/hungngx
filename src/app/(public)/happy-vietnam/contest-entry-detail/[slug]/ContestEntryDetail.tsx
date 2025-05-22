@@ -76,7 +76,7 @@ function SubmissionResource({ type, resources }: { type: string; resources: ISub
         return <video src={getS3URL(resources?.[0]?.resourceId)} poster={getS3URL(resources?.[0]?.thumpId)} className="w-full" controls />;
     }
     if (type == "PHOTO") {
-        return <img loading="lazy" alt={getS3URL(resources?.[0]?.resourceId)} src={getS3URL(resources?.[0]?.resourceId)} className="w-full" />;
+        return <img loading="lazy" alt={getS3URL(resources?.[0]?.thumpId)} src={getS3URL(resources?.[0]?.thumpId)} className="w-full" />;
     }
     if (type == "PHOTO_ALBUM") {
         return resources?.map((id, idx) => {

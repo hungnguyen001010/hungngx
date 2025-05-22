@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo } from "react";
 import { Form, Input, Button, Select, Row, Typography, Col, message } from "antd";
 import { Content } from "antd/es/layout/layout";
 import UploadPhotoCollection from "./UploadPhotoCollection";
@@ -29,6 +29,8 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const province = Form.useWatch("province", form);
 
     const [resetPhotoCollection, setResetPhotoCollection] = React.useState(false);
+    const [loading, setLoading] = React.useState(false);
+
     const { t, lang } = useAuth();
 
     const defaultCountry = "vn";
@@ -36,48 +38,57 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const isVN = !country || country === defaultCountry;
 
     const onFinish = async (values: any) => {
-        console.log("Success:", values);
-        if (values.resources?.length < 2 || !values.resources?.[0]?.resource || !values.resources?.[1]?.resource) {
-            message.error("Phải có ảnh đại diện và ít nhất 1 ảnh dự thi");
-            throw new Error("Phải có ảnh đại diện và ít nhất 1 ảnh dự thi");
-        }
-        const response = await postContestEntryClient(
-            {
-                title: values.title,
-                type: values.type,
-                content: values.introduction,
-                data: {
-                    resources:
-                        values.resources?.map(e => {
-                            return {
-                                resourceId: e.resource?.resourceId,
-                                thumpId: e.thump?.resourceId,
-                                desc: e.desc,
-                            };
-                        }) || [],
+        try {
+            setLoading(true);
+            console.log("Success:", values);
+            if (values.resources?.length < 2 || !values.resources?.[0]?.resource || !values.resources?.[1]?.resource) {
+                message.error("Phải có ảnh đại diện và ít nhất 1 ảnh dự thi");
+                throw new Error("Phải có ảnh đại diện và ít nhất 1 ảnh dự thi");
+            }
+            const response = await postContestEntryClient(
+                {
+                    title: values.title,
+                    type: values.type,
+                    content: values.introduction,
+                    data: {
+                        resources:
+                            values.resources?.map(e => {
+                                return {
+                                    resourceId: e.resource?.resourceId,
+                                    thumpId: e.thump?.resourceId,
+                                    desc: e.desc,
+                                };
+                            }) || [],
+                    },
+                    location: values.country && values.country != defaultCountry ? values.country : values.province,
+                    country: values.country,
+                    province: values.province,
+                    district: values.district,
+                    address: values.address,
+                    orgType: values.unit,
                 },
-                location: values.country && values.country != defaultCountry ? values.country : values.province,
-                country: values.country,
-                province: values.province,
-                district: values.district,
-                address: values.address,
-                orgType: values.unit,
-            },
-            happyEvent.slug,
-        );
+                happyEvent.slug,
+            );
 
-        // Kiểm tra nếu phản hồi lỗi
-        if (!response) {
-            throw new Error("Có lỗi xảy ra!");
+            // Kiểm tra nếu phản hồi lỗi
+            if (!response) {
+                throw new Error("Có lỗi xảy ra!");
+            }
+
+            message.success("Dự thi thành công!");
+
+            form.resetFields();
+
+            // form.resetFields();
+            // setResetPhotoCollection(true);
+            // setTimeout(() => setResetPhotoCollection(false), 0);
+        } catch (error) {
+            // Hiển thị thông báo lỗi
+            message.error(error.message || "Có lỗi xảy ra trong quá trình gửi!");
+            console.error("Error:", error);
+        } finally {
+            setLoading(false);
         }
-
-        message.success("Dự thi thành công!");
-
-        form.resetFields();
-
-        // form.resetFields();
-        // setResetPhotoCollection(true);
-        // setTimeout(() => setResetPhotoCollection(false), 0);
     };
 
     const onFinishFailed = (errorInfo: any) => {
@@ -251,7 +262,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                         </Col>
                     </Row>
                     <Form.Item className="text-right">
-                        <Button type="primary" htmlType="submit" className="text-white bg-primary">
+                        <Button type="primary" htmlType="submit" className="text-white bg-primary" loading={loading}>
                             {t("share.submit")}
                         </Button>
                     </Form.Item>

@@ -79,7 +79,7 @@ const initialState: SubmissionState = {
     search: {
         location: "",
         type: "PHOTO",
-        sort: "day",
+        sort: "random",
         order: "desc",
         text: "",
         eventId: "9de21a8a328d41dda9db54415ebee696",

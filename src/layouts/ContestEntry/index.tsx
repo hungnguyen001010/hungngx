@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import { Form, Input, Button, Upload, Select, Row, Typography, Col, message } from "antd";
 import { Content } from "antd/es/layout/layout";
 import { postContestEntryClient } from "@/modules/hpvn/post-contest-entry-client";
@@ -26,6 +26,7 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
     const [form] = Form.useForm();
     const country = Form.useWatch("country", form);
     const province = Form.useWatch("province", form);
+    const [loading, setLoading] = useState(false);
 
     const defaultCountry = "vn";
 
@@ -34,6 +35,7 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
     const { t, lang } = useAuth();
     const onFinish = async (values: any) => {
         try {
+            setLoading(true);
             if (
                 !values.resources ||
                 !values.resources[0] ||
@@ -43,7 +45,7 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
                 !values.resources[0].resource.resourceId ||
                 !values.resources[0].thump.resourceId
             ) {
-                throw new Error("Vui lòng chọn ảnh upload!");
+                throw new Error("Vui lòng chọn nội dung upload!");
             }
             // Gửi dữ liệu lên server
             const response = await postContestEntryClient(
@@ -81,6 +83,8 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
             // Hiển thị thông báo lỗi
             message.error(error.message || "Có lỗi xảy ra trong quá trình gửi!");
             console.error("Error:", error);
+        } finally {
+            setLoading(false);
         }
     };
 
@@ -242,7 +246,7 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
                         </Col>
                     </Row>
                     <Form.Item className="text-right">
-                        <Button type="primary" htmlType="submit" className="text-white bg-primary">
+                        <Button type="primary" htmlType="submit" className="text-white bg-primary" loading={loading}>
                             {t("share.submit")}
                         </Button>
                     </Form.Item>

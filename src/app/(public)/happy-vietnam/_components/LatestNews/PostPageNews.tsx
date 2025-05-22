@@ -110,7 +110,7 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
                         <img
                             loading="lazy"
                             alt={getS3URL(submission.data.resources?.[0]?.thumpId)}
-                            src={getS3URL(submission.data.resources?.[0]?.resourceId)}
+                            src={getS3URL(submission.data.resources?.[0]?.thumpId)}
                             className="w-full"
                         />
                     )}
