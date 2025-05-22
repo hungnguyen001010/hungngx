@@ -83,7 +83,7 @@ const initialState: SubmissionState = {
         order: "desc",
         text: "",
         eventId: "9de21a8a328d41dda9db54415ebee696",
-        random: 0,
+        random: Math.floor(Math.random() * 9),
     },
     submissionModel: {
         open: false,
