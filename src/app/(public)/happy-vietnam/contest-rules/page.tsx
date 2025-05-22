@@ -11,6 +11,9 @@ export async function generateMetadata({ params: { slug = "" } }: { params: { sl
         ...metaSeo,
     };
 }
+function removeInternalLinks(html: string): string {
+    return html.replace(/<a\s+[^>]*href="\/[^"]*"[^>]*>(.*?)<\/a>/gi, "$1");
+}
 
 export default async function Page({ params: { slug = "" } }: { params: any }) {
     const post = await getPostBySlug("the-le-cuoc-thi-anh-video-viet-nam-hanh-phuc-happy-vietnam-2025");
@@ -31,7 +34,7 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
                     {/* Nội dung bài viết */}
                     <div className="w-full">
                         <span className="block ant-typography font-semibold leading-5 text-blue-950 mb-4">{post?.description}</span>
-                        <div dangerouslySetInnerHTML={{ __html: post?.layout?.content }} />
+                        <div dangerouslySetInnerHTML={{ __html: removeInternalLinks(post?.layout?.content || "") }} />
                     </div>
                 </div>
             </div>
