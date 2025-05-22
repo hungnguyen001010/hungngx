@@ -94,7 +94,9 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
             return;
         }
         if (profile && profile.displayName) {
-            dispatch(fetchSubmissionsAsync({ search: { ...search, eventId: "", authorId: profile.userId + "" }, page: 0, pageSize: 6, more: false }));
+            dispatch(
+                fetchSubmissionsAsync({ search: { ...search, eventId: "", sort: "day", authorId: profile.userId + "" }, page: 0, pageSize: 6, more: false }),
+            );
         }
     }, [statusUser, search, profile, dispatch]);
 
