@@ -12,11 +12,13 @@ export async function generateMetadata({ params: { slug = "" } }: { params: { sl
     }
     const submission = await getSubmissionBySlug(slug);
 
+    console.log("sub", submission);
+
     if (!submission) {
         return getMetaSeo();
     }
     const metaSeo = getMetaSeo({
-        title: "Tác phẩm " + submission.title + " - " + "Happy Vietnam 2024 - Vietnam.vn",
+        title: "Tác phẩm " + submission.title + " - " + "Happy Vietnam 2025 - Vietnam.vn",
         description: submission.title,
         image: getS3URL(submission?.data?.resources?.[0]?.thumpId),
     });

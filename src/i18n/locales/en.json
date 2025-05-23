@@ -408,6 +408,7 @@
         "last": ""
     },
     "tund": {
+        "mysubmit": "My submission",
         "data": "Data",
         "help": "Help",
         "send_feedback": "Send feedback",

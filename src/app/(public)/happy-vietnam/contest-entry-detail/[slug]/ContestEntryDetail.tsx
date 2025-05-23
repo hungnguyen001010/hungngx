@@ -113,6 +113,7 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
 
     const handleShareLinkClick = (linkDetail: string) => {
         dispatch(postShareLinkSubmissionAsync({ id: submission.submissionId }));
+        usePopupShareLink(linkDetail);
     };
     const handleVoteClick = (vote: boolean) => {
         useActionPermisson("", () => postVoteSubmissionAsync({ id: submission.submissionId, vote: vote }));
@@ -240,7 +241,7 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
                                                 : "2025")
                                         }
                                     />
-                                    <Row className="grid grid-cols-3" gutter={16}>
+                                    <Row justify="space-between" align="middle" gutter={[8, 8]} className="mt-2">
                                         <Col className="flex-center">
                                             <Button
                                                 style={{ color: submission?.voted ? "#1D4ED8" : "inherit" }}
@@ -249,17 +250,6 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
                                                 onClick={() => handleVoteClick(!submission?.voted)}
                                             >
                                                 {submission.voteCounter || 0} {t("thaonk.vote")}
-                                            </Button>
-                                        </Col>
-                                        <Col className="flex-center">
-                                            <Button
-                                                onClick={() => {
-                                                    dispatch(setPopupSubmission({ open: true, submission: submission }));
-                                                }}
-                                                icon={<CommentOutlined />}
-                                                type="text"
-                                            >
-                                                {submission.commentCounter || 0} {t("thaonk.comment")}
                                             </Button>
                                         </Col>
                                         <Col className="flex-center">

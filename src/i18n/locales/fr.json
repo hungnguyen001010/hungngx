@@ -414,6 +414,7 @@
         "write_brief": "Write a brief introduction about this artwork"
     },
     "tund": {
+        "mysubmit": "Ma soumission",
         "data": "Données",
         "help": "Aide",
         "send_feedback": "Envoyer des commentaires",
