@@ -39,6 +39,7 @@ interface SubmissionState {
     more: boolean;
     voteIds: Record<string, boolean>;
     shareIds: Record<string, boolean>;
+    searchStatus: IStatus;
     search: ISubmissionSearch;
     submissionModel: {
         open: boolean;
@@ -76,6 +77,7 @@ const initialState: SubmissionState = {
             submissions: [],
         },
     },
+    searchStatus: 'init',
     search: {
         location: "",
         type: "PHOTO",
@@ -200,6 +202,19 @@ const happySlice = createSlice({
             state.submissions = [];
             state.page = 0;
             state.search = { ...action.payload };
+            if (state.search) {
+                if (state.search?.sort == "random") {
+                    state.search.random = new Date().getTime() % 10000;
+                } else {
+                    state.search.random = 0;
+                }
+            }
+        },
+        initSearchSubmissions: (state, action) => {
+            state.submissions = [];
+            state.page = 0;
+            state.search = { ...action.payload };
+            state.searchStatus = 'succeeded'
             if (state.search) {
                 if (state.search?.sort == "random") {
                     state.search.random = new Date().getTime() % 10000;
@@ -359,5 +374,5 @@ const happySlice = createSlice({
     },
 });
 
-export const { reSetSubmissions, setPopupSubmission } = happySlice.actions;
+export const { initSearchSubmissions, reSetSubmissions, setPopupSubmission } = happySlice.actions;
 export default happySlice;

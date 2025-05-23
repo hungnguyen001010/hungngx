@@ -3,18 +3,14 @@
 import React, { useEffect, useState } from "react";
 import { Input, Select, Button, Radio, SelectProps } from "antd";
 import { SearchOutlined, FilterOutlined, CheckOutlined, ArrowUpOutlined } from "@ant-design/icons";
-import Title from "antd/es/typography/Title";
 import PostPage from "../_components/LatestNews/PostPageNews";
 import { BarsArrowDownIcon, BarsArrowUpIcon } from "@heroicons/react/24/outline";
 import { RootState, useAppDispatch } from "@/store/store";
 import { useSelector } from "react-redux";
-import { fetchSubmissionsAsync, reSetSubmissions } from "@/action/happySlice";
+import { fetchSubmissionsAsync, initSearchSubmissions, reSetSubmissions } from "@/action/happySlice";
 import LoadingData from "@/components/LoadingData";
 import { LOCATION_OPTIONS } from "@/common/options";
 import EmptyData from "@/components/EmptyData";
-import { ISubmission, ISubmissionSearch } from "@/models/submission";
-import { AsyncThunkAction, ThunkDispatch } from "@reduxjs/toolkit";
-import { UnknownAction } from "redux";
 import { useAuth } from "@/providers/auth";
 import { IHpvnEvent } from "@/models/hpvn";
 
@@ -87,16 +83,22 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const dispatch = useAppDispatch();
     const pageSize = useSelector((state: RootState) => state.happy.pageSize);
     const search = useSelector((state: RootState) => state.happy.search);
+    const searchStatus = useSelector((state: RootState) => state.happy.searchStatus);
     const [text, setText] = useState<string>("");
     const { statusUser, t, profile, useActionPermisson } = useAuth();
+
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {
             return;
         }
         if (profile && profile.displayName) {
-            dispatch(fetchSubmissionsAsync({ search: { ...search, eventId: "", authorId: profile.userId + "" }, page: 0, pageSize: 6, more: false }));
+            if (searchStatus == "init") {
+                dispatch(initSearchSubmissions({ ...search, sort: "day", eventId: "", authorId: profile.userId + "" }));
+            } else {
+                dispatch(fetchSubmissionsAsync({ search: { ...search, eventId: "", authorId: profile.userId + "" }, page: 0, pageSize: 6, more: false }));
+            }
         }
-    }, [statusUser, search, profile, dispatch]);
+    }, [statusUser, search, searchStatus, profile, dispatch]);
 
     const handleFindText = () => {
         dispatch(reSetSubmissions({ ...search, text: text }));
