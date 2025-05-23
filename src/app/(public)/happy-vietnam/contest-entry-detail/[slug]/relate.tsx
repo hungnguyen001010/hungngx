@@ -91,7 +91,7 @@ const RelatedSubmissions = ({ submission }) => {
                         </div>
                     ))}
             </div>
-            {visiblePosts < pageSize && (
+            {visiblePosts < relatedSubmissions.length && (
                 <Button color="primary" variant="filled" className="px-4 py-2 rounded-md flex mx-auto justify-center mt-5" onClick={handleLoadMore}>
                     {t("share.seen_more")}
                 </Button>
