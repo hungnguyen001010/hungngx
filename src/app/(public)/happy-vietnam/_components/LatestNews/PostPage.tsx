@@ -47,8 +47,6 @@ const PostPage = (props: IPostPage) => {
     };
     const linkDetail = getLinkSubmissionDetail(submission?.submissionId);
 
-    console.log("submission", submission);
-
     const copyLink = (url: string) => {
         message.success("Copy thành công");
         navigator.clipboard.writeText(url);
