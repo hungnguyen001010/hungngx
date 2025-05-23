@@ -10,12 +10,13 @@ import { useSelector } from "react-redux";
 import { formatDate, getCountryList, getFullDate } from "@/utils/dayutils";
 import { getLabelLocation, getLabelOriType, LOCATION_OPTIONS } from "@/common/options";
 import ActionBar from "@/app/(public)/_components/ActionBar";
-import { fetchSubmissionBySlugAsync, postShareLinkSubmissionAsync } from "@/action/happySlice";
+import { fetchSubmissionBySlugAsync, postShareLinkSubmissionAsync, postVoteSubmissionAsync, setPopupSubmission } from "@/action/happySlice";
 import { popupShareLink } from "@/action/popupModalSlice";
 import { getLinkSubmissionDetail, getS3URL } from "@/utils/url-utils";
-import { Button, Tooltip, Typography } from "antd";
+import { Button, Col, Row, Tooltip, Typography } from "antd";
 import PostComment from "@/components/PostComment/PostComment";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
+import { CommentOutlined, LikeOutlined, ShareAltOutlined } from "@ant-design/icons";
 const { Title, Paragraph, Text, Link } = Typography;
 
 const AuthorPost = ({ submission }: { submission: ISubmission }) => {
@@ -101,7 +102,7 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
     const records = useSelector((state: RootState) => state.comment.records);
     const submission = useSelector((state: RootState) => state.happy.submissionModel.submission) || submissionServer;
     const commentCount = records[submissionServer?.submissionId]?.commentCounter || 0;
-    const { statusUser, t, lang, getLink } = useAuth();
+    const { useActionPermisson, usePopupShareLink, getLink, t, lang, statusUser } = useAuth();
 
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {
@@ -112,6 +113,9 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
 
     const handleShareLinkClick = (linkDetail: string) => {
         dispatch(postShareLinkSubmissionAsync({ id: submission.submissionId }));
+    };
+    const handleVoteClick = (vote: boolean) => {
+        useActionPermisson("", () => postVoteSubmissionAsync({ id: submission.submissionId, vote: vote }));
     };
 
     const linkDetail = getLink(MAP_WEB_DOMAIN.SUBMISSION, submission?.submissionId, "_blank");
@@ -236,6 +240,34 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
                                                 : "2025")
                                         }
                                     />
+                                    <Row className="grid grid-cols-3" gutter={16}>
+                                        <Col className="flex-center">
+                                            <Button
+                                                style={{ color: submission?.voted ? "#1D4ED8" : "inherit" }}
+                                                icon={<LikeOutlined style={{ color: submission?.voted ? "#1D4ED8" : "inherit" }} />}
+                                                type="text"
+                                                onClick={() => handleVoteClick(!submission?.voted)}
+                                            >
+                                                {submission.voteCounter || 0} {t("thaonk.vote")}
+                                            </Button>
+                                        </Col>
+                                        <Col className="flex-center">
+                                            <Button
+                                                onClick={() => {
+                                                    dispatch(setPopupSubmission({ open: true, submission: submission }));
+                                                }}
+                                                icon={<CommentOutlined />}
+                                                type="text"
+                                            >
+                                                {submission.commentCounter || 0} {t("thaonk.comment")}
+                                            </Button>
+                                        </Col>
+                                        <Col className="flex-center">
+                                            <Button icon={<ShareAltOutlined />} type="text" onClick={() => handleShareLinkClick(linkDetail)}>
+                                                {submission.sharedCounter || 0} {t("thaonk.share")}
+                                            </Button>
+                                        </Col>
+                                    </Row>
                                     <PostComment
                                         postId={submission?.submissionId}
                                         type={"SUBMISSION"}

@@ -27,11 +27,13 @@ const PhotoNewHappy = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const { statusUser, t, useOpen } = useAuth();
     const submissions = useSelector((state: RootState) => state.happy.home["NEW"])?.submissions;
 
+    console.log("submissions", submissions);
+
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {
             return;
         }
-        dispatch(fetchSubmissionsHomeAsync({ type: "NEW", pageSize: 4, eventId: happyEvent?.eventId == "b947611fcc2f41d28c6770428aae4c67" ? "" : happyEvent.eventId }));
+        dispatch(fetchSubmissionsHomeAsync({ type: "NEW", pageSize: 4, eventId: happyEvent?.eventId }));
     }, [statusUser, dispatch, happyEvent]);
 
     if (status == "loading" || status == "init") {

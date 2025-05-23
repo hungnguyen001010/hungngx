@@ -6,7 +6,7 @@ import { LikeOutlined, CommentOutlined, ShareAltOutlined, LinkOutlined } from "@
 import { ISubmission } from "@/models/submission";
 import { formatDate, getCountryList, getFullDate } from "@/utils/dayutils";
 import { getLinkSubmissionDetail, getS3URL } from "@/utils/url-utils";
-import { getLabelLocation, LOCATION_OPTIONS } from "@/common/options";
+import { getLabelLocation, getLabelOriType, LOCATION_OPTIONS } from "@/common/options";
 import { useAuth } from "@/providers/auth";
 import { postShareLinkSubmissionAsync, postVoteSubmissionAsync } from "@/action/happySlice";
 import { RootState, useAppDispatch } from "@/store/store";
@@ -46,6 +46,8 @@ const PostPage = (props: IPostPage) => {
         usePopupShareLink(linkDetail);
     };
     const linkDetail = getLinkSubmissionDetail(submission?.submissionId);
+
+    console.log("submission", submission);
 
     const copyLink = (url: string) => {
         message.success("Copy thành công");
@@ -127,7 +129,7 @@ const PostPage = (props: IPostPage) => {
                             {t("share.capture_at")}: <Text className="font-normal">{getAddress()}</Text>
                         </Title>
                         <Title level={5}>
-                            {t("share.unit")}: <Text className="font-normal">{submission.orgType}</Text>
+                            {t("share.unit")}: <Text className="font-normal">{getLabelOriType(submission.orgType)}</Text>
                         </Title>
                         <Title level={5}>
                             {t("share.introduction")}: <Text className="font-normal">{submission.content}</Text>
