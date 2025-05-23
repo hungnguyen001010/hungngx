@@ -407,6 +407,7 @@
         "last": ""
     },
     "tund": {
+        "mysubmit": "내 제출물",
         "data": "데이터",
         "help": "도움말",
         "send_feedback": "피드백 보내기",
