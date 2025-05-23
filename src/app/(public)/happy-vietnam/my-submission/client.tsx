@@ -41,7 +41,7 @@ const filterGroupOptions = [
         ],
     },
 ];
-const VoteSubmission = () => {
+const VoteSubmission = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const dispatch = useAppDispatch();
     const submissions = useSelector((state: RootState) => state.happy.submissions);
     const page = useSelector((state: RootState) => state.happy.page);
@@ -53,7 +53,7 @@ const VoteSubmission = () => {
     const loading = status == "init" || status == "loading";
 
     const handleFetchMoreItem = () => {
-        dispatch(fetchSubmissionsAsync({ search, page: page, pageSize, more: true }));
+        dispatch(fetchSubmissionsAsync({ search: { ...search, eventId: happyEvent.eventId }, page: page, pageSize, more: true }));
     };
 
     if (!loading && !submissions) {
@@ -94,9 +94,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
             return;
         }
         if (profile && profile.displayName) {
-            dispatch(
-                fetchSubmissionsAsync({ search: { ...search, eventId: "", sort: "day", authorId: profile.userId + "" }, page: 0, pageSize: 6, more: false }),
-            );
+            dispatch(fetchSubmissionsAsync({ search: { ...search, eventId: "", authorId: profile.userId + "" }, page: 0, pageSize: 6, more: false }));
         }
     }, [statusUser, search, profile, dispatch]);
 
@@ -213,7 +211,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                     </Radio.Group>
                 </div>
             </div>
-            <VoteSubmission />
+            <VoteSubmission happyEvent={happyEvent} />
         </div>
     );
 };

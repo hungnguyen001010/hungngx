@@ -17,9 +17,9 @@ const { Meta } = Card;
 const HighlightPhotosSection = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const { useRedirectPermisson, useOpen, isMobile } = useAuth();
     const dispatch = useAppDispatch();
-
+    const is2025 = happyEvent.name == "2025";
     const handleVote = () => {
-        useOpen(MAP_WEB_DOMAIN.HAPPY, "vote/" + happyEvent.eventId);
+        useOpen(MAP_WEB_DOMAIN.HAPPY, "vote/");
     };
 
     const handleJoin = () => {
@@ -32,7 +32,7 @@ const HighlightPhotosSection = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
         <Layout>
             <Content className="p-4 flex flex-col gap-4">
                 <Title level={2} style={{ color: "#142a6c " }}>
-                    Ảnh nổi bật {happyEvent.name}
+                    {is2025 ? "Ảnh nổi bật 2024" : `Ảnh nổi bật ${happyEvent.name}`}
                 </Title>
                 <Row gutter={[16, 16]}>
                     <Col span={24}>

@@ -92,7 +92,7 @@ const UploadPhoto = ({
                             }
                         },
                         "image/jpeg",
-                        0.8, // Chất lượng 80%
+                        1.0, // Chất lượng 80%
                     );
                 };
 
@@ -142,7 +142,7 @@ const UploadPhoto = ({
                         thump: resourceThumbnail,
                     },
                 ];
-                
+
                 if (onChange) {
                     onChange(data);
                 }

@@ -66,7 +66,7 @@ const UploadPhotoCollection = ({
 
                 // Tải watermark sau khi ảnh chính đã sẵn sàng
                 watermark.src = getHappyStatic("images/happy-vietnam-logo.png");
-                watermark.crossOrigin = "anonymous"; 
+                watermark.crossOrigin = "anonymous";
                 watermark.onload = () => {
                     const watermarkWidth = targetWidth * 0.3; // Watermark chiếm 20% chiều rộng ảnh
                     const aspectRatio = watermark.height / watermark.width;
@@ -102,7 +102,7 @@ const UploadPhotoCollection = ({
                             }
                         },
                         "image/jpeg",
-                        0.8, // Chất lượng 80%
+                        1.0, // Chất lượng 80%
                     );
                 };
 
