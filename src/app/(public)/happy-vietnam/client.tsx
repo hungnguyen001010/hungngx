@@ -8,6 +8,26 @@ import { IHpvnEvent } from "@/models/hpvn";
 const ClientCommopment = ({ hpvnEvents }: { hpvnEvents: IHpvnEvent[] }) => {
     const [activeKey, setActiveKey] = useState(hpvnEvents?.[0]?.slug || "happy-2025");
 
+    useEffect(() => {
+        if (typeof window === "undefined") {
+            return;
+        }
+
+        const handleHashChange = () => {
+            setActiveKey(window.location.hash?.split("#")[1]);
+        };
+
+        handleHashChange(); // lấy lần đầu khi component mount
+        window.addEventListener("hashchange", handleHashChange);
+
+        return () => {
+            window.removeEventListener("hashchange", handleHashChange);
+        };
+    }, []);
+
+    const changeHash = (newHash: string) => {
+        window.location.hash = newHash;
+    };
     return (
         <div className="w-full flex-center">
             <div className="w-full">
@@ -17,7 +37,7 @@ const ClientCommopment = ({ hpvnEvents }: { hpvnEvents: IHpvnEvent[] }) => {
                         key={activeKey}
                         defaultActiveKey={activeKey}
                         onChange={key => {
-                            setActiveKey(key);
+                            changeHash(key);
                         }}
                         tabBarStyle={{ borderBottom: "none" }}
                     >

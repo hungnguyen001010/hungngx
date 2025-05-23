@@ -83,9 +83,13 @@ export const makeApiRequest = async <T>(endpoint: string, options: ApiRequestOpt
   const starTime = new Date().getTime();
 
   try {
-    console.log(starTime, 0, 'start url', url.toString());
+    if (typeof window === "undefined") {
+      console.log(starTime, 0, 'start url', url.toString());
+    }
     const response = await fetch(url.toString(), fetchOptions);
-    console.log(starTime, new Date().getTime() - starTime, 'success url', url.toString());
+    if (typeof window === "undefined") {
+      console.log(starTime, new Date().getTime() - starTime, 'success url', url.toString());
+    }
     // Parse JSON response
     const data = await response.json();
 
