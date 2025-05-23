@@ -414,7 +414,8 @@
         "ev_calendar": "Lịch sự kiện",
         "coop_intro": "Mỗi xã một sản phẩm OCOP - Tinh hoa địa phương, vươn tầm quốc tế. Giới thiệu đặc sản Việt Nam đến bạn bè trong nước và thế giới!",
         "coop_contact": "Sản phẩm OCOP có nhu cầu quảng bá trên Vietnam.vn vui lòng liên hệ",
-        "data_intro": "Để tìm và tải văn bản, bạn có thể nhập từ khóa vào ô tìm kiếm. Sau đó, nhấp vào tên văn bản để xem trực tiếp hoặc chọn biểu tượng tải xuống để lưu văn bản về thiết bị của bạn."
+        "data_intro": "Để tìm và tải văn bản, bạn có thể nhập từ khóa vào ô tìm kiếm. Sau đó, nhấp vào tên văn bản để xem trực tiếp hoặc chọn biểu tượng tải xuống để lưu văn bản về thiết bị của bạn.",
+        "mysubmit": "Tác phẩm của tôi"
     },
     "new": {
         "same_category": "Cùng chuyên mục",

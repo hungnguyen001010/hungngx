@@ -408,6 +408,7 @@
         "last": ""
     },
     "tund": {
+        "mysubmit": "私の提出物",
         "data": "データ",
         "help": "ヘルプ",
         "send_feedback": "フィードバックを送信",

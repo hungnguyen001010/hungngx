@@ -408,6 +408,7 @@
         "last": ""
     },
     "tund": {
+        "mysubmit": "Mi envío",
         "data": "Datos",
         "help": "Ayuda",
         "send_feedback": "Enviar comentarios",
