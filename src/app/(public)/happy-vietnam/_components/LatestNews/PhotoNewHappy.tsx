@@ -27,8 +27,6 @@ const PhotoNewHappy = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const { statusUser, t, useOpen } = useAuth();
     const submissions = useSelector((state: RootState) => state.happy.home["NEW"])?.submissions;
 
-    console.log("submissions", submissions);
-
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {
             return;
