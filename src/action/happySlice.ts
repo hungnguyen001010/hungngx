@@ -77,7 +77,7 @@ const initialState: SubmissionState = {
             submissions: [],
         },
     },
-    searchStatus: 'init',
+    searchStatus: "init",
     search: {
         location: "",
         type: "PHOTO",
@@ -85,7 +85,7 @@ const initialState: SubmissionState = {
         order: "desc",
         text: "",
         eventId: "b947611fcc2f41d28c6770428aae4c67",
-        random: Math.floor(Math.random() * 9),
+        random: new Date().getTime() % 10000,
     },
     submissionModel: {
         open: false,
@@ -214,7 +214,7 @@ const happySlice = createSlice({
             state.submissions = [];
             state.page = 0;
             state.search = { ...action.payload };
-            state.searchStatus = 'succeeded'
+            state.searchStatus = "succeeded";
             if (state.search) {
                 if (state.search?.sort == "random") {
                     state.search.random = new Date().getTime() % 10000;

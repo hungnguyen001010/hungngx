@@ -34,7 +34,7 @@ const RelatedSubmissions = ({ submission }) => {
                         order: "desc",
                         eventId: submission.eventId,
                         text: "",
-                        random: Math.floor(Math.random() * 9),
+                        random: new Date().getTime() % 10000,
                     },
                     page: 0,
                     pageSize: pageSize,
