@@ -159,7 +159,9 @@ export const VietnamStoreIframe = () => {
 export const VideoLive = () => {
     return (
         <div className="w-full session-width mb-5">
-                <h2 className="font-merr-title color-title text-center mx-6">TRỰC TIẾP: LỄ DUYỆT BINH KỶ NIỆM 80 NĂM NGÀY CHIẾN THẮNG TRONG CHIẾN TRANH VỆ QUỐC VĨ ĐẠI</h2>
+            <h2 className="font-merr-title color-title text-center mx-6">
+                TRỰC TIẾP: LỄ DUYỆT BINH KỶ NIỆM 80 NĂM NGÀY CHIẾN THẮNG TRONG CHIẾN TRANH VỆ QUỐC VĨ ĐẠI
+            </h2>
             <iframe
                 src="https://www.youtube.com/embed/bkdbQGeUh14?si=iuxQVNzEwNL2EEZu"
                 title="TRỰC TIẾP: LỄ DUYỆT BINH KỶ NIỆM 80 NĂM NGÀY CHIẾN THẮNG TRONG CHIẾN TRANH VỆ QUỐC VĨ ĐẠI"

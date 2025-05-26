@@ -16,7 +16,7 @@
         max-width: 760px;
 
         .post-detail-title {
-            font-size: 19px !important;
+            font-size: 22px !important;
             font-family: 'Merriweather';
             font-weight: 700;
             line-height: 29px;
@@ -24,8 +24,12 @@
             margin-right: unset !important;
         }
 
+        .post-detail-sapo {
+            font-size: 18px !important;
+        }
+
         .post-detail-body {
-            font-size: 15px;
+            font-size: 18px;
         }
     }
 
@@ -158,11 +162,11 @@ iframe[data-lexical-iframe] {
 td.PlaygroundEditorTheme__tableCell {
     border: none !important;
 }
-  
+
 table.PlaygroundEditorTheme__table {
     width: 100%;
 }
 
-.PlaygroundEditorTheme__table video{
+.PlaygroundEditorTheme__table video {
     width: 100%;
 }
