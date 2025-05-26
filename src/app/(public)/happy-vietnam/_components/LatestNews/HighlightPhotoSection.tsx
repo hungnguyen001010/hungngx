@@ -19,7 +19,7 @@ const HighlightPhotosSection = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const dispatch = useAppDispatch();
     const is2025 = happyEvent.name == "2025";
     const handleVote = () => {
-        useOpen(MAP_WEB_DOMAIN.HAPPY, "vote/");
+        useOpen(MAP_WEB_DOMAIN.HAPPY, "vote/#" + happyEvent.slug);
     };
 
     const handleJoin = () => {
@@ -170,14 +170,14 @@ const HighlightPhotosSection = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                 </Row>
 
                 <div className="flex justify-center mt-4 gap-4">
+                    <Button color="primary" variant="filled" onClick={handleVote}>
+                        Bình chọn
+                    </Button>
                     {happyEvent.running && (
-                        <Button color="primary" variant="filled" onClick={handleVote}>
-                            Bình chọn
+                        <Button type="primary" onClick={handleJoin}>
+                            Tham gia thi ảnh
                         </Button>
                     )}
-                    <Button type="primary" onClick={handleJoin}>
-                        Tham gia thi ảnh
-                    </Button>
                 </div>
             </Content>
         </Layout>

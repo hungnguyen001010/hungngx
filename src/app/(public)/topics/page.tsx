@@ -73,6 +73,9 @@ export default async function Page() {
                         <h1 className="mt-5 text-center text-[#142A6C] font-merriweather text-3xl leading-[49.5px] font-bold">{category?.label}</h1>
                         <h2 className="text-center font-merr-body-1 cinfo px-4 md:px-20 lg:px-56 pb-8 md:pb-10">{category?.description}</h2>
                         <NewsSection slug="tong-thong-phap-va-phu-nhan-tham-viet-nam" type="tag" limit={18} />
+                        <NewsSection slug="ky-hop-thu-9-quoc-hoi-khoa-xv" type="tag" limit={18} />
+                        <NewsSection slug="tong-bi-thu-tham-4-nuoc-ban-be-truyen-thong" type="tag" limit={18} />
+                        <NewsSection slug="nguyen-chu-tich-nuoc-tran-duc-luong" type="tag" limit={18} />
                         <NewsSection slug="135-nam-ngay-sinh-chu-tich-ho-chi-minh" type="tag" limit={18} />
                         <NewsSection slug="thu-tuong-thai-lan-tham-viet-nam" type="tag" limit={18} />
                         <NewsSection slug="dai-le-vesak-2025" type="tag" limit={18} />

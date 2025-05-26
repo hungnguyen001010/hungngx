@@ -85,7 +85,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const search = useSelector((state: RootState) => state.happy.search);
     const searchStatus = useSelector((state: RootState) => state.happy.searchStatus);
     const [text, setText] = useState<string>("");
-    const { statusUser, t, profile, useActionPermisson } = useAuth();
+    const { statusUser, t, profile, useActionPermisson, isMobile } = useAuth();
 
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {
@@ -173,13 +173,13 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                             maxTagCount={0} // Chỉ hiển thị một nhãn
                             tagRender={() => (
                                 <div
-                                    className="flex-items-center w-[110px] h-[40px] mt-[-2px] finter-body-1"
+                                    className="flex-items-center w-[20px] md:w-[110px] h-[40px] mt-[-2px] finter-body-1"
                                     style={{
                                         justifyContent: "space-evenly",
                                     }}
                                 >
                                     <FilterOutlined />
-                                    <span>Sắp xếp</span>
+                                    {!isMobile && <span>Sắp xếp</span>}
                                 </div>
                             )} // Ghi đè label thành "Sắp xếp"
                             dropdownRender={menu => <React.Fragment>{menu}</React.Fragment>}

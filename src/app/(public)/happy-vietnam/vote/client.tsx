@@ -88,7 +88,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const pageSize = useSelector((state: RootState) => state.happy.pageSize);
     const search = useSelector((state: RootState) => state.happy.search);
     const [text, setText] = useState<string>("");
-    const { statusUser, t } = useAuth();
+    const { statusUser, t, isMobile } = useAuth();
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {
             return;
@@ -160,13 +160,13 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                             maxTagCount={0} // Chỉ hiển thị một nhãn
                             tagRender={() => (
                                 <div
-                                    className="flex-items-center w-[110px] h-[40px] mt-[-2px] finter-body-1"
+                                    className="flex-items-center w-[20px] md:w-[110px] h-[40px] mt-[-2px] finter-body-1"
                                     style={{
                                         justifyContent: "space-evenly",
                                     }}
                                 >
                                     <FilterOutlined />
-                                    <span>Sắp xếp</span>
+                                    {!isMobile && <span>Sắp xếp</span>}
                                 </div>
                             )} // Ghi đè label thành "Sắp xếp"
                             dropdownRender={menu => <React.Fragment>{menu}</React.Fragment>}
@@ -205,9 +205,29 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     );
 };
 
-const ClientTab = ({ hpvnEvents }: { hpvnEvents: IHpvnEvent[] }) => {
+const ClientVoteCommopment = ({ hpvnEvents }: { hpvnEvents: IHpvnEvent[] }) => {
     const [activeKey, setActiveKey] = useState(hpvnEvents?.[0]?.slug || "happy-2025");
 
+    useEffect(() => {
+        if (typeof window === "undefined") {
+            return;
+        }
+
+        const handleHashChange = () => {
+            setActiveKey(window.location.hash?.split("#")[1]);
+        };
+
+        handleHashChange(); // lấy lần đầu khi component mount
+        window.addEventListener("hashchange", handleHashChange);
+
+        return () => {
+            window.removeEventListener("hashchange", handleHashChange);
+        };
+    }, []);
+
+    const changeHash = (newHash: string) => {
+        window.location.hash = newHash;
+    };
     return (
         <div className="w-full flex-center">
             <div className="w-full">
@@ -217,7 +237,7 @@ const ClientTab = ({ hpvnEvents }: { hpvnEvents: IHpvnEvent[] }) => {
                         key={activeKey}
                         defaultActiveKey={activeKey}
                         onChange={key => {
-                            setActiveKey(key);
+                            changeHash(key);
                         }}
                         tabBarStyle={{ borderBottom: "none" }}
                     >
@@ -235,4 +255,4 @@ const ClientTab = ({ hpvnEvents }: { hpvnEvents: IHpvnEvent[] }) => {
     );
 };
 
-export default ClientTab;
+export default ClientVoteCommopment;

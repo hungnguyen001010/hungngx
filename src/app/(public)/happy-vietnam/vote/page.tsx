@@ -5,7 +5,7 @@ import { LayoutMain } from "../../layout";
 import HeaderHPVN from "../header";
 import Vote from "./client";
 import LayoutHappy from "../layout-happy";
-import ClientTab from "./client";
+import ClientVoteCommopment from "./client";
 import { getHpvnHome } from "@/modules/hpvn/get-hpvn";
 
 export async function generateMetadata() {
@@ -24,7 +24,7 @@ export default async function Page() {
 
     return (
         <LayoutHappy>
-            <ClientTab hpvnEvents={hpvnEvents} />
+            <ClientVoteCommopment hpvnEvents={hpvnEvents} />
         </LayoutHappy>
     );
 }
