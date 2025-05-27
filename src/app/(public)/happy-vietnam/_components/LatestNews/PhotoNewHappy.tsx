@@ -31,7 +31,7 @@ const PhotoNewHappy = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     }, [statusUser, dispatch, happyEvent]);
 
     const handleJoin = () => {
-        useRedirectPermisson(MAP_WEB_DOMAIN.HAPPY, "contest-entry/photo-album-contest");
+        useRedirectPermisson(MAP_WEB_DOMAIN.HAPPY, "contest-entry/photo-contest");
     };
 
     if (status == "loading" || status == "init") {
