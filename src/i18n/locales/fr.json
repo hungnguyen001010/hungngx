@@ -414,6 +414,12 @@
         "write_brief": "Write a brief introduction about this artwork"
     },
     "tund": {
+        "vote_contest": "Voter au concours",
+        "photo": "Photo",
+        "album_photo": "Album photo",
+        "video": "Vidéo",
+        "vote": "Voter",
+        "join": "Participer au concours",
         "mysubmit": "Ma soumission",
         "data": "Données",
         "help": "Aide",

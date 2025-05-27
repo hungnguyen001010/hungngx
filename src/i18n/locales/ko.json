@@ -407,6 +407,12 @@
         "last": ""
     },
     "tund": {
+        "vote_contest": "콘테스트 투표",
+        "photo": "사진",
+        "album_photo": "사진 앨범",
+        "video": "비디오",
+        "vote": "투표하기",
+        "join": "콘테스트 참가",
         "mysubmit": "내 제출물",
         "data": "데이터",
         "help": "도움말",

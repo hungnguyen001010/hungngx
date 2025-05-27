@@ -29,7 +29,13 @@ const VideoHappyVietNamContest = ({ happyEvent }: { happyEvent: IHpvnEvent }) =>
         if (statusUser == "init" || statusUser == "loading") {
             return;
         }
-        dispatch(fetchSubmissionsHomeAsync({ type: "VIDEO", pageSize: 6, eventId: happyEvent?.eventId == "b947611fcc2f41d28c6770428aae4c67" ? "" : happyEvent.eventId }));
+        dispatch(
+            fetchSubmissionsHomeAsync({
+                type: "VIDEO",
+                pageSize: 6,
+                eventId: happyEvent?.eventId == "b947611fcc2f41d28c6770428aae4c67" ? "" : happyEvent.eventId,
+            }),
+        );
     }, [statusUser, happyEvent, dispatch]);
 
     const loading = !status || status == "init" || status == "loading";
@@ -54,19 +60,21 @@ const VideoHappyVietNamContest = ({ happyEvent }: { happyEvent: IHpvnEvent }) =>
             <Row gutter={[16, 16]} className=" bg-[#EFF6FF] h-full mx-0 py-10">
                 <Col span={isMobile ? 24 : 8} className="m-auto h-full w-full flex flex-col items-center space-y-3">
                     <div className="flex flex-col gap-4 md:gap-6">
-                        <Text className="font-merr-title text-gray-700">Bình chọn cuộc thi</Text>
+                        <Text className="font-merr-title text-gray-700">{t("tund.vote_contest")}</Text>
                         <div className="flex flex-col">
-                            <Text className="font-merr-h1 text-[#142A6C]">Video {happyEvent.name}</Text>
+                            <Text className="font-merr-h1 text-[#142A6C]">
+                                {t("tund.video")} {happyEvent.name}
+                            </Text>
                         </div>
 
                         <div className="flex gap-2 md:gap-4">
                             {happyEvent.running && (
                                 <Button color="primary" variant="filled" onClick={() => useOpen(MAP_WEB_DOMAIN.HAPPY, "vote")}>
-                                    Bình chọn
+                                    {t("tund.vote")}
                                 </Button>
                             )}
                             <Button type="primary" className="bg-primary" onClick={() => handleJoin()}>
-                                Tham gia thi video
+                                {t("tund.join")} {t("tund.video")}
                             </Button>
                         </div>
                     </div>

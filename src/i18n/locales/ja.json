@@ -408,6 +408,12 @@
         "last": ""
     },
     "tund": {
+        "vote_contest": "コンテストに投票",
+        "photo": "写真",
+        "album_photo": "フォトアルバム",
+        "video": "ビデオ",
+        "vote": "投票する",
+        "join": "コンテストに参加する",
         "mysubmit": "私の提出物",
         "data": "データ",
         "help": "ヘルプ",

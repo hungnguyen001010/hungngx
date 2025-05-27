@@ -408,6 +408,12 @@
         "last": ""
     },
     "tund": {
+        "vote_contest": "Votar en el concurso",
+        "photo": "Foto",
+        "album_photo": "Álbum de fotos",
+        "video": "Vídeo",
+        "vote": "Votar",
+        "join": "Participar en el concurso",
         "mysubmit": "Mi envío",
         "data": "Datos",
         "help": "Ayuda",
