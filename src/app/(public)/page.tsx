@@ -73,29 +73,29 @@ export default async function Home() {
                     <BannerHappy />
                     <NewsSection slug="tong-thong-phap-va-phu-nhan-tham-viet-nam" type="tag" limit={30} />
                     <NewsSection slug="ky-hop-thu-9-quoc-hoi-khoa-xv" type="tag" limit={30} />
-                    <NewsSection slug="news" type="category" limit={30} tick={1} />
+                    <NewsSection slug="news" type="page" limit={30} tick={1} />
                     <NewsSection slug="political-activities" type="page" child={1} limit={30} />
                     <NewsSection slug="destination" type="page" child={1} limit={30} />
                     <CarouselEvent events={events} />
-                    <NewsSection slug="du-lich" type={"category"} child={1} limit={30} />
+                    <NewsSection slug="du-lich" type="page" child={1} limit={30} />
                 </div>
                 <div className="w-full">
                     <HappyVietNameSection submissionsServer={submissions}></HappyVietNameSection>
                 </div>
                 <div className="w-full session-width">
                     <NewsSection slug="ai-semiconductors" type={"category"} child={1} limit={30} />
-                    <NewsSection slug="enterprise" type={"category"} child={2} limit={30} />
-                    <NewsSection slug="product" type={"category"} child={1} limit={30} />
-                    <NewsSection slug="di-san" type={"category"} child={1} limit={30} />
+                    <NewsSection slug="enterprise" type="page" child={2} limit={30} />
+                    <NewsSection slug="product" type="page" child={1} limit={30} />
+                    <NewsSection slug="di-san" type="page" child={1} limit={30} />
                     <NewsSection slug="museum" type="page" child={1} limit={30} />
-                    <NewsSection slug="figure" type={"category"} child={1} limit={30} />
+                    <NewsSection slug="figure" type="page" child={1} limit={30} />
                     <HomeVideoGallery postsVideo={postsVideo}></HomeVideoGallery>
                 </div>
                 <div className="w-full ">
                     <Multimedia></Multimedia>
                 </div>
                 <div className="w-full session-width">
-                    <NewsSection slug="data" type={"category"} child={1} limit={30} />
+                    <NewsSection slug="data" type="page" child={1} limit={30} />
                 </div>
                 <VietnamStoreIframe />
             </div>
