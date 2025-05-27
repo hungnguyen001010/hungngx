@@ -407,6 +407,12 @@
         "last": ""
     },
     "tund": {
+        "vote_contest": "Bình chọn cuộc thi",
+        "photo": "Ảnh",
+        "album_photo": "Ảnh bộ",
+        "video": "Video",
+        "vote": "Bình chọn",
+        "join": "Tham gia thi",
         "data": "Dữ liệu",
         "help": "Trợ giúp",
         "send_feedback": "Gửi ý kiến phản hồi",

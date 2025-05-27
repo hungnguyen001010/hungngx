@@ -408,6 +408,12 @@
         "last": ""
     },
     "tund": {
+        "vote_contest": "Wettbewerb abstimmen",
+        "photo": "Foto",
+        "album_photo": "Fotoalbum",
+        "video": "Video",
+        "vote": "Abstimmen",
+        "join": "Am Wettbewerb teilnehmen",
         "mysubmit": "Meine Einreichung",
         "data": "Daten",
         "help": "Hilfe",
