@@ -153,18 +153,18 @@ export default async function Page({
                 </div>
                 <div className="w-full flex-center flex-col gap-12">
                     <div className="w-full session-width">
-                        <NewsSection slug="di-san" type="category" child={1} limit={24} />
-                        <NewsSection slug="figure" type="category" child={1} limit={24} />
+                        <NewsSection slug="di-san" type="page" child={1} limit={24} />
+                        <NewsSection slug="figure" type="page" child={1} limit={24} />
                         <NewsSection slug="enterprise" type="page" child={1} limit={24} />
                     </div>
                     <div className="w-full ">
                         <Multimedia></Multimedia>
                     </div>
                     <div className="w-full session-width">
-                        <NewsSection slug="news" type="category" limit={24} tick={1} />
+                        <NewsSection slug="news" type="page" limit={24} tick={1} />
                         <NewsSection slug="political-activities" type="page" child={1} limit={24} />
                         <NewsSection slug="destination" type="page" child={1} limit={24} />
-                        <NewsSection slug="product" type="category" child={1} limit={24} />
+                        <NewsSection slug="product" type="page" child={1} limit={24} />
                     </div>
                     <div className="w-full ">
                         <HappyVietNameSection></HappyVietNameSection>
