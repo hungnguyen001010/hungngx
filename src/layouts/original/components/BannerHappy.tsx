@@ -12,14 +12,14 @@ export const BannerHappy = () => {
     if (isMobile) {
         return (
             <section className="container mx-auto p-4">
-                <img src={getStatic("/images/banner-happy-mobile.png")} alt="banner-happy" onClick={handleJoin} />
+                <img className="cursor-pointer" src={getStatic("/images/banner-happy-mobile.png")} alt="banner-happy" onClick={handleJoin} />
             </section>
         );
     }
 
     return (
         <section className="container mx-auto p-4">
-            <img src={getStatic("/images/banner-happy-desktop.png")} alt="banner-happy" onClick={handleJoin} />
+            <img className="cursor-pointer" src={getStatic("/images/banner-happy-desktop.png")} alt="banner-happy" onClick={handleJoin} />
         </section>
     );
 };
