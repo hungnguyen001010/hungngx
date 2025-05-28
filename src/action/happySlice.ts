@@ -36,6 +36,7 @@ interface SubmissionState {
     error?: string | null;
     page: number;
     pageSize: number;
+    total?: number;
     more: boolean;
     voteIds: Record<string, boolean>;
     shareIds: Record<string, boolean>;
@@ -56,6 +57,7 @@ const initialState: SubmissionState = {
     error: null,
     page: 0,
     pageSize: 6,
+    total: 0,
     more: true,
     voteIds: {},
     shareIds: {},
@@ -252,9 +254,11 @@ const happySlice = createSlice({
                 if (action.meta.arg.more) {
                     state.submissions = [...state.submissions, ...action.payload];
                     state.page += 1;
+                    state.total += action.payload.length;
                 } else {
                     state.submissions = action.payload;
                     state.page = action.meta.arg.page + 1;
+                    state.total += action.payload.length;
                 }
                 state.more = action.payload.length != 0 && action.payload.length == action.meta.arg.pageSize;
             })
