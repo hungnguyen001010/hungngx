@@ -72,6 +72,7 @@ export default async function Page() {
                     <div className="w-full session-width">
                         <h1 className="mt-5 text-center text-[#142A6C] font-merriweather text-3xl leading-[49.5px] font-bold">{category?.label}</h1>
                         <h2 className="text-center font-merr-body-1 cinfo px-4 md:px-20 lg:px-56 pb-8 md:pb-10">{category?.description}</h2>
+                        <NewsSection slug="tong-thong-hungary-va-phu-nhan-tham-chinh-thuc-viet-nam" type="tag" limit={18} />
                         <NewsSection slug="tong-thong-phap-va-phu-nhan-tham-viet-nam" type="tag" limit={18} />
                         <NewsSection slug="thu-tuong-tham-malaysia-va-du-hoi-nghi-cap-cao-asean-lan-thu-46" type="tag" limit={18} />
                         <NewsSection slug="ky-hop-thu-9-quoc-hoi-khoa-xv" type="tag" limit={18} />
@@ -80,6 +81,7 @@ export default async function Page() {
                         <NewsSection slug="135-nam-ngay-sinh-chu-tich-ho-chi-minh" type="tag" limit={18} />
                         <NewsSection slug="thu-tuong-thai-lan-tham-viet-nam" type="tag" limit={18} />
                         <NewsSection slug="dai-le-vesak-2025" type="tag" limit={18} />
+                        <NewsSection slug="chu-tich-nuoc-trung-quoc-tap-can-binh" type="tag" limit={18} />
                         <NewsSection slug="gio-to-hung-vuong" type="tag" limit={18} />
                         <NewsSection slug="50-nam-thong-nhat-dat-nuoc" type="tag" limit={18} />
                         <NewsSection slug="nam-du-lich-quoc-gia-hue-2025" type="tag" limit={18} />

@@ -71,7 +71,7 @@ export default async function Home() {
                         <h2 className="font-merr-body-1 cinfo">{page?.description}</h2>
                     </div>
                     <BannerHappy />
-                    <NewsSection slug="tong-thong-phap-va-phu-nhan-tham-viet-nam" type="tag" limit={30} />
+                    <NewsSection slug="tong-thong-hungary-va-phu-nhan-tham-chinh-thuc-viet-nam" type="tag" limit={30} />
                     <NewsSection slug="thu-tuong-tham-malaysia-va-du-hoi-nghi-cap-cao-asean-lan-thu-46" type="tag" limit={30} />
                     <NewsSection slug="ky-hop-thu-9-quoc-hoi-khoa-xv" type="tag" limit={30} />
                     <NewsSection slug="news" type="page" limit={30} tick={1} />
