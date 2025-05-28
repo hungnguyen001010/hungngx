@@ -44,16 +44,17 @@ const filterGroupOptions = [
 const VoteSubmission = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const dispatch = useAppDispatch();
     const submissions = useSelector((state: RootState) => state.happy.submissions);
-    const page = useSelector((state: RootState) => state.happy.page);
     const pageSize = useSelector((state: RootState) => state.happy.pageSize);
+    const total = useSelector((state: RootState) => state.happy.total);
     const more = useSelector((state: RootState) => state.happy.more);
     const search = useSelector((state: RootState) => state.happy.search);
     const status = useSelector((state: RootState) => state.happy.status);
+    const nextPage = Math.floor(total / 6);
     const { t } = useAuth();
     const loading = status == "init" || status == "loading";
 
     const handleFetchMoreItem = () => {
-        dispatch(fetchSubmissionsAsync({ search: { ...search, eventId: happyEvent.eventId }, page: page, pageSize, more: true }));
+        dispatch(fetchSubmissionsAsync({ search: { ...search, eventId: happyEvent.eventId }, page: nextPage, pageSize, more: true }));
     };
 
     if (!loading && !submissions) {
@@ -93,7 +94,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
         if (statusUser == "init" || statusUser == "loading") {
             return;
         }
-        dispatch(fetchSubmissionsAsync({ search: { ...search, eventId: happyEvent.eventId }, page: 0, pageSize: 6, more: false }));
+        dispatch(fetchSubmissionsAsync({ search: { ...search, eventId: happyEvent.eventId }, page: 0, pageSize: 12, more: false }));
     }, [statusUser, happyEvent, search, dispatch]);
 
     const handleFindText = () => {
