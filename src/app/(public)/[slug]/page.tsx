@@ -33,6 +33,7 @@ import LDJson from "./lgjson";
 import TitlePost from "./TitlePost";
 import { IPostSession } from "@/models/post";
 import { getLang } from "@/utils/vlang";
+import { getSubmissions } from "@/modules/hpvn/get-hpvn";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
     if (!slug) {
@@ -92,11 +93,22 @@ export default async function Page({
         return notFound();
     }
 
-    const [postSessionRes, postHerosRes, postImgRes, postsVideoRes] = await Promise.allSettled([
+    const searchHPVN = {
+        eventId: "b947611fcc2f41d28c6770428aae4c67",
+        type: "PHOTO",
+        sort: "random",
+        order: "desc",
+        text: "",
+        random: new Date().getTime() / 300000,
+        location: "",
+    };
+
+    const [postSessionRes, postHerosRes, postImgRes, postsVideoRes, submissionRes] = await Promise.allSettled([
         getPostSessionByPostId(postDetail.id, postDetail.slug, isPreview, ["tag", "category", "author"]),
         getPostByCategories(["55a162cb88a448e896ffe3eee6d2ecdb", "966830a9d2ea440d8c6946d1e1b08c20", "0599256757e84a2b9506a0d7367f24a2"], 6),
         getPostByCategory("55a162cb88a448e896ffe3eee6d2ecdb", 6),
         getPostByCategory("7d11554a79a34e10a4fa77bb2bdc7204", 4),
+        getSubmissions(searchHPVN, 0, 100),
     ]);
 
     const postSessions = postSessionRes.status === "fulfilled" ? postSessionRes.value : {};
@@ -106,6 +118,8 @@ export default async function Page({
     const postImg = (postImgRes.status === "fulfilled" ? postImgRes.value : [])?.sort((a, b) => 0.5 - Math.random()) || [];
 
     const postsVideo = (postsVideoRes.status === "fulfilled" ? postsVideoRes.value : []) || [];
+
+    const submissions = (submissionRes.status === "fulfilled" ? submissionRes.value || [] : []).sort((_a, _b) => 0.5 - Math.random())?.slice(0, 4);
 
     return (
         <LayoutMain sidebar={false}>
@@ -167,7 +181,7 @@ export default async function Page({
                         <NewsSection slug="product" type="page" child={1} limit={24} />
                     </div>
                     <div className="w-full ">
-                        <HappyVietNameSection></HappyVietNameSection>
+                        <HappyVietNameSection submissionsServer={submissions}></HappyVietNameSection>
                     </div>
                 </div>
             </div>
