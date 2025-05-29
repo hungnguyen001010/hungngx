@@ -94,7 +94,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
         if (statusUser == "init" || statusUser == "loading") {
             return;
         }
-        dispatch(fetchSubmissionsAsync({ search: { ...search, eventId: happyEvent.eventId }, page: 0, pageSize: 36, more: false }));
+        dispatch(fetchSubmissionsAsync({ search: { ...search, eventId: happyEvent.eventId }, page: 0, pageSize: 18, more: false }));
     }, [statusUser, happyEvent, search, dispatch]);
 
     const handleFindText = () => {
