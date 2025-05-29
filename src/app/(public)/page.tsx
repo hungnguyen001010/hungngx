@@ -36,7 +36,7 @@ export async function generateMetadata() {
 
 export default async function Home() {
     const searchHPVN = {
-        eventId: "9de21a8a328d41dda9db54415ebee696",
+        eventId: "b947611fcc2f41d28c6770428aae4c67",
         type: "PHOTO",
         sort: "random",
         order: "desc",
