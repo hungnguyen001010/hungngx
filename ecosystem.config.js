@@ -43,7 +43,7 @@ module.exports = {
             name: "vietnam-frontend_7104",
             args: "start --port=7104",
             script: "./node_modules/.bin/next",
-            instances: 8,
+            instances: 16,
             exec_mode: "cluster",
             watch: false,
             max_memory_restart: "40G",
