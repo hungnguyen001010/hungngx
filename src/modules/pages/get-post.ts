@@ -11,7 +11,7 @@ export const getPostBySlug = async (slug: string, isPreview?: string) => {
         vLang: await getLang(),
         noCache: isPreview && isPreview.length > 0 ? true : false,
         next: {
-            revalidate: 1800,
+            revalidate: DEFAULT_REVALIDATE,
             tags: ["all", "post", encodeURIComponent("/post-slug/" + slug)],
         },
     });
