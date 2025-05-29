@@ -25,7 +25,7 @@ const HappyVietNameSection = ({ submissionsServer }: { submissionsServer?: ISubm
             return;
         }
         if (!hasServer) {
-            dispatch(fetchSubmissionsHomeAsync({ type: "PHOTO", pageSize: 4, eventId: "9de21a8a328d41dda9db54415ebee696" }));
+            dispatch(fetchSubmissionsHomeAsync({ type: "PHOTO", pageSize: 4, eventId: "b947611fcc2f41d28c6770428aae4c67" }));
         }
     }, [statusUser, hasServer, submissionsServer, dispatch]);
 
@@ -57,7 +57,7 @@ const HappyVietNameSection = ({ submissionsServer }: { submissionsServer?: ISubm
                 <div className="relative">
                     <img
                         loading="lazy"
-                        src={getS3URL(submissions?.[0]?.data?.resources?.[0]?.resourceId, "880x494")}
+                        src={getS3URL(submissions?.[0]?.data?.resources?.[0]?.thumpId)}
                         alt={submissions?.[0]?.title}
                         className="w-full h-[494px] opacity-80 p-2"
                     />
@@ -79,7 +79,7 @@ const HappyVietNameSection = ({ submissionsServer }: { submissionsServer?: ISubm
                                                     <img
                                                         alt={submission?.[index]?.title}
                                                         loading="lazy"
-                                                        src={getS3URL(submission.data?.resources?.[0]?.resourceId, "1020x576")}
+                                                        src={getS3URL(submission.data?.resources?.[0]?.thumpId)}
                                                         className="w-full h-36 object-cover"
                                                     />
                                                     <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-75"></div>
@@ -151,7 +151,7 @@ const HappyVietNameSection = ({ submissionsServer }: { submissionsServer?: ISubm
                                                 <img
                                                     loading="lazy"
                                                     alt={submission?.[index]?.title}
-                                                    src={getS3URL(submission.data?.resources?.[0]?.resourceId, "1700x960")}
+                                                    src={getS3URL(submission.data?.resources?.[0]?.thumpId)}
                                                     className="w-full h-48 object-cover"
                                                 />
                                                 <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-75"></div>
