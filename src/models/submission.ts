@@ -28,6 +28,18 @@ export interface ISubmissionData {
     resources?: ISubmissionResource[];
 }
 
+
+export interface IHpvnEventDT {
+    eventId: string;
+    slug: string;
+    title: string;
+    name: string;
+    running: boolean;
+    tsStart: number;
+    tsEnd: number;
+    categoryId: string;
+}
+
 export interface ISubmission {
     submissionId: string;
     title: string;
@@ -45,6 +57,7 @@ export interface ISubmission {
     content: string;
     voted: boolean;
     eventId: string;
+    event: IHpvnEventDT;
     voteCounter: number;
     commentCounter: number;
     sharedCounter: number;
