@@ -9,7 +9,11 @@ export const getPostBySlug = async (slug: string, isPreview?: string) => {
     const isPreviewParam = isPreview == "true" ? `isPreview=${isPreview}` : "";
     const data = await getApiRequest<GetPostDetailResponse>("/page/" + slug + "?" + isPreviewParam, {
         vLang: await getLang(),
-        noCache: true,
+        noCache: isPreview && isPreview.length > 0 ? true : false,
+        next: {
+            revalidate: DEFAULT_REVALIDATE,
+            tags: ["all", "post", encodeURIComponent("/post-slug/" + slug)],
+        },
     });
 
     if (!data || !data.success || data.error != 0 || !data.data || !data.data.newspage) {
