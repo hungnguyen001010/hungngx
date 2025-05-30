@@ -14,6 +14,7 @@ export interface IPost {
     figure: IAuthor;
     tsPublished: number;
     tsUpdated: number;
+    tsCurrent: number;
     description: string;
     bookmark: boolean;
     destination: string;

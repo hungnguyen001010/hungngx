@@ -7,6 +7,7 @@ import {
     getPostByTag,
     getPostByTags,
     getPostByUsers,
+    getPostIdBySlug,
     getPostSessionByPostId,
 } from "@/modules/pages/get-post";
 import { getTagBySlug } from "@/modules/tags/get-tag";
@@ -35,11 +36,37 @@ import { IPostSession } from "@/models/post";
 import { getLang } from "@/utils/vlang";
 import { getSubmissions } from "@/modules/hpvn/get-hpvn";
 
-export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
+export async function generateMetadata({
+    params: { slug = "" },
+    searchParams: { isPreview = "" },
+}: {
+    params: { slug: string };
+    searchParams: { [key: string]: string };
+}) {
     if (!slug) {
         return getMetaSeo();
     }
-    const postDetail = await getPostBySlug(slug);
+
+    const postIdDetail = await getPostIdBySlug(slug, isPreview);
+
+    if (!postIdDetail) {
+        return notFound();
+    }
+
+    let postDetail = await getPostBySlug(slug, isPreview, false);
+
+    if (!postDetail) {
+        return notFound();
+    }
+
+    if (postIdDetail.tsUpdated != postDetail.tsUpdated) {
+        postDetail = await getPostBySlug(slug, isPreview, true);
+    }
+
+    if (!postDetail) {
+        return notFound();
+    }
+
     const vlang = getLang();
 
     if (!postDetail) {
@@ -87,7 +114,21 @@ export default async function Page({
         return notFound();
     }
 
-    const postDetail = await getPostBySlug(slug, isPreview);
+    const postIdDetail = await getPostIdBySlug(slug, isPreview);
+
+    if (!postIdDetail) {
+        return notFound();
+    }
+
+    let postDetail = await getPostBySlug(slug, isPreview, false);
+
+    if (!postDetail) {
+        return notFound();
+    }
+
+    if (postIdDetail.tsUpdated != postDetail.tsUpdated) {
+        postDetail = await getPostBySlug(slug, isPreview, true);
+    }
 
     if (!postDetail) {
         return notFound();

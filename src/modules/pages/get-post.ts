@@ -5,15 +5,28 @@ import { IPostSession } from "@/models/post";
 import { getApiRequest } from "@/utils/make-api-request";
 import { getLang } from "@/utils/vlang";
 
-export const getPostBySlug = async (slug: string, isPreview?: string) => {
+export const getPostBySlug = async (slug: string, isPreview?: string, noCache?: boolean) => {
     const isPreviewParam = isPreview == "true" ? `isPreview=${isPreview}` : "";
     const data = await getApiRequest<GetPostDetailResponse>("/page/" + slug + "?" + isPreviewParam, {
         vLang: await getLang(),
-        noCache: isPreview && isPreview.length > 0 ? true : false,
+        noCache: noCache || (isPreview && isPreview.length > 0 ? true : false),
         next: {
             revalidate: DEFAULT_REVALIDATE,
             tags: ["all", "post", encodeURIComponent("/post-slug/" + slug)],
         },
+    });
+
+    if (!data || !data.success || data.error != 0 || !data.data || !data.data.newspage) {
+        return null;
+    }
+
+    return data.data.newspage;
+};
+
+export const getPostIdBySlug = async (slug: string, isPreview?: string) => {
+    const isPreviewParam = isPreview == "true" ? `isPreview=${isPreview}` : "";
+    const data = await getApiRequest<GetPostDetailResponse>("/page/slug_id/" + slug + "?" + isPreviewParam, {
+        noCache: true,
     });
 
     if (!data || !data.success || data.error != 0 || !data.data || !data.data.newspage) {
