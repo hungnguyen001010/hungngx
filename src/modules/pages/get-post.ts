@@ -12,10 +12,12 @@ export const getPostBySlug = async (slug: string, isPreview?: string, noCache?: 
         vLang: await getLang(),
         noCache: wcache,
         cache: wcache ? "no-cache" : undefined,
-        next: {
-            revalidate: DEFAULT_REVALIDATE,
-            tags: ["all", "post", encodeURIComponent("/post-slug/" + slug)],
-        },
+        next: wcache
+            ? undefined
+            : {
+                  revalidate: DEFAULT_REVALIDATE,
+                  tags: ["all", "post", encodeURIComponent("/post-slug/" + slug)],
+              },
     });
 
     if (!data || !data.success || data.error != 0 || !data.data || !data.data.newspage) {
