@@ -43,7 +43,7 @@ const PostPage = (props: IPostPage) => {
     };
     const handleShareLinkClick = (linkDetail: string) => {
         dispatch(postShareLinkSubmissionAsync({ id: submission?.submissionId }));
-        usePopupShareLink(linkDetail);
+        usePopupShareLink(linkDetail, submission?.event?.name ? ["HappyVietnam" + submission?.event?.name] : []);
     };
     const linkDetail = getLinkSubmissionDetail(submission?.submissionId);
 
