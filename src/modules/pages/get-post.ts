@@ -7,9 +7,11 @@ import { getLang } from "@/utils/vlang";
 
 export const getPostBySlug = async (slug: string, isPreview?: string, noCache?: boolean) => {
     const isPreviewParam = isPreview == "true" ? `isPreview=${isPreview}` : "";
+    const wcache = noCache || (isPreview && isPreview.length > 0 ? true : false);
     const data = await getApiRequest<GetPostDetailResponse>("/page/" + slug + "?" + isPreviewParam, {
         vLang: await getLang(),
-        noCache: noCache || (isPreview && isPreview.length > 0 ? true : false),
+        noCache: wcache,
+        cache: wcache ? "no-cache" : undefined,
         next: {
             revalidate: DEFAULT_REVALIDATE,
             tags: ["all", "post", encodeURIComponent("/post-slug/" + slug)],
@@ -27,6 +29,7 @@ export const getPostIdBySlug = async (slug: string, isPreview?: string) => {
     const isPreviewParam = isPreview == "true" ? `isPreview=${isPreview}` : "";
     const data = await getApiRequest<GetPostDetailResponse>("/page/slug_id/" + slug + "?" + isPreviewParam, {
         noCache: true,
+        cache: "no-cache",
     });
 
     if (!data || !data.success || data.error != 0 || !data.data || !data.data.newspage) {
