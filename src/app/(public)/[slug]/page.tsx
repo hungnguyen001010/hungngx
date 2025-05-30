@@ -126,6 +126,8 @@ export default async function Page({
         return notFound();
     }
 
+    const tsOld = postDetail.tsUpdated;
+
     if (postIdDetail.tsUpdated != postDetail.tsUpdated) {
         postDetail = await getPostBySlug(slug, isPreview, true);
     }
@@ -165,6 +167,7 @@ export default async function Page({
     return (
         <LayoutMain sidebar={false}>
             <LDJson postDetail={postDetail} />
+            <div style= {{display: 'none'}} data-tsId={postIdDetail.tsUpdated} data-tsCur={postDetail.tsUpdated} data-tsOld={tsOld}/>
             <div className="w-full">
                 <div style={{ maxWidth: "760px", margin: "0px auto" }}>
                     <Layout
