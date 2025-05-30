@@ -113,7 +113,7 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
 
     const handleShareLinkClick = (linkDetail: string) => {
         dispatch(postShareLinkSubmissionAsync({ id: submission.submissionId }));
-        usePopupShareLink(linkDetail, submission?.event?.name ? ["#HappyVietnam"+submission?.event?.name]: []  );
+        usePopupShareLink(linkDetail, submission?.event?.name ? ["HappyVietnam" + submission?.event?.name] : []);
     };
     const handleVoteClick = (vote: boolean) => {
         useActionPermisson("", () => postVoteSubmissionAsync({ id: submission.submissionId, vote: vote }));
