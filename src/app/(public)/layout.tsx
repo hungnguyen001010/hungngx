@@ -159,12 +159,10 @@ export const VietnamStoreIframe = () => {
 export const VideoLive = () => {
     return (
         <div className="w-full session-width mb-5">
-            <h2 className="font-merr-title color-title text-center mx-6">
-                TRỰC TIẾP: LỄ DUYỆT BINH KỶ NIỆM 80 NĂM NGÀY CHIẾN THẮNG TRONG CHIẾN TRANH VỆ QUỐC VĨ ĐẠI
-            </h2>
+            <h2 className="font-merr-title color-title text-center mx-6">Khai Mạc Lễ Hội Pháo Hoa Quốc Tế Đà Nẵng 2025, DIFF 2025 "Đà Nẵng – Kỷ Nguyên Mới"</h2>
             <iframe
-                src="https://www.youtube.com/embed/bkdbQGeUh14?si=iuxQVNzEwNL2EEZu"
-                title="TRỰC TIẾP: LỄ DUYỆT BINH KỶ NIỆM 80 NĂM NGÀY CHIẾN THẮNG TRONG CHIẾN TRANH VỆ QUỐC VĨ ĐẠI"
+                src="https://www.youtube.com/embed/5dIZj6izVho?si=-1Dq93PfoKrs4icc"
+                title="DIFF 2025"
                 loading="lazy"
                 className="w-full border-none h-[450px] md:h-[600px]"
                 allowFullScreen
