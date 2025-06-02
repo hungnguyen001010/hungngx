@@ -1,18 +1,19 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Layout, Card, Row, Col, Avatar, Typography, Button, notification, message, Tooltip } from "antd";
 import { LikeOutlined, CommentOutlined, ShareAltOutlined, LinkOutlined } from "@ant-design/icons";
 import { ISubmission } from "@/models/submission";
 import { getLabelLocation, getLabelOriType, LOCATION_OPTIONS } from "@/common/options";
 import { formatDate, getCountryList, getFullDate } from "@/utils/dayutils";
 import { getS3URL, getLinkSubmissionDetail, getLinkHpvnVote } from "@/utils/url-utils";
-import { useAppDispatch } from "@/store/store";
+import { RootState, useAppDispatch } from "@/store/store";
 import { postShareLinkSubmissionAsync, postVoteSubmissionAsync, setPopupSubmission } from "@/action/happySlice";
 import { useAuth } from "@/providers/auth";
 import { useRouter } from "next/navigation";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { PROVINCE_OPTIONS } from "@/common/location";
+import { useSelector } from "react-redux";
 
 const { Header, Content } = Layout;
 const { Title, Paragraph, Text, Link } = Typography;
@@ -23,14 +24,31 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
     // const pageSize = useSelector((state: RootState) => state.happy.pageSize);
     // const search = useSelector((state: RootState) => state.happy.search);
     const { useActionPermisson, usePopupShareLink, getLink, t, lang } = useAuth();
+    const open = useSelector((state: RootState) => state.happy.submissionModel);
     const router = useRouter();
+    const videoRef = React.useRef<HTMLVideoElement>(null);
+
+    useEffect(() => {
+        if (open) {
+            videoRef.current?.pause();
+        }
+    }, [open]);
+
+    const handlePlay = () => {
+        const videos = document.querySelectorAll("video");
+        videos.forEach(video => {
+            if (video !== videoRef.current) {
+                video.pause();
+            }
+        });
+    };
 
     const handleVoteClick = (vote: boolean) => {
         useActionPermisson("", () => postVoteSubmissionAsync({ id: submission.submissionId, vote: vote }));
     };
     const handleShareLinkClick = (linkDetail: string) => {
         dispatch(postShareLinkSubmissionAsync({ id: submission.submissionId }));
-        usePopupShareLink(linkDetail, submission?.event?.name ? ["HappyVietnam"+submission?.event?.name]: [] );
+        usePopupShareLink(linkDetail, submission?.event?.name ? ["HappyVietnam" + submission?.event?.name] : []);
     };
 
     const copyLink = (url: string) => {
@@ -101,10 +119,15 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
                 >
                     {submission.type == "VIDEO" ? (
                         <video
+                            ref={videoRef}
                             src={getS3URL(submission.data.resources?.[0]?.resourceId)}
                             poster={getS3URL(submission.data.resources?.[0]?.thumpId)}
                             className="w-full"
                             controls
+                            onPlay={handlePlay}
+                            onClick={e => {
+                                e.preventDefault();
+                            }}
                         />
                     ) : (
                         <img

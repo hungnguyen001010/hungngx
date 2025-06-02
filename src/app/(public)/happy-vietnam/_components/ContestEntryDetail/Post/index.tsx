@@ -20,6 +20,7 @@ const ContestEntryDetailPost = () => {
     const { submission, open, comments } = useSelector((state: RootState) => state.happy.submissionModel);
     const dispatch = useAppDispatch();
     const { isMobile } = useAuth();
+    const videoRef = useRef<HTMLVideoElement>(null);
 
     useEffect(() => {
         if (!open || !submission?.submissionId) {
@@ -69,6 +70,9 @@ const ContestEntryDetailPost = () => {
 
     const handleClose = () => {
         dispatch(setPopupSubmission({ open: false, submission: null }));
+        if (videoRef.current) {
+            videoRef.current.pause(); // Pause video when closing the modal
+        }
     };
 
     return (
@@ -97,6 +101,7 @@ const ContestEntryDetailPost = () => {
                         <div className={`max-h-screen relative ${zoom > 1 ? "-z-0" : ""}`} ref={imageRef} style={{ height: isFullScreen ? "100vh" : "100%" }}>
                             {submission?.type == "VIDEO" ? (
                                 <video
+                                    ref={videoRef}
                                     src={getS3URL(submission?.data?.resources?.[currentImageIndex]?.resourceId)}
                                     poster={getS3URL(submission?.data?.resources?.[currentImageIndex]?.thumpId)}
                                     style={{ width: "100%", objectFit: "cover", transform: `scale(${zoom})`, height: isFullScreen ? "100vh" : "100%" }}
