@@ -62,20 +62,20 @@ const VideoHappyVietNamContest = ({ happyEvent }: { happyEvent: IHpvnEvent }) =>
                     <div className="flex flex-col gap-4 md:gap-6">
                         <Text className="font-merr-title text-gray-700">{t("tund.vote_contest")}</Text>
                         <div className="flex flex-col">
-                            <Text className="font-merr-h1 text-[#142A6C]">{t("tund.video")}</Text>
-                            <Text className="font-merr-h1 text-[#142A6C]">Happy VietNam</Text>
-                            <Text className="font-merr-h1 text-[#142A6C]">{happyEvent.name}</Text>
+                            <Text className="font-merr-h1 text-[#142A6C]">
+                                {t("tund.video")} {happyEvent.name}
+                            </Text>
                         </div>
 
                         <div className="flex gap-2 md:gap-4">
-                            <Button color="primary" variant="filled" onClick={() => useOpen(MAP_WEB_DOMAIN.HAPPY, "vote/#" + happyEvent.slug)}>
-                                {t("tund.vote")}
-                            </Button>
                             {happyEvent.running && (
-                                <Button type="primary" className="bg-primary" onClick={() => handleJoin()}>
-                                    {t("tund.join")} {t("tund.video")}
+                                <Button color="primary" variant="filled" onClick={() => useOpen(MAP_WEB_DOMAIN.HAPPY, "vote")}>
+                                    {t("tund.vote")}
                                 </Button>
                             )}
+                            <Button type="primary" className="bg-primary" onClick={() => handleJoin()}>
+                                {t("tund.join")} {t("tund.video")}
+                            </Button>
                         </div>
                     </div>
                 </Col>

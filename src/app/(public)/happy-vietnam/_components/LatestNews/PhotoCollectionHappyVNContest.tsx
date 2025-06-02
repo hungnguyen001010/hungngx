@@ -59,14 +59,14 @@ const PhotoCollectionHappyVNContest = ({ happyEvent }: { happyEvent: IHpvnEvent 
                         </div>
 
                         <div className="flex gap-2 md:gap-4">
-                            <Button color="primary" variant="filled" onClick={() => useOpen(MAP_WEB_DOMAIN.HAPPY, "vote/#" + happyEvent.slug)}>
-                                {t("tund.vote")}
-                            </Button>
                             {happyEvent.running && (
-                                <Button type="primary" className="bg-primary" onClick={() => handleJoin()}>
-                                    {t("tund.join")} {t("tund.album_photo")}
+                                <Button color="primary" variant="filled" onClick={() => useOpen(MAP_WEB_DOMAIN.HAPPY, "vote")}>
+                                    {t("tund.vote")}
                                 </Button>
                             )}
+                            <Button type="primary" className="bg-primary" onClick={() => handleJoin()}>
+                                {t("tund.join")} {t("tund.album_photo")}
+                            </Button>
                         </div>
                     </div>
                 </Col>
