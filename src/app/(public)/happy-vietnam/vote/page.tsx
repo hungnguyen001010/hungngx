@@ -24,7 +24,7 @@ export default async function Page() {
 
     return (
         <LayoutHappy>
-            <ClientVoteCommopment hpvnEvents={hpvnEvents} />
+            <ClientVoteCommopment hpvnEvents={hpvnEvents} pageType="PHOTO" />
         </LayoutHappy>
     );
 }

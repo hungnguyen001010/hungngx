@@ -68,7 +68,7 @@ const VideoHappyVietNamContest = ({ happyEvent }: { happyEvent: IHpvnEvent }) =>
                         </div>
 
                         <div className="flex gap-2 md:gap-4">
-                            <Button color="primary" variant="filled" onClick={() => useOpen(MAP_WEB_DOMAIN.HAPPY, "vote/#" + happyEvent.slug)}>
+                            <Button color="primary" variant="filled" onClick={() => useOpen(MAP_WEB_DOMAIN.HAPPY, "vote/video/#" + happyEvent.slug)}>
                                 {t("tund.vote")}
                             </Button>
                             {happyEvent.running && (
