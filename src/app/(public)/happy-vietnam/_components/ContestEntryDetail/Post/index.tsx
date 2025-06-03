@@ -22,6 +22,9 @@ const ContestEntryDetailPost = () => {
     const { isMobile } = useAuth();
     const videoRef = useRef<HTMLVideoElement>(null);
 
+    // Thêm state để lưu thông tin về tỷ lệ ảnh
+    const [imageRatio, setImageRatio] = useState<number>(0);
+
     useEffect(() => {
         if (!open || !submission?.submissionId) {
             return;
@@ -75,6 +78,12 @@ const ContestEntryDetailPost = () => {
         }
     };
 
+    // Thêm hàm xử lý khi ảnh load xong
+    const handleImageLoad = (event: React.SyntheticEvent<HTMLImageElement>) => {
+        const img = event.target as HTMLImageElement;
+        setImageRatio(img.naturalWidth / img.naturalHeight);
+    };
+
     return (
         <Modal
             title=""
@@ -104,14 +113,29 @@ const ContestEntryDetailPost = () => {
                                     ref={videoRef}
                                     src={getS3URL(submission?.data?.resources?.[currentImageIndex]?.resourceId)}
                                     poster={getS3URL(submission?.data?.resources?.[currentImageIndex]?.thumpId)}
-                                    style={{ width: "100%", objectFit: "cover", transform: `scale(${zoom})`, height: isFullScreen ? "100vh" : "100%" }}
+                                    style={{
+                                        width: "100%",
+                                        height: "100%",
+                                        objectFit: "contain",
+                                        transform: `scale(${zoom})`,
+                                    }}
                                     controls
                                 />
                             ) : (
                                 <img
                                     alt={getS3URL(submission?.data?.resources?.[currentImageIndex]?.thumpId)}
                                     src={getS3URL(submission?.data?.resources?.[currentImageIndex]?.thumpId)}
-                                    style={{ width: "100%", objectFit: "cover", transform: `scale(${zoom})`, height: isFullScreen ? "100vh" : "100%" }}
+                                    onLoad={handleImageLoad}
+                                    style={{
+                                        maxWidth: "100%",
+                                        maxHeight: "100%",
+                                        width: imageRatio > 1 ? "100%" : "auto",
+                                        height: imageRatio > 1 ? "auto" : "100%",
+                                        objectFit: "contain",
+                                        transform: `scale(${zoom})`,
+                                        margin: "auto",
+                                        display: "block",
+                                    }}
                                 />
                             )}
                             {submission?.type === "PHOTO_ALBUM" && submission?.data?.resources?.[currentImageIndex]?.desc && (
