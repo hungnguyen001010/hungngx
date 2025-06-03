@@ -29,6 +29,26 @@ export default async function LayoutHappy({
                 value: "/#happy-2025",
                 domain: MAP_WEB_DOMAIN.HAPPY,
                 target: "_blank",
+                children: [
+                    {
+                        name: "Bình chọn Ảnh",
+                        value: "/vote/#happy-2025",
+                        domain: MAP_WEB_DOMAIN.HAPPY,
+                        target: "_self",
+                    },
+                    {
+                        name: "Bình chọn Ảnh bộ",
+                        value: "/vote/album/#happy-2025",
+                        domain: MAP_WEB_DOMAIN.HAPPY,
+                        target: "_self",
+                    },
+                    {
+                        name: "Bình chọn Video",
+                        value: "/vote/video/#happy-2025",
+                        domain: MAP_WEB_DOMAIN.HAPPY,
+                        target: "_self",
+                    },
+                ],
             },
             {
                 name: "Happy Vietnam 2024",
