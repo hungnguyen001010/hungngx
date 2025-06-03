@@ -414,6 +414,11 @@
         "write_brief": "Write a brief introduction about this artwork"
     },
     "tund": {
+        "read_agree": "J’ai lu et j’accepte par la présente",
+        "constest_rule": "Règlement officiel du concours",
+        "privacy_policy": "Politique de confidentialité",
+        "and": "et",
+        "please_agree": "Veuillez accepter le règlement du concours et la politique de confidentialité pour continuer.",
         "vote_contest": "Voter au concours",
         "photo": "Photo",
         "album_photo": "Album photo",

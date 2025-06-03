@@ -408,6 +408,11 @@
         "last": ""
     },
     "tund": {
+        "read_agree": "以下を読み、同意します：",
+        "constest_rule": "公式コンテスト規約",
+        "privacy_policy": "プライバシーポリシー",
+        "and": "および",
+        "please_agree": "続行するには、コンテスト規約とプライバシーポリシーに同意してください。",
         "vote_contest": "コンテストに投票",
         "photo": "写真",
         "album_photo": "フォトアルバム",

@@ -408,6 +408,11 @@
         "last": ""
     },
     "tund": {
+        "read_agree": "Ich habe die folgenden Dokumente gelesen und stimme ihnen hiermit zu:",
+        "constest_rule": "Offizielle Wettbewerbsregeln",
+        "privacy_policy": "Datenschutzrichtlinie",
+        "and": "und",
+        "please_agree": "Bitte stimmen Sie den Wettbewerbsregeln und der Datenschutzrichtlinie zu, um fortzufahren.",
         "vote_contest": "Wettbewerb abstimmen",
         "photo": "Foto",
         "album_photo": "Fotoalbum",

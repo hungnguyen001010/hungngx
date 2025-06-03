@@ -407,6 +407,11 @@
         "last": ""
     },
     "tund": {
+        "read_agree": "본인은 다음 내용에 대해 읽고 이에 동의합니다:",
+        "constest_rule": "공식 대회 규정",
+        "privacy_policy": "개인정보 보호정책",
+        "and": "및",
+        "please_agree": "계속하려면 대회 규정 및 개인정보 처리방침에 동의해 주세요.",
         "vote_contest": "콘테스트 투표",
         "photo": "사진",
         "album_photo": "사진 앨범",

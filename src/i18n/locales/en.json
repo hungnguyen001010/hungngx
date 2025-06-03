@@ -408,6 +408,11 @@
         "last": ""
     },
     "tund": {
+        "read_agree": "I have read and hereby agree to the",
+        "constest_rule": "Official Contest Rules",
+        "privacy_policy": "Privacy Policy",
+        "and": "and",
+        "please_agree": "Please agree to the contest rules and privacy policy to proceed.",
         "vote_contest": "Vote the",
         "photo": "Photo contest",
         "album_photo": "Photo album contest",

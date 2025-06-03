@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { Form, Input, Button, Upload, Select, Row, Typography, Col, message } from "antd";
+import { Form, Input, Button, Upload, Select, Row, Typography, Col, message, Checkbox } from "antd";
 import { Content } from "antd/es/layout/layout";
 import { postContestEntryClient } from "@/modules/hpvn/post-contest-entry-client";
 import { COUNTRY_OPTIONS, LOCATION_OPTIONS, ORG_TYPE_OPTIONS } from "@/common/options";
@@ -116,6 +116,7 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
                         province: undefined,
                         district: undefined,
                         address: undefined,
+                        checkbox: undefined,
                     }}
                     onFinish={onFinish}
                     onFinishFailed={onFinishFailed}
@@ -245,6 +246,26 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
                             </Form.Item>
                         </Col>
                     </Row>
+                    <Form.Item name="checkbox" valuePropName="checked" rules={[{ required: true, message: t("tund.plesae_agree") }]}>
+                        <Checkbox>
+                            {t("tund.read_agree")}{" "}
+                            <a
+                                href="https://happy.vietnam.vn/happy-vietnam/contest-rules"
+                                target="_blank"
+                                className="text-gray-700 font-inter-menu underline hover:text-primary/80"
+                            >
+                                {t("tund.constest_rule")}
+                            </a>{" "}
+                            {t("tund.and")}{" "}
+                            <a
+                                href="https://www.vietnam.vn/privacy-policy"
+                                target="_blank"
+                                className="text-gray-700 font-inter-menu underline hover:text-primary/80"
+                            >
+                                {t("tund.privacy_policy")}
+                            </a>
+                        </Checkbox>
+                    </Form.Item>
                     <Form.Item className="text-right">
                         <Button type="primary" htmlType="submit" className="text-white bg-primary" loading={loading}>
                             {t("share.submit")}

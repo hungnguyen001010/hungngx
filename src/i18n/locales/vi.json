@@ -407,6 +407,11 @@
         "last": ""
     },
     "tund": {
+        "read_agree": "Tôi đã đọc và đồng ý với",
+        "constest_rule": "Thể lệ cuộc thi",
+        "privacy_policy": "Chính sách bảo mật",
+        "and": "và",
+        "plesae_agree": "Vui lòng đồng ý với thể lệ cuộc thi và chính sách bảo mật để tiếp tục",
         "vote_contest": "Bình chọn cuộc thi",
         "photo": "Ảnh",
         "album_photo": "Ảnh bộ",

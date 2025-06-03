@@ -408,6 +408,11 @@
         "last": ""
     },
     "tund": {
+        "read_agree": "He leído y por la presente acepto",
+        "constest_rule": "Reglas Oficiales del Concurso",
+        "privacy_policy": "Política de Privacidad",
+        "and": "y",
+        "please_agree": "Por favor, acepta las reglas del concurso y la política de privacidad para continuar.",
         "vote_contest": "Votar en el concurso",
         "photo": "Foto",
         "album_photo": "Álbum de fotos",
