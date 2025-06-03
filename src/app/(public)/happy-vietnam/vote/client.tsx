@@ -17,6 +17,7 @@ import { AsyncThunkAction, ThunkDispatch } from "@reduxjs/toolkit";
 import { UnknownAction } from "redux";
 import { useAuth } from "@/providers/auth";
 import { IHpvnEvent } from "@/models/hpvn";
+import { useRouter } from "next/navigation";
 
 const { Option } = Select;
 
@@ -84,21 +85,42 @@ const VoteSubmission = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     );
 };
 
-const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
+const ClientCommopment = ({ happyEvent, pageType }: { happyEvent: IHpvnEvent; pageType?: string }) => {
     const dispatch = useAppDispatch();
     const pageSize = useSelector((state: RootState) => state.happy.pageSize);
     const search = useSelector((state: RootState) => state.happy.search);
     const [text, setText] = useState<string>("");
     const { statusUser, t, isMobile } = useAuth();
+    const router = useRouter();
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {
             return;
         }
-        dispatch(fetchSubmissionsAsync({ search: { ...search, eventId: happyEvent.eventId }, page: 0, pageSize: 18, more: false }));
-    }, [statusUser, happyEvent, search, dispatch]);
+        const searchParams = {
+            ...search,
+            eventId: happyEvent.eventId,
+            type: pageType || search.type || "PHOTO",
+        };
+        dispatch(fetchSubmissionsAsync({ search: searchParams, page: 0, pageSize: 18, more: false }));
+    }, [statusUser, happyEvent, search, pageType, dispatch]);
 
     const handleFindText = () => {
         dispatch(reSetSubmissions({ ...search, text: text }));
+    };
+
+    const handleTypeChange = (type: string) => {
+        const currentHash = window.location.hash || `#${happyEvent.slug}`;
+
+        switch (type) {
+            case "VIDEO":
+                router.push(`/happy-vietnam/vote/video${currentHash}`);
+                break;
+            case "PHOTO_ALBUM":
+                router.push(`/happy-vietnam/vote/album${currentHash}`);
+                break;
+            default:
+                router.push(`/happy-vietnam/vote${currentHash}`);
+        }
     };
 
     const handleChange = value => {
@@ -188,14 +210,14 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                             ))}
                         </Select>
                     </div>
-                    <Radio.Group value={search.type} buttonStyle="solid">
-                        <Radio.Button onChange={() => dispatch(reSetSubmissions({ ...search, type: "PHOTO" }))} value="PHOTO">
+                    <Radio.Group value={pageType || search.type} buttonStyle="solid">
+                        <Radio.Button onClick={() => handleTypeChange("PHOTO")} value="PHOTO">
                             {t("share.photo")}
                         </Radio.Button>
-                        <Radio.Button onChange={() => dispatch(reSetSubmissions({ ...search, type: "PHOTO_ALBUM" }))} value="PHOTO_ALBUM">
+                        <Radio.Button onClick={() => handleTypeChange("PHOTO_ALBUM")} value="PHOTO_ALBUM">
                             {t("share.photo_album")}
                         </Radio.Button>
-                        <Radio.Button onChange={() => dispatch(reSetSubmissions({ ...search, type: "VIDEO" }))} value="VIDEO">
+                        <Radio.Button onClick={() => handleTypeChange("VIDEO")} value="VIDEO">
                             Video
                         </Radio.Button>
                     </Radio.Group>
@@ -206,7 +228,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     );
 };
 
-const ClientVoteCommopment = ({ hpvnEvents }: { hpvnEvents: IHpvnEvent[] }) => {
+const ClientVoteCommopment = ({ hpvnEvents, pageType }: { hpvnEvents: IHpvnEvent[]; pageType?: string }) => {
     const [activeKey, setActiveKey] = useState(hpvnEvents?.[0]?.slug || "happy-2025");
 
     useEffect(() => {
@@ -245,7 +267,7 @@ const ClientVoteCommopment = ({ hpvnEvents }: { hpvnEvents: IHpvnEvent[] }) => {
                         {hpvnEvents.map((hpvnEvent, idx) => {
                             return (
                                 <Tabs.TabPane key={hpvnEvent.slug} tab={<div className="custom-tab">{hpvnEvent.name}</div>}>
-                                    <ClientCommopment happyEvent={hpvnEvent} />
+                                    <ClientCommopment happyEvent={hpvnEvent} pageType={pageType} />
                                 </Tabs.TabPane>
                             );
                         })}
