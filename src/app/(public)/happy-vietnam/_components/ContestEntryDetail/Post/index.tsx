@@ -107,7 +107,11 @@ const ContestEntryDetailPost = () => {
             <div className="modal-content w-screen h-screen">
                 <Row gutter={24} className="w-full h-full">
                     <Col span={isMobile ? 24 : 15} className="px-0 overflow-hidden">
-                        <div className={`max-h-screen relative ${zoom > 1 ? "-z-0" : ""}`} ref={imageRef} style={{ height: isFullScreen ? "100vh" : "100%" }}>
+                        <div
+                            className={`max-h-screen relative ${zoom > 1 ? "-z-0" : ""} bg-black flex items-center justify-center`}
+                            ref={imageRef}
+                            style={{ height: isFullScreen ? "100vh" : "100%" }}
+                        >
                             {submission?.type == "VIDEO" ? (
                                 <video
                                     ref={videoRef}
