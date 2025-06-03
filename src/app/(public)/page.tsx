@@ -70,7 +70,6 @@ export default async function Home() {
                         <h1 className="text-center text-[#142A6C] font-merriweather text-3xl leading-[49.5px] font-bold">{page?.title}</h1>
                         <h2 className="font-merr-body-1 cinfo">{page?.description}</h2>
                     </div>
-                    <VideoLive />
                     <BannerHappy />
                     <NewsSection slug="le-hoi-phao-hoa-quoc-te-da-nang" type="tag" limit={30} />
                     <NewsSection slug="news" type="page" limit={30} tick={1} />
