@@ -408,6 +408,9 @@
         "last": ""
     },
     "tund": {
+        "same_author": "Vom selben Autor",
+        "same_location": "Am selben Entstehungsort",
+        "others_sub": "Weitere Werke",
         "read_agree": "Ich habe die folgenden Dokumente gelesen und stimme ihnen hiermit zu:",
         "constest_rule": "Offizielle Wettbewerbsregeln",
         "privacy_policy": "Datenschutzrichtlinie",

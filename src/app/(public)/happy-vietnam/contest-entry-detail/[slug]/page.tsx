@@ -34,6 +34,7 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
     }
 
     const submission = await getSubmissionBySlug(slug);
+    console.log("submission", submission);
 
     if (!submission) {
         return notFound();
@@ -42,7 +43,9 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
     return (
         <LayoutHappy>
             <ContestEntryDetail submissionServer={submission} />
-            <RelatedSubmissions submission={submission} />
+            <RelatedSubmissions submission={submission} type="author" />
+            <RelatedSubmissions submission={submission} type="location" />
+            <RelatedSubmissions submission={submission} type="other" />
         </LayoutHappy>
     );
 }

@@ -9,7 +9,7 @@ export interface ISubmissionSearch {
     text: string;
     eventId: string;
     random?: number;
-    authorId?: string;
+    authorId?: string | number;
 }
 export interface ISubmissionResourceData {
     resource?: IResource;
@@ -27,7 +27,6 @@ export interface ISubmissionData {
     resourceIds?: string[];
     resources?: ISubmissionResource[];
 }
-
 
 export interface IHpvnEventDT {
     eventId: string;

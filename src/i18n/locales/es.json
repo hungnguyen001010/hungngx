@@ -408,6 +408,9 @@
         "last": ""
     },
     "tund": {
+        "same_author": "Mismo autor",
+        "same_location": "Mismo lugar de creación",
+        "others_sub": "Otras obras",
         "read_agree": "He leído y por la presente acepto",
         "constest_rule": "Reglas Oficiales del Concurso",
         "privacy_policy": "Política de Privacidad",

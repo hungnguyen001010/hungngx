@@ -414,6 +414,9 @@
         "write_brief": "Write a brief introduction about this artwork"
     },
     "tund": {
+        "same_author": "Même auteur",
+        "same_location": "Même lieu de création",
+        "others_sub": "Autres œuvres",
         "read_agree": "J’ai lu et j’accepte par la présente",
         "constest_rule": "Règlement officiel du concours",
         "privacy_policy": "Politique de confidentialité",

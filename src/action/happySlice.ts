@@ -49,6 +49,20 @@ interface SubmissionState {
         comments: IComment[];
         likeIds: Record<string, boolean>;
     };
+    related?: {
+        author: {
+            status?: IStatus;
+            submissions: ISubmission[];
+        };
+        location: {
+            status?: IStatus;
+            submissions: ISubmission[];
+        };
+        other: {
+            status?: IStatus;
+            submissions: ISubmission[];
+        };
+    };
 }
 
 const initialState: SubmissionState = {
@@ -96,7 +110,38 @@ const initialState: SubmissionState = {
         comments: [],
         likeIds: {},
     },
+    related: {
+        author: {
+            status: "init",
+            submissions: [],
+        },
+        location: {
+            status: "init",
+            submissions: [],
+        },
+        other: {
+            status: "init",
+            submissions: [],
+        },
+    },
 };
+
+export const fetchRelatedSubmissionsAsync = createAsyncThunk<
+    ISubmission[],
+    {
+        search: ISubmissionSearch;
+        type: "author" | "location" | "other";
+        page: number;
+        pageSize: number;
+    }
+>("submissions/fetchRelatedSubmissionsAsync", async ({ search, page, pageSize }, thunkApi) => {
+    try {
+        const data = await getSubmissions(search, page, pageSize);
+        return data;
+    } catch (err: any) {
+        return thunkApi.rejectWithValue({ error: err.data });
+    }
+});
 
 export const fetchSubmissionsAsync = createAsyncThunk<ISubmission[], { search: ISubmissionSearch; page: number; pageSize: number; more: boolean }>(
     "submissions/fetchSubmissionsByAuthorAsync",
@@ -374,6 +419,18 @@ const happySlice = createSlice({
             })
             .addCase(postShareLinkSubmissionAsync.rejected, (state, action) => {
                 delete state.shareIds[action.meta.arg.id];
+            });
+
+        builder
+            .addCase(fetchRelatedSubmissionsAsync.pending, (state, action) => {
+                state.related[action.meta.arg.type].status = "loading";
+            })
+            .addCase(fetchRelatedSubmissionsAsync.fulfilled, (state, action) => {
+                state.related[action.meta.arg.type].status = "succeeded";
+                state.related[action.meta.arg.type].submissions = action.payload;
+            })
+            .addCase(fetchRelatedSubmissionsAsync.rejected, (state, action) => {
+                state.related[action.meta.arg.type].status = "failed";
             });
     },
 });

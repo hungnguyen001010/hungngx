@@ -408,6 +408,9 @@
         "last": ""
     },
     "tund": {
+        "same_author": "نفس المؤلف",
+        "same_location": "نفس موقع التأليف",
+        "others_sub": "أعمال أخرى",
         "read_agree": "أقر بأنني قرأت وأوافق بموجب هذا على",
         "constest_rule": "القواعد الرسمية للمسابقة",
         "privacy_policy": "سياسة الخصوصية",

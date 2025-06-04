@@ -407,6 +407,9 @@
         "last": ""
     },
     "tund": {
+        "same_author": "Cùng tác giả",
+        "same_location": "Cùng địa điểm sáng tác",
+        "others_sub": "Các tác phẩm khác",
         "read_agree": "Tôi đã đọc và đồng ý với",
         "constest_rule": "Thể lệ cuộc thi",
         "privacy_policy": "Chính sách bảo mật",
