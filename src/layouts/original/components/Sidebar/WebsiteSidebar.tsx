@@ -40,13 +40,16 @@ const ItemChild = () => {
 const WebsiteSidebarItem = ({ isHovered, item }: { isHovered: boolean; item: IMenuSidebar }) => {
     const { isMobile, lang, setLang, useOpen, getLink, t } = useAuth();
     const [isNews, setIsNews] = useState<boolean>(item?.active);
+    const pathname = usePathname();
+
+    const isHappyVietnam = pathname?.includes("/happy");
 
     return (
         <div className="flex-items-center w-full flex-col hover:text-blue-900">
             <div className={`w-full justify-between items-center py-2 ${isHovered ? "flex" : "hidden"} `}>
-                <h3 className={`mb-0 ${item?.active ? 'text-blue-900': 'text-[#1E1E1E]'}`}>
+                <h3 className={`mb-0 ${item?.active ? "text-blue-900" : "text-[#1E1E1E]"}`}>
                     <a
-                        className={`finter-news ${item?.active ? 'v-link-title-active': 'v-link-title-new'}`}
+                        className={`finter-news ${item?.active ? "v-link-title-active" : "v-link-title-new"}`}
                         href={getLink(item.domain || MAP_WEB_DOMAIN.CATEGORY, item.value, "_blank")}
                         target={item.target || "_self"}
                     >
@@ -54,17 +57,23 @@ const WebsiteSidebarItem = ({ isHovered, item }: { isHovered: boolean; item: IMe
                     </a>
                 </h3>
 
-                {item?.children && item.children.length > 0 && isNews && <UpOutlined style={{ color: "#808080" }} onClick={() => setIsNews(false)} />}
-                {item?.children && item.children.length > 0 && !isNews && <DownOutlined style={{ color: "#808080" }} onClick={() => setIsNews(true)} />}
+                {!isHappyVietnam &&
+                    item?.children &&
+                    item.children.length > 0 &&
+                    (isNews ? (
+                        <UpOutlined style={{ color: "#808080" }} onClick={() => setIsNews(false)} />
+                    ) : (
+                        <DownOutlined style={{ color: "#808080" }} onClick={() => setIsNews(true)} />
+                    ))}
             </div>
-            <div className={`flex flex-col justify-center w-[212px] finter-news text-[#1E1E1E] ${isNews && isHovered ? "flex" : "hidden"}`}>
+            <div className={`flex flex-col justify-center w-[212px] finter-news text-[#1E1E1E] ${(isHappyVietnam || isNews) && isHovered ? "flex" : "hidden"}`}>
                 {item?.children?.map((e, idx) => {
                     return (
                         <div key={idx} className="cp-hover flex-items-center gap-2 py-2 px-4 odd:bg-[#F5F5F5] even:bg-white">
                             <ItemChild />
-                            <h3 className={`mb-0 ${e?.active ? 'text-blue-900': 'text-[#1E1E1E]'}`}>
+                            <h3 className={`mb-0 ${e?.active ? "text-blue-900" : "text-[#1E1E1E]"}`}>
                                 <a
-                                    className={`finter-news ${e?.active ? 'v-link-title-active': 'v-link-title-new'}`}
+                                    className={`finter-news ${e?.active ? "v-link-title-active" : "v-link-title-new"}`}
                                     key={idx}
                                     href={getLink(e.domain || MAP_WEB_DOMAIN.CATEGORY, e.value, "_blank")}
                                     target={e.target || "_self"}
