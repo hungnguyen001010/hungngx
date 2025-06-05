@@ -40,7 +40,7 @@ const ContestEntryDetailPost = () => {
                 pageSize: 24,
             }),
         );
-    }, [search, dispatch]);
+    }, [search, submission?.author?.userId, dispatch]);
 
     useEffect(() => {
         if (!open || !submission?.submissionId) {
