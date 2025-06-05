@@ -69,23 +69,12 @@ const RelatedSubmissions = ({ submission, type }: { submission: ISubmission; typ
                 }),
             );
         }
-    }, [submission, type]);
+    }, [submission, type, dispatch]);
 
     const handleLoadMore = () => {
         setVisiblePosts(prevCount => Math.min(prevCount + 6, maxPost));
     };
 
-    const getTitleByType = (type: string) => {
-        switch (type) {
-            case "location":
-                return "Bài viết cùng địa điểm";
-            case "author":
-                return "Bài viết cùng tác giả";
-            case "other":
-            default:
-                return "Bài viết liên quan khác";
-        }
-    };
     const authorSubmissions = useSelector((state: RootState) => state.happy.related.author.submissions.slice(0, 6).map(s => s.submissionId));
 
     const filteredSubmissions = relatedSubmissions.filter(item => {
