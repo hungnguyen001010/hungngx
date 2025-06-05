@@ -30,7 +30,7 @@ const PhotoCollectionHappyVNContest = ({ happyEvent }: { happyEvent: IHpvnEvent 
             fetchSubmissionsHomeAsync({
                 type: "PHOTO_ALBUM",
                 pageSize: 3,
-                eventId: happyEvent?.eventId == "b947611fcc2f41d28c6770428aae4c67" ? "" : happyEvent.eventId,
+                eventId: happyEvent?.eventId || "b947611fcc2f41d28c6770428aae4c67",
             }),
         );
     }, [statusUser, happyEvent, dispatch]);
