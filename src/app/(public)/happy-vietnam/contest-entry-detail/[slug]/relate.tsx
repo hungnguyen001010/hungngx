@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useMemo } from "react";
 import { useSelector } from "react-redux";
 import { useAppDispatch } from "@/store/store";
 import { fetchRelatedSubmissionsAsync, fetchSubmissionsAsync } from "@/action/happySlice";
@@ -50,6 +50,11 @@ const RelatedSubmissions = ({ submission, type }: { submission: ISubmission; typ
     const loading = status == "init" || status == "loading";
     const [visiblePosts, setVisiblePosts] = useState(6);
     const maxPost = 30;
+    const allAuthorSubmissions = useSelector((state: RootState) => state.happy.related.author.submissions);
+
+    const authorSubmissions = useMemo(() => {
+        return allAuthorSubmissions.slice(0, 6).map(s => s.submissionId);
+    }, [allAuthorSubmissions]);
 
     useEffect(() => {
         if (submission) {
@@ -69,13 +74,11 @@ const RelatedSubmissions = ({ submission, type }: { submission: ISubmission; typ
                 }),
             );
         }
-    }, [submission, type, dispatch]);
+    }, [search, submission, type, dispatch]);
 
     const handleLoadMore = () => {
         setVisiblePosts(prevCount => Math.min(prevCount + 6, maxPost));
     };
-
-    const authorSubmissions = useSelector((state: RootState) => state.happy.related.author.submissions.slice(0, 6).map(s => s.submissionId));
 
     const filteredSubmissions = relatedSubmissions.filter(item => {
         if (item.submissionId === submission.submissionId) return false;

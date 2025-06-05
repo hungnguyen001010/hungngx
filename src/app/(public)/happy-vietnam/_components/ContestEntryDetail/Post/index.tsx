@@ -27,19 +27,11 @@ const ContestEntryDetailPost = () => {
     const [imageRatio, setImageRatio] = useState<number>(0);
 
     useEffect(() => {
-        if (!open || !submission?.submissionId) {
-            return;
-        }
-        setCurrentImageIndex(0);
-        setIsFullScreen(false);
-        setZoom(1);
-        dispatch(fetchSubmissionByTrackingAsync({ slug: submission.submissionId }));
-        dispatch(fetchCommentSubmissionAsync({ id: submission.submissionId, type: "SUBMISSION" }));
         dispatch(
             fetchRelatedSubmissionsAsync({
                 search: {
                     ...search,
-                    authorId: submission.author.userId,
+                    authorId: submission?.author?.userId,
                     sort: "day",
                     order: "desc",
                 },
@@ -48,9 +40,18 @@ const ContestEntryDetailPost = () => {
                 pageSize: 24,
             }),
         );
-    }, [dispatch, open, submission?.submissionId, setIsFullScreen, setCurrentImageIndex, setZoom]);
+    }, [search, dispatch]);
 
-    console.log("ContestEntryDetailPost submission", authorSubmissions);
+    useEffect(() => {
+        if (!open || !submission?.submissionId) {
+            return;
+        }
+        setCurrentImageIndex(0);
+        setIsFullScreen(false);
+        setZoom(1);
+        dispatch(fetchSubmissionByTrackingAsync({ slug: submission.submissionId }));
+        dispatch(fetchCommentSubmissionAsync({ id: submission.submissionId, type: "SUBMISSION" }));
+    }, [dispatch, open, submission?.submissionId, setIsFullScreen, setCurrentImageIndex, setZoom]);
 
     const postPagaProps = {
         contentClassName: "w-[100%] m-auto",
