@@ -8,7 +8,7 @@ import { CloseOutlined, FullscreenOutlined, LeftOutlined, RightOutlined, ZoomInO
 import { useAuth } from "@/providers/auth";
 import { RootState, useAppDispatch } from "@/store/store";
 import { useSelector } from "react-redux";
-import { fetchSubmissionBySlugAsync, fetchSubmissionByTrackingAsync, setPopupSubmission } from "@/action/happySlice";
+import { fetchRelatedSubmissionsAsync, fetchSubmissionBySlugAsync, fetchSubmissionByTrackingAsync, setPopupSubmission } from "@/action/happySlice";
 import { getS3URL } from "@/utils/url-utils";
 import { fetchCommentSubmissionAsync } from "@/action/commentSlice";
 
@@ -21,7 +21,8 @@ const ContestEntryDetailPost = () => {
     const dispatch = useAppDispatch();
     const { isMobile } = useAuth();
     const videoRef = useRef<HTMLVideoElement>(null);
-
+    const search = useSelector((state: RootState) => state.happy.search);
+    const authorSubmissions = useSelector((state: RootState) => state.happy.related.author.submissions);
     // Thêm state để lưu thông tin về tỷ lệ ảnh
     const [imageRatio, setImageRatio] = useState<number>(0);
 
@@ -34,7 +35,22 @@ const ContestEntryDetailPost = () => {
         setZoom(1);
         dispatch(fetchSubmissionByTrackingAsync({ slug: submission.submissionId }));
         dispatch(fetchCommentSubmissionAsync({ id: submission.submissionId, type: "SUBMISSION" }));
+        dispatch(
+            fetchRelatedSubmissionsAsync({
+                search: {
+                    ...search,
+                    authorId: submission.author.userId,
+                    sort: "day",
+                    order: "desc",
+                },
+                type: "author",
+                page: 0,
+                pageSize: 24,
+            }),
+        );
     }, [dispatch, open, submission?.submissionId, setIsFullScreen, setCurrentImageIndex, setZoom]);
+
+    console.log("ContestEntryDetailPost submission", authorSubmissions);
 
     const postPagaProps = {
         contentClassName: "w-[100%] m-auto",
@@ -64,11 +80,35 @@ const ContestEntryDetailPost = () => {
     };
 
     const handlePrevImage = () => {
-        setCurrentImageIndex(prevIndex => (prevIndex > 0 ? prevIndex - 1 : submission?.data?.resources?.length - 1));
+        if (submission?.type === "PHOTO_ALBUM") {
+            setCurrentImageIndex(prevIndex => (prevIndex > 0 ? prevIndex - 1 : submission?.data?.resources?.length - 1));
+        } else if (submission?.type === "PHOTO") {
+            const currentIndex = authorSubmissions.findIndex(item => item.submissionId === submission.submissionId);
+            const newIndex = currentIndex > 0 ? currentIndex - 1 : authorSubmissions.length - 1;
+
+            dispatch(
+                setPopupSubmission({
+                    open: true,
+                    submission: authorSubmissions[newIndex],
+                }),
+            );
+        }
     };
 
     const handleNextImage = () => {
-        setCurrentImageIndex(prevIndex => (prevIndex < submission?.data?.resources?.length - 1 ? prevIndex + 1 : 0));
+        if (submission?.type === "PHOTO_ALBUM") {
+            setCurrentImageIndex(prevIndex => (prevIndex < submission?.data?.resources?.length - 1 ? prevIndex + 1 : 0));
+        } else if (submission?.type === "PHOTO") {
+            const currentIndex = authorSubmissions.findIndex(item => item.submissionId === submission.submissionId);
+            const newIndex = currentIndex < authorSubmissions.length - 1 ? currentIndex + 1 : 0;
+
+            dispatch(
+                setPopupSubmission({
+                    open: true,
+                    submission: authorSubmissions[newIndex],
+                }),
+            );
+        }
     };
 
     const handleClose = () => {
@@ -161,21 +201,21 @@ const ContestEntryDetailPost = () => {
                                 />
                                 <Button icon={<FullscreenOutlined />} className="bg-white text-black" shape="circle" onClick={handleFullscreen} />
                             </div>
-                            {submission?.type == "PHOTO_ALBUM" && (
-                                <Button
-                                    icon={<LeftOutlined />}
-                                    className="absolute top-1/2 left-2 transform -translate-y-1/2 bg-white text-black"
-                                    shape="circle"
-                                    onClick={handlePrevImage}
-                                />
-                            )}
-                            {submission?.type == "PHOTO_ALBUM" && (
-                                <Button
-                                    icon={<RightOutlined />}
-                                    className="absolute top-1/2 right-2 transform -translate-y-1/2 bg-white text-black"
-                                    shape="circle"
-                                    onClick={handleNextImage}
-                                />
+                            {(submission?.type === "PHOTO_ALBUM" || (submission?.type === "PHOTO" && authorSubmissions?.length > 1)) && (
+                                <>
+                                    <Button
+                                        icon={<LeftOutlined />}
+                                        className="absolute top-1/2 left-2 transform -translate-y-1/2 bg-white text-black"
+                                        shape="circle"
+                                        onClick={handlePrevImage}
+                                    />
+                                    <Button
+                                        icon={<RightOutlined />}
+                                        className="absolute top-1/2 right-2 transform -translate-y-1/2 bg-white text-black"
+                                        shape="circle"
+                                        onClick={handleNextImage}
+                                    />
+                                </>
                             )}
                         </div>
                     </Col>
