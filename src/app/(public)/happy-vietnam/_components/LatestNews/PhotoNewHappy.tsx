@@ -27,7 +27,13 @@ const PhotoNewHappy = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
         if (statusUser == "init" || statusUser == "loading") {
             return;
         }
-        dispatch(fetchSubmissionsHomeAsync({ type: "NEW", pageSize: 4, eventId: happyEvent?.eventId }));
+        dispatch(
+            fetchSubmissionsHomeAsync({
+                type: "NEW",
+                pageSize: 4,
+                eventId: happyEvent?.eventId == "b947611fcc2f41d28c6770428aae4c67" ? "" : happyEvent.eventId,
+            }),
+        );
     }, [statusUser, dispatch, happyEvent]);
 
     const handleJoin = () => {
