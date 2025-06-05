@@ -10,6 +10,7 @@ import { IHpvnEvent } from "@/models/hpvn";
 import { textIncludes } from "@/utils/common-utils";
 import { PROVINCE_OPTIONS } from "@/common/location";
 import { getCountryList } from "@/utils/dayutils";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
 
 const { TextArea } = Input;
 const { Option } = Select;
@@ -32,7 +33,7 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
 
     const isVN = !country || country === defaultCountry;
 
-    const { t, lang } = useAuth();
+    const { t, lang, getLink } = useAuth();
     const onFinish = async (values: any) => {
         try {
             setLoading(true);
@@ -250,16 +251,14 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
                         <Checkbox>
                             {t("tund.read_agree")}{" "}
                             <a
-                                href="https://happy.vietnam.vn/happy-vietnam/contest-rules"
-                                target="_blank"
+                                href={getLink(MAP_WEB_DOMAIN.HAPPY, "/contest-rules", "_blank")}
                                 className="text-gray-700 font-inter-menu underline hover:text-primary/80"
                             >
                                 {t("tund.constest_rule")}
                             </a>{" "}
                             {t("tund.and")}{" "}
                             <a
-                                href="https://www.vietnam.vn/privacy-policy"
-                                target="_blank"
+                                href={getLink(MAP_WEB_DOMAIN.VIETNAM, "/privacy-policy", "_blank")}
                                 className="text-gray-700 font-inter-menu underline hover:text-primary/80"
                             >
                                 {t("tund.privacy_policy")}
