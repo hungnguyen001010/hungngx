@@ -347,6 +347,18 @@ const happySlice = createSlice({
                         submission.voteCounter = 0;
                     }
                 }
+                submission = state.home.NEW?.submissions.find(sub => sub.submissionId == action.meta.arg.id);
+                if (voteIds && submission) {
+                    submission.voted = action.meta.arg.vote;
+                    if (action.meta.arg.vote) {
+                        submission.voteCounter++;
+                    } else {
+                        submission.voteCounter--;
+                    }
+                    if (submission.voteCounter < 0) {
+                        submission.voteCounter = 0;
+                    }
+                }
                 submission = state.home.PHOTO?.submissions.find(sub => sub.submissionId == action.meta.arg.id);
                 if (voteIds && submission) {
                     submission.voted = action.meta.arg.vote;
