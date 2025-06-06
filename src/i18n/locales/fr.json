@@ -414,6 +414,7 @@
         "write_brief": "Write a brief introduction about this artwork"
     },
     "tund": {
+        "submission": "Participation au concours",
         "same_author": "Même auteur",
         "same_location": "Même lieu de création",
         "others_sub": "Autres œuvres",

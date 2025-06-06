@@ -12,8 +12,6 @@ export async function generateMetadata({ params: { slug = "" } }: { params: { sl
     }
     const submission = await getSubmissionBySlug(slug);
 
-    console.log("sub", submission);
-
     if (!submission) {
         return getMetaSeo();
     }

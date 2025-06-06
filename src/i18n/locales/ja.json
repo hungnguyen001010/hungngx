@@ -408,6 +408,7 @@
         "last": ""
     },
     "tund": {
+        "submission": "コンテスト応募作品",
         "same_author": "同じ著者",
         "same_location": "同じ制作場所",
         "others_sub": "その他の作品",

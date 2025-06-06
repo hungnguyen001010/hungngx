@@ -408,6 +408,7 @@
         "last": ""
     },
     "tund": {
+        "submission": "Contest Entry",
         "same_author": "Same author",
         "same_location": "Same creation place",
         "others_sub": "Other submissions",

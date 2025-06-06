@@ -63,6 +63,8 @@ export const getSubmissionBySlug = async (slug: string) => {
 
     const data = await getApiRequest<GetSubmissionResponse>(`/happy/submission/detail/${slug}`, {
         vLang: lang,
+        noCache: true,
+        cache: "no-cache",
     });
 
     if (!data || data.error != 0 || !data.data || !data.data) {

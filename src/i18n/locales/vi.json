@@ -407,6 +407,7 @@
         "last": ""
     },
     "tund": {
+        "submission": "Tác phẩm dự thi",
         "same_author": "Cùng tác giả",
         "same_location": "Cùng địa điểm sáng tác",
         "others_sub": "Các tác phẩm khác",
@@ -415,7 +416,7 @@
         "privacy_policy": "Chính sách bảo mật",
         "and": "và",
         "plesae_agree": "Vui lòng đồng ý với thể lệ cuộc thi và chính sách bảo mật để tiếp tục",
-        "vote_contest": "Bình chọn cuộc thi",
+        "vote_contest": "Bình chọn tác phẩm",
         "photo": "Ảnh",
         "album_photo": "Ảnh bộ",
         "video": "Video",
