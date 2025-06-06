@@ -40,9 +40,6 @@ const Footer = () => {
         },
     ];
 
-    console.log("Footer getLink", getLink(MAP_WEB_DOMAIN.FOREIGN, "", "_self"));
-    console.log("domain", MAP_WEB_DOMAIN.FOREIGN.domain);
-
     const router = useRouter();
 
     const customUrl = (url: string, open: boolean) => {
