@@ -40,6 +40,9 @@ const Footer = () => {
         },
     ];
 
+    console.log("Footer getLink", getLink(MAP_WEB_DOMAIN.FOREIGN, "", "_self"));
+    console.log("domain", MAP_WEB_DOMAIN.FOREIGN.domain);
+
     const router = useRouter();
 
     const customUrl = (url: string, open: boolean) => {
@@ -85,7 +88,11 @@ const Footer = () => {
                             <img src={getStatic("/assets/images/full-logo.png")} alt="vietnam-icon" className="h-16 mb-4 cp-hover" onClick={() => gotoHome()} />
                             <div className="flex flex-col gap-2">
                                 <div className="md:finter-cuc-lm finter-cuc-sm">
-                                    <p className="mb-0">{t("thaonk.dep_foreign_inf")}</p>
+                                    <p className="mb-0">
+                                        <a className="text-black" href={getLink(MAP_WEB_DOMAIN.FOREIGN, "/", "_blank")} target="_blank">
+                                            {t("thaonk.dep_foreign_inf")}
+                                        </a>
+                                    </p>
                                     <p className="mb-0">{t("thaonk.MIC")}</p>
                                 </div>
                                 <div className="font-inter-body-2-trong">

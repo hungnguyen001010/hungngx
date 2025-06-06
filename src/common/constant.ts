@@ -1,4 +1,5 @@
 import { Data } from "@react-google-maps/api";
+import path from "path";
 
 export const TOKEN_COOKIE_NAME = "vietnam-token";
 export const LANG_COOKIE_NAME = "vLang";
@@ -31,6 +32,8 @@ export const NEXT_PUBLIC_VPHOTO_URL = process.env.NEXT_PUBLIC_VPHOTO_URL || "";
 
 export const NEXT_PUBLIC_CDN_STATIC = process.env.NEXT_PUBLIC_CDN_STATIC || "";
 
+export const PUBLIC_DOMAIN_FOREIGN = process.env.NEXT_PUBLIC_DOMAIN_FOREIGN || "https://thongtin.vietnam.vn";
+
 export const META_DATA = {
     siteName: "vietnam.vn",
     title: "Vietnam.vn - Nền tảng quảng bá Việt Nam",
@@ -49,6 +52,10 @@ export const MAP_WEB_DOMAIN = {
     HAPPY: {
         domain: NEXT_PUBLIC_DOMAIN_HAPPY,
         path: "/happy-vietnam",
+    },
+    FOREIGN: {
+        domain: PUBLIC_DOMAIN_FOREIGN,
+        path: "",
     },
     ID: {
         domain: NEXT_PUBLIC_DOMAIN_ID,
