@@ -204,11 +204,11 @@ const Header = ({ vLang }: { vLang: string }) => {
             <header className="bg-white shadow w-full">
                 <div className="mx-auto flex justify-between items-center px-4">
                     <div className="flex items-center">
-                    <h1>
-                        <a href={getLink(MAP_WEB_DOMAIN.VIETNAM, "/", "_self")} title={META_DATA.title}>
-                            <img className="h-12 w-22 cp-hover" alt={META_DATA.title} src={getStatic("/assets/images/full-logo.png")} />
-                        </a>
-                    </h1>
+                        <h2>
+                            <a href={getLink(MAP_WEB_DOMAIN.VIETNAM, "/", "_self")} title={META_DATA.title}>
+                                <img className="h-12 w-22 cp-hover" alt={META_DATA.title} src={getStatic("/assets/images/full-logo.png")} />
+                            </a>
+                        </h2>
                     </div>
                     <div className="flex items-center gap-4 py-4">
                         <div className="flex-center w-10 h-10">
@@ -258,7 +258,7 @@ const Header = ({ vLang }: { vLang: string }) => {
         <header className="bg-white shadow w-full">
             <div className="mx-auto flex justify-between items-center py-2 pl-4 pr-8">
                 <div className="flex items-center">
-                <h1>
+                    <h1>
                         <a href={getLink(MAP_WEB_DOMAIN.VIETNAM, "/", "_self")} title={META_DATA.title}>
                             <img className="h-16 w-34 cp-hover" alt={META_DATA.title} src={getStatic("/assets/images/full-logo.png")} />
                         </a>
