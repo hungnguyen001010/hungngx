@@ -81,8 +81,8 @@ const PhotoHappyVietNamContest = ({ happyEvent }: { happyEvent: IHpvnEvent }) =>
                             <img
                                 loading="lazy"
                                 src={getS3URL(submissions?.[0]?.data?.resources?.[0]?.thumpId)}
-                                alt=""
-                                className="h-full w-full object-cover"
+                                alt={submissions?.[0].title}
+                                className="h-full w-full object-cover cursor-pointer"
                                 onClick={() => {
                                     useOpen(MAP_WEB_DOMAIN.SUBMISSION, submissions?.[0]?.submissionId, "_blank");
                                 }}
@@ -92,8 +92,8 @@ const PhotoHappyVietNamContest = ({ happyEvent }: { happyEvent: IHpvnEvent }) =>
                             <img
                                 loading="lazy"
                                 src={getS3URL(submissions?.[1]?.data?.resources?.[0]?.thumpId)}
-                                alt=""
-                                className="h-full w-full object-cover"
+                                alt={submissions?.[1].title}
+                                className="h-full w-full object-cover cursor-pointer"
                                 onClick={() => {
                                     useOpen(MAP_WEB_DOMAIN.SUBMISSION, submissions?.[1]?.submissionId, "_blank");
                                 }}
@@ -103,8 +103,8 @@ const PhotoHappyVietNamContest = ({ happyEvent }: { happyEvent: IHpvnEvent }) =>
                             <img
                                 loading="lazy"
                                 src={getS3URL(submissions?.[2]?.data?.resources?.[0]?.thumpId)}
-                                alt=""
-                                className="max-h-2/5 h-[200px] w-full object-cover"
+                                alt={submissions?.[2].title}
+                                className="max-h-2/5 h-[200px] w-full object-cover cursor-pointer"
                                 onClick={() => {
                                     useOpen(MAP_WEB_DOMAIN.SUBMISSION, submissions?.[2]?.submissionId, "_blank");
                                 }}
@@ -113,8 +113,8 @@ const PhotoHappyVietNamContest = ({ happyEvent }: { happyEvent: IHpvnEvent }) =>
                                 <img
                                     loading="lazy"
                                     src={getS3URL(submissions?.[3]?.data?.resources?.[0]?.thumpId)}
-                                    alt=""
-                                    className="max-h-3/5 h-[400px] w-full object-cover pt-1"
+                                    alt={submissions?.[3].title}
+                                    className="max-h-3/5 h-[400px] w-full object-cover pt-1 cursor-pointer"
                                     onClick={() => {
                                         useOpen(MAP_WEB_DOMAIN.SUBMISSION, submissions?.[3]?.submissionId, "_blank");
                                     }}

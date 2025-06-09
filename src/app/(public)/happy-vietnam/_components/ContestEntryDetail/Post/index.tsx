@@ -168,7 +168,7 @@ const ContestEntryDetailPost = () => {
                                 />
                             ) : (
                                 <img
-                                    alt={getS3URL(submission?.data?.resources?.[currentImageIndex]?.thumpId)}
+                                    alt={currentImageIndex === 0 ? submission?.title : `${submission?.title}-${currentImageIndex}`}
                                     src={getS3URL(submission?.data?.resources?.[currentImageIndex]?.thumpId)}
                                     onLoad={handleImageLoad}
                                     style={{

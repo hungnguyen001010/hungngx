@@ -18,7 +18,7 @@ const { Meta } = Card;
 const PhotoNewHappy = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const dispatch = useAppDispatch();
 
-    const { statusUser, t, useOpen, isMobile, useRedirectPermisson } = useAuth();
+    const { statusUser, t, useOpen, isMobile, useRedirectPermisson, getLink } = useAuth();
     const submissions = useSelector((state: RootState) => state.happy.home["NEW"])?.submissions;
     const status = useSelector((state: RootState) => state.happy.home["NEW"])?.status;
     const is2025 = happyEvent.name == "2025";
@@ -71,9 +71,10 @@ const PhotoNewHappy = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                     <Col span={isMobile ? 24 : 16}>
                         <img
                             loading="lazy"
-                            className="h-[600px] object-cover w-full"
+                            className="h-[600px] object-cover w-full cursor-pointer"
                             src={getS3URL(submissions?.[0]?.data?.resources?.[0]?.resourceId)}
-                            alt=""
+                            alt={submissions?.[0]?.title}
+                            onClick={() => useOpen(MAP_WEB_DOMAIN.SUBMISSION, submissions?.[0]?.submissionId, "_blank")}
                         />
                     </Col>
                 </Row>

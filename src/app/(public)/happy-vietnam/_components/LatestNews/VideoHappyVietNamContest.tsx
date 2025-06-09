@@ -23,7 +23,7 @@ const VideoHappyVietNamContest = ({ happyEvent }: { happyEvent: IHpvnEvent }) =>
     const dispatch = useAppDispatch();
     const status = useSelector((state: RootState) => state.happy.home["VIDEO"])?.status;
     const submissions = useSelector((state: RootState) => state.happy.home["VIDEO"])?.submissions;
-    const { statusUser, useRedirectPermisson, useOpen, isMobile, t } = useAuth();
+    const { statusUser, useRedirectPermisson, useOpen, isMobile, t, getLink } = useAuth();
 
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {
@@ -89,6 +89,7 @@ const VideoHappyVietNamContest = ({ happyEvent }: { happyEvent: IHpvnEvent }) =>
                                         thumbUrl: getS3URL(submissions?.[0]?.data?.resources?.[0]?.thumpId),
                                         title: submissions?.[0]?.title,
                                         description: submissions?.[0]?.content,
+                                        slug: submissions?.[0]?.submissionId,
                                     },
                                 ]}
                                 colSpan={24}
@@ -104,6 +105,7 @@ const VideoHappyVietNamContest = ({ happyEvent }: { happyEvent: IHpvnEvent }) =>
                                         thumbUrl: getS3URL(submissions?.[1]?.data?.resources?.[0]?.thumpId),
                                         title: submissions?.[1]?.title,
                                         description: submissions?.[1]?.content,
+                                        slug: submissions?.[1]?.submissionId,
                                     },
                                 ]}
                                 colSpan={24}
@@ -119,6 +121,7 @@ const VideoHappyVietNamContest = ({ happyEvent }: { happyEvent: IHpvnEvent }) =>
                                         thumbUrl: getS3URL(submissions?.[2]?.data?.resources?.[0]?.thumpId),
                                         title: submissions?.[2]?.title,
                                         description: submissions?.[2]?.content,
+                                        slug: submissions?.[2]?.submissionId,
                                     },
                                 ]}
                                 colSpan={24}

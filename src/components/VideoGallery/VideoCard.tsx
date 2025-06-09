@@ -8,6 +8,7 @@ import { useAuth } from "@/providers/auth";
 import { popupVideoLink } from "@/action/popupModalSlice";
 import { getS3URL } from "@/utils/url-utils";
 import { useAppDispatch } from "@/store/store";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
 
 export interface IVideo {
     thumbVideo: string;
@@ -30,8 +31,9 @@ export interface IVideoCardProps {
 
 const VideoCard = (props: IVideoCardProps) => {
     const { videos, galleryStyle, colSpan, cardStyle, isFeatured = false, onClick = null, isHero } = props;
-    const { isMobile } = useAuth();
+    const { isMobile, useOpen } = useAuth();
     const dispatch = useAppDispatch();
+    console.log("VideoCard props:", props);
 
     const titleFontSize = isFeatured ? (isMobile ? "font-merr-body-1" : "font-merr-hp") : isMobile ? "font-merr-slice-10px" : "font-merr-body-2";
 
@@ -59,12 +61,7 @@ const VideoCard = (props: IVideoCardProps) => {
                                     </div>
                                     <div
                                         className={`absolute bottom-0 w-full v-link text-white text-center ${titleFontSize} bg-opacity-50 p-2`}
-                                        onClick={e => {
-                                            e.preventDefault();
-                                            if (onClick) {
-                                                onClick(video);
-                                            }
-                                        }}
+                                        onClick={() => useOpen(MAP_WEB_DOMAIN.SUBMISSION, video.slug || "", "_blank")}
                                     >
                                         {video.title}
                                     </div>

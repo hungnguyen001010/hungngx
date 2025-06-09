@@ -70,22 +70,23 @@ const TagSection = ({ tag }: { tag: string }) => {
     );
 };
 
-function SubmissionResource({ type, resources }: { type: string; resources: ISubmissionResource[] }) {
+function SubmissionResource({ alt, type, resources }: { alt: string; type: string; resources: ISubmissionResource[] }) {
     const link = getS3URL(resources?.[0]?.resourceId);
 
     if (type == "VIDEO") {
         return <video src={getS3URL(resources?.[0]?.resourceId)} poster={getS3URL(resources?.[0]?.thumpId)} className="w-full" controls />;
     }
     if (type == "PHOTO") {
-        return <img loading="lazy" alt={getS3URL(resources?.[0]?.thumpId)} src={getS3URL(resources?.[0]?.thumpId)} className="w-full" />;
+        return <img loading="lazy" alt={alt} src={getS3URL(resources?.[0]?.thumpId)} className="w-full" />;
     }
     if (type == "PHOTO_ALBUM") {
         return resources?.map((id, idx) => {
+            const altText = idx === 0 ? alt : `${alt}-${idx}`;
             return (
                 <div key={idx} className="mb-8">
                     <img
                         loading="lazy"
-                        alt={getS3URL(id.thumpId)}
+                        alt={altText}
                         src={getS3URL(id.resourceId)}
                         className="w-full shadow-lg mb-2 object-cover hover:scale-105 transition-transform duration-300"
                     />
@@ -208,7 +209,7 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
                                                 <Text className="font-normal">{submission.content}</Text>
                                             </Title>
                                             <div className="relative">
-                                                <SubmissionResource type={submission.type} resources={submission.data.resources} />
+                                                <SubmissionResource alt={submission.title} type={submission.type} resources={submission.data.resources} />
                                             </div>
                                         </div>
                                     </div>
