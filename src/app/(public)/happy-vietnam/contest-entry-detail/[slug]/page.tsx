@@ -32,7 +32,6 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
     }
 
     const submission = await getSubmissionBySlug(slug);
-    console.log("submission", submission);
 
     if (!submission) {
         return notFound();
