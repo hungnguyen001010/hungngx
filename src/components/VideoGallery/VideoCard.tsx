@@ -33,7 +33,6 @@ const VideoCard = (props: IVideoCardProps) => {
     const { videos, galleryStyle, colSpan, cardStyle, isFeatured = false, onClick = null, isHero } = props;
     const { isMobile, useOpen } = useAuth();
     const dispatch = useAppDispatch();
-    console.log("VideoCard props:", props);
 
     const titleFontSize = isFeatured ? (isMobile ? "font-merr-body-1" : "font-merr-hp") : isMobile ? "font-merr-slice-10px" : "font-merr-body-2";
 
