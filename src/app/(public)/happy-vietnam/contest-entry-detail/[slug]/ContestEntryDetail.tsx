@@ -87,7 +87,7 @@ function SubmissionResource({ alt, type, resources }: { alt: string; type: strin
                     <img
                         loading="lazy"
                         alt={altText}
-                        src={getS3URL(id.resourceId)}
+                        src={getS3URL(id.thumpId)}
                         className="w-full shadow-lg mb-2 object-cover hover:scale-105 transition-transform duration-300"
                     />
                     {id.desc && <p className="font-normal text-center pt-2">{id.desc}</p>}
