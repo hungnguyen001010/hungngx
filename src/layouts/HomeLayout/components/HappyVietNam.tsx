@@ -44,7 +44,7 @@ const HappyVietNameSection = ({ submissionsServer }: { submissionsServer?: ISubm
         autoplay: false,
         autoplaySpeed: 10000,
     };
-     
+
     console.log("submission", submissions);
 
     if (isMobile) {
@@ -118,7 +118,13 @@ const HappyVietNameSection = ({ submissionsServer }: { submissionsServer?: ISubm
         <div className="h-auto bg-blue-900">
             {/* Header Section */}
             <div className="w-full flex-center py-6">
-                <img loading="lazy" src={getHappyStatic("images/logo-hpvn-colour.png")} alt="Happy Vietnam" className="h-24" />
+                <img
+                    loading="lazy"
+                    src={getHappyStatic("images/logo-hpvn-colour.png")}
+                    alt="Happy Vietnam"
+                    className="h-24 cursor-pointer"
+                    onClick={() => useOpen(MAP_WEB_DOMAIN.HAPPY, "/", "_blank")}
+                />
             </div>
 
             {/* Main Image Section */}
