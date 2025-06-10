@@ -5,7 +5,7 @@ import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { ISubmission } from "@/models/submission";
 import { useAuth } from "@/providers/auth";
 import { RootState, useAppDispatch } from "@/store/store";
-import { getLinkAuthor, getS3URL } from "@/utils/url-utils";
+import { getHappyStatic, getLinkAuthor, getS3URL } from "@/utils/url-utils";
 import { Card, Col, Row, Typography } from "antd";
 import { useEffect } from "react";
 import { useSelector } from "react-redux";
@@ -44,13 +44,16 @@ const HappyVietNameSection = ({ submissionsServer }: { submissionsServer?: ISubm
         autoplay: false,
         autoplaySpeed: 10000,
     };
+     
+    console.log("submission", submissions);
 
     if (isMobile) {
         return (
             <div className="h-[600px] bg-blue-900">
                 {/* Header Section */}
-                <div className="py-6">
-                    <HappyHomeIcon height={48} />
+                <div className="py-6 flex justify-center">
+                    {/* <HappyHomeIcon height={48} /> */}
+                    <img loading="lazy" src={getHappyStatic("images/logo-hpvn-colour.png")} alt="Happy Vietnam" className="h-16" />
                 </div>
 
                 {/* Main Image Section */}
@@ -60,6 +63,7 @@ const HappyVietNameSection = ({ submissionsServer }: { submissionsServer?: ISubm
                         src={getS3URL(submissions?.[0]?.data?.resources?.[0]?.thumpId)}
                         alt={submissions?.[0]?.title}
                         className="w-full h-[494px] opacity-80 p-2"
+                        onClick={() => useOpen(MAP_WEB_DOMAIN.SUBMISSION, submissions?.[0]?.submissionId, "_blank")}
                     />
                     {/* Articles Section */}
                     <div className="absolute bottom-0 left-0 w-full text-white p-4 pt-1">
@@ -114,7 +118,7 @@ const HappyVietNameSection = ({ submissionsServer }: { submissionsServer?: ISubm
         <div className="h-auto bg-blue-900">
             {/* Header Section */}
             <div className="w-full flex-center py-6">
-                <HappyHomeIcon />
+                <img loading="lazy" src={getHappyStatic("images/logo-hpvn-colour.png")} alt="Happy Vietnam" className="h-24" />
             </div>
 
             {/* Main Image Section */}
@@ -128,10 +132,11 @@ const HappyVietNameSection = ({ submissionsServer }: { submissionsServer?: ISubm
                     loading="lazy"
                     src={getS3URL(submissions?.[0]?.data?.resources?.[0]?.resourceId)}
                     alt={submissions?.[0]?.title}
-                    className="w-full h-full opacity-80 p-2 flex-center"
+                    className="w-full h-full opacity-80 p-2 flex-center cursor-pointer"
                     style={{
                         objectFit: "cover",
                     }}
+                    onClick={() => useOpen(MAP_WEB_DOMAIN.SUBMISSION, submissions?.[0]?.submissionId, "_blank")}
                 />
                 {/* Articles Section */}
                 <div className="absolute bottom-0 left-0 w-full text-white p-4 pt-1 flex-center">
