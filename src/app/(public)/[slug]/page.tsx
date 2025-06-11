@@ -142,6 +142,7 @@ export default async function Page({
         sort: "random",
         order: "desc",
         text: "",
+        home: 1,
         random: new Date().getTime() / 300000,
         location: "",
     };

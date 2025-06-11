@@ -53,6 +53,7 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
             location: destination.destination?.slug,
             order: "asc",
             type: "PHOTO",
+            home: 1,
             eventId: "9de21a8a328d41dda9db54415ebee696",
             text: "",
         },
