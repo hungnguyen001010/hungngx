@@ -72,6 +72,7 @@ export default async function Page() {
                     <div className="w-full session-width">
                         <h1 className="mt-5 text-center text-[#142A6C] font-merriweather text-3xl leading-[49.5px] font-bold">{category?.label}</h1>
                         <h2 className="text-center font-merr-body-1 cinfo px-4 md:px-20 lg:px-56 pb-8 md:pb-10">{category?.description}</h2>
+                        <NewsSection slug="ky-nguyen-vuon-minh" type="tag" limit={18} />
                         <NewsSection slug="chuyen-cong-tac-chau-au-cua-thu-tuong-pham-minh-chinh" type="tag" limit={18} />
                         <NewsSection slug="tong-thong-hungary-va-phu-nhan-tham-chinh-thuc-viet-nam" type="tag" limit={18} />
                         <NewsSection slug="tong-thong-phap-va-phu-nhan-tham-viet-nam" type="tag" limit={18} />
@@ -87,7 +88,6 @@ export default async function Page() {
                         <NewsSection slug="50-nam-thong-nhat-dat-nuoc" type="tag" limit={18} />
                         <NewsSection slug="nam-du-lich-quoc-gia-hue-2025" type="tag" limit={18} />
                         <NewsSection slug="tet-at-ty-2025" type="tag" limit={18} />
-                        <NewsSection slug="chuong-trinh-khuyen-mai-tap-trung-quoc-gia-2024" type="tag" limit={18} />
                         <NewsSection slug="festival-hoa-me-linh" type="tag" limit={18} />
                         <NewsSection slug="quan-doi-nhan-dan-viet-nam" type="tag" limit={18} />
                         <NewsSection slug="ngay-hoi-van-hoa-cac-dan-toc-viet-nam" type="tag" limit={18} />
@@ -97,7 +97,6 @@ export default async function Page() {
                         <NewsSection slug="giai-thuong-sach-quoc-gia" type="tag" limit={18} />
                         <NewsSection slug="thu-tuong-chinh-phu-tham-3-nuoc-trung-dong" type="tag" limit={18} />
                         <NewsSection slug="ky-hop-thu-8-quoc-hoi-khoa-xv" type="tag" limit={18} />
-                        <NewsSection slug="ky-nguyen-vuon-minh" type="tag" limit={18} />
                         <NewsSection slug="lam-viec-tai-hoa-ky-va-tham-cuba" type="tag" limit={18} />
                         <NewsSection slug="bau-cu-tong-thong-my" type="tag" limit={18} />
                         <NewsSection slug="viet-nam-mong-co-ireland-phap" type="tag" limit={18} />
