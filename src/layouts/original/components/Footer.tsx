@@ -190,7 +190,7 @@ const Footer = () => {
                         <div className={`flex ${isMobile ? "flex-col space-y-4" : "space-x-4"}`}>
                             <span className="finter-tech text-gray-400">
                                 {t("share.follow")}{" "}
-                                <span className="font-bold font-inter-body-2-trong text-blue-900 cp-hover" onClick={() => gotoHome()}>
+                                <span className="font-bold font-inter-body-2-trong text-blue-900 cp-hover mr-1" onClick={() => gotoHome()}>
                                     Vietnam.vn
                                 </span>
                                 {t("thaonk.on")}
