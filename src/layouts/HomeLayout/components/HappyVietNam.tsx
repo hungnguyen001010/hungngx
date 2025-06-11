@@ -83,7 +83,7 @@ const HappyVietNameSection = ({ submissionsServer }: { submissionsServer?: ISubm
                 <div className="pt-4 pb-6 px-2">
                     <Slider {...settings}>
                         {submissions.slice(1).map((submission, index) => (
-                            <div key={index} className="px-1" style={{ width: window?.innerWidth * 0.5 || 270 }}>
+                            <div key={index} className="px-1  w-[45vw]">
                                 <div
                                     className="relative rounded-lg overflow-hidden cursor-pointer"
                                     onClick={() => useOpen(MAP_WEB_DOMAIN.SUBMISSION, submission.submissionId, "_blank")}
