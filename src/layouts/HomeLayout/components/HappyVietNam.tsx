@@ -79,48 +79,11 @@ const HappyVietNameSection = ({ submissionsServer }: { submissionsServer?: ISubm
                         </h3>
                     </div>
                 </div>
-                {/* <div>
-                    {" "}
-                    <Slider {...settings}>
-                        {submissions?.slice(1).map((submission, index) => (
-                            <div key={index}>
-                                <Card
-                                    hoverable
-                                    cover={
-                                        <div className="relative ">
-                                            <img
-                                                alt={submission?.[index]?.title}
-                                                loading="lazy"
-                                                src={getS3URL(submission.data?.resources?.[0]?.thumpId)}
-                                                className="w-full h-36 object-cover"
-                                            />
-                                            <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-75"></div>
-                                            <h3 className="absolute bottom-0 w-full text-white font-merr-body-1 p-2">
-                                                <a
-                                                    className="v-link"
-                                                    href={getLink(MAP_WEB_DOMAIN.SUBMISSION, submission?.submissionId, "_blank")}
-                                                    target="_blank"
-                                                >
-                                                    {submission.title}
-                                                </a>
-                                            </h3>
-                                        </div>
-                                    }
-                                    className="shadow-lg bg-transparent"
-                                    styles={{
-                                        body: {
-                                            padding: 0,
-                                        },
-                                    }}
-                                />
-                            </div>
-                        ))}
-                    </Slider>
-                </div> */}
+
                 <div className="pt-4 pb-6 px-2">
                     <Slider {...settings}>
                         {submissions.slice(1).map((submission, index) => (
-                            <div key={index} className="px-1">
+                            <div key={index} className="px-1" style={{ width: window?.innerWidth * 0.5 || 270 }}>
                                 <div
                                     className="relative rounded-lg overflow-hidden cursor-pointer"
                                     onClick={() => useOpen(MAP_WEB_DOMAIN.SUBMISSION, submission.submissionId, "_blank")}
