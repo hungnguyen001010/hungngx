@@ -27,6 +27,9 @@ const ContestEntryDetailPost = () => {
     const [imageRatio, setImageRatio] = useState<number>(0);
 
     useEffect(() => {
+        if (!open || !submission?.submissionId) {
+            return;
+        }
         dispatch(
             fetchRelatedSubmissionsAsync({
                 search: {
@@ -39,7 +42,7 @@ const ContestEntryDetailPost = () => {
                 pageSize: 30,
             }),
         );
-    }, [search, dispatch]);
+    }, [open, submission?.submissionId, search, dispatch]);
 
     useEffect(() => {
         if (!open || !submission?.submissionId) {
