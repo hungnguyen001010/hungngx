@@ -100,6 +100,7 @@ const initialState: SubmissionState = {
         sort: "random",
         order: "desc",
         text: "",
+        home: 0,
         eventId: "b947611fcc2f41d28c6770428aae4c67",
         random: new Date().getTime() % 10000,
     },
@@ -165,6 +166,7 @@ export const fetchSubmissionsHomeAsync = createAsyncThunk<ISubmission[], { type:
                 sort: "random",
                 order: "desc",
                 text: "",
+                home: 0,
                 eventId: eventId,
                 random: new Date().getTime() % 10000,
             };
