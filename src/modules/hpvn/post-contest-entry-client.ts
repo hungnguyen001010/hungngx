@@ -23,7 +23,7 @@ export const getSubmissions = async (search: ISubmissionSearch, page: number, pa
     const data = await getApiRequest<GetListSubmissionResponse>(
         `/happy/submission/list?eventId=${search.eventId}&type=${search.type}&authorId=${search.authorId ? search.authorId : ""}&location=${
             search.location
-        }&home=0&sort=${search.sort}&order=${search.order}&random=${search.random}&page=${page}&limit=${pageSize}&text=${encodeURIComponent(search.text)}`,
+        }&home=${search.home || 0}&sort=${search.sort}&order=${search.order}&random=${search.random}&page=${page}&limit=${pageSize}&text=${encodeURIComponent(search.text)}`,
         {
             vLang: lang,
         },

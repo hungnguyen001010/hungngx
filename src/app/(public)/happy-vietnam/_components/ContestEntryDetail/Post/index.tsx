@@ -22,7 +22,7 @@ const ContestEntryDetailPost = () => {
     const { isMobile } = useAuth();
     const videoRef = useRef<HTMLVideoElement>(null);
     const search = useSelector((state: RootState) => state.happy.search);
-    const authorSubmissions = useSelector((state: RootState) => state.happy.related.author.submissions);
+    const authorSubmissions = useSelector((state: RootState) => state.happy.related.other.submissions);
     // Thêm state để lưu thông tin về tỷ lệ ảnh
     const [imageRatio, setImageRatio] = useState<number>(0);
 
@@ -31,16 +31,15 @@ const ContestEntryDetailPost = () => {
             fetchRelatedSubmissionsAsync({
                 search: {
                     ...search,
-                    authorId: submission?.author?.userId,
                     sort: "day",
                     order: "desc",
                 },
-                type: "author",
+                type: "other",
                 page: 0,
-                pageSize: 24,
+                pageSize: 30,
             }),
         );
-    }, [search, submission?.author?.userId, dispatch]);
+    }, [search, dispatch]);
 
     useEffect(() => {
         if (!open || !submission?.submissionId) {

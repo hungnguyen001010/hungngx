@@ -156,9 +156,9 @@ export const fetchSubmissionsAsync = createAsyncThunk<ISubmission[], { search: I
     },
 );
 
-export const fetchSubmissionsHomeAsync = createAsyncThunk<ISubmission[], { type: string; pageSize: number; eventId: string }>(
+export const fetchSubmissionsHomeAsync = createAsyncThunk<ISubmission[], { type: string; pageSize: number; eventId: string, home: number }>(
     "submissions/fetchSubmissionsHomeAsync",
-    async ({ type, pageSize, eventId }, thunkApi) => {
+    async ({ type, pageSize, eventId, home }, thunkApi) => {
         try {
             const search: ISubmissionSearch = {
                 type: type == "NEW" ? "PHOTO" : type,
@@ -166,7 +166,7 @@ export const fetchSubmissionsHomeAsync = createAsyncThunk<ISubmission[], { type:
                 sort: "random",
                 order: "desc",
                 text: "",
-                home: 0,
+                home: home,
                 eventId: eventId,
                 random: new Date().getTime() % 10000,
             };

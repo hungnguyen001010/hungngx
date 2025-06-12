@@ -25,7 +25,7 @@ const HappyVietNameSection = ({ submissionsServer }: { submissionsServer?: ISubm
             return;
         }
         if (!hasServer) {
-            dispatch(fetchSubmissionsHomeAsync({ type: "PHOTO", pageSize: 7, eventId: "b947611fcc2f41d28c6770428aae4c67" }));
+            dispatch(fetchSubmissionsHomeAsync({ type: "PHOTO", pageSize: 7, eventId: "b947611fcc2f41d28c6770428aae4c67", home: 1 }));
         }
     }, [statusUser, hasServer, submissionsServer, dispatch]);
 
