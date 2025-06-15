@@ -88,7 +88,7 @@ export const makeApiRequest = async <T>(endpoint: string, options: ApiRequestOpt
     }
     const response = await fetch(url.toString(), fetchOptions);
     const end = new Date().getTime();
-    if (typeof window === "undefined" && (end - starTime) > 600) {
+    if (process.env.NODE_ENV === 'development' || (typeof window === "undefined" && (end - starTime) > 600)) {
       console.log(starTime, end - starTime, 'success url', url.toString());
     }
 
