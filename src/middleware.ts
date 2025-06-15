@@ -5,7 +5,7 @@ export function middleware(req: NextRequest) {
     const { pathname, host } = req.nextUrl;
 
     if (!pathname.startsWith("/_next") && !pathname.startsWith("/__next")) {
-        console.log('recv ', req.url, ' pathname: ', pathname);
+        // console.log('recv ', req.url, ' pathname: ', pathname);
     }
 
 
@@ -21,7 +21,6 @@ export function middleware(req: NextRequest) {
 
         // Thêm header X-VLang
         const response = NextResponse.rewrite(url);
-        console.log('vss', lang)
         response.headers.set('X-VLang', lang);
 
         return response;
