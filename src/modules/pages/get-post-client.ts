@@ -120,13 +120,11 @@ export const getPostBySlug = async (slug: string) => {
     return data.data.newspage;
 };
 
-export const getPostById = async (id: string) => {
-    const lang = getLangClient();
+export const setViewPostById = async (id: string) => {
+    const data = await getApiRequest<GetPostDetailResponse>("/action/page/view/" + id);
 
-    const data = await getApiRequest<GetPostDetailResponse>("/page/id/" + id + "?isViewUser=true", { vLang: lang });
-
-    if (!data || !data.success || !data.data || !data.data.newspage) {
-        return null;
+    if (!data || !data.success) {
+        return false;
     }
-    return data.data.newspage;
+    return true;
 };

@@ -8,6 +8,7 @@ import {
     postShareLinkSubmissions,
     postUnvoteSubmissions,
     postVoteSubmissions,
+    viewSubmissionBySlug,
 } from "@/modules/hpvn/post-contest-entry-client";
 import { CodeSandboxCircleFilled } from "@ant-design/icons";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
@@ -190,11 +191,11 @@ export const fetchSubmissionBySlugAsync = createAsyncThunk<ISubmission, { slug: 
     },
 );
 
-export const fetchSubmissionByTrackingAsync = createAsyncThunk<ISubmission, { slug: string }>(
+export const fetchSubmissionByTrackingAsync = createAsyncThunk<boolean, { slug: string }>(
     "submissions/fetchSubmissionByTrackingAsync",
     async ({ slug }, thunkApi) => {
         try {
-            const data = await getSubmissionBySlug(slug);
+            const data = await viewSubmissionBySlug(slug);
             return data;
         } catch (err: any) {
             return thunkApi.rejectWithValue({ error: err.data });

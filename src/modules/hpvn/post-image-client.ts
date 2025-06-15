@@ -11,7 +11,7 @@ export const postUploadResource = async (happySlug: string, file: File, type: st
         formData.append("meta", meta);
     }
 
-    const data = await postApiRequest<PostResourceResponse>(`/happy/resource/${happySlug}`, {
+    const data = await postApiRequest<PostResourceResponse>(`/action/happy/resource/${happySlug}`, {
         body: formData,
     });
 

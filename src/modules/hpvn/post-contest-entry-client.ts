@@ -23,7 +23,9 @@ export const getSubmissions = async (search: ISubmissionSearch, page: number, pa
     const data = await getApiRequest<GetListSubmissionResponse>(
         `/happy/submission/list?eventId=${search.eventId}&type=${search.type}&authorId=${search.authorId ? search.authorId : ""}&location=${
             search.location
-        }&home=${search.home || 0}&sort=${search.sort}&order=${search.order}&random=${search.random}&page=${page}&limit=${pageSize}&text=${encodeURIComponent(search.text)}`,
+        }&home=${search.home || 0}&sort=${search.sort}&order=${search.order}&random=${search.random}&page=${page}&limit=${pageSize}&text=${encodeURIComponent(
+            search.text,
+        )}`,
         {
             vLang: lang,
         },
@@ -38,15 +40,27 @@ export const getSubmissions = async (search: ISubmissionSearch, page: number, pa
 export const getSubmissionBySlug = async (slug: string) => {
     const lang = getLangClient();
 
-    const data = await getApiRequest<GetSubmissionResponse>(`/happy/submission/detail/${slug}?isViewUser=true`, {
+    const data = await getApiRequest<GetSubmissionResponse>(`/happy/submission/detail/${slug}`, {
         vLang: lang,
     });
 
-    if (!data || data.error != 0 || !data.data || !data.data) {
+    if (!data || data.error != 0 || !data.data) {
         return null;
     }
 
     return data.data.submission;
+};
+
+export const viewSubmissionBySlug = async (slug: string) => {
+    const lang = getLangClient();
+
+    const data = await getApiRequest<GetSubmissionResponse>(`/action/happy/submission/view/${slug}`);
+
+    if (!data || data.error != 0) {
+        return false;
+    }
+
+    return true;
 };
 
 export const getHpvnDashboard = async (slug: string) => {
@@ -64,13 +78,13 @@ export const getHpvnDashboard = async (slug: string) => {
 };
 
 export const postVoteSubmissions = (submissionId: string) => {
-    return postApiRequest<RelationResponse>(`/happy/submission/vote/${submissionId}`);
+    return postApiRequest<RelationResponse>(`/action/happy/submission/vote/${submissionId}`);
 };
 
 export const postUnvoteSubmissions = (submissionId: string) => {
-    return postApiRequest<RelationResponse>(`/happy/submission/unvote/${submissionId}`);
+    return postApiRequest<RelationResponse>(`/action/happy/submission/unvote/${submissionId}`);
 };
 
 export const postShareLinkSubmissions = (submissionId: string) => {
-    return postApiRequest<RelationResponse>(`/happy/submission/shareLink/${submissionId}`);
+    return postApiRequest<RelationResponse>(`/action/happy/submission/shareLink/${submissionId}`);
 };
