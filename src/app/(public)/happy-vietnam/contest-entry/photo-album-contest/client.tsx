@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo } from "react";
-import { Form, Input, Button, Select, Row, Typography, Col, message } from "antd";
+import { Form, Input, Button, Select, Row, Typography, Col, message, Checkbox } from "antd";
 import { Content } from "antd/es/layout/layout";
 import UploadPhotoCollection from "./UploadPhotoCollection";
 import { postContestEntryClient } from "@/modules/hpvn/post-contest-entry-client";
@@ -11,6 +11,7 @@ import { IHpvnEvent } from "@/models/hpvn";
 import { textIncludes } from "@/utils/common-utils";
 import { PROVINCE_OPTIONS } from "@/common/location";
 import { getCountryList } from "@/utils/dayutils";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
 
 const { TextArea } = Input;
 const { Option } = Select;
@@ -31,7 +32,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const [resetPhotoCollection, setResetPhotoCollection] = React.useState(false);
     const [loading, setLoading] = React.useState(false);
 
-    const { t, lang } = useAuth();
+    const { t, lang, getLink } = useAuth();
 
     const defaultCountry = "vn";
 
@@ -120,6 +121,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                         province: undefined,
                         district: undefined,
                         address: undefined,
+                        checkbox: undefined,
                     }}
                     onFinish={onFinish}
                     onFinishFailed={onFinishFailed}
@@ -261,6 +263,24 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                             </Form.Item>
                         </Col>
                     </Row>
+                    <Form.Item name="checkbox" valuePropName="checked" rules={[{ required: true, message: t("tund.plesae_agree") }]}>
+                        <Checkbox>
+                            {t("tund.read_agree")}{" "}
+                            <a
+                                href={getLink(MAP_WEB_DOMAIN.HAPPY, "/contest-rules", "_blank")}
+                                className="text-gray-700 font-inter-menu underline hover:text-primary/80"
+                            >
+                                {t("tund.constest_rule")}
+                            </a>{" "}
+                            {t("tund.and")}{" "}
+                            <a
+                                href={getLink(MAP_WEB_DOMAIN.VIETNAM, "/privacy-policy", "_blank")}
+                                className="text-gray-700 font-inter-menu underline hover:text-primary/80"
+                            >
+                                {t("tund.privacy_policy")}
+                            </a>
+                        </Checkbox>
+                    </Form.Item>
                     <Form.Item className="text-right">
                         <Button type="primary" htmlType="submit" className="text-white bg-primary" loading={loading}>
                             {t("share.submit")}
