@@ -94,30 +94,6 @@ export default async function Page() {
                         <NewsSection slug="vinfuture-2024" type="tag" limit={18} />
                         <NewsSection slug="bao-tang-lich-su-quan-su-viet-nam" type="tag" limit={18} />
                         <NewsSection slug="giai-thuong-toan-quoc-ve-thong-tin-doi-ngoai" type="tag" limit={18} />
-                        <NewsSection slug="giai-thuong-sach-quoc-gia" type="tag" limit={18} />
-                        <NewsSection slug="thu-tuong-chinh-phu-tham-3-nuoc-trung-dong" type="tag" limit={18} />
-                        <NewsSection slug="ky-hop-thu-8-quoc-hoi-khoa-xv" type="tag" limit={18} />
-                        <NewsSection slug="lam-viec-tai-hoa-ky-va-tham-cuba" type="tag" limit={18} />
-                        <NewsSection slug="bau-cu-tong-thong-my" type="tag" limit={18} />
-                        <NewsSection slug="viet-nam-mong-co-ireland-phap" type="tag" limit={18} />
-                        <NewsSection slug="ky-niem-70-nam-ngay-giai-phong-thu-do" type="tag" limit={18} />
-                        <NewsSection slug="bao-so-4" type="tag" limit={18} />
-                        <NewsSection slug="lu-lut-o-mien-bac" type="tag" limit={18} />
-                        <NewsSection slug="huong-ve-la-co-to-quoc" type="category" child={1} limit={18} />
-                        <NewsSection slug="quoc-khanh-2-9" type="tag" limit={18} />
-                        <NewsSection slug="olympic-paris-2024" type="tag" limit={18} />
-                        <NewsSection slug="77-nam-ngay-thuong-binh-liet-si" type="category" child={1} limit={18} />
-                        <NewsSection slug="70-nam-hiep-dinh-geneva" type="category" child={1} limit={18} />
-                        <NewsSection slug="euro-2024" type="category" child={1} limit={18} />
-                        <NewsSection slug="le-hoi-phao-hoa-quoc-te-da-nang-2024" type="category" child={1} limit={18} />
-                        <NewsSection slug="ky-hop-thu-7-quoc-hoi-khoa-xv" type="category" child={1} limit={18} />
-                        <NewsSection slug="70-nam-chien-thang-dien-bien-phu" type="category" child={1} limit={18} />
-                        <NewsSection slug="trien-lam-sach-online" type="category" child={1} limit={18} />
-                        <NewsSection slug="grand-prix-of-binh-dinh-2024" type="category" child={1} limit={18} />
-                        <NewsSection slug="tet-giap-thin-2024" type="category" child={1} limit={18} />
-                        <NewsSection slug="vietnam-laos-special-friendship-festival-2023" type="category" child={1} limit={18} />
-                        <NewsSection slug="amri16" type="category" child={1} limit={18} />
-                        <NewsSection slug="nghi-si-tre-toan-cau" type="category" child={1} limit={18} />
                     </div>
                 </div>
             </div>
