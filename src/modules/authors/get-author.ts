@@ -29,8 +29,7 @@ export const getAuthorByUsername = async (username: string) => {
     const data = await getApiRequest<GetAuthorResponse>(`/user/author/${username}`, {
         vLang: lang,
         next: {
-            revalidate: DEFAULT_REVALIDATE,
-            tags: ["all", "author", "/author/" + username],
+            revalidate: DEFAULT_REVALIDATE
         },
     });
 

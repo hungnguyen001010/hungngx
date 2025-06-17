@@ -16,7 +16,6 @@ export const getPostBySlug = async (slug: string, isPreview?: string, noCache?: 
             ? undefined
             : {
                   revalidate: DEFAULT_REVALIDATE,
-                  tags: ["all", "post", encodeURIComponent("/post-slug/" + slug)],
               },
     });
 
@@ -52,7 +51,6 @@ export const getPostSessionByPostId = async (postId: string, slug: string, isPre
         noCache: isPreview && isPreview.length > 0 ? true : false,
         next: {
             revalidate: DEFAULT_REVALIDATE,
-            tags: ["all", "post", "/post-slug/" + slug],
         },
     });
 
@@ -72,7 +70,6 @@ export const getPostByCategory = async (categoryId: string, limit: number = 500,
         vLang: getLang(),
         next: {
             revalidate: DEFAULT_REVALIDATE,
-            tags: ["all", "category", "/category/" + categoryId],
         },
     });
 
@@ -103,7 +100,6 @@ export const getPostByCategoryAndChild = async (
         vLang: getLang(),
         next: {
             revalidate: DEFAULT_REVALIDATE,
-            tags: ["all", "category", "/category/" + categoryId],
         },
     });
 
@@ -141,7 +137,6 @@ export const getPostByCategories = async (categories: string[], limit: number = 
         vLang: getLang(),
         next: {
             revalidate: DEFAULT_REVALIDATE,
-            tags: ["all", "category"].concat(categories.map(value => `/category/${value}`)),
         },
     });
 
@@ -160,7 +155,6 @@ export const getPostByTag = async (tagId: string, limit: number = 10) => {
         vLang: getLang(),
         next: {
             revalidate: DEFAULT_REVALIDATE,
-            tags: ["all", "tag", "/tag/" + tagId],
         },
     });
 
@@ -179,7 +173,6 @@ export const getPostByTagAndChild = async (tagId: string, limit: number = 10): P
         vLang: getLang(),
         next: {
             revalidate: DEFAULT_REVALIDATE,
-            tags: ["all", "tag", "/tag/" + tagId],
         },
     });
 
@@ -199,7 +192,6 @@ export const getPostByTags = async (tags: string[], limit: number = 10, notIds: 
         vLang: getLang(),
         next: {
             revalidate: DEFAULT_REVALIDATE,
-            tags: ["all", "tag"].concat(tags.map(value => `/tag/${value}`)),
         },
     });
 
@@ -217,7 +209,6 @@ export const getPostByAuthor = async (author: string, limit: number = 10, notIds
         vLang: getLang(),
         next: {
             revalidate: DEFAULT_REVALIDATE,
-            tags: ["all", "author", "/author/" + author],
         },
     });
 
@@ -235,7 +226,6 @@ export const getPostByAuthorId = async (authorId: number, limit: number = 10, no
         vLang: getLang(),
         next: {
             revalidate: DEFAULT_REVALIDATE,
-            tags: ["all", "author", "/author/" + authorId],
         },
     });
 
@@ -267,7 +257,6 @@ export const getPostByFigures = async (users: string, limit: number = 10) => {
 
 export const getPostsByFigure = async (userId: number, page: number, pageSize: number) => {
     const data = await getApiRequest<GetListPostResponse>(`/page/figure/${userId}?page=${page}&limit=${pageSize}`, { vLang: getLang() });
-    console.log("data", data);
 
     if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {
         return [];
@@ -295,14 +284,13 @@ export const getPostAll = async (
     if (thumbType) {
         param = `${param}&thumbType=${thumbType}`;
     }
-    console.log("aram", param, tsFrom, tsTo);
+    console.log("getPostAll: ", param, tsFrom, tsTo);
     const data = await getApiRequest<GetListPostResponse>(`/page?${param}`, {
         vLang: await getLang(),
         cache: cacheTime <= 0 ? "no-cache" : undefined,
         noCache: cacheTime <= 0 ? true : false,
         next: {
             revalidate: cacheTime,
-            tags: ["all", "post", "post-all"],
         },
     });
 

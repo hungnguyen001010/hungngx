@@ -14,7 +14,6 @@ export const getCategoryBySlug = async (slug: string) => {
         vLang: lang,
         next: {
             revalidate: DEFAULT_REVALIDATE,
-            tags: ["all", "category", "/category-slug/" + slug],
         },
     });
 
@@ -34,7 +33,6 @@ export const getCategoryById = async (id: string) => {
         vLang: lang,
         next: {
             revalidate: DEFAULT_REVALIDATE,
-            tags: ["all", "category", "/category/" + id],
         },
     });
 
@@ -54,7 +52,6 @@ export const getCategoryChildByParentId = async (categoryId: string) => {
         vLang: lang,
         next: {
             revalidate: DEFAULT_REVALIDATE,
-            tags: ["all", "category", "/category/" + categoryId],
         },
     });
 
@@ -71,7 +68,6 @@ export const getCategoryTreeData = async () => {
         vLang: lang,
         next: {
             revalidate: DEFAULT_REVALIDATE,
-            tags: ["all", "category", "category-tree"],
         },
     });
 
@@ -88,7 +84,6 @@ export const getCategoryAll = async () => {
         vLang: lang,
         next: {
             revalidate: DEFAULT_REVALIDATE,
-            tags: ["all", "category", "category-all"],
         },
     });
 

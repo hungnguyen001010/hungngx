@@ -31,7 +31,6 @@ export const makeApiRequest = async <T>(endpoint: string, options: ApiRequestOpt
     if (!cache && !next && !noCache) {
       next = {
         revalidate: 300,
-        tags: ["all"]
       }
     }
   }

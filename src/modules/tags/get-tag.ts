@@ -10,7 +10,6 @@ export const getTagBySlug = async (slug: string) => {
         vLang: lang,
         next: {
             revalidate: DEFAULT_REVALIDATE,
-            tags: ["all", "tag", "/tag-slug/" + slug],
         },
     });
 
@@ -27,7 +26,6 @@ export const getTagAll = async () => {
         vLang: lang,
         next: {
             revalidate: DEFAULT_REVALIDATE,
-            tags: ["all", "tag", "tag-all"],
         },
     });
 
