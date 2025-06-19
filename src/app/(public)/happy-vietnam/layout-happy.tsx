@@ -46,7 +46,7 @@ export default async function LayoutHappy({
                         name: "Bình chọn Video",
                         value: "/vote/video/#happy-2025",
                         domain: MAP_WEB_DOMAIN.HAPPY,
-                        target: "_blank",
+                        target: "_self",
                     },
                 ],
             },
