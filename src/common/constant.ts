@@ -17,6 +17,8 @@ export const NEXT_PUBLIC_DOMAIN_HAPPY = process.env.NEXT_PUBLIC_DOMAIN_HAPPY || 
 
 export const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.vietnam.vn";
 
+export const API_ACTION_URL = process.env.NEXT_PUBLIC_API_ACTION_URL || "https://api.vietnam.vn";
+
 export const API_VERSION = process.env.NEXT_PUBLIC_API_PREFIX_VERSION || "api";
 
 export const NEXT_PUBLIC_API_LOGIN = process.env.NEXT_PUBLIC_API_LOGIN || "https://api.vietnam.vn";

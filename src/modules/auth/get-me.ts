@@ -8,6 +8,7 @@ export const getMe = async (token: string) => {
     headers: {
       Authorization: `JWT ${token}`,
     },
+    action: true,
     cache: 'no-cache'
   });
 
@@ -22,6 +23,7 @@ export const getMe = async (token: string) => {
 export const fetchProfile = (token: string) => {
   if (!token) {
     return makeApiRequest<GetUserInfoResponse>("/action/user/me", {
+      action: true,
       cache: 'no-cache'
     });
   }
@@ -29,14 +31,16 @@ export const fetchProfile = (token: string) => {
     headers: {
       Authorization: `Bearer ${token}`,
     },
+    action: true,
     cache: 'no-cache'
   });
 };
 
 export const postUpdateProfile = (profile: IAuthor) => {
   return postApiRequest<GetUserInfoResponse>(`/action/user/profile`, {
-    body: profile
-    , cache: 'no-cache'
+    body: profile,
+    action: true,
+    cache: 'no-cache'
   });
 };
 
@@ -46,13 +50,16 @@ export const postUpdateAvatar = (file: File) => {
   formData.append("avatar", file);
   return postApiRequest<GetUserInfoResponse>(`/action/user/avatar`, {
       body: formData,
+      action: true,
+      cache: 'no-cache'
   });
 };
 
 
 export const sendMailContact = (profile) => {
-  return postApiRequest<GetUserInfoResponse>(`/user/send-mail`, {
-    body: profile
-    , cache: 'no-cache'
+  return postApiRequest<GetUserInfoResponse>(`/action/user/send-mail`, {
+    body: profile,
+      action: true,
+      cache: 'no-cache'
   });
 };

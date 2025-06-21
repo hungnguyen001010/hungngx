@@ -15,12 +15,19 @@ export const postRegister = (email: string, password: string) => {
         body: {
             email: email,
             password: password
-        }
+        },
+        action: true,
+        cache: 'no-cache'
     });
 };
 
 export const postSendMail = (email: string) => {
-    return postApiRequest<GetLoginInfoResponse>("/action/user/send-otp?email=" + email);
+    return postApiRequest<GetLoginInfoResponse>("/action/user/send-otp?email=" + email, 
+        {
+            action: true,
+            cache: 'no-cache'
+        }
+    );
 };
 
 
@@ -30,6 +37,8 @@ export const postChangePassword = (email: string, password: string, otp: string)
             email: email,
             newPassword: password,
             otp: otp
-        }
+        },
+        action: true,
+        cache: 'no-cache'
     });
 };

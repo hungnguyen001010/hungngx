@@ -15,7 +15,7 @@ export const getPostBySlug = async (slug: string, isPreview?: string, noCache?: 
         next: wcache
             ? undefined
             : {
-                  revalidate: DEFAULT_REVALIDATE,
+                  revalidate: 6 * 3600,
               },
     });
 

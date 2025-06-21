@@ -1,4 +1,4 @@
-import { API_BASE_URL, API_VERSION } from '@/common/constant';
+import { API_ACTION_URL, API_BASE_URL, API_VERSION } from '@/common/constant';
 import { ApiResponse } from '../app/interfaces/api-response/api-response';
 import { ProblemDetails } from '../app/interfaces/api-response/prolem-details';
 
@@ -14,6 +14,7 @@ interface ApiRequestOptions {
   next?: NextFetchRequestConfig | undefined;
   signal?: AbortSignal;
   vLang?: string;
+  action?: boolean;
 }
 
 /**
@@ -24,7 +25,7 @@ interface ApiRequestOptions {
  * @returns A promise that resolves to the API response
  */
 export const makeApiRequest = async <T>(endpoint: string, options: ApiRequestOptions = {}): Promise<ApiResponse<T>> => {
-  const { method = 'GET', headers = {}, body, queryParams, vLang, cache , noCache } = options;
+  const { method = 'GET', headers = {}, body, queryParams, vLang, cache , noCache, action } = options;
   let { next } = options;
 
   if (process.env.NODE_ENV !== 'development') {
@@ -36,8 +37,8 @@ export const makeApiRequest = async <T>(endpoint: string, options: ApiRequestOpt
   }
 
   // Construct the full URL with query parameters
-  const baseUrl = API_BASE_URL;
-  const langeApi = vLang && vLang != 'vi' ? vLang + '' : '';
+  const baseUrl = action ? API_ACTION_URL: API_BASE_URL;
+  const langeApi = (!action && vLang && vLang != 'vi') ? vLang + '' : '';
   const apiVersion = API_VERSION || '/api';
   const url = new URL(`${langeApi}${apiVersion}${endpoint}`, baseUrl);
 

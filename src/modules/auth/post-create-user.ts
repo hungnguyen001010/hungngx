@@ -11,6 +11,8 @@ export const postCreateUser = async (email: string, password: string) => {
             firstName: email.split("@").length > 0 ? email.split("@")[0] : email,
             lastName: "Test"
         },
+        action: true,
+        cache: 'no-cache'
     });
 
     if (!data.success || !data.data || !data.data.token || !data.data.user) {

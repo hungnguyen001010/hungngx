@@ -121,7 +121,10 @@ export const getPostBySlug = async (slug: string) => {
 };
 
 export const setViewPostById = async (id: string) => {
-    const data = await getApiRequest<GetPostDetailResponse>("/action/page/view/" + id);
+    const data = await getApiRequest<GetPostDetailResponse>("/action/page/view/" + id, {
+        action: true,
+        cache: 'no-cache'
+    });
 
     if (!data || !data.success) {
         return false;
