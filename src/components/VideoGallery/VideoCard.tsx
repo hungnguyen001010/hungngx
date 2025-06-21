@@ -60,7 +60,7 @@ const VideoCard = (props: IVideoCardProps) => {
                                     </div>
                                     <div
                                         className={`absolute bottom-0 w-full v-link text-white text-center ${titleFontSize} bg-opacity-50 p-2`}
-                                        onClick={() => useOpen(MAP_WEB_DOMAIN.SUBMISSION, video.slug || "", "_blank")}
+                                        onClick={() => useOpen(MAP_WEB_DOMAIN.POST, video.slug || "", "_blank")}
                                     >
                                         {video.title}
                                     </div>
