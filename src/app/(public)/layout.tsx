@@ -100,7 +100,7 @@ export async function LayoutMain({
 }) {
     let postHeros = null;
     if (hero && hero.length > 0) {
-        postHeros = (await getPostByCategories(hero, 18, 0, null, tick))?.slice(0, 6)?.sort((_, _) => 0.5 - Math.random());
+        postHeros = (await getPostByCategories(hero, 18, 0, null, tick))?.slice(0, 6)?.sort((a, b) => 0.5 - Math.random());
     }
 
     return (
