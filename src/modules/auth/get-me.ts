@@ -20,17 +20,8 @@ export const getMe = async (token: string) => {
 
 };
 
-export const fetchProfile = (token: string) => {
-  if (!token) {
-    return makeApiRequest<GetUserInfoResponse>("/action/user/me", {
-      action: true,
-      cache: 'no-cache'
-    });
-  }
+export const fetchProfile = () => {
   return makeApiRequest<GetUserInfoResponse>("/action/user/me", {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
     action: true,
     cache: 'no-cache'
   });

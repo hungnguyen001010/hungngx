@@ -51,7 +51,7 @@ export const AuthProvider: React.FC<{
     }, [lang]);
 
     useEffect(() => {
-        dispatch(fetchProfileAsync({ token: "" }));
+        dispatch(fetchProfileAsync({}));
     }, [dispatch]);
 
     const profile = useSelector((state: RootState) => state.user.profile);

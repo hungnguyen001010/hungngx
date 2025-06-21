@@ -17,9 +17,9 @@ const initialState: UserState = {
     profile: { userId: 0, authorId: 0, slug: "", avatarUrl: "", displayName: "", userName: "" },
 };
 
-export const fetchProfileAsync = createAsyncThunk<IResponseState<IAuthor>, { token: string }>("user/fetchProfileAsync", async ({ token }, thunkApi) => {
+export const fetchProfileAsync = createAsyncThunk<IResponseState<IAuthor>, { }>("user/fetchProfileAsync", async ({ }, thunkApi) => {
     try {
-        const response = await fetchProfile(token);
+        const response = await fetchProfile();
         if (response.error == -9 || response.error == -18) {
             return { status: "notfound" };
         }
@@ -27,7 +27,6 @@ export const fetchProfileAsync = createAsyncThunk<IResponseState<IAuthor>, { tok
             return thunkApi.rejectWithValue({ error: response.message });
         }
 
-        // response.data.user.avatarUrl = "https://media.techcity.cloud/vietnam.vn/2023/07/tienphong.vn_.png";
         return { status: "succeeded", data: response.data?.user };
     } catch (err: any) {
         return thunkApi.rejectWithValue({ error: err.data });
