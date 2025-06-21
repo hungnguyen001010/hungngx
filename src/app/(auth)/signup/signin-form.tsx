@@ -1,7 +1,7 @@
 "use client";
 
 import { EnvelopeIcon, EyeIcon, EyeSlashIcon, LockClosedIcon } from "@heroicons/react/24/outline";
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import GoogleIcon from "@/components/Icons/GoogleIcon";
 import AppleIcon from "@/components/Icons/AppleIcon";
 import VietNamIcon from "@/components/Icons/VietNamIcon";
@@ -9,8 +9,9 @@ import { useAuth } from "@/providers/auth";
 import { Button, notification } from "antd";
 import { validateEmail } from "@/utils/common-utils";
 import { postLogin, postRegister } from "@/modules/auth/post-login";
-import { MAP_WEB_DOMAIN, PUBLIC_DOMAIN_WEB, TOKEN_COOKIE_NAME } from "@/common/constant";
+import { MAP_WEB_DOMAIN, PUBLIC_DOMAIN_WEB, RECAPTCHA_SITE_KEY, TOKEN_COOKIE_NAME } from "@/common/constant";
 import { getHomeVietnam, getLinkLoginGoogle, getLinkVietnamPage } from "@/utils/url-utils";
+import ReCAPTCHA from "react-google-recaptcha";
 
 const SigninForm: React.FC = () => {
     const [show, setShow] = useState(false);
@@ -20,17 +21,28 @@ const SigninForm: React.FC = () => {
     const [repairpassword, setRepairPassword] = useState("");
     const [loading, setLoading] = useState<boolean>(false);
     const { isMobile, t, gotoLogin, getLink, getStatic, gotoHome } = useAuth();
+    const recaptchaPCRef = useRef(null);
+    const recaptchaMBRef = useRef(null);
+    const [tokenPC, setTokenPC] = useState("");
+    const [tokenMB, setTokenMB] = useState("");
 
-    async function LoginUser() {
+    async function LoginUser(isMB, token) {
         setLoading(true);
 
-        postRegister(email, password)
+        postRegister(email, password, token)
             .then(data => {
                 if (data.error != 0) {
                     notification.error({
                         message: "Login Error",
                         description: data.message || `Đã có lỗi xảy ra`,
                     });
+                    setTokenMB("");
+                    setTokenPC("");
+                    if (isMB) {
+                        recaptchaMBRef?.current?.reset();
+                    } else {
+                        recaptchaPCRef?.current?.reset();
+                    }
                     setLoading(false);
                 } else {
                     notification.success({
@@ -46,6 +58,13 @@ const SigninForm: React.FC = () => {
                     message: "Error",
                     description: `Đã có lỗi xảy ra`,
                 });
+                setTokenMB("");
+                setTokenPC("");
+                if (isMB) {
+                    recaptchaMBRef?.current?.reset();
+                } else {
+                    recaptchaPCRef?.current?.reset();
+                }
                 setLoading(false);
             })
             .finally(() => {});
@@ -60,7 +79,13 @@ const SigninForm: React.FC = () => {
         window.open(getLinkLoginGoogle(), "_self");
     };
 
-    const handleRegister = () => {
+    const handleRegisterPC = () => {
+        handleRegister(false, tokenPC);
+    };
+    const handleRegisterMB = () => {
+        handleRegister(true, tokenMB);
+    };
+    const handleRegister = (isMB, token) => {
         if (!password || !email || !repairpassword) {
             return;
         }
@@ -85,7 +110,7 @@ const SigninForm: React.FC = () => {
             });
             return;
         }
-        LoginUser();
+        LoginUser(isMB, token);
     };
 
     if (isMobile) {
@@ -186,14 +211,20 @@ const SigninForm: React.FC = () => {
                                     )}
                                 </div>
                             </div>
-
+                            <ReCAPTCHA
+                                className="flex items-center w-full flex-justify-between gap-6"
+                                sitekey={RECAPTCHA_SITE_KEY}
+                                onChange={token => setTokenMB(token)}
+                                ref={recaptchaMBRef}
+                            />
                             <div className="flex items-center w-full flex-justify-between gap-6">
                                 <Button
                                     type="primary"
                                     variant="solid"
                                     size="large"
                                     loading={loading}
-                                    onClick={handleRegister}
+                                    disabled={!tokenMB || tokenMB.length == 0}
+                                    onClick={handleRegisterMB}
                                     className="w-full bg-primary hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
                                 >
                                     {t("share.register")}
@@ -329,13 +360,20 @@ const SigninForm: React.FC = () => {
                                 )}
                             </div>
                         </div>
+                        <ReCAPTCHA
+                            className="flex items-center w-full flex-justify-between gap-6"
+                            sitekey={RECAPTCHA_SITE_KEY}
+                            onChange={token => setTokenPC(token)}
+                            ref={recaptchaPCRef}
+                        />
                         <div className="flex items-center w-full flex-justify-between gap-6">
                             <Button
                                 type="primary"
                                 variant="solid"
                                 size="large"
                                 loading={loading}
-                                onClick={handleRegister}
+                                disabled={!tokenPC || tokenPC.length == 0}
+                                onClick={handleRegisterPC}
                                 className="w-full bg-primary hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline"
                             >
                                 {t("share.register")}

@@ -15,6 +15,8 @@ export const NEXT_PUBLIC_DOMAIN_ID = process.env.NEXT_PUBLIC_DOMAIN_ID || "https
 
 export const NEXT_PUBLIC_DOMAIN_HAPPY = process.env.NEXT_PUBLIC_DOMAIN_HAPPY || "https://happy.vietnam.vn";
 
+export const RECAPTCHA_SITE_KEY = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || "6Le9s2grAAAAABvPKEPHur2lBdbS2Tmtj5U3MyKj";
+
 export const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.vietnam.vn";
 
 export const API_ACTION_URL = process.env.NEXT_PUBLIC_API_ACTION_URL || "https://api.vietnam.vn";
