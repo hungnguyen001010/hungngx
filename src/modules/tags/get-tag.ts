@@ -9,7 +9,7 @@ export const getTagBySlug = async (slug: string) => {
     const data = await getApiRequest<GetTagResponse>("/tag/" + slug, {
         vLang: lang,
         next: {
-            revalidate: DEFAULT_REVALIDATE,
+            revalidate: 24 * 3600,
         },
     });
 
@@ -22,10 +22,10 @@ export const getTagBySlug = async (slug: string) => {
 export const getTagAll = async () => {
     const lang = await getLang();
 
-    const data = await getApiRequest<GetListTagResponse>("/tag?page=0&limit=10000", {
+    const data = await getApiRequest<GetListTagResponse>("/tag?page=0&limit=2000", {
         vLang: lang,
         next: {
-            revalidate: DEFAULT_REVALIDATE,
+            revalidate: 24 * 3600,
         },
     });
 

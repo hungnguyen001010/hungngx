@@ -1,6 +1,4 @@
 import React from 'react';
-import { getSession } from '@/modules/auth/get-session';
-import { redirect } from 'next/navigation';
 import LoginForm from './login-form';
 
 

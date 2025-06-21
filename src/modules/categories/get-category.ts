@@ -13,7 +13,7 @@ export const getCategoryBySlug = async (slug: string) => {
     const data = await getApiRequest<GetCategoryResponse>("/category/" + slug, {
         vLang: lang,
         next: {
-            revalidate: DEFAULT_REVALIDATE,
+            revalidate: 24 * 3600,
         },
     });
 
@@ -32,7 +32,7 @@ export const getCategoryById = async (id: string) => {
     const data = await getApiRequest<GetCategoryResponse>("/category/id/" + id, {
         vLang: lang,
         next: {
-            revalidate: DEFAULT_REVALIDATE,
+            revalidate: 24 * 3600,
         },
     });
 
@@ -51,7 +51,7 @@ export const getCategoryChildByParentId = async (categoryId: string) => {
     const data = await getApiRequest<ICategory[]>("/category/child?parentCategoryId=" + categoryId, {
         vLang: lang,
         next: {
-            revalidate: DEFAULT_REVALIDATE,
+            revalidate: 24 * 3600,
         },
     });
 
@@ -67,7 +67,7 @@ export const getCategoryTreeData = async () => {
     const data = await getApiRequest<GetListTreeDataResponse>("/category/treeData", {
         vLang: lang,
         next: {
-            revalidate: DEFAULT_REVALIDATE,
+            revalidate: 24 * 3600,
         },
     });
 
@@ -83,7 +83,7 @@ export const getCategoryAll = async () => {
     const data = await getApiRequest<GetListCategoryResponse>("/category?page=0&limit=1000", {
         vLang: lang,
         next: {
-            revalidate: DEFAULT_REVALIDATE,
+            revalidate: 24 * 3600,
         },
     });
 

@@ -51,15 +51,7 @@ export const AuthProvider: React.FC<{
     }, [lang]);
 
     useEffect(() => {
-        const vnToken = localStorage.getItem("vietnam-token") || "";
-        console.log("first get profile");
-        dispatch(fetchProfileAsync({ token: vnToken + "" })).then(action => {
-            if (fetchProfileAsync.fulfilled.match(action)) {
-                if (action.payload.status == "notfound") {
-                    localStorage.removeItem("vietnam-token");
-                }
-            }
-        });
+        dispatch(fetchProfileAsync({ token: "" }));
     }, [dispatch]);
 
     const profile = useSelector((state: RootState) => state.user.profile);
