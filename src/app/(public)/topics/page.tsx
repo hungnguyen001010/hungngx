@@ -78,6 +78,7 @@ export default async function Page() {
                         <NewsSection slug="tong-thong-phap-va-phu-nhan-tham-viet-nam" type="tag" limit={18} />
                         <NewsSection slug="thu-tuong-tham-malaysia-va-du-hoi-nghi-cap-cao-asean-lan-thu-46" type="tag" limit={18} />
                         <NewsSection slug="ky-hop-thu-9-quoc-hoi-khoa-xv" type="tag" limit={18} />
+                        <NewsSection slug="100-nam-ngay-bao-chi-cach-mang-viet-nam" type="tag" limit={18} />
                         <NewsSection slug="tong-bi-thu-tham-4-nuoc-ban-be-truyen-thong" type="tag" limit={18} />
                         <NewsSection slug="nguyen-chu-tich-nuoc-tran-duc-luong" type="tag" limit={18} />
                         <NewsSection slug="135-nam-ngay-sinh-chu-tich-ho-chi-minh" type="tag" limit={18} />

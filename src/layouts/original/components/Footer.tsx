@@ -9,7 +9,7 @@ import YoutubeIcon from "../../../components/Icons/YoutubeIcon";
 import { useAuth } from "@/providers/auth";
 import { IMenu } from "@/app/interfaces/types";
 import { subListTwo } from "@/utils/common-utils";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { useSettings } from "@/providers/setting";
 
@@ -50,6 +50,11 @@ const Footer = () => {
         if (itemCurrent && itemCurrent.linkUrl) {
             customUrl(itemCurrent.linkUrl, itemCurrent.openNewTab);
         }
+    };
+
+    const isHappyDomain = () => {
+        if (typeof window === "undefined") return false;
+        return window.location.origin === MAP_WEB_DOMAIN.HAPPY.domain;
     };
 
     return (
@@ -186,7 +191,9 @@ const Footer = () => {
                             isMobile ? "flex flex-col justify-center items-center w-[85%] mx-auto" : ""
                         }`}
                     >
-                        <span className={`text-sm text-gray-900 ${isMobile ? "text-center" : ""}`}>{t("thaonk.bus_license")}</span>
+                        <span className={`text-sm text-gray-900 ${isMobile ? "text-center" : ""}`}>
+                            {isHappyDomain() ? t("tund.happy_license") : t("thaonk.bus_license")}
+                        </span>
                         <div className={`flex ${isMobile ? "flex-col space-y-4" : "space-x-4"}`}>
                             <span className="finter-tech text-gray-400">
                                 {t("share.follow")}{" "}

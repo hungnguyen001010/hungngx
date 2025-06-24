@@ -112,7 +112,6 @@ const Sidebar = ({
         if (pageSidebar.type == "CUSTOM") {
             const pageSidebarChild = pageSidebar?.custom?.children?.map(e => {
                 const childChildren = e?.children?.map(c => {
-
                     return {
                         name: c.label,
                         value: c.linkUrl,
