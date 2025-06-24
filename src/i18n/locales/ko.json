@@ -407,6 +407,8 @@
         "last": ""
     },
     "tund": {
+        "update_now": "지금 업데이트",
+        "full_info": "프로필로 이동하여 모든 필수 정보를 입력해 주세요",
         "happy_license": "License No. 342/GP-BTTTT issued by the Ministry of Information and Communications on September 15, 2023",
         "submission": "공모전 출품작",
         "same_author": "같은 작가",

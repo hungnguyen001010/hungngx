@@ -48,12 +48,15 @@ const MenuChild = ({ children, happyEvent }: { happyEvent: IHpvnEvent; children 
         !profile.info?.gender ||
         !profile?.info?.phone ||
         !profile?.info?.cccd ||
+        !profile?.info?.country ||
+        !profile?.info?.province ||
+        !profile?.info?.district ||
         !profile?.info?.address
     ) {
         return (
             <div className="w-full h-[250px] flex-center flex-col gap-10">
                 <div className="flex items-center mt-4" style={{ fontSize: "48px" }}>
-                    Vui lòng vào profile cập nhập đầy đủ thông tin
+                    {t("tund.fullinfo")}
                 </div>
                 <Button
                     color="primary"
@@ -62,7 +65,7 @@ const MenuChild = ({ children, happyEvent }: { happyEvent: IHpvnEvent; children 
                         useOpen(MAP_WEB_DOMAIN.PROFILE, "", "_self");
                     }}
                 >
-                    Cập nhập ngay
+                    {t("tund.update_now")}
                 </Button>
             </div>
         );

@@ -408,6 +408,8 @@
         "last": ""
     },
     "tund": {
+        "update_now": "Actualizar ahora",
+        "full_info": "Por favor, ve a tu perfil y completa toda la información requerida",
         "happy_license": "License No. 342/GP-BTTTT issued by the Ministry of Information and Communications on September 15, 2023",
         "submission": "Entrada al concurso",
         "same_author": "Mismo autor",

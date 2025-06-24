@@ -407,6 +407,8 @@
         "last": ""
     },
     "tund": {
+        "update_now": "Cập nhập ngay",
+        "full_info": "Vui lòng vào profile cập nhập đầy đủ thông tin",
         "happy_license": "Giấy phép số 342/GP-BTTTT do Bộ Thông tin và Truyền thông cấp ngày 15/09/2023",
         "submission": "Tác phẩm dự thi",
         "same_author": "Cùng tác giả",
