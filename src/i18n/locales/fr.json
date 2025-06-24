@@ -414,6 +414,8 @@
         "write_brief": "Write a brief introduction about this artwork"
     },
     "tund": {
+        "update_now": "Mettre à jour maintenant",
+        "full_info": "Veuillez accéder à votre profil et compléter toutes les informations requises",
         "happy_license": "License No. 342/GP-BTTTT issued by the Ministry of Information and Communications on September 15, 2023",
         "submission": "Participation au concours",
         "same_author": "Même auteur",
