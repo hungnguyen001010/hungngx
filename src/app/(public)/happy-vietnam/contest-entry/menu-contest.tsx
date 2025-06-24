@@ -56,7 +56,7 @@ const MenuChild = ({ children, happyEvent }: { happyEvent: IHpvnEvent; children 
         return (
             <div className="w-full h-[250px] flex-center flex-col gap-10">
                 <div className="flex items-center mt-4" style={{ fontSize: "48px" }}>
-                    {t("tund.fullinfo")}
+                    {t("tund.full_info")}
                 </div>
                 <Button
                     color="primary"
