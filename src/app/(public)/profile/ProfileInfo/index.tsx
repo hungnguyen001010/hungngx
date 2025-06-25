@@ -304,7 +304,7 @@ const ProfileInfo = () => {
                                                 ...profile,
                                                 info: {
                                                     ...profile?.info,
-                                                    country: e,
+                                                    country: e || "vn",
                                                     province: "",
                                                     district: "",
                                                 },
