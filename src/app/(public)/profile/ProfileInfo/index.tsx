@@ -292,7 +292,7 @@ const ProfileInfo = () => {
                             <EditableInput
                                 label="Quốc gia"
                                 type={"select"}
-                                value={profile?.info?.country || "vn"}
+                                value={profile?.info?.country}
                                 options={countryMap}
                                 checkValid={e => {
                                     return "";
@@ -304,7 +304,7 @@ const ProfileInfo = () => {
                                                 ...profile,
                                                 info: {
                                                     ...profile?.info,
-                                                    country: e || "vn",
+                                                    country: e,
                                                     province: "",
                                                     district: "",
                                                 },
