@@ -835,7 +835,7 @@ export const PROVINCE_OPTIONS = [
             {
                 name: "Xã Sơn Hải",
                 code: 11,
-                codename: "xa_son_hai",
+                codename: "xa_son_hai_11_2",
                 province_code: 2,
             },
             {
@@ -2209,7 +2209,7 @@ export const PROVINCE_OPTIONS = [
             {
                 name: "Xã Cẩm Giang",
                 code: 83,
-                codename: "xa_cam_giang",
+                codename: "xa_cam_giang_83_4",
                 province_code: 4,
             },
             {
@@ -2227,7 +2227,7 @@ export const PROVINCE_OPTIONS = [
             {
                 name: "Xã Cẩm Giàng",
                 code: 86,
-                codename: "xa_cam_giang",
+                codename: "xa_cam_giang_86_4",
                 province_code: 4,
             },
             {
@@ -3267,7 +3267,7 @@ export const PROVINCE_OPTIONS = [
             {
                 name: "Xã Tân Thanh",
                 code: 38,
-                codename: "xa_tan_thanh",
+                codename: "xa_tan_thanh_38_6",
                 province_code: 6,
             },
             {
@@ -4415,7 +4415,7 @@ export const PROVINCE_OPTIONS = [
             {
                 name: "Xã Tân Thanh",
                 code: 41,
-                codename: "xa_tan_thanh",
+                codename: "xa_tan_thanh_41_8",
                 province_code: 8,
             },
             {
@@ -5569,7 +5569,7 @@ export const PROVINCE_OPTIONS = [
             {
                 name: "Xã Tân Thành",
                 code: 24,
-                codename: "xa_tan_thanh",
+                codename: "xa_tan_thanh_24_10",
                 province_code: 10,
             },
             {
@@ -5623,7 +5623,7 @@ export const PROVINCE_OPTIONS = [
             {
                 name: "Xã Văn Lăng",
                 code: 33,
-                codename: "xa_van_lang",
+                codename: "xa_van_lang_33_10",
                 province_code: 10,
             },
             {
@@ -5875,7 +5875,7 @@ export const PROVINCE_OPTIONS = [
             {
                 name: "Xã Cẩm Giàng",
                 code: 75,
-                codename: "xa_cam_giang",
+                codename: "xa_cam_giang_75_10",
                 province_code: 10,
             },
             {
@@ -5911,7 +5911,7 @@ export const PROVINCE_OPTIONS = [
             {
                 name: "Xã Văn Lang",
                 code: 81,
-                codename: "xa_van_lang",
+                codename: "xa_van_lang_81_10",
                 province_code: 10,
             },
             {
@@ -6161,7 +6161,7 @@ export const PROVINCE_OPTIONS = [
             {
                 name: "Xã Văn Lãng",
                 code: 29,
-                codename: "xa_van_lang",
+                codename: "xa_van_lang_29_11",
                 province_code: 11,
             },
             {
@@ -6179,7 +6179,7 @@ export const PROVINCE_OPTIONS = [
             {
                 name: "Xã Tân Thanh",
                 code: 32,
-                codename: "xa_tan_thanh",
+                codename: "xa_tan_thanh_32_11",
                 province_code: 11,
             },
             {
@@ -6263,7 +6263,7 @@ export const PROVINCE_OPTIONS = [
             {
                 name: "Xã Tân Thành",
                 code: 46,
-                codename: "xa_tan_thanh",
+                codename: "xa_tan_thanh_46_11",
                 province_code: 11,
             },
             {
@@ -6585,7 +6585,7 @@ export const PROVINCE_OPTIONS = [
             {
                 name: "Xã Văn Lang",
                 code: 33,
-                codename: "xa_van_lang",
+                codename: "xa_van_lang_33_12",
                 province_code: 12,
             },
             {
@@ -7321,7 +7321,7 @@ export const PROVINCE_OPTIONS = [
             {
                 name: "Xã Thanh An",
                 code: 6,
-                codename: "xa_thanh_an",
+                codename: "xa_thanh_an_6_13",
                 province_code: 13,
             },
             {
@@ -9241,7 +9241,7 @@ export const PROVINCE_OPTIONS = [
             {
                 name: "Xã Tân Thành",
                 code: 163,
-                codename: "xa_tan_thanh",
+                codename: "xa_tan_thanh_163_16",
                 province_code: 16,
             },
             {
@@ -10555,7 +10555,7 @@ export const PROVINCE_OPTIONS = [
             {
                 name: "Xã Tân Thành",
                 code: 12,
-                codename: "xa_tan_thanh",
+                codename: "xa_tan_thanh_12_19",
                 province_code: 19,
             },
             {
@@ -12013,7 +12013,7 @@ export const PROVINCE_OPTIONS = [
             {
                 name: "Xã Sơn Hạ",
                 code: 38,
-                codename: "xa_son_ha",
+                codename: "xa_son_ha_38_22",
                 province_code: 22,
             },
             {
@@ -12025,7 +12025,7 @@ export const PROVINCE_OPTIONS = [
             {
                 name: "Xã Sơn Hà",
                 code: 40,
-                codename: "xa_son_ha",
+                codename: "xa_son_ha_40_22",
                 province_code: 22,
             },
             {
@@ -12079,7 +12079,7 @@ export const PROVINCE_OPTIONS = [
             {
                 name: "Xã Ba Tô",
                 code: 49,
-                codename: "xa_ba_to",
+                codename: "xa_ba_to_49_22",
                 province_code: 22,
             },
             {
@@ -12091,7 +12091,7 @@ export const PROVINCE_OPTIONS = [
             {
                 name: "Xã Ba Tơ",
                 code: 51,
-                codename: "xa_ba_to",
+                codename: "xa_ba_to_51_22",
                 province_code: 22,
             },
             {
@@ -14694,7 +14694,7 @@ export const PROVINCE_OPTIONS = [
             {
                 name: "Xã Tân Thành",
                 code: 80,
-                codename: "xa_tan_thanh",
+                codename: "xa_tan_thanh_80_26",
                 province_code: 26,
             },
             {
@@ -15065,7 +15065,7 @@ export const PROVINCE_OPTIONS = [
             {
                 name: "Xã Tân Thạnh",
                 code: 16,
-                codename: "xa_tan_thanh",
+                codename: "xa_tan_thanh_16_27",
                 province_code: 27,
             },
             {
@@ -15467,7 +15467,7 @@ export const PROVINCE_OPTIONS = [
             {
                 name: "Xã Tân Thành",
                 code: 83,
-                codename: "xa_tan_thanh",
+                codename: "xa_tan_thanh_83_27",
                 province_code: 27,
             },
             {
@@ -15915,7 +15915,7 @@ export const PROVINCE_OPTIONS = [
             {
                 name: "Xã Lộc Thành",
                 code: 60,
-                codename: "xa_loc_thanh",
+                codename: "xa_loc_thanh_60_28",
                 province_code: 28,
             },
             {
@@ -15939,7 +15939,7 @@ export const PROVINCE_OPTIONS = [
             {
                 name: "Xã Lộc Thạnh",
                 code: 64,
-                codename: "xa_loc_thanh",
+                codename: "xa_loc_thanh_64_28",
                 province_code: 28,
             },
             {
@@ -16508,7 +16508,7 @@ export const PROVINCE_OPTIONS = [
             {
                 name: "Xã Thanh An",
                 code: 62,
-                codename: "xa_thanh_an",
+                codename: "xa_thanh_an_62_29",
                 province_code: 29,
             },
             {
@@ -17144,7 +17144,7 @@ export const PROVINCE_OPTIONS = [
             {
                 name: "Xã Thạnh An",
                 code: 168,
-                codename: "xa_thanh_an",
+                codename: "xa_thanh_an_168_29",
                 province_code: 29,
             },
         ],
@@ -18263,7 +18263,7 @@ export const PROVINCE_OPTIONS = [
             {
                 name: "Xã Tân Thành",
                 code: 59,
-                codename: "xa_tan_thanh",
+                codename: "xa_tan_thanh_59_31",
                 province_code: 31,
             },
             {
@@ -18359,7 +18359,7 @@ export const PROVINCE_OPTIONS = [
             {
                 name: "Xã Tân Thạnh",
                 code: 75,
-                codename: "xa_tan_thanh",
+                codename: "xa_tan_thanh_75_31",
                 province_code: 31,
             },
             {
@@ -18896,7 +18896,7 @@ export const PROVINCE_OPTIONS = [
             {
                 name: "Xã Tân Thạnh",
                 code: 61,
-                codename: "xa_tan_thanh",
+                codename: "xa_tan_thanh_61_32",
                 province_code: 32,
             },
             {
@@ -19088,7 +19088,7 @@ export const PROVINCE_OPTIONS = [
             {
                 name: "Xã Sơn Hải",
                 code: 93,
-                codename: "xa_son_hai",
+                codename: "xa_son_hai_93_32",
                 province_code: 32,
             },
             {
@@ -19342,7 +19342,7 @@ export const PROVINCE_OPTIONS = [
             {
                 name: "Xã Thạnh An",
                 code: 31,
-                codename: "xa_thanh_an",
+                codename: "xa_thanh_an_31_33",
                 province_code: 33,
             },
             {
@@ -19576,7 +19576,7 @@ export const PROVINCE_OPTIONS = [
             {
                 name: "Xã Tân Thạnh",
                 code: 70,
-                codename: "xa_tan_thanh",
+                codename: "xa_tan_thanh_70_33",
                 province_code: 33,
             },
             {
