@@ -19,7 +19,7 @@ export const BannerHappy = () => {
 
     return (
         <section className="container mx-auto p-4">
-            <img className="cursor-pointer" src={getStatic("/images/banner-happy-desktop.png")} alt="banner-happy" onClick={handleJoin} />
+            <img className="cursor-pointer w-full" src={getStatic("/images/banner-happy-desktop.png")} alt="banner-happy" onClick={handleJoin} />
         </section>
     );
 };
