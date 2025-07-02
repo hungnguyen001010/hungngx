@@ -353,7 +353,7 @@ const ProfileInfo = () => {
                             <Col xs={24} sm={24} md={2}></Col>
                             <Col xs={24} sm={24} md={11}>
                                 <EditableInput
-                                    label="Quận / Huyện"
+                                    label="Xã / Phường"
                                     type={"select"}
                                     value={
                                         PROVINCE_OPTIONS.find(e => e.value == profile?.info?.province)?.districts?.filter(

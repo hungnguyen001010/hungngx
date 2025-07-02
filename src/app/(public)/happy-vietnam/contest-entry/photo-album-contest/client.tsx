@@ -231,13 +231,13 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                                 <Form.Item
                                     className="mb-0"
                                     name="district"
-                                    label={<span className="text-gray-500 finter-left">{"Quận / Huyện"}</span>}
+                                    label={<span className="text-gray-500 finter-left">{"Xã / Phường"}</span>}
                                     rules={[
                                         {
                                             validator: async (_, value) => {
                                                 const country = form.getFieldValue("country");
                                                 if ((!country || country === "vi") && !value) {
-                                                    throw new Error("Vui lòng chọn quận / huyện");
+                                                    throw new Error("Vui lòng chọn xã / phường");
                                                 }
                                             },
                                         },

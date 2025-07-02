@@ -1,0 +1,140 @@
+import { getCategoryBySlug, getCategoryChildByParentId } from "@/modules/categories/get-category";
+import { notFound } from "next/navigation";
+import { LayoutMain, NewsSection } from "../layout";
+import { getMetaSeo } from "@/utils/metaseo-utils";
+import { getLinkByLang, getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
+import { getPageSEO } from "@/modules/globals/get-setting";
+import { IMenuSidebar } from "@/models/types";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
+import { getPageBySlug } from "@/modules/pages/get-page";
+import LDJson from "./lgjson";
+import { getLang } from "@/utils/vlang";
+import { getPostByCategories, getPostByCategory, getPostBySlug, getPostSessionByPostId } from "@/modules/pages/get-post";
+import ContentPost from "./ContentPost";
+import HeroPost from "./HeroPost";
+import CommentPost from "./CommentPost";
+import HeroSection from "@/layouts/original/components/HeroSection/HeroSection";
+import { getSubmissions } from "@/modules/hpvn/get-hpvn";
+import Multimedia from "@/layouts/HomeLayout/components/Multimedia";
+import HappyVietNameSection from "@/layouts/HomeLayout/components/HappyVietNam";
+import HomeVideoGallery from "@/layouts/HomeLayout/components/HomeVideoGallery";
+import NewsSectionHome from "@/layouts/original/components/NewsSectionHome";
+
+export async function generateMetadata() {
+    const slug = "emagazine-test";
+
+    const vlang = getLang();
+
+    const category = await getCategoryBySlug(slug);
+
+    const pageSEO = await getPageSEO("/" + slug);
+
+    const metaSeo = getMetaSeo(
+        {
+            ...pageSEO,
+            url: getLinkByLang(slug, vlang),
+            type: "website",
+        },
+        category?.meta,
+    );
+
+    return {
+        ...metaSeo,
+    };
+}
+
+export default async function Page({ searchParams: { isPreview = "" } }: { searchParams: { [key: string]: string } }) {
+    const postDetail = await getPostBySlug("emagazine-test", isPreview, false);
+
+    if (!postDetail) {
+        return notFound();
+    }
+
+    const searchHPVN = {
+        eventId: "b947611fcc2f41d28c6770428aae4c67",
+        type: "PHOTO",
+        sort: "random",
+        order: "desc",
+        text: "",
+        home: 1,
+        random: new Date().getTime() / 300000,
+        location: "",
+    };
+
+    const [postSessionRes, postHerosRes, postImgRes, postsVideoRes, submissionRes] = await Promise.allSettled([
+        getPostSessionByPostId(postDetail.id, postDetail.slug, isPreview, ["tag", "category", "author"]),
+        getPostByCategories(["55a162cb88a448e896ffe3eee6d2ecdb", "966830a9d2ea440d8c6946d1e1b08c20", "0599256757e84a2b9506a0d7367f24a2"], 6),
+        getPostByCategory("55a162cb88a448e896ffe3eee6d2ecdb", 6),
+        getPostByCategory("7d11554a79a34e10a4fa77bb2bdc7204", 4),
+        getSubmissions(searchHPVN, 0, 100),
+    ]);
+
+    const postHeros = (postHerosRes.status === "fulfilled" ? postHerosRes.value : [])?.sort((a, b) => 0.5 - Math.random()) || [];
+
+    const postSessions = postSessionRes.status === "fulfilled" ? postSessionRes.value : {};
+
+    const postImg = (postImgRes.status === "fulfilled" ? postImgRes.value : [])?.sort((a, b) => 0.5 - Math.random()) || [];
+
+    const postsVideo = (postsVideoRes.status === "fulfilled" ? postsVideoRes.value : []) || [];
+
+    const submissions = (submissionRes.status === "fulfilled" ? submissionRes.value || [] : []).sort((_a, _b) => 0.5 - Math.random())?.slice(0, 4);
+
+    return (
+        <LayoutMain sidebar={false}>
+            <LDJson postDetail={postDetail} />
+            <div
+                style={{
+                    minHeight: "900px",
+                }}
+            >
+                <div className="w-full flex-center">
+                    <HeroPost postDetail={postDetail} />
+                </div>
+                <div className="w-full flex-center">
+                    <ContentPost postDetail={postDetail} />
+                </div>
+                <div className="w-full flex-center">
+                    <CommentPost postDetail={postDetail} />
+                </div>
+            </div>
+            <div className="w-full">
+                <div className="min-h-hero w-full max-h-hero d-flex">
+                    <HeroSection posts={postHeros} lazy={true} />
+                </div>
+                <div className="w-full flex-center flex-col gap-12">
+                    <div className="w-full session-width">
+                        {/* <CarouselEvent events={events} /> */}
+                        {postSessions?.tag?.length > 0 && <NewsSectionHome posts={postSessions?.tag} type="tag" customName="new.same_tag" />}
+                        {postSessions?.category?.length > 0 && (
+                            <NewsSectionHome posts={postSessions?.category} type="category" customName="new.same_category" />
+                        )}
+                        <HomeVideoGallery postsVideo={postsVideo}></HomeVideoGallery>
+                        {postSessions?.author?.length > 0 && <NewsSectionHome posts={postSessions?.author} type="author" customName="new.same_author" />}
+                    </div>
+                </div>
+                <div className="min-h-hero w-full max-h-hero d-flex">
+                    <HeroSection posts={postImg} lazy={true} />
+                </div>
+                <div className="w-full flex-center flex-col gap-12">
+                    <div className="w-full session-width">
+                        <NewsSection slug="di-san" type="page" child={1} limit={24} />
+                        <NewsSection slug="figure" type="page" child={1} limit={24} />
+                        <NewsSection slug="enterprise" type="page" child={1} limit={24} />
+                    </div>
+                    <div className="w-full ">
+                        <Multimedia></Multimedia>
+                    </div>
+                    <div className="w-full session-width">
+                        <NewsSection slug="news" type="page" limit={24} tick={1} />
+                        <NewsSection slug="political-activities" type="page" child={1} limit={24} />
+                        <NewsSection slug="destination" type="page" child={1} limit={24} />
+                        <NewsSection slug="product" type="page" child={1} limit={24} />
+                    </div>
+                    <div className="w-full ">
+                        <HappyVietNameSection submissionsServer={submissions}></HappyVietNameSection>
+                    </div>
+                </div>
+            </div>
+        </LayoutMain>
+    );
+}
