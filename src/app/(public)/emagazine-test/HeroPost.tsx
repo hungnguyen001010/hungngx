@@ -20,7 +20,10 @@ const HeroPost = ({ postDetail }: { postDetail: IPostDetail }) => {
 
     return (
         <div className="w-full">
-            <img src="https://static-images.vnncdn.net/vps_images_publish/000001/000003/2025/7/1/emag-cover-desk-38809.png?width=0&amp;s=UjfWnpTFelChioMqzerESA" />
+            <img
+                src="https://static-images.vnncdn.net/vps_images_publish/000001/000003/2025/7/1/emag-cover-desk-38809.png?width=0&amp;s=UjfWnpTFelChioMqzerESA"
+                className="w-full"
+            />
         </div>
     );
 };
