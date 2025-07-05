@@ -5,6 +5,7 @@ import ContestEntryLayout from "@/layouts/ContestEntry";
 import { useAuth } from "@/providers/auth";
 import { IHpvnEvent } from "@/models/hpvn";
 import UploadVideoProgress from "./UploadVideoProgress";
+import UploadVideo from "./UploadVideo";
 
 const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const { t } = useAuth();
