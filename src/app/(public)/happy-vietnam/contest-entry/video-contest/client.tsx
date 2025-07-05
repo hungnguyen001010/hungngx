@@ -2,9 +2,9 @@
 
 import { Form, Input } from "antd";
 import ContestEntryLayout from "@/layouts/ContestEntry";
-import UploadVideo from "./UploadVideo";
 import { useAuth } from "@/providers/auth";
 import { IHpvnEvent } from "@/models/hpvn";
+import UploadVideoProgress from "./UploadVideoProgress";
 
 const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const { t } = useAuth();
@@ -19,7 +19,8 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                 valuePropName="fileList"
                 required
             >
-                <UploadVideo happyEvent={happyEvent} />
+                {/* <UploadVideo happyEvent={happyEvent} /> */}
+                <UploadVideoProgress happyEvent={happyEvent} />
             </Form.Item>
         </ContestEntryLayout>
     );
