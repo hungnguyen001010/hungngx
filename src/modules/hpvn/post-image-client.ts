@@ -1,4 +1,5 @@
 import { PostResourceResponse } from "@/app/interfaces/api-response/api-response";
+import { API_BASE_URL, API_VERSION } from "@/common/constant";
 import { getApiRequest, postApiRequest } from "@/utils/make-api-request";
 import { getLang } from "@/utils/vlang";
 
