@@ -44,7 +44,7 @@ export async function generateMetadata() {
 }
 
 export default async function Page({ searchParams: { isPreview = "" } }: { searchParams: { [key: string]: string } }) {
-    const postDetail = await getPostBySlug("emagazine-test", isPreview, false);
+    const postDetail = await getPostBySlug("chi-tiet-3321-xa-phuong-tren-ca-nuoc-sau-sap-xep", isPreview, false);
 
     if (!postDetail) {
         return notFound();
