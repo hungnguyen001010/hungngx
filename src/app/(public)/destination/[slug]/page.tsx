@@ -13,6 +13,8 @@ import { Category } from "@mui/icons-material";
 import BannerSlider from "./BannerSlider";
 import DestinationDetail from "./client";
 import EconomicIndicators from "./EconomicIndicators";
+import InfoDetail from "./DestinationInfo";
+import DestinationInfo from "./DestinationInfo";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
     if (!slug) {
@@ -64,8 +66,6 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
         6,
     );
 
-    console.log("x", submissions);
-
     return (
         <LayoutMain pageSidebar={category?.setting?.sidebar}>
             <BannerSlider data={submissions} />
@@ -73,11 +73,7 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
             <LDJson destination={destination.destination} />
             <div className="w-full flex-center">
                 <div className="w-full max-w-[1192px]">
-                    <DestinationDetail
-                        destination={destination.destination}
-                        category={destination.category}
-                        listGroupCategory={destination.listGroupCategory}
-                    />
+                    <DestinationInfo destination={destination.destination} />
                 </div>
             </div>
         </LayoutMain>
