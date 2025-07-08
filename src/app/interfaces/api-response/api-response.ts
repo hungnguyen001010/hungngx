@@ -9,6 +9,7 @@ import { IMetaSEO } from "@/models/metaseo";
 import { IPageDetail } from "@/models/page";
 import { IPost, IPostDetail, IPostSession } from "@/models/post";
 import { IResource } from "@/models/resource";
+import { ISeoSitemap } from "@/models/seo";
 import { ISubmission } from "@/models/submission";
 import { ITag } from "@/models/tag";
 import { ITreeData } from "@/models/treeData";
@@ -89,6 +90,10 @@ export interface GetPostSessionDetailResponse {
 
 export interface GetPageDetailResponse {
     newspage: IPageDetail;
+}
+
+export interface GetSeoSiteMapResponse {
+    sitemap: ISeoSitemap;
 }
 
 export interface GetTopEventResponse {
