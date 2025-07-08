@@ -47,21 +47,7 @@ export async function generateMetadata({
         return getMetaSeo();
     }
 
-    const postIdDetail = await getPostIdBySlug(slug, isPreview);
-
-    if (!postIdDetail) {
-        return notFound();
-    }
-
-    let postDetail = await getPostBySlug(slug, isPreview, false);
-
-    if (!postDetail) {
-        return notFound();
-    }
-
-    if (postIdDetail.tsUpdated != postDetail.tsUpdated) {
-        postDetail = await getPostBySlug(slug, isPreview, true);
-    }
+    let postDetail = await getPostBySlug(slug, isPreview, true);
 
     if (!postDetail) {
         return notFound();
@@ -114,25 +100,7 @@ export default async function Page({
         return notFound();
     }
 
-    const postIdDetail = await getPostIdBySlug(slug, isPreview);
-
-    if (!postIdDetail) {
-        return notFound();
-    }
-
-    let postDetail = await getPostBySlug(slug, isPreview, false);
-
-    if (!postDetail) {
-        return notFound();
-    }
-
-    const tsOld = postDetail.tsUpdated;
-
-    const isPostOld = postIdDetail.tsUpdated != postDetail.tsUpdated;
-
-    if (isPostOld) {
-        postDetail = await getPostBySlug(slug, isPreview, true);
-    }
+    let postDetail = await getPostBySlug(slug, isPreview, true);
 
     if (!postDetail) {
         return notFound();
@@ -170,7 +138,6 @@ export default async function Page({
     return (
         <LayoutMain sidebar={false}>
             <LDJson postDetail={postDetail} />
-            <div style= {{display: 'none'}} data-is-old={isPostOld} data-tsId={postIdDetail.tsUpdated} data-tsCur={postDetail.tsUpdated} data-tsOld={tsOld}/>
             <div className="w-full">
                 <div style={{ maxWidth: "760px", margin: "0px auto" }}>
                     <Layout
