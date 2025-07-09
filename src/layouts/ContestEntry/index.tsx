@@ -256,7 +256,7 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
                         <Checkbox>
                             {t("tund.read_agree")}{" "}
                             <a
-                                href={getLink(MAP_WEB_DOMAIN.HAPPY, "/contest-rules", "_blank")}
+                                href={getLink(MAP_WEB_DOMAIN.NGHEAN, "/contest-rules", "_blank")}
                                 className="text-gray-700 font-inter-menu underline hover:text-primary/80"
                             >
                                 {t("tund.constest_rule")}
