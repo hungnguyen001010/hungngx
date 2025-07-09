@@ -93,7 +93,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
         }
         if (profile && profile.displayName) {
             if (searchStatus == "init") {
-                dispatch(initSearchSubmissions({ ...search, sort: "day", eventId: "", authorId: profile.userId + "" }));
+                dispatch(initSearchSubmissions({ ...search, location: "nghe-an", sort: "day", eventId: "", authorId: profile.userId + "" }));
             } else {
                 dispatch(fetchSubmissionsAsync({ search: { ...search, eventId: "", authorId: profile.userId + "" }, page: 0, pageSize: 6, more: false }));
             }
@@ -135,26 +135,15 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                     <div className="flex justify-center items-center h-10 gap-2">
                         <div className="w-full flex justify-center items-center">
                             <Select
-                                defaultValue=""
+                                value="nghe-an"
                                 className="flex grid-rows-1 h-10"
-                                dropdownStyle={{ minWidth: "200px" }}
-                                value={search.location}
-                                onChange={e => dispatch(reSetSubmissions({ ...search, location: e }))}
-                                labelRender={props => {
-                                    const { label, value } = props;
-                                    if (value) {
-                                        return label;
-                                    }
-                                    return <span>{t("thaonk.province")}</span>;
-                                }}
-                                menuItemSelectedIcon={<CheckOutlined />} // C
-                            >
-                                {LOCATION_OPTIONS.map(option => (
-                                    <Option key={option.value} value={option.value}>
-                                        {option.label}
-                                    </Option>
-                                ))}
-                            </Select>
+                                options={[
+                                    {
+                                        label: "Nghệ An",
+                                        value: "nghe-an",
+                                    },
+                                ]}
+                            />
                             <Input
                                 placeholder={t("hpvn.search")}
                                 value={text}
