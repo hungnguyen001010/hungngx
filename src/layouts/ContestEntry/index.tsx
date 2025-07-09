@@ -21,9 +21,11 @@ interface ContestEntryLayoutProps {
     imgLabel?: string;
     children: React.ReactNode;
     happyEvent: IHpvnEvent;
+    initProvince?: string;
+    disable?: boolean;
 }
 
-const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel, happyEvent, children }) => {
+const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel, happyEvent, children, initProvince, disable }) => {
     const [form] = Form.useForm();
     const country = Form.useWatch("country", form);
     const province = Form.useWatch("province", form);
@@ -176,6 +178,7 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
                                 rules={[{ required: true, message: "Vui lòng chọn quốc gia" }]}
                             >
                                 <Select
+                                    disabled={disable}
                                     placeholder={t("thaonk.choose")}
                                     showSearch
                                     filterOption={(input, option) => textIncludes(option.label, input) || textIncludes(option.value, input)}
@@ -190,6 +193,7 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
                                     className="mb-0"
                                     name="province"
                                     label={<span className="text-gray-500 finter-left">{"Tỉnh / Thành phố"}</span>}
+                                    initialValue={initProvince}
                                     rules={[
                                         {
                                             validator: async (_, value) => {
@@ -202,6 +206,7 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
                                     ]}
                                 >
                                     <Select
+                                        disabled={disable}
                                         placeholder={t("thaonk.choose")}
                                         showSearch
                                         filterOption={(input, option) => textIncludes(option.label, input) || textIncludes(option.value, input)}
