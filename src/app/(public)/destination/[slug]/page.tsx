@@ -15,6 +15,7 @@ import DestinationDetail from "./client";
 import EconomicIndicators from "./EconomicIndicators";
 import InfoDetail from "./DestinationInfo";
 import DestinationInfo from "./DestinationInfo";
+import DestinationEvent from "./DestinationEvent";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
     if (!slug) {
@@ -74,6 +75,7 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
             <div className="w-full flex-center">
                 <div className="w-full max-w-[1192px]">
                     <DestinationInfo destination={destination.destination} />
+                    <DestinationEvent destination={destination.destination} />
                 </div>
             </div>
         </LayoutMain>

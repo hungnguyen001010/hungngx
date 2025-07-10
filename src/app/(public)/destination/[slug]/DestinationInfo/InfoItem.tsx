@@ -9,7 +9,6 @@ interface Props {
 }
 const InfoItem: FC<Props> = ({ data }) => {
     const [openDetail, setOpenDetail] = useState(false);
-
     return (
         <>
             <div className={`flex flex-col gap-5 font-sans text-[15px] mb-5 border-b border-gray-200 sm:border-none sm:mb-0`}>

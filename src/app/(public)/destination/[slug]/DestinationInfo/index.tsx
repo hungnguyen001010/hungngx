@@ -71,7 +71,7 @@ const DestinationInfo: FC<Props> = ({ destination }) => {
 
     return (
         <div className="mx-4 my-6 flex flex-col sm:flex-row">
-            <MapView />
+            <MapView srcMap={`/images/destination/${destination.slug}.png`} />
             <div className={`grid grid-cols-1 md:grid-cols-3 mt-4`}>
                 {sectionData.map((info, idx) => {
                     const isLastColumn = (idx + 1) % 3 === 0;
