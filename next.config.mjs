@@ -3,7 +3,7 @@ const packageJson = await import("./package.json", { assert: { type: "json" } })
 
 console.log("start build with version", packageJson.name, packageJson.version, process.env.NEXT_PUBLIC_CORE_WORKER);
 
-const version = packageJson.version || "1.4.1.4";
+const version = packageJson.version || "1.4.1.4.1";
 
 const nextConfig = {
     reactStrictMode: false,
@@ -17,7 +17,7 @@ const nextConfig = {
         : undefined,
     // swcMinify: false,
     // eslint: {
-    //   ignoreDuringBuilds: true,
+    //     ignoreDuringBuilds: true,
     // },
     typescript: {
         ignoreBuildErrors: true,

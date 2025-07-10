@@ -47,7 +47,7 @@ export async function generateMetadata({
         return getMetaSeo();
     }
 
-    let postDetail = await getPostBySlug(slug, isPreview, true);
+    const postDetail = await getPostBySlug(slug, isPreview, true);
 
     if (!postDetail) {
         return notFound();
@@ -100,7 +100,7 @@ export default async function Page({
         return notFound();
     }
 
-    let postDetail = await getPostBySlug(slug, isPreview, true);
+    const postDetail = await getPostBySlug(slug, isPreview, true);
 
     if (!postDetail) {
         return notFound();

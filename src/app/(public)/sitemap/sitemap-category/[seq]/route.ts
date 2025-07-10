@@ -7,12 +7,11 @@ import { getLang } from "@/utils/vlang";
 import { NextApiRequest, NextApiResponse } from "next";
 import { NextResponse } from "next/server";
 
-function ParseInt(val: string) {
-    try {
-        return parseInt(val);
-    } catch (ex) {}
-    return 0;
+function ParseInt(val: string): number {
+    const result = parseInt(val);
+    return isNaN(result) ? 0 : result;
 }
+
 
 export async function GET(req: Request, { params }: { params: { seq: string } }) {
     const seq = ParseInt((params.seq || "0")?.split(".xml")[0]);
