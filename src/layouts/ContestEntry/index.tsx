@@ -21,9 +21,11 @@ interface ContestEntryLayoutProps {
     imgLabel?: string;
     children: React.ReactNode;
     happyEvent: IHpvnEvent;
+    initProvince?: string;
+    disable?: boolean;
 }
 
-const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel, happyEvent, children }) => {
+const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel, happyEvent, children, initProvince, disable }) => {
     const [form] = Form.useForm();
     const country = Form.useWatch("country", form);
     const province = Form.useWatch("province", form);
@@ -176,6 +178,7 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
                                 rules={[{ required: true, message: "Vui lòng chọn quốc gia" }]}
                             >
                                 <Select
+                                    disabled={disable}
                                     placeholder={t("thaonk.choose")}
                                     showSearch
                                     filterOption={(input, option) => textIncludes(option.label, input) || textIncludes(option.value, input)}
@@ -190,6 +193,7 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
                                     className="mb-0"
                                     name="province"
                                     label={<span className="text-gray-500 finter-left">{"Tỉnh / Thành phố"}</span>}
+                                    initialValue={initProvince}
                                     rules={[
                                         {
                                             validator: async (_, value) => {
@@ -202,6 +206,7 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
                                     ]}
                                 >
                                     <Select
+                                        disabled={disable}
                                         placeholder={t("thaonk.choose")}
                                         showSearch
                                         filterOption={(input, option) => textIncludes(option.label, input) || textIncludes(option.value, input)}
@@ -251,7 +256,7 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
                         <Checkbox>
                             {t("tund.read_agree")}{" "}
                             <a
-                                href={getLink(MAP_WEB_DOMAIN.HAPPY, "/contest-rules", "_blank")}
+                                href={getLink(MAP_WEB_DOMAIN.NGHEAN, "/contest-rules", "_blank")}
                                 className="text-gray-700 font-inter-menu underline hover:text-primary/80"
                             >
                                 {t("tund.constest_rule")}

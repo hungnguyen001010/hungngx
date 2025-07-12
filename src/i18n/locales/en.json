@@ -332,7 +332,7 @@
         "comment": "Comment",
         "share": "Share",
         "vote": "Vote",
-        "title": "Vote for the Happy Vietnam Photo Contest Entries",
+        "title": "Vote for the Happy Vietnam Contest Entries",
         "province": "Province",
         "organized": "Organized by",
         "participant": "Participant",
@@ -408,6 +408,9 @@
         "last": ""
     },
     "tund": {
+        "photo_album_nghean": "Participate in the Happy Nghệ An Photo Collection Contest",
+        "video_nghean": "Participate in the Happy Nghệ An Video Contest",
+        "photo_nghean": "Participate in the Happy Nghệ An Photo Contest",
         "update_now": "Update Now",
         "full_info": "Please go to your profile and complete all required information",
         "happy_license": "License No. 342/GP-BTTTT issued by the Ministry of Information and Communications on September 15, 2023",

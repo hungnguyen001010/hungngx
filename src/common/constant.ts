@@ -56,6 +56,10 @@ export const MAP_WEB_DOMAIN = {
         domain: NEXT_PUBLIC_DOMAIN_HAPPY,
         path: "/happy-vietnam",
     },
+    NGHEAN: {
+        domain: NEXT_PUBLIC_DOMAIN_HAPPY,
+        path: "/happy-nghean",
+    },
     FOREIGN: {
         domain: PUBLIC_DOMAIN_FOREIGN,
         path: "",
@@ -116,6 +120,10 @@ export const MAP_WEB_DOMAIN = {
     SUBMISSION: {
         domain: NEXT_PUBLIC_DOMAIN_HAPPY,
         path: "/happy-vietnam/contest-entry-detail",
+    },
+    SUBMISSION_NGHEAN: {
+        domain: NEXT_PUBLIC_DOMAIN_HAPPY,
+        path: "/happy-nghean/contest-entry-detail",
     },
     HAPPY_NEW: {
         domain: NEXT_PUBLIC_DOMAIN_HAPPY,
