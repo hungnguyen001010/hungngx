@@ -408,6 +408,9 @@
         "last": ""
     },
     "tund": {
+        "photo_album_nghean": "ចូលរួមក្នុងការប្រកួតប្រមូលរូបថតរីករាយនៅខេត្តង៉េអាន",
+        "video_nghean": "ចូលរួមក្នុងការប្រកួតវីដេអូរីករាយនៅខេត្តង៉េអាន",
+        "photo_nghean": "ចូលរួមក្នុងការប្រកួតរូបថតរីករាយនៅខេត្តង៉េអាន",
         "update_now": "អាប់ដេតឥឡូវនេះ",
         "full_info": "សូមចូលទៅកាន់ប្រវត្តិរូបរបស់អ្នក ហើយបំពេញព័ត៌មានដែលត្រូវការទាំងអស់",
         "happy_license": "License No. 342/GP-BTTTT issued by the Ministry of Information and Communications on September 15, 2023",
