@@ -16,7 +16,7 @@ function removeInternalLinks(html: string): string {
 }
 
 export default async function Page({ params: { slug = "" } }: { params: any }) {
-    const post = await getPostBySlug("the-le-cuoc-thi-anh-video-viet-nam-hanh-phuc-happy-nghean-2025");
+    const post = await getPostBySlug("the-le-cuoc-thi-anh-video-nghe-an-hanh-phuc-happy-nghe-an-2025");
 
     return (
         <LayoutHappy>
@@ -27,7 +27,7 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
                         <Image src={anhrule} alt="Happy" className="w-full absolute h-[200px] object-cover" />
                         <div className="w-full h-full flex-center flex-col absolute bg-black bg-opacity-40 text-center px-4">
                             <p className="finter-h1 text-gray-200 drop-shadow">THỂ LỆ CUỘC THI ẢNH, VIDEO</p>
-                            <p className="font-merr-hp text-white drop-shadow-md">VIỆT NAM HẠNH PHÚC – HAPPY VIETNAM 2025</p>
+                            <p className="font-merr-hp text-white drop-shadow-md">VIỆT NAM HẠNH PHÚC – HAPPY NGHỆ AN 2025</p>
                         </div>
                     </div>
 
