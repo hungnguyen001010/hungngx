@@ -26,6 +26,7 @@ import LichSuHinhThanhIcon from "./icon/LichSuHinhThanhIcon";
 import { ChevronRightIcon } from "@heroicons/react/16/solid";
 import { IAuthor } from "@/models/author";
 import { getS3URL } from "@/utils/url-utils";
+import { BannerHappyNgheAn } from "@/layouts/original/components/BannerHappy";
 
 const ShowDetailEvent = ({ events, status }: { events: IEvent[]; status: IStatus }) => {
     if (status == "init" || status == "loading") {
@@ -200,15 +201,19 @@ const ClientCommopment = ({ destination, category, listGroupCategory }: { destin
 
     return (
         <div className="flex-col w-full flex-center">
+            {(destination?.slug == "nghe-an" ) && (
+                <BannerHappyNgheAn />
+            )}
             <div className={`relative w-full max-w-[1192px] px-11 ${isMobile ? "pt-6" : "pt-20"} pb-20`}>
                 <div className="absolute inset-0 bg-[url('/assets/images/destination-info.png')] bg-cover bg-center opacity-10" style={{ zIndex: -1 }}></div>
-
+                
                 <div className={`grid grid-cols-1 md:grid-cols-3 gap-10 mt-4`}>
                     {sectionData.map((info, idx) => {
                         return <SectionInfo key={idx} info={info} />;
                     })}
                 </div>
             </div>
+            
             <div className="w-full max-w-[1192px] px-4">
                 {listGroupCategory?.map((groupCategory, idx) => (
                     <DestinationGallerySlide
