@@ -12,13 +12,11 @@ import { IAuthor } from "@/models/author";
 import { FC } from "react";
 import InfoItem from "./InfoItem";
 import { IDestinationInfoItem } from "@/models/destination";
-import { useAuth } from "@/providers/auth";
 
 interface Props {
     destination: IAuthor;
 }
 const DestinationInfo: FC<Props> = ({ destination }) => {
-    console.log("xxx", destination);
     const sectionData: IDestinationInfoItem[] = [
         {
             icon: <NgayThanhLapIcon />,
@@ -72,7 +70,7 @@ const DestinationInfo: FC<Props> = ({ destination }) => {
     return (
         <div className="mx-4 my-6 flex flex-col sm:flex-row">
             <MapView srcMap={`/images/destination/${destination.slug}.png`} />
-            <div className={`grid grid-cols-1 md:grid-cols-3 mt-4`}>
+            <div className={`grid grid-cols-1 md:grid-cols-3 mt-4 sm:max-w-[75%]`}>
                 {sectionData.map((info, idx) => {
                     const isLastColumn = (idx + 1) % 3 === 0;
                     return (

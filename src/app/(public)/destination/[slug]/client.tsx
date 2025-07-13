@@ -77,27 +77,13 @@ export const SectionInfo = ({ info }: { info: SectionInfo }) => {
                         </div>
                     }
                     open={open}
+                    centered
                     onCancel={handleClose}
                     footer={null}
                 >
                     <div className="w-full min-h-[400px]">{info.value}</div>
                 </Modal>
             )}
-        </div>
-    );
-};
-
-export const StatisticInfo = ({ info }) => {
-    const { t, isMobile } = useAuth();
-    const [open, setOpen] = useState<boolean>(false);
-    const handleClose = () => {
-        setOpen(false);
-    };
-
-    return (
-        <div className={`flex flex-col w-full min-h-[120px] max-w-[320px] ${isMobile ? "flex-center" : ""}`}>
-            <div className="text-blue-900 finter-700-title">{info.value}</div>
-            <div className="mt-1 finter-h1 text-gray-500">{info.description}</div>
         </div>
     );
 };
@@ -179,31 +165,6 @@ const DestinationDetail = ({
             hasDetail: true,
         },
     ];
-
-    const statisticsData = {
-        items: [
-            {
-                value: destination?.info?.parindex,
-                description: "Chỉ số cc hành chính - PAR Index",
-            },
-            {
-                value: destination?.info?.pci,
-                description: "Chỉ số năng lực cạnh tranh cấp tỉnh - PCI",
-            },
-            {
-                value: destination?.info?.papi,
-                description: "Chỉ số hiệu quả quản trị và hc công - PAPI",
-            },
-            {
-                value: destination?.info?.pii,
-                description: "Chỉ số đổi mới sáng tạo - PII",
-            },
-            {
-                value: destination?.info?.dti,
-                description: "BCS đánh giá, xếp hạng mức độ CĐS (DTI)",
-            },
-        ],
-    };
 
     return (
         <div className="flex-col w-full flex-center">

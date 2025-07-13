@@ -70,7 +70,7 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
     return (
         <LayoutMain pageSidebar={category?.setting?.sidebar}>
             <BannerSlider data={submissions} />
-            <EconomicIndicators />
+            <EconomicIndicators destination={destination.destination} />
             <LDJson destination={destination.destination} />
             <div className="w-full flex-center">
                 <div className="w-full max-w-[1192px]">

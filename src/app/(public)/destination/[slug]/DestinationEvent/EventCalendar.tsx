@@ -37,7 +37,7 @@ const EventCalendar: React.FC<Props> = ({ destination }) => {
     }, [selectedDate]);
 
     return (
-        <div className="shadow-xl p-4 mx-4 mb-[40px] rounded-xl sm:mx-0  sm:w-[345px] sm:h-[300px] sm:overflow-hidden" style={wrapperStyle}>
+        <div className="shadow-xl p-4 rounded-xl sm:w-[345px] sm:h-[300px] sm:overflow-hidden" style={wrapperStyle}>
             <Calendar
                 fullscreen={false}
                 defaultValue={selectedDate}

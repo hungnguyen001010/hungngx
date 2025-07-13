@@ -19,9 +19,9 @@ function ItemEmpty(props) {
 }
 function EventEmpty({ text }: { text: string }) {
     return (
-        <div className={`flex-col flex-items-center gap-6 mt-10 flex`}>
+        <div className={`flex-col h-[300px] items-center justify-center gap-6 mt-4 flex bg-gray-50 p-10 rounded-md sm:mt-0`}>
             <ItemEmpty />
-            <div className="finter-l4-normal color-[#808080]">{text}</div>
+            <div className="text-[16px] color-[#808080] text-center">{text}</div>
         </div>
     );
 }
