@@ -72,6 +72,7 @@ export default async function Page() {
                     <div className="w-full session-width">
                         <h1 className="mt-5 text-center text-[#142A6C] font-merriweather text-3xl leading-[49.5px] font-bold">{category?.label}</h1>
                         <h2 className="text-center font-merr-body-1 cinfo px-4 md:px-20 lg:px-56 pb-8 md:pb-10">{category?.description}</h2>
+                        <NewsSection slug="le-hoi-phao-hoa-quoc-te-da-nang" type="tag" limit={18} />
                         <NewsSection slug="thu-tuong-tham-du-hoi-nghi-thuong-dinh-brics-mo-rong-va-hoat-dong-song-phuong-tai-brazil" type="tag" limit={18} />
                         <NewsSection slug="lien-hoan-phim" type="tag" limit={18} />
                         <NewsSection slug="ky-nguyen-vuon-minh" type="tag" limit={18} />
@@ -91,12 +92,6 @@ export default async function Page() {
                         <NewsSection slug="50-nam-thong-nhat-dat-nuoc" type="tag" limit={18} />
                         <NewsSection slug="nam-du-lich-quoc-gia-hue-2025" type="tag" limit={18} />
                         <NewsSection slug="tet-at-ty-2025" type="tag" limit={18} />
-                        <NewsSection slug="festival-hoa-me-linh" type="tag" limit={18} />
-                        <NewsSection slug="quan-doi-nhan-dan-viet-nam" type="tag" limit={18} />
-                        <NewsSection slug="ngay-hoi-van-hoa-cac-dan-toc-viet-nam" type="tag" limit={18} />
-                        <NewsSection slug="vinfuture-2024" type="tag" limit={18} />
-                        <NewsSection slug="bao-tang-lich-su-quan-su-viet-nam" type="tag" limit={18} />
-                        <NewsSection slug="giai-thuong-toan-quoc-ve-thong-tin-doi-ngoai" type="tag" limit={18} />
                     </div>
                 </div>
             </div>
