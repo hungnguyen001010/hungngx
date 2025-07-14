@@ -116,9 +116,6 @@ const ClientCommopment = ({ happyEvent, pageType }: { happyEvent: IHpvnEvent; pa
             case "VIDEO":
                 router.push(`/happy-nghean/vote/video${currentHash}`);
                 break;
-            case "PHOTO_ALBUM":
-                router.push(`/happy-nghean/vote/album${currentHash}`);
-                break;
             default:
                 router.push(`/happy-nghean/vote${currentHash}`);
         }
@@ -204,9 +201,6 @@ const ClientCommopment = ({ happyEvent, pageType }: { happyEvent: IHpvnEvent; pa
                     <Radio.Group value={pageType || search.type} buttonStyle="solid">
                         <Radio.Button onClick={() => handleTypeChange("PHOTO")} value="PHOTO">
                             {t("share.photo")}
-                        </Radio.Button>
-                        <Radio.Button onClick={() => handleTypeChange("PHOTO_ALBUM")} value="PHOTO_ALBUM">
-                            {t("share.photo_album")}
                         </Radio.Button>
                         <Radio.Button onClick={() => handleTypeChange("VIDEO")} value="VIDEO">
                             Video

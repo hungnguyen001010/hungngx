@@ -193,9 +193,6 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                         <Radio.Button onChange={() => dispatch(reSetSubmissions({ ...search, type: "PHOTO" }))} value="PHOTO">
                             {t("share.photo")}
                         </Radio.Button>
-                        <Radio.Button onChange={() => dispatch(reSetSubmissions({ ...search, type: "PHOTO_ALBUM" }))} value="PHOTO_ALBUM">
-                            {t("share.photo_album")}
-                        </Radio.Button>
                         <Radio.Button onChange={() => dispatch(reSetSubmissions({ ...search, type: "VIDEO" }))} value="VIDEO">
                             Video
                         </Radio.Button>
