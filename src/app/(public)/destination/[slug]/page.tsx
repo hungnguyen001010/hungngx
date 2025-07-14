@@ -47,19 +47,34 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
     }
 
     // search: ISubmissionSearch, page: number, pageSize: number
-    const submissions = await getSubmissions(
+    let submissions = await getSubmissions(
         {
             sort: "day",
             location: destination.destination?.slug,
             order: "asc",
             type: "PHOTO",
             home: 1,
-            eventId: "9de21a8a328d41dda9db54415ebee696",
+            eventId: "b947611fcc2f41d28c6770428aae4c67",
             text: "",
         },
         0,
         6,
     );
+    if (!submissions || submissions.length === 0) {
+        submissions = await getSubmissions(
+            {
+                sort: "day",
+                location: destination.destination?.slug,
+                order: "asc",
+                type: "PHOTO",
+                home: 1,
+                eventId: "9de21a8a328d41dda9db54415ebee696",
+                text: "",
+            },
+            0,
+            6,
+        );
+    }
 
     return (
         <LayoutMain
