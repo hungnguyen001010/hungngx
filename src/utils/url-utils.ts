@@ -189,6 +189,10 @@ export function getLinkSubmissionDetail(submissionId?: string): string {
     if (window.location.origin.startsWith("http://103.")) {
         return window.location.origin + `/happy-vietnam/contest-entry-detail/${submissionId}`;
     }
+    if (window.location.pathname.startsWith("/happy-nghean")) {
+        return window.location.origin + `/happy-nghean/contest-entry-detail/${submissionId}`;
+    }
+
     return `${NEXT_PUBLIC_DOMAIN_HAPPY}/contest-entry-detail/${submissionId}`;
 }
 

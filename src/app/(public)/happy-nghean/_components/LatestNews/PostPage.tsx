@@ -43,7 +43,7 @@ const PostPage = (props: IPostPage) => {
     };
     const handleShareLinkClick = (linkDetail: string) => {
         dispatch(postShareLinkSubmissionAsync({ id: submission?.submissionId }));
-        usePopupShareLink(linkDetail, submission?.event?.name ? ["HappyVietnam" + submission?.event?.name] : []);
+        usePopupShareLink(linkDetail, submission?.event?.name ? ["HappyNgheAn" + submission?.event?.name] : []);
     };
     const linkDetail = getLinkSubmissionDetail(submission?.submissionId);
 
@@ -139,7 +139,7 @@ const PostPage = (props: IPostPage) => {
                             </Link>
                         </p>
                         <Button className="bg-[#EFF6FF]">
-                            {"#HappyVietnam" +
+                            {"#HappyNgheAn" +
                                 (submission?.eventId == "9de21a8a328d41dda9db54415ebee696"
                                     ? "2024"
                                     : submission?.eventId == "b20e8c96368b4e5c87130444e558b731"

@@ -105,9 +105,6 @@ const MenuContestEntry = ({ children, happyEvent }: { happyEvent: IHpvnEvent; ch
             case "Video":
                 subPath = "/contest-entry/video-contest";
                 break;
-            case "Bộ ảnh":
-                subPath = "/contest-entry/photo-album-contest";
-                break;
         }
 
         router.push(`${MAP_WEB_DOMAIN.NGHEAN.path}${subPath}`);
@@ -118,7 +115,6 @@ const MenuContestEntry = ({ children, happyEvent }: { happyEvent: IHpvnEvent; ch
             <Radio.Group defaultValue="Ảnh" value={getValueFromPath(pathname)} buttonStyle="solid" onChange={handleTabChange}>
                 <Radio.Button value="Ảnh">{t("thaonk.sub_photo")}</Radio.Button>
                 <Radio.Button value="Video">{t("thaonk.sub_video")}</Radio.Button>
-                <Radio.Button value="Bộ ảnh">{t("thaonk.sub_album")}</Radio.Button>
             </Radio.Group>
             <MenuChild happyEvent={happyEvent}>{children}</MenuChild>
         </div>

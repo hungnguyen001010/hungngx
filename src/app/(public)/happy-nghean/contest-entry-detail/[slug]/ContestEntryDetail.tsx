@@ -45,7 +45,7 @@ const AuthorPost = ({ submission }: { submission: ISubmission }) => {
     );
 };
 
-const TagSection = ({ tag }: { tag: string }) => {
+const TagSection = ({ tagNA, tagVN }: { tagNA: string; tagVN: string }) => {
     const { t } = useAuth();
     return (
         <div className="flex flex-wrap flex-items-center gap-2">
@@ -64,7 +64,14 @@ const TagSection = ({ tag }: { tag: string }) => {
                     borderRadius: "16px !important",
                 }}
             >
-                {tag}
+                {tagNA}
+            </Button>
+            <Button
+                style={{
+                    borderRadius: "16px !important",
+                }}
+            >
+                {tagVN}
             </Button>
         </div>
     );
@@ -114,7 +121,7 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
 
     const handleShareLinkClick = (linkDetail: string) => {
         dispatch(postShareLinkSubmissionAsync({ id: submission.submissionId }));
-        usePopupShareLink(linkDetail, submission?.event?.name ? ["HappyVietnam" + submission?.event?.name] : []);
+        usePopupShareLink(linkDetail, submission?.event?.name ? ["HappyNgheAn" + submission?.event?.name] : []);
     };
     const handleVoteClick = (vote: boolean) => {
         useActionPermisson("", () => postVoteSubmissionAsync({ id: submission.submissionId, vote: vote }));
@@ -177,7 +184,7 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
                                         comment={commentCount}
                                         link={linkDetail}
                                         hashtag={[
-                                            "#HappyVietnam" +
+                                            "#HappyNgheAn" +
                                                 (submission?.eventId == "9de21a8a328d41dda9db54415ebee696"
                                                     ? "2024"
                                                     : submission?.eventId == "b20e8c96368b4e5c87130444e558b731"
@@ -220,7 +227,7 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
                                         comment={commentCount}
                                         link={linkDetail}
                                         hashtag={[
-                                            "#HappyVietnam" +
+                                            "#HappyNgheAn" +
                                                 (submission?.eventId == "9de21a8a328d41dda9db54415ebee696"
                                                     ? "2024"
                                                     : submission?.eventId == "b20e8c96368b4e5c87130444e558b731"
@@ -233,7 +240,15 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
                                     ></ActionBar>
 
                                     <TagSection
-                                        tag={
+                                        tagNA={
+                                            "#HappyNgheAn" +
+                                            (submission?.eventId == "9de21a8a328d41dda9db54415ebee696"
+                                                ? "2024"
+                                                : submission?.eventId == "b20e8c96368b4e5c87130444e558b731"
+                                                ? "2023"
+                                                : "2025")
+                                        }
+                                        tagVN={
                                             "#HappyVietnam" +
                                             (submission?.eventId == "9de21a8a328d41dda9db54415ebee696"
                                                 ? "2024"
@@ -242,6 +257,7 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
                                                 : "2025")
                                         }
                                     />
+
                                     <Row justify="space-between" align="middle" gutter={[8, 8]} className="mt-2">
                                         <Col className="flex-center">
                                             <Button
