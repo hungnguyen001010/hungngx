@@ -51,6 +51,12 @@ export default async function LayoutHappy({
                 ],
             },
             {
+                name: "Happy Nghệ An",
+                value: "/",
+                domain: MAP_WEB_DOMAIN.NGHEAN,
+                target: "_blank",
+            },
+            {
                 name: "Happy Vietnam 2024",
                 value: "/#happy-2024",
                 domain: MAP_WEB_DOMAIN.HAPPY,
