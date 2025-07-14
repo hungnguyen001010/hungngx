@@ -138,7 +138,7 @@ const ClientCommopment = ({ happyEvent, pageType }: { happyEvent: IHpvnEvent; pa
             <div className="text-center m-auto w-full max-w-[792px]">
                 <div className="p-4 w-full flex-col flex gap-4">
                     <h4 className="mb-0 font-merr-h2-strong text-[#142A6C]">
-                        {t("thaonk.title")} {happyEvent.name}
+                        {t("tund.vote_nghean")} {happyEvent.name}
                     </h4>
                     <div className="flex justify-center items-center h-10 gap-2">
                         <div className="w-full flex justify-center items-center">
