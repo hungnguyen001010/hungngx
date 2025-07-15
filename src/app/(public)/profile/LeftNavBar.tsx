@@ -45,9 +45,9 @@ const LeftNavBar = () => {
                 <Menu.Item key="/profile/comment-activity" icon={<CommentOutlined />}>
                     <LinkHref type={MAP_WEB_DOMAIN.VIETNAM} href={"/profile/comment-activity"} target="_router" title="Hoạt động bình luận" />
                 </Menu.Item>
-                <Menu.Item key="/profile/watched-news" icon={<EyeOutlined />}>
+                {/* <Menu.Item key="/profile/watched-news" icon={<EyeOutlined />}>
                     <LinkHref type={MAP_WEB_DOMAIN.VIETNAM} href={"/profile/watched-news"} target="_router" title="Bài đã xem" />
-                </Menu.Item>
+                </Menu.Item> */}
                 <Menu.Item key="/profile/bookmark-news" icon={<SaveOutlined />}>
                     <LinkHref type={MAP_WEB_DOMAIN.VIETNAM} href={"/profile/bookmark-news"} target="_router" title="Bài đã lưu" />
                 </Menu.Item>
