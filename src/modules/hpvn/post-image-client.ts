@@ -14,6 +14,8 @@ export const postUploadResource = async (happySlug: string, file: File, type: st
 
     const data = await postApiRequest<PostResourceResponse>(`/action/happy/resource/${happySlug}`, {
         body: formData,
+        action: true,
+        cache: 'no-cache'
     });
 
     if (!data || data.error != 0 || !data.data || !data.data || !data.data.resource) {

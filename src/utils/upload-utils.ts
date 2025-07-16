@@ -1,4 +1,4 @@
-import { API_BASE_URL, API_VERSION } from "@/common/constant";
+import { API_ACTION_URL, API_VERSION } from "@/common/constant";
 
 export const UploadUtils = {
     uploadFileWithXHR: ({
@@ -18,7 +18,7 @@ export const UploadUtils = {
             const xhr = new XMLHttpRequest();
 
             const apiVersion = API_VERSION || "/api";
-            const url = `${API_BASE_URL}${apiVersion}${endpoint}`;
+            const url = `${API_ACTION_URL}${apiVersion}${endpoint}`;
 
             const formData = new FormData();
             formData.append("file", file);
