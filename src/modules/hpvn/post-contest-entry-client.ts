@@ -54,7 +54,7 @@ export const getSubmissionBySlug = async (slug: string) => {
 export const viewSubmissionBySlug = async (slug: string) => {
     const lang = getLangClient();
 
-    const data = await getApiRequest<GetSubmissionResponse>(`/action/happy/submission/view/${slug}`);
+    const data = await getApiRequest<GetSubmissionResponse>(`/action/happy/submission/view/${slug}`, { action: true, cache: "no-cache" });
 
     if (!data || data.error != 0) {
         return false;
@@ -78,13 +78,13 @@ export const getHpvnDashboard = async (slug: string) => {
 };
 
 export const postVoteSubmissions = (submissionId: string) => {
-    return postApiRequest<RelationResponse>(`/action/happy/submission/vote/${submissionId}`);
+    return postApiRequest<RelationResponse>(`/action/happy/submission/vote/${submissionId}`, { action: true, cache: "no-cache" });
 };
 
 export const postUnvoteSubmissions = (submissionId: string) => {
-    return postApiRequest<RelationResponse>(`/action/happy/submission/unvote/${submissionId}`);
+    return postApiRequest<RelationResponse>(`/action/happy/submission/unvote/${submissionId}`, { action: true, cache: "no-cache" });
 };
 
 export const postShareLinkSubmissions = (submissionId: string) => {
-    return postApiRequest<RelationResponse>(`/action/happy/submission/shareLink/${submissionId}`);
+    return postApiRequest<RelationResponse>(`/action/happy/submission/shareLink/${submissionId}`, { action: true, cache: "no-cache" });
 };

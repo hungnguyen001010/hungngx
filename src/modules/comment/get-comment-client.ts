@@ -27,6 +27,8 @@ export const addCommentByPostId = async (postId: string, type: string, textComme
             textComment,
             parentId,
         },
+        action: true,
+        cache: "no-cache",
     });
 
     if (!data || !data.success || !data.data || !data.data.comment) {
@@ -36,9 +38,9 @@ export const addCommentByPostId = async (postId: string, type: string, textComme
 };
 
 export const postLikeComments = (submissionId: string) => {
-    return postApiRequest<RelationResponse>(`/action/comment/like/${submissionId}`);
+    return postApiRequest<RelationResponse>(`/action/comment/like/${submissionId}`, { action: true, cache: "no-cache" });
 };
 
 export const postUnlikeComments = (submissionId: string) => {
-    return postApiRequest<RelationResponse>(`/action/comment/unlike/${submissionId}`);
+    return postApiRequest<RelationResponse>(`/action/comment/unlike/${submissionId}`, { action: true, cache: "no-cache" });
 };

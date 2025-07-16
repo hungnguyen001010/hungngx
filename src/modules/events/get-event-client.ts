@@ -31,11 +31,11 @@ export const getEventBySlug = async (slug: string) => {
 };
 
 export const postFollowEvent = (eventId: string) => {
-    return postApiRequest<RelationResponse>(`/action/follow/follow/${eventId}`);
+    return postApiRequest<RelationResponse>(`/action/follow/follow/${eventId}`, { action: true, cache: "no-cache" });
 };
 
 export const postUnfollowEvent = (eventId: string) => {
-    return postApiRequest<RelationResponse>(`/action/follow/unfollow/${eventId}`);
+    return postApiRequest<RelationResponse>(`/action/follow/unfollow/${eventId}`, { action: true, cache: "no-cache" });
 };
 
 export const getEventsByBookmark = async (page: number, pageSize: number) => {

@@ -25,7 +25,7 @@ export const getBookmarkByPostId = async (postId: string, type: string) => {
 };
 
 export const addBookmarkByPostId = async (eventId: string, type: string) => {
-    const data = await postApiRequest<PostBookmarkResponse>(`/action/bookmark/add/${eventId}?type=${type}`);
+    const data = await postApiRequest<PostBookmarkResponse>(`/action/bookmark/add/${eventId}?type=${type}`, { action: true, cache: "no-cache" });
 
     if (!data || !data.success || !data.data || !data.data.bookmarkEvent) {
         return null;
@@ -34,7 +34,7 @@ export const addBookmarkByPostId = async (eventId: string, type: string) => {
 };
 
 export const deleteBookmarkByPostId = async (eventId: string, type: string) => {
-    const data = await postApiRequest<PostBookmarkResponse>(`/action/bookmark/delete/${eventId}?type=${type}`);
+    const data = await postApiRequest<PostBookmarkResponse>(`/action/bookmark/delete/${eventId}?type=${type}`, { action: true, cache: "no-cache" });
 
     if (!data || !data.success || !data.data || !data.data.bookmarkEvent) {
         return null;

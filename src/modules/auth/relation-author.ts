@@ -6,10 +6,9 @@ export const fetchRelationInfoByAuthorId = (authorId: number) => {
 };
 
 export const postRelationFollowByAuthorId = (authorId: number) => {
-    return postApiRequest<RelationResponse>(`/action/relation/follow/${authorId}`);
+    return postApiRequest<RelationResponse>(`/action/relation/follow/${authorId}`, { action: true, cache: "no-cache" });
 };
 
-
 export const postRelationUnfollowByAuthorId = (authorId: number) => {
-    return postApiRequest<RelationResponse>(`/action/relation/unfollow/${authorId}`);
+    return postApiRequest<RelationResponse>(`/action/relation/unfollow/${authorId}`, { action: true, cache: "no-cache" });
 };
