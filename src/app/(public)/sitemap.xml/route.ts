@@ -50,7 +50,7 @@ export async function GET() {
                 <loc>${getLinkByLang("/sitemap/sitemap-tag.xml", vlang)}</loc>
                 <lastmod>${currentDate.toISOString()}</lastmod>
             </sitemap>
-             ${sitemapTags
+            ${sitemaps
                 .map((e, _) => {
                     return `
                         <sitemap>
@@ -60,7 +60,7 @@ export async function GET() {
                         `;
                 })
                 .join("")}
-            ${sitemaps
+            ${sitemapTags
                 .map((e, _) => {
                     return `
                         <sitemap>

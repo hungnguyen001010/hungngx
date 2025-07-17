@@ -17,10 +17,10 @@ export async function GET() {
                     <head>
                         <xsl:choose>
                             <xsl:when test="kml:kml">
-                                <title>Sơ đồ trang web địa điểm - Vietnix</title>
+                                <title>Sơ đồ trang web địa điểm - TechSEO</title>
                             </xsl:when>
                             <xsl:otherwise>
-                                <title>Sơ đồ trang web XML - Vietnix</title>
+                                <title>Sơ đồ trang web XML - TechSEO</title>
                             </xsl:otherwise>
                         </xsl:choose>
                         <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
@@ -205,7 +205,7 @@ export async function GET() {
                                                             <a href="{$sitemapURL}"><xsl:value-of select="sitemap:loc"/></a>
                                                         </td>
                                                         <td>
-                                                            <xsl:value-of select="concat(substring(sitemap:lastmod,0,11),concat(' ', substring(sitemap:lastmod,12,5)),concat(' ', substring(sitemap:lastmod,20,6)))"/>
+                                                            <xsl:value-of select="sitemap:lastmod"/>
                                                         </td>
                                                     </tr>
                                                 </xsl:for-each>
@@ -248,7 +248,7 @@ export async function GET() {
                                                             <xsl:value-of select="count(image:image)"/>
                                                         </td>
                                                                                                         <td>
-                                                            <xsl:value-of select="concat(substring(sitemap:lastmod,0,11),concat(' ', substring(sitemap:lastmod,12,5)),concat(' ', substring(sitemap:lastmod,20,6)))"/>
+                                                            <xsl:value-of select="sitemap:lastmod"/>
                                                         </td>
                                                     </tr>
                                                 </xsl:for-each>

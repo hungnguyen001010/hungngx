@@ -45,14 +45,18 @@ export function getListSiteMapTag(maxSeq: number, limit: number, currentDate: Da
         return sitemaps;
     }
 
+    const startDate = new Date("2024-07-01");
+    startDate.setHours(0, 0, 0, 0);
+
     while (current <= maxSeq) {
         // Tạo lastUpdate là 23:59:59
-        const lastUpdate = new Date(current);
+        startDate.setDate(startDate.getDate() + 1);
+        const lastUpdate = new Date();
         lastUpdate.setHours(0, 0, 0, 0);
 
         sitemaps.push({
             url: getLinkByLang(`/sitemap/sitemap-tag/${current}.xml`, vlang),
-            lastUpdate: lastUpdate,
+            lastUpdate: new Date(startDate),
             seq: current,
         });
 
@@ -61,7 +65,7 @@ export function getListSiteMapTag(maxSeq: number, limit: number, currentDate: Da
     }
 
     if (sitemaps.length > 1) {
-        sitemaps[sitemaps.length - 1].lastUpdate = new Date((currentDate.getTime() / 120000) * 120000);
+        sitemaps[sitemaps.length - 1].lastUpdate = new Date();
     }
 
     sitemaps.sort((a: { url: string; seq: number; lastUpdate: Date }, b: { url: string; seq: number; lastUpdate: Date }) => b.seq - a.seq);

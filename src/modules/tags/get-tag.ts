@@ -42,10 +42,10 @@ export const getTagAllBySeq = async (seq: number, limit: number) => {
     const lang = await getLang();
     const seqTo = seq + limit;
 
-    const data = await getApiRequest<GetListTagResponse>(`/tag?page=0&limit=${limit}&seqFrom=${seq}&seqTo=${seqTo}&sort=seq&order=asc`, {
+    const data = await getApiRequest<GetListTagResponse>(`/tag?page=0&limit=${limit}&seqFrom=${seq}&seqTo=${seqTo}&sort=seq&order=desc`, {
         vLang: lang,
         next: {
-            revalidate: 3600,
+            revalidate: 300,
         },
     });
 

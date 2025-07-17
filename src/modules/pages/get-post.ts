@@ -289,7 +289,7 @@ export const getPostAll = async (
         vLang: await getLang(),
         cache: cacheTime <= 0 ? "no-cache" : undefined,
         noCache: cacheTime <= 0 ? true : false,
-        next: {
+        next: cacheTime <= 0 ? undefined : {
             revalidate: cacheTime,
         },
     });

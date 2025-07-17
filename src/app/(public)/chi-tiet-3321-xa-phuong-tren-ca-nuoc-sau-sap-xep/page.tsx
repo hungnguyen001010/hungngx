@@ -5,7 +5,7 @@ import { getMetaSeo } from "@/utils/metaseo-utils";
 import { getLinkByLang, getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
 import { getPageSEO } from "@/modules/globals/get-setting";
 import { IMenuSidebar } from "@/models/types";
-import { MAP_WEB_DOMAIN } from "@/common/constant";
+import { MAP_WEB_DOMAIN, META_DATA } from "@/common/constant";
 import { getPageBySlug } from "@/modules/pages/get-page";
 import LDJson from "./lgjson";
 import { getLang } from "@/utils/vlang";
@@ -19,23 +19,46 @@ import Multimedia from "@/layouts/HomeLayout/components/Multimedia";
 import HappyVietNameSection from "@/layouts/HomeLayout/components/HappyVietNam";
 import HomeVideoGallery from "@/layouts/HomeLayout/components/HomeVideoGallery";
 import NewsSectionHome from "@/layouts/original/components/NewsSectionHome";
+import { getDateSEO } from "@/utils/dayutils";
 
-export async function generateMetadata() {
-    const slug = "emagazine-test";
+export async function generateMetadata({ searchParams: { isPreview = "" } }: { searchParams: { [key: string]: string } }) {
+    const slug = "chi-tiet-3321-xa-phuong-tren-ca-nuoc-sau-sap-xep";
+
+    const postDetail = await getPostBySlug(slug, isPreview, true);
+
+    if (!postDetail) {
+        return notFound();
+    }
 
     const vlang = getLang();
 
-    const category = await getCategoryBySlug(slug);
-
-    const pageSEO = await getPageSEO("/" + slug);
+    if (!postDetail) {
+        return getMetaSeo();
+    }
 
     const metaSeo = getMetaSeo(
         {
-            ...pageSEO,
+            title: postDetail.title,
+            description: postDetail?.description,
+            image: postDetail?.thumbUrl,
             url: getLinkByLang(slug, vlang),
-            type: "website",
+            keywords: postDetail?.tags?.map(e => e.label).join(","),
+            type: "article",
+            other: {
+                "article:published_time": getDateSEO(postDetail?.tsPublished),
+                "article:modified_time": getDateSEO(postDetail?.tsUpdated),
+                "article:publisher": "https://www.facebook.com/congthongtinvietnam",
+            },
+            ...postDetail?.categories?.map(e => {
+                return { "article:section": e.label };
+            })?.[0],
         },
-        category?.meta,
+        postDetail?.meta,
+        {
+            authors: {
+                name: postDetail.tsUpdated != postDetail.tsCreated ? META_DATA.siteName : postDetail?.author?.displayName,
+            },
+        },
     );
 
     return {
@@ -44,7 +67,7 @@ export async function generateMetadata() {
 }
 
 export default async function Page({ searchParams: { isPreview = "" } }: { searchParams: { [key: string]: string } }) {
-    const postDetail = await getPostBySlug("chi-tiet-3321-xa-phuong-tren-ca-nuoc-sau-sap-xep", isPreview, false);
+    const postDetail = await getPostBySlug("chi-tiet-3321-xa-phuong-tren-ca-nuoc-sau-sap-xep", isPreview, true);
 
     if (!postDetail) {
         return notFound();
