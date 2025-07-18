@@ -44,7 +44,7 @@ export default async function Page({ params: { slug = "home" } }) {
     if (!tag) {
         return notFound();
     }
-    const posts = await getPostByTag(tag?.tagId, 24);
+    const posts = await getPostByTag(tag?.tagId, 48);
 
     return (
         <LayoutMain pageSidebar={tag?.setting?.sidebar}>
