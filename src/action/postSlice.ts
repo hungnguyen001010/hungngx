@@ -166,6 +166,14 @@ const postSlice = createSlice({
             state.status = "succeeded";
             state.more = false;
         },
+        setTagPost: (state, action) => {
+            const posts = action.payload || [];
+            const pageSize = action.payload?.pageSize || 12;
+            state.posts = posts;
+            state.page = Math.floor(posts.length / pageSize) + 1;
+            state.more = true;
+            state.status = "succeeded";
+        },
     },
     extraReducers: builder => {
         builder
@@ -317,5 +325,5 @@ const postSlice = createSlice({
     },
 });
 
-export const { reSetPosts, changeSearch, updatePosts } = postSlice.actions;
+export const { reSetPosts, changeSearch, updatePosts, setTagPost } = postSlice.actions;
 export default postSlice;
