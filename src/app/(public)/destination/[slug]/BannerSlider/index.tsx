@@ -46,12 +46,6 @@ const BannerSlider: FC<Props> = ({ data }) => {
                                 </h2>
                             </div>
                         </div>
-
-                        <div className="absolute top-4 left-0 right-0   flex justify-center items-center">
-                            <div className=" bg-[#00000080] p-4 px-8 h-[32px] sm:h-[48px] rounded-full  flex justify-center items-center">
-                                <p className="text-white  m-0 font-bold text-[15px] sm:text-[22px]">{`Trang ${getLabelLocation(submission.location)}`}</p>
-                            </div>
-                        </div>
                     </div>
                 ))}
             </Slider>
