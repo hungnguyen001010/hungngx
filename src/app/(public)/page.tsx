@@ -82,6 +82,7 @@ export default async function Home() {
                     <HappyVietNameSection submissionsServer={submissions}></HappyVietNameSection>
                 </div>
                 <div className="w-full session-width">
+                    <NewsSection slug="hoi-nghi-cac-chu-tich-quoc-hoi-the-gioi-lan-thu-6" type="tag" limit={30} />
                     <NewsSection slug="ai-semiconductors" type={"category"} child={1} limit={30} />
                     <NewsSection slug="enterprise" type="page" child={2} limit={30} />
                     <NewsSection slug="product" type="page" child={1} limit={30} />
