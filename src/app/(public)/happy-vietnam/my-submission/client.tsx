@@ -135,19 +135,16 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                     <div className="flex justify-center items-center h-10 gap-2">
                         <div className="w-full flex justify-center items-center">
                             <Select
+                                showSearch
                                 defaultValue=""
                                 className="flex grid-rows-1 h-10"
                                 dropdownStyle={{ minWidth: "200px" }}
                                 value={search.location}
                                 onChange={e => dispatch(reSetSubmissions({ ...search, location: e }))}
-                                labelRender={props => {
-                                    const { label, value } = props;
-                                    if (value) {
-                                        return label;
-                                    }
-                                    return <span>{t("thaonk.province")}</span>;
-                                }}
-                                menuItemSelectedIcon={<CheckOutlined />} // C
+                                labelRender={({ label, value }) => (value ? label : <span>{t("thaonk.province")}</span>)}
+                                optionFilterProp="children"
+                                filterOption={(input, option) => (option?.children as unknown as string).toLowerCase().includes(input.toLowerCase())}
+                                menuItemSelectedIcon={<CheckOutlined />}
                             >
                                 {LOCATION_OPTIONS.map(option => (
                                     <Option key={option.value} value={option.value}>
