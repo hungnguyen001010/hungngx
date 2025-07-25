@@ -37,6 +37,7 @@ export interface IHpvnEventDT {
     running: boolean;
     tsStart: number;
     tsEnd: number;
+    description: string;
     categoryId: string;
 }
 

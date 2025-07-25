@@ -13,6 +13,7 @@ import { RootState, useAppDispatch } from "@/store/store";
 import PostComment from "@/components/PostComment/PostComment";
 import { IComment } from "@/models/comment";
 import { useSelector } from "react-redux";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
 
 const { Header, Content } = Layout;
 const { Title, Paragraph, Text, Link } = Typography;
@@ -27,7 +28,7 @@ const PostPage = (props: IPostPage) => {
     const dispatch = useAppDispatch();
     const submission = props.submission;
     const comments = props.comments;
-    const { profile, usePopupShareLink, t, lang } = useAuth();
+    const { profile, usePopupShareLink, getLink, t, lang } = useAuth();
     const records = useSelector((state: RootState) => state.comment.records);
     const commentCount = records[submission?.submissionId]?.commentCounter || 0;
 
@@ -45,7 +46,8 @@ const PostPage = (props: IPostPage) => {
         dispatch(postShareLinkSubmissionAsync({ id: submission?.submissionId }));
         usePopupShareLink(linkDetail, submission?.event?.name ? ["HappyNgheAn" + submission?.event?.name] : []);
     };
-    const linkDetail = getLinkSubmissionDetail(submission?.submissionId);
+
+    const linkDetail = getLink(MAP_WEB_DOMAIN.SUBMISSION, submission?.submissionId, "_blank");
 
     const copyLink = (url: string) => {
         message.success("Copy thành công");
