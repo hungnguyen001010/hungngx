@@ -22,7 +22,7 @@ export async function generateMetadata({ params: { slug = "" } }: { params: { sl
         title: "Tác phẩm " + submission.title + " - " + submission?.event?.description + " - Vietnam.vn",
         description: submission.title,
         url: getLinkSubmissionDetailServer(slug, vlang),
-        image: getS3URL(submission?.data?.resources?.[0]?.thumpId, "402x226"),
+        image: getS3URL(submission?.data?.resources?.[0]?.thumpId, "500x261"),
     });
 
     return {
