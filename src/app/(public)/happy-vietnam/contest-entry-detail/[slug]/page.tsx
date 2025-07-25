@@ -3,7 +3,7 @@ import { getMetaSeo } from "@/utils/metaseo-utils";
 import LayoutHappy from "../../layout-happy";
 import ContestEntryDetail from "./ContestEntryDetail";
 import RelatedSubmissions from "./relate";
-import { getLinkSubmissionDetail, getS3URL } from "@/utils/url-utils";
+import { getLinkSubmissionDetailServer, getS3URL } from "@/utils/url-utils";
 import { getSubmissionBySlug } from "@/modules/hpvn/get-hpvn";
 import { getLang } from "@/utils/vlang";
 
@@ -17,10 +17,11 @@ export async function generateMetadata({ params: { slug = "" } }: { params: { sl
     if (!submission) {
         return getMetaSeo();
     }
+
     const metaSeo = getMetaSeo({
         title: "Tác phẩm " + submission.title + " - " + submission?.event?.description + " - Vietnam.vn",
         description: submission.title,
-        url: getLinkSubmissionDetail(slug, vlang),
+        url: getLinkSubmissionDetailServer(slug, vlang),
         image: getS3URL(submission?.data?.resources?.[0]?.thumpId, "402x226"),
     });
 

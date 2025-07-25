@@ -203,6 +203,16 @@ export function getLinkSubmissionDetail(submissionId?: string, lang?: string): s
     return `${NEXT_PUBLIC_DOMAIN_HAPPY}/contest-entry-detail/${submissionId}`;
 }
 
+export function getLinkSubmissionDetailServer(submissionId?: string, lang?: string): string {
+    if (!submissionId) {
+        return "";
+    }
+    if (lang && lang != "vi") {
+        return `${NEXT_PUBLIC_DOMAIN_HAPPY}/${lang}/contest-entry-detail/${submissionId}`;
+    }
+    return `${NEXT_PUBLIC_DOMAIN_HAPPY}/contest-entry-detail/${submissionId}`;
+}
+
 export function getLinkDetail(slug: string, type: string): string {
     if (type == "SUBMISSION") {
         return getLinkSubmissionDetail(slug);
