@@ -81,17 +81,25 @@ export const fetchPostsByMutilCategoryIdAsync = createAsyncThunk<IPost[], { cate
     },
 );
 
-export const fetchPostsByCategoryIdExtraAsync = createAsyncThunk<IPost[], { categoryId: string; type: number; page: number; pageSize: number; more: boolean }>(
-    "category/fetchPostsByCategoryIdExtraAsync",
-    async ({ categoryId, type, page, pageSize }, thunkApi) => {
-        try {
-            const data = await getPostsByCategory(categoryId, type, page, pageSize);
-            return data;
-        } catch (err: any) {
-            return thunkApi.rejectWithValue({ error: err.data });
-        }
-    },
-);
+export const fetchPostsByCategoryIdExtraAsync = createAsyncThunk<
+    IPost[],
+    {
+        categoryId: string;
+        type: number;
+        page: number;
+        pageSize: number;
+        more: boolean;
+        child?: number;
+        destinationId?: string;
+    }
+>("category/fetchPostsByCategoryIdExtraAsync", async ({ categoryId, type, page, pageSize, child, destinationId }, thunkApi) => {
+    try {
+        const data = await getPostsByCategory(categoryId, type, page, pageSize, destinationId, child);
+        return data;
+    } catch (err: any) {
+        return thunkApi.rejectWithValue({ error: err?.data ?? err?.message });
+    }
+});
 
 export const fetchPostsByTagIdAsync = createAsyncThunk<IPost[], { tagId: string; page: number; pageSize: number; more: boolean }>(
     "tag/fetchPostsByTagIdAsync",

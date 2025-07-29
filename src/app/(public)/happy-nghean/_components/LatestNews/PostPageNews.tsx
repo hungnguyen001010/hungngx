@@ -78,6 +78,9 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
         if (submission.commune) {
             address.push(submission.commune);
         }
+        if (submission.district) {
+            address.push(PROVINCE_OPTIONS.flatMap(p => p.districts).find(e => e.codename === submission.district)?.name || submission.district);
+        }
         if (submission.province) {
             address.push(LOCATION_OPTIONS.find(e => e.value == submission.province)?.label || submission.province);
         }

@@ -24,7 +24,7 @@ export const getPostsByFigure = async (userId: number, page: number, pageSize: n
     return data.data;
 };
 
-export const getPostsByCategory = async (cateogryId: string, type: number, page: number, pageSize: number, destinationId?: string) => {
+export const getPostsByCategory = async (cateogryId: string, type: number, page: number, pageSize: number, destinationId?: string, child?: number) => {
     const lang = getLangClient();
 
     let param = "";
@@ -33,7 +33,9 @@ export const getPostsByCategory = async (cateogryId: string, type: number, page:
         param = "&destinationId=" + destinationId;
     }
 
-    const data = await getApiRequest<GetListPostResponse>(`/page/category/${cateogryId}?type=${type}&page=${page}&limit=${pageSize}${param}`, { vLang: lang });
+    const data = await getApiRequest<GetListPostResponse>(`/page/category/${cateogryId}?type=${type}&page=${page}&limit=${pageSize}&child=${child}${param}`, {
+        vLang: lang,
+    });
 
     if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {
         return [];
@@ -123,7 +125,7 @@ export const getPostBySlug = async (slug: string) => {
 export const setViewPostById = async (id: string) => {
     const data = await getApiRequest<GetPostDetailResponse>("/action/page/view/" + id, {
         action: true,
-        cache: 'no-cache'
+        cache: "no-cache",
     });
 
     if (!data || !data.success) {
