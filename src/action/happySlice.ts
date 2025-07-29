@@ -251,7 +251,7 @@ const happySlice = createSlice({
         reSetSubmissions: (state, action) => {
             state.submissions = [];
             state.page = 0;
-            state.total - 0;
+            state.total = 0;
             state.search = { ...action.payload };
             if (state.search) {
                 if (state.search?.sort == "random") {
