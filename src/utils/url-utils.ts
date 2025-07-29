@@ -182,17 +182,34 @@ export function getLinkHpvnEnry(type: string): string {
     return `${NEXT_PUBLIC_DOMAIN_HAPPY}/contest-entry/${type}`;
 }
 
-export function getLinkSubmissionDetail(submissionId?: string): string {
+export function getLinkSubmissionDetail(submissionId?: string, lang?: string): string {
     if (!submissionId) {
         return "";
     }
     if (window.location.origin.startsWith("http://103.")) {
+        if (lang && lang != "vi") {
+            return window.location.origin + `/${lang}/happy-vietnam/contest-entry-detail/${submissionId}`;
+        }
         return window.location.origin + `/happy-vietnam/contest-entry-detail/${submissionId}`;
     }
     if (window.location.pathname.startsWith("/happy-nghean")) {
         return window.location.origin + `/happy-nghean/contest-entry-detail/${submissionId}`;
     }
 
+    if (lang && lang != "vi") {
+        return `${NEXT_PUBLIC_DOMAIN_HAPPY}/${lang}/contest-entry-detail/${submissionId}`;
+    }
+
+    return `${NEXT_PUBLIC_DOMAIN_HAPPY}/contest-entry-detail/${submissionId}`;
+}
+
+export function getLinkSubmissionDetailServer(submissionId?: string, lang?: string): string {
+    if (!submissionId) {
+        return "";
+    }
+    if (lang && lang != "vi") {
+        return `${NEXT_PUBLIC_DOMAIN_HAPPY}/${lang}/contest-entry-detail/${submissionId}`;
+    }
     return `${NEXT_PUBLIC_DOMAIN_HAPPY}/contest-entry-detail/${submissionId}`;
 }
 
