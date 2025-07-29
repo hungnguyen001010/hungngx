@@ -17,6 +17,7 @@ import { Button, Col, Row, Tooltip, Typography } from "antd";
 import PostComment from "@/components/PostComment/PostComment";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { CommentOutlined, LikeOutlined, ShareAltOutlined } from "@ant-design/icons";
+import { PROVINCE_OPTIONS } from "@/common/location";
 const { Title, Paragraph, Text, Link } = Typography;
 
 const AuthorPost = ({ submission }: { submission: ISubmission }) => {
@@ -140,6 +141,9 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
         }
         if (submission.commune) {
             address.push(submission.commune);
+        }
+        if (submission.district) {
+            address.push(PROVINCE_OPTIONS.flatMap(p => p.districts).find(e => e.codename === submission.district)?.name || submission.district);
         }
         if (submission.province) {
             address.push(LOCATION_OPTIONS.find(e => e.value == submission.province)?.label || submission.province);

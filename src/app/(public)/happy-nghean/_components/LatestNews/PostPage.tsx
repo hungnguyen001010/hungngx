@@ -14,6 +14,7 @@ import PostComment from "@/components/PostComment/PostComment";
 import { IComment } from "@/models/comment";
 import { useSelector } from "react-redux";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
+import { PROVINCE_OPTIONS } from "@/common/location";
 
 const { Header, Content } = Layout;
 const { Title, Paragraph, Text, Link } = Typography;
@@ -77,6 +78,9 @@ const PostPage = (props: IPostPage) => {
         }
         if (submission.commune) {
             address.push(submission.commune);
+        }
+        if (submission.district) {
+            address.push(PROVINCE_OPTIONS.flatMap(p => p.districts).find(e => e.codename === submission.district)?.name || submission.district);
         }
         if (submission.province) {
             address.push(LOCATION_OPTIONS.find(e => e.value == submission.province)?.label || submission.province);
