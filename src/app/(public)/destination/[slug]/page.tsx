@@ -10,6 +10,12 @@ import { getLinkByLang, getLinkVietnamPage } from "@/utils/url-utils";
 import { getLang } from "@/utils/vlang";
 import LDJson from "./lgjson";
 import { Category } from "@mui/icons-material";
+import BannerSlider from "./BannerSlider";
+import DestinationDetail from "./client";
+import EconomicIndicators from "./EconomicIndicators";
+import InfoDetail from "./DestinationInfo";
+import DestinationInfo from "./DestinationInfo";
+import DestinationEvent from "./DestinationEvent";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
     if (!slug) {
@@ -77,14 +83,14 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
     }
 
     return (
-        <LayoutMain
-            pageSidebar={category?.setting?.sidebar}
-            customHero={submissions && submissions.length > 0 ? <HeroSection submissions={submissions} /> : null}
-        >
+        <LayoutMain pageSidebar={category?.setting?.sidebar}>
+            <BannerSlider data={submissions} />
+            <EconomicIndicators destination={destination.destination} />
             <LDJson destination={destination.destination} />
             <div className="w-full flex-center">
                 <div className="w-full max-w-[1192px]">
-                    <ClientCommopment destination={destination.destination} category={destination.category} listGroupCategory={destination.listGroupCategory} />
+                    <DestinationInfo destination={destination.destination} />
+                    <DestinationEvent destination={destination.destination} />
                 </div>
             </div>
         </LayoutMain>

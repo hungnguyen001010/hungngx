@@ -208,7 +208,6 @@ const ClientCommopment = ({ happyEvent, pageType }: { happyEvent: IHpvnEvent; pa
                         <Radio.Button onClick={() => handleTypeChange("PHOTO_ALBUM")} value="PHOTO_ALBUM">
                             {t("share.photo_album")}
                         </Radio.Button>
-
                         <Radio.Button onClick={() => handleTypeChange("VIDEO")} value="VIDEO">
                             Video
                         </Radio.Button>
