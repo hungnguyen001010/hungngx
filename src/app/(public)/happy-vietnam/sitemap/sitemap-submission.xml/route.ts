@@ -1,7 +1,7 @@
 import { PUBLIC_DOMAIN_WEB } from "@/common/constant";
 import { getCategoryAll } from "@/modules/categories/get-category";
 import { getSubmissions } from "@/modules/hpvn/get-hpvn";
-import { getLinkByLang, getLinkSubmissionDetail, getS3URL, isLinkS3HappyURL, isLinkS3URL } from "@/utils/url-utils";
+import { getLinkByLang, getLinkSubmissionDetail, getLinkSubmissionDetailServer, getS3URL, isLinkS3HappyURL, isLinkS3URL } from "@/utils/url-utils";
 import { getLang } from "@/utils/vlang";
 import { NextResponse } from "next/server";
 
@@ -30,7 +30,7 @@ export async function GET() {
             ?.map(
                 submission => `
             <url>
-                <loc>${getLinkSubmissionDetail(submission.submissionId, vlang)}</loc>
+                <loc>${getLinkSubmissionDetailServer(submission.submissionId, vlang)}</loc>
                 <lastmod>${new Date(submission.tsUpdated).toISOString()}</lastmod>
                 <priority>1</priority>
                 <changefreq>daily</changefreq>

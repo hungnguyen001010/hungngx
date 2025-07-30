@@ -75,7 +75,6 @@ export function isLinkS3HappyURL(url?: string): boolean {
     return url.startsWith(NEXT_PUBLIC_S3_HAPPY_URL);
 }
 
-
 export function getLinkStatic(slug: string) {
     if (slug?.startsWith("http://") || slug?.startsWith("https://")) {
         return slug;
@@ -208,16 +207,14 @@ export function getLinkSubmissionDetail(submissionId?: string, lang?: string): s
     if (!submissionId) {
         return "";
     }
-    if (typeof window !== "undefined") {
-        if (window.location.origin.startsWith("http://103.")) {
-            if (lang && lang != "vi") {
-                return window.location.origin + `/${lang}/happy-vietnam/contest-entry-detail/${submissionId}`;
-            }
-            return window.location.origin + `/happy-vietnam/contest-entry-detail/${submissionId}`;
+    if (window.location.origin.startsWith("http://103.")) {
+        if (lang && lang != "vi") {
+            return window.location.origin + `/${lang}/happy-vietnam/contest-entry-detail/${submissionId}`;
         }
-        if (window.location.pathname.startsWith("/happy-nghean")) {
-            return window.location.origin + `/happy-nghean/contest-entry-detail/${submissionId}`;
-        }
+        return window.location.origin + `/happy-vietnam/contest-entry-detail/${submissionId}`;
+    }
+    if (window.location.pathname.startsWith("/happy-nghean")) {
+        return window.location.origin + `/happy-nghean/contest-entry-detail/${submissionId}`;
     }
 
     if (lang && lang != "vi") {
@@ -232,9 +229,9 @@ export function getLinkSubmissionDetailServer(submissionId?: string, lang?: stri
         return "";
     }
     if (lang && lang != "vi") {
-        return `${NEXT_PUBLIC_DOMAIN_HAPPY}/${lang}/contest-entry-detail/${submissionId}`;
+        return `${NEXT_PUBLIC_DOMAIN_HAPPY}/${lang}/happy-vietnam/contest-entry-detail/${submissionId}`;
     }
-    return `${NEXT_PUBLIC_DOMAIN_HAPPY}/contest-entry-detail/${submissionId}`;
+    return `${NEXT_PUBLIC_DOMAIN_HAPPY}/happy-vietnam/contest-entry-detail/${submissionId}`;
 }
 
 export function getLinkDetail(slug: string, type: string): string {
