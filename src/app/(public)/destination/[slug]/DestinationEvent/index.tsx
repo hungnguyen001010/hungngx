@@ -17,7 +17,7 @@ const DestinationEvent: FC<Props> = ({ destination }) => {
 
     return (
         <div className="relative">
-            <p className="font-bold text-[23px] px-4">Lịch sự kiện</p>
+            <p className="font-merr-title text-blue-900 text-[23px] px-4">Lịch sự kiện</p>
             <div className="flex flex-col sm:flex-row m-4 gap-2 sm:gap-4">
                 <EventCalendar destination={destination} />
                 <EventSlider />

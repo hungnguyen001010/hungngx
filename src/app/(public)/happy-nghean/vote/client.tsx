@@ -55,7 +55,7 @@ const VoteSubmission = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const loading = status == "init" || status == "loading";
 
     const handleFetchMoreItem = () => {
-        dispatch(fetchSubmissionsAsync({ search: { ...search, eventId: happyEvent.eventId }, page: nextPage, pageSize, more: true }));
+        dispatch(fetchSubmissionsAsync({ search: { ...search, eventId: happyEvent.eventId, location: "nghe-an" }, page: nextPage, pageSize, more: true }));
     };
 
     if (!loading && !submissions) {

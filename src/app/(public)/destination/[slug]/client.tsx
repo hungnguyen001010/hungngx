@@ -112,7 +112,7 @@ const DestinationDetail = ({
         dispatch(fetchMoreEventsByDestinationAsync({ location: destination?.slug, page: page, pageSize: 6 }));
     };
 
-    const customOrder = ["destination-tin-tuc", "thoi-su-dia-phuong", "kinh-te-dia-phuong", "van-hoa-dia-phuong", "du-lich-dia-phuong", "san-pham-dia-phuong"];
+    const customOrder = ["thoi-su-dia-phuong", "kinh-te-dia-phuong", "van-hoa-dia-phuong", "du-lich-dia-phuong", "san-pham-dia-phuong"];
     const orderMap = new Map(customOrder.map((slug, index) => [slug, index]));
 
     const sectionData: SectionInfo[] = [

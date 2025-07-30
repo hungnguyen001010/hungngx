@@ -51,6 +51,7 @@ const VoteSubmission = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const search = useSelector((state: RootState) => state.happy.search);
     const status = useSelector((state: RootState) => state.happy.status);
     const nextPage = Math.floor(total / 6);
+
     const { t } = useAuth();
     const loading = status == "init" || status == "loading";
 

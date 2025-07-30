@@ -29,11 +29,15 @@ export const getPostsByCategory = async (cateogryId: string, type: number, page:
 
     let param = "";
 
-    if (destinationId !== undefined && destinationId !== null) {
-        param = "&destinationId=" + destinationId;
+    if (child !== undefined) {
+        param += "&child=" + child;
     }
 
-    const data = await getApiRequest<GetListPostResponse>(`/page/category/${cateogryId}?type=${type}&page=${page}&limit=${pageSize}&child=${child}${param}`, {
+    if (destinationId !== undefined && destinationId !== null) {
+        param += "&destinationId=" + destinationId;
+    }
+
+    const data = await getApiRequest<GetListPostResponse>(`/page/category/${cateogryId}?type=${type}&page=${page}&limit=${pageSize}${param}`, {
         vLang: lang,
     });
 
@@ -42,7 +46,6 @@ export const getPostsByCategory = async (cateogryId: string, type: number, page:
     }
     return data.data.listNewsPage;
 };
-
 export const getPostsByCategorys = async (cateogryIds: string[], type: number, page: number, pageSize: number) => {
     const lang = getLangClient();
     const ids = cateogryIds.map(value => `id=${value}`).join("&");
