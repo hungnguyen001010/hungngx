@@ -37,7 +37,7 @@ export function getListSiteMapPost(startDate: Date, currentDate: Date, vlang: st
     return sitemaps;
 }
 
-export function getListSiteMapTag(maxSeq: number, limit: number, currentDate: Date, vlang: string): { url: string; seq: number; lastUpdate: Date }[] {
+export function getListSiteMapTag(maxSeq: number, limit: number, range: number, currentDate: Date, vlang: string): { url: string; seq: number; lastUpdate: Date }[] {
     const sitemaps: { url: string; seq: number; lastUpdate: Date }[] = [];
     let current = 1;
 
@@ -61,14 +61,14 @@ export function getListSiteMapTag(maxSeq: number, limit: number, currentDate: Da
         });
 
         // Tăng 1 ngày
-        current = current + limit;
+        current = current + range;
     }
 
     if (sitemaps.length > 1) {
         sitemaps[sitemaps.length - 1].lastUpdate = new Date();
     }
 
-    sitemaps.sort((a: { url: string; seq: number; lastUpdate: Date }, b: { url: string; seq: number; lastUpdate: Date }) => b.seq - a.seq);
+    sitemaps.sort((a: { url: string; seq: number; lastUpdate: Date }, b: { url: string; seq: number; lastUpdate: Date }) => b.seq - a.seq).slice(0, limit);
 
     return sitemaps;
 }

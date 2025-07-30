@@ -3,6 +3,8 @@ import { META_DATA } from "@/common/constant";
 import { IMetaSEO } from "@/models/metaseo";
 import { getS3URL } from "./url-utils";
 import { headers } from "next/headers";
+import { AlternateLinkDescriptor, Languages } from "next/dist/lib/metadata/types/alternative-urls-types";
+
 export const getMetaSeo = (
     info?: {
         title?: string;
@@ -11,6 +13,7 @@ export const getMetaSeo = (
         keywords?: string;
         url?: string;
         type?: "website" | "article";
+        languageUrls?: Languages<null | string | URL | AlternateLinkDescriptor[]>;
         other?: {
             [name: string]: string | number | Array<string | number>;
         };
@@ -30,6 +33,12 @@ export const getMetaSeo = (
             icon: META_DATA?.icon,
         },
         keywords: keywords,
+        alternates: info?.url
+            ? {
+                  canonical: info?.url,
+                  languages: info?.languageUrls,
+              }
+            : null,
         openGraph: {
             title: title,
             description: description,
