@@ -62,7 +62,6 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
     const countryMap = useMemo(() => {
         return getCountryList(lang);
     }, [lang]);
-
     const getAddress = () => {
         if (!submission) {
             return "";

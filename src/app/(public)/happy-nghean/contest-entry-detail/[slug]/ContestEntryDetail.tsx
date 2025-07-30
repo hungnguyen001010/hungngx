@@ -261,7 +261,6 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
                                                 : "2025")
                                         }
                                     />
-
                                     <Row justify="space-between" align="middle" gutter={[8, 8]} className="mt-2">
                                         <Col className="flex-center">
                                             <Button

@@ -46,7 +46,6 @@ export const getPostsByCategory = async (cateogryId: string, type: number, page:
     }
     return data.data.listNewsPage;
 };
-
 export const getPostsByCategorys = async (cateogryIds: string[], type: number, page: number, pageSize: number) => {
     const lang = getLangClient();
     const ids = cateogryIds.map(value => `id=${value}`).join("&");
