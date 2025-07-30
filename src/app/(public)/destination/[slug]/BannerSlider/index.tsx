@@ -16,7 +16,7 @@ const BannerSlider: FC<Props> = ({ data }) => {
     const { isMobile, useOpen } = useAuth();
     const settings = {
         dots: false,
-        infinite: true,
+        infinite: data.length > 1,
         speed: 500,
         slidesToShow: 1,
         slidesToScroll: 1,
