@@ -54,6 +54,7 @@ export interface ISubmission {
     orgType: string;
     data: ISubmissionData;
     tsPublished: number;
+    tsUpdated: number;
     author: IAuthor;
     content: string;
     voted: boolean;
