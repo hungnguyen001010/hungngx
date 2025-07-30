@@ -29,11 +29,15 @@ export const getPostsByCategory = async (cateogryId: string, type: number, page:
 
     let param = "";
 
-    if (destinationId !== undefined && destinationId !== null) {
-        param = "&destinationId=" + destinationId;
+    if (child !== undefined) {
+        param += "&child=" + child;
     }
 
-    const data = await getApiRequest<GetListPostResponse>(`/page/category/${cateogryId}?type=${type}&page=${page}&limit=${pageSize}&child=${child}${param}`, {
+    if (destinationId !== undefined && destinationId !== null) {
+        param += "&destinationId=" + destinationId;
+    }
+
+    const data = await getApiRequest<GetListPostResponse>(`/page/category/${cateogryId}?type=${type}&page=${page}&limit=${pageSize}${param}`, {
         vLang: lang,
     });
 
