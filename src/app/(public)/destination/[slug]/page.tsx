@@ -48,11 +48,9 @@ export async function generateMetadata({ params: { slug = "" } }: { params: { sl
 export default async function Page({ params: { slug = "" } }: { params: any }) {
     const destination = await getDestinationBySlug(slug);
     const category = await getCategoryBySlug(slug);
-    const catets = await getCategoryBySlug("thoi-su-dia-phuong");
-    const catekt = await getCategoryBySlug("kinh-te-dia-phuong");
-    const catedl = await getCategoryBySlug("du-lich-dia-phuong");
-    const catevh = await getCategoryBySlug("van-hoa-dia-phuong");
-    const catesp = await getCategoryBySlug("san-pham-dia-phuong");
+    const categorySlugs = ["thoi-su-dia-phuong", "kinh-te-dia-phuong", "van-hoa-dia-phuong", "du-lich-dia-phuong", "san-pham-dia-phuong"];
+
+    const categories = await Promise.all(categorySlugs.map(slug => getCategoryBySlug(slug)));
 
     if (!destination) {
         return notFound();
@@ -97,11 +95,7 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
                 <div className="w-full max-w-[1192px]">
                     <DestinationInfo destination={destination.destination} />
                     <DestinationEvent destination={destination.destination} />
-                    <DestinationNew category={catets} destination={destination.category} />
-                    <DestinationNew category={catekt} destination={destination.category} />
-                    <DestinationNew category={catevh} destination={destination.category} />
-                    <DestinationNew category={catedl} destination={destination.category} />
-                    <DestinationNew category={catesp} destination={destination.category} />
+                    {categories.map((cat, idx) => cat && <DestinationNew key={cat.categoryId || idx} category={cat} destination={destination.category} />)}
                 </div>
             </div>
         </LayoutMain>

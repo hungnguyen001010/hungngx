@@ -41,9 +41,7 @@ const BannerSlider: FC<Props> = ({ data }) => {
                         <div className="absolute bottom-0 left-0 right-0 bg-opacity-50 text-white text-center py-4">
                             <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-75"></div>
                             <div className="relative flex-center flex-col">
-                                <h2 className="font-merr-body-1">
-                                    <span className="font-merr-body-2">{submission?.title}</span>
-                                </h2>
+                                <h2 className="font-merr-h1">{submission?.title}</h2>
                             </div>
                         </div>
                     </div>

@@ -36,7 +36,9 @@ const BreadcrumbNavigation = ({ category }: { category: ICategory }) => {
                 </Breadcrumb.Item>
             )}
             {category && (
-                <Breadcrumb.Item href={getLink(MAP_WEB_DOMAIN.CATEGORY, category.slug)}>
+                <Breadcrumb.Item
+                    href={getLink(category?.referenceType === "DESTINATION" ? MAP_WEB_DOMAIN.DESTINATION : MAP_WEB_DOMAIN.CATEGORY, category.slug)}
+                >
                     <span className="font-inter-body-2 text-[#142A6C]">{category.label}</span>
                 </Breadcrumb.Item>
             )}

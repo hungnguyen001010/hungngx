@@ -3,30 +3,51 @@
 import { IPost } from "@/models/post";
 import { useEffect, useState } from "react";
 import { ICategory } from "@/models/category";
-import { RootState, useAppDispatch } from "@/store/store";
-import { useSelector } from "react-redux";
+import { useAppDispatch } from "@/store/store";
 import { fetchPostsByCategoryIdAsync } from "@/action/postSlice";
-import { Button } from "antd";
+import { Button, Spin } from "antd";
 import { PostAuthorSectionCard } from "@/components/PostAuthorSectionCard";
 import { useAuth } from "@/providers/auth";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 
 const DestinationNew = ({ category, destination = null }: { category: ICategory; destination?: ICategory }) => {
     const dispatch = useAppDispatch();
-    const posts = useSelector((state: RootState) => state.posts.posts);
-    const page = useSelector((state: RootState) => state.posts.page);
-    const pageSize = useSelector((state: RootState) => state.posts.pageSize);
-    const more = useSelector((state: RootState) => state.posts.more);
     const { t, useOpen } = useAuth();
-    console.log(category, destination);
 
-    const handleFetchMoreItem = () => {
-        dispatch(fetchPostsByCategoryIdAsync({ categoryId: category.categoryId, page: page, pageSize, more: true, destinationId: destination?.categoryId }));
+    const [posts, setPosts] = useState<IPost[]>([]);
+    const [page, setPage] = useState(0);
+    const [pageSize] = useState(6);
+    const [more, setMore] = useState(true);
+    const [loading, setLoading] = useState(false);
+
+    const fetchPosts = async (isLoadMore: boolean) => {
+        const targetPage = isLoadMore ? page : 0;
+        setLoading(true);
+
+        try {
+            const result = await dispatch(
+                fetchPostsByCategoryIdAsync({
+                    categoryId: category.categoryId,
+                    page: targetPage,
+                    pageSize,
+                    more: isLoadMore,
+                    destinationId: destination?.categoryId,
+                }),
+            ).unwrap();
+
+            setPosts(prev => (isLoadMore ? [...prev, ...result] : result));
+            setPage(isLoadMore ? targetPage + 1 : 1);
+            setMore(result.length === pageSize);
+        } catch (err) {
+            console.error("Failed to fetch posts:", err);
+        } finally {
+            setLoading(false);
+        }
     };
 
     useEffect(() => {
-        dispatch(fetchPostsByCategoryIdAsync({ categoryId: category.categoryId, page: 0, pageSize: 6, more: false, destinationId: destination?.categoryId }));
-    }, [category, destination, dispatch]);
+        fetchPosts(false);
+    }, [category.categoryId, destination?.categoryId]);
 
     return (
         <div className="w-full max-w-[1192px]">
@@ -45,8 +66,14 @@ const DestinationNew = ({ category, destination = null }: { category: ICategory;
                     })}
                 </div>
             </section>
-            {more && (
-                <Button color="primary" variant="filled" className="px-4 py-2 rounded-md flex mx-auto justify-center mb-6" onClick={handleFetchMoreItem}>
+            {more && page < 3 && (
+                <Button
+                    color="primary"
+                    variant="filled"
+                    className="px-4 py-2 rounded-md flex mx-auto justify-center mb-6"
+                    loading={loading}
+                    onClick={() => fetchPosts(true)}
+                >
                     {t("share.seen_more")}
                 </Button>
             )}

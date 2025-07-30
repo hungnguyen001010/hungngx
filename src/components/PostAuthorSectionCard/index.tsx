@@ -35,13 +35,13 @@ export const PostAuthorSectionCard = ({
     }
     return (
         <div className="rounded-[8px] overflow-hidden flex-col flex gap-3">
-            {destination && destination.label && (
+            {/* {destination && destination.label && (
                 <h3 className="mb-0 text-blue-700">
                     <a className="finter-body-2 v-link" href={getLink(MAP_WEB_DOMAIN.DESTINATION, destination.slug, "_self")} title={destination.label}>
                         {destination.label}
                     </a>
                 </h3>
-            )}
+            )} */}
             <div className="relative w-full overflow-hidden rounded-[8px]">
                 <img
                     src={getS3URL(post.thumbUrl, isMobile ? "343x193" : "402x226")}
