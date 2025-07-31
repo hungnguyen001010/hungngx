@@ -17,6 +17,7 @@ import InfoDetail from "./DestinationInfo";
 import DestinationInfo from "./DestinationInfo";
 import DestinationEvent from "./DestinationEvent";
 import DestinationNew from "./DestinationNew";
+import { BannerHappyNgheAn } from "@/layouts/original/components/BannerHappy";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
     if (!slug) {
@@ -91,9 +92,11 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
             <BannerSlider data={submissions} />
             <EconomicIndicators destination={destination.destination} />
             <LDJson destination={destination.destination} />
+
             <div className="w-full flex-center">
                 <div className="w-full max-w-[1192px]">
                     <DestinationInfo destination={destination.destination} />
+                    {slug === "nghe-an" && <BannerHappyNgheAn />}
                     <DestinationEvent destination={destination.destination} />
                     {categories.map((cat, idx) => cat && <DestinationNew key={cat.categoryId || idx} category={cat} destination={destination.category} />)}
                 </div>
