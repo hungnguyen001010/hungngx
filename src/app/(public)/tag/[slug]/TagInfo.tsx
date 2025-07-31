@@ -19,16 +19,15 @@ const TagInfo = ({ tag, posts }: { tag: ITag; posts: IPost[] }) => {
     const moreNew = useSelector((state: RootState) => state.posts.more);
     const status = useSelector((state: RootState) => state.posts.status);
     const { t } = useAuth();
-    const more = posts?.length >= 48;
+    const more = posts?.length >= 24;
 
     const handleFetchMoreItem = () => {
-        dispatch(fetchPostsByTagIdAsync({ tagId: tag.tagId, page: page, pageSize: 12, more: true }));
+        dispatch(fetchPostsByTagIdAsync({ tagId: tag.tagId, page: page, pageSize: pageSize, more: true }));
     };
 
     useEffect(() => {
-        dispatch(reSetPosts());
-        dispatch(setTagPost(posts));
-    }, [dispatch, posts]);
+        dispatch(updatePosts({ more: posts?.length < 24, page: 1, pageSize: 24 }));
+    }, [dispatch, posts?.length]);
 
     return (
         <div className="w-full max-w-[1192px]">
