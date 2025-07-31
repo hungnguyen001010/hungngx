@@ -24,7 +24,7 @@ const LocalDestination: React.FC = () => {
     const { t } = useAuth();
 
     const handleFetchMoreItem = () => {
-        dispatch(fetchPostsByCategoryIdExtraAsync({ categoryId: "8f5303a8073b467786b98979a699e512", type: 1, page: page, pageSize, more: true, child: 1 }));
+        dispatch(fetchPostsByCategoryIdExtraAsync({ categoryId: "8f5303a8073b467786b98979a699e512", type: 1, page: page + 1, pageSize, more: true, child: 1 }));
     };
 
     useEffect(() => {
