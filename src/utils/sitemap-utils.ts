@@ -68,9 +68,9 @@ export function getListSiteMapTag(maxSeq: number, limit: number, range: number, 
         sitemaps[sitemaps.length - 1].lastUpdate = new Date();
     }
 
-    sitemaps.sort((a: { url: string; seq: number; lastUpdate: Date }, b: { url: string; seq: number; lastUpdate: Date }) => b.seq - a.seq).slice(0, limit);
+    const res = sitemaps.sort((a: { url: string; seq: number; lastUpdate: Date }, b: { url: string; seq: number; lastUpdate: Date }) => b.seq - a.seq).slice(0, limit);
 
-    return sitemaps;
+    return res;
 }
 
 export function getListSiteMapCategory(maxSeq: number, limit: number, currentDate: Date, vlang: string): { url: string; seq: number; lastUpdate: Date }[] {
