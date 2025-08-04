@@ -45,6 +45,9 @@ export default function HeaderHPVN() {
                             borderBottom: "0",
                         }}
                     >
+                        <Menu.Item key="/happy-nghean/news" className="px-2">
+                            <LinkHref type={MAP_WEB_DOMAIN.NGHEAN} href={"/news"} target="_router" title={t("hpvn.news")} />
+                        </Menu.Item>
                         <Menu.Item key="/happy-nghean/contest-rules" className="px-2">
                             <LinkHref type={MAP_WEB_DOMAIN.NGHEAN} href={"/contest-rules"} target="_router" title={t("hpvn.tlct")} />
                         </Menu.Item>
