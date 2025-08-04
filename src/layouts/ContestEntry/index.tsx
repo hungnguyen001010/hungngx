@@ -11,6 +11,7 @@ import { textIncludes } from "@/utils/common-utils";
 import { PROVINCE_OPTIONS } from "@/common/location";
 import { getCountryList } from "@/utils/dayutils";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
+import { usePathname } from "next/navigation";
 
 const { TextArea } = Input;
 const { Option } = Select;
@@ -36,6 +37,13 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
     const isVN = !country || country === defaultCountry;
 
     const { t, lang, getLink } = useAuth();
+
+    const pathname = usePathname();
+    const subPath = pathname?.split("/")?.[1] || "happy-vietnam";
+
+    const domainMap = subPath === "happy-nghean" ? MAP_WEB_DOMAIN.NGHEAN : MAP_WEB_DOMAIN.HAPPY;
+
+    const contestRuleUrl = getLink(domainMap, "/contest-rules", "_blank");
     const onFinish = async (values: any) => {
         try {
             setLoading(true);
@@ -255,10 +263,7 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
                     <Form.Item name="checkbox" valuePropName="checked" rules={[{ required: true, message: t("tund.plesae_agree") }]}>
                         <Checkbox>
                             {t("tund.read_agree")}{" "}
-                            <a
-                                href={getLink(MAP_WEB_DOMAIN.NGHEAN, "/contest-rules", "_blank")}
-                                className="text-gray-700 font-inter-menu underline hover:text-primary/80"
-                            >
+                            <a className="text-gray-700 font-inter-menu underline hover:text-primary/80" href={contestRuleUrl}>
                                 {t("tund.constest_rule")}
                             </a>{" "}
                             {t("tund.and")}{" "}
