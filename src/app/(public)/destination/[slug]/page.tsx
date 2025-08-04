@@ -89,7 +89,7 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
 
     return (
         <LayoutMain pageSidebar={category?.setting?.sidebar}>
-            <BannerSlider data={submissions} />
+            <BannerSlider data={submissions.sort((_a, _b) => 0.5 - Math.random())?.slice(0, 6)} />
             <EconomicIndicators destination={destination.destination} />
             <LDJson destination={destination.destination} />
 
