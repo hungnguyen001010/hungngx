@@ -124,8 +124,8 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
     const linkDetail = getLink(MAP_WEB_DOMAIN.SUBMISSION, submission?.submissionId, "_blank");
 
     const countryMap = useMemo(() => {
-        return getCountryList(lang);
-    }, [lang]);
+        return getCountryList("en");
+    }, []);
 
     const getAddress = () => {
         if (!submission) {
@@ -143,7 +143,10 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
             address.push(submission.commune);
         }
         if (submission.district) {
-            address.push(PROVINCE_OPTIONS.flatMap(p => p.districts).find(e => e.codename === submission.district)?.name || submission.district);
+            const districtName = PROVINCE_OPTIONS.flatMap(p => p.districts).find(e => e.codename === submission.district)?.name;
+            if (districtName) {
+                address.push(districtName);
+            }
         }
         if (submission.province) {
             address.push(LOCATION_OPTIONS.find(e => e.value == submission.province)?.label || submission.province);

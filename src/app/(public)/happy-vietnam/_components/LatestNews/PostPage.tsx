@@ -61,8 +61,8 @@ const PostPage = (props: IPostPage) => {
     const authorUrl = getS3URL(submission?.author?.avatarUrl);
 
     const countryMap = useMemo(() => {
-        return getCountryList(lang);
-    }, [lang]);
+        return getCountryList("en");
+    }, []);
 
     const getAddress = () => {
         if (!submission) {
@@ -80,7 +80,10 @@ const PostPage = (props: IPostPage) => {
             address.push(submission.commune);
         }
         if (submission.district) {
-            address.push(PROVINCE_OPTIONS.flatMap(p => p.districts).find(e => e.codename === submission.district)?.name || submission.district);
+            const districtName = PROVINCE_OPTIONS.flatMap(p => p.districts).find(e => e.codename === submission.district)?.name;
+            if (districtName) {
+                address.push(districtName);
+            }
         }
         if (submission.province) {
             address.push(LOCATION_OPTIONS.find(e => e.value == submission.province)?.label || submission.province);
@@ -167,12 +170,12 @@ const PostPage = (props: IPostPage) => {
                         </Col>
                         <Col>
                             <Button icon={<CommentOutlined />} type="text">
-                                {commentCount} Bình luận
+                                {commentCount} {t("thaonk.comment")}
                             </Button>
                         </Col>
                         <Col>
                             <Button icon={<ShareAltOutlined />} type="text" onClick={() => handleShareLinkClick(linkDetail)}>
-                                {submission.sharedCounter || 0} Chia sẻ
+                                {submission.sharedCounter || 0} {t("share.share")}
                             </Button>
                         </Col>
                     </Row>

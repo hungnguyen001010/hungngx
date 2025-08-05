@@ -131,8 +131,8 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
     const linkDetail = getLink(MAP_WEB_DOMAIN.SUBMISSION, submission?.submissionId, "_blank");
 
     const countryMap = useMemo(() => {
-        return getCountryList(lang);
-    }, [lang]);
+        return getCountryList("en");
+    }, []);
 
     const getAddress = () => {
         if (!submission) {

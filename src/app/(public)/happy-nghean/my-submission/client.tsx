@@ -13,6 +13,7 @@ import { LOCATION_OPTIONS } from "@/common/options";
 import EmptyData from "@/components/EmptyData";
 import { useAuth } from "@/providers/auth";
 import { IHpvnEvent } from "@/models/hpvn";
+import { getLangClient } from "@/utils/vlang-client";
 
 const { Option } = Select;
 
@@ -86,6 +87,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const searchStatus = useSelector((state: RootState) => state.happy.searchStatus);
     const [text, setText] = useState<string>("");
     const { statusUser, t, profile, useActionPermisson, isMobile } = useAuth();
+    const vLang = getLangClient();
 
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {
@@ -98,7 +100,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                 dispatch(fetchSubmissionsAsync({ search: { ...search, eventId: "", authorId: profile.userId + "" }, page: 0, pageSize: 6, more: false }));
             }
         }
-    }, [statusUser, search, searchStatus, profile, dispatch]);
+    }, [statusUser, search, searchStatus, profile, dispatch, vLang]);
 
     const handleFindText = () => {
         dispatch(reSetSubmissions({ ...search, text: text }));
