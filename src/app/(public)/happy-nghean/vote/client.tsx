@@ -90,7 +90,7 @@ const ClientCommopment = ({ happyEvent, pageType }: { happyEvent: IHpvnEvent; pa
     const pageSize = useSelector((state: RootState) => state.happy.pageSize);
     const search = useSelector((state: RootState) => state.happy.search);
     const [text, setText] = useState<string>("");
-    const { statusUser, t, isMobile } = useAuth();
+    const { statusUser, t, isMobile, lang } = useAuth();
     const router = useRouter();
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {
@@ -111,16 +111,16 @@ const ClientCommopment = ({ happyEvent, pageType }: { happyEvent: IHpvnEvent; pa
 
     const handleTypeChange = (type: string) => {
         const currentHash = window.location.hash || `#${happyEvent.slug}`;
-
+        const langPrefix = lang === "vi" ? "" : `/${lang}`;
         switch (type) {
             case "VIDEO":
-                router.push(`/happy-nghean/vote/video${currentHash}`);
+                router.push(`${langPrefix}/happy-nghean/vote/video${currentHash}`);
                 break;
             case "PHOTO_ALBUM":
-                router.push(`/happy-nghean/vote/album${currentHash}`);
+                router.push(`${langPrefix}/happy-nghean/vote/album${currentHash}`);
                 break;
             default:
-                router.push(`/happy-nghean/vote${currentHash}`);
+                router.push(`${langPrefix}/happy-nghean/vote${currentHash}`);
         }
     };
 

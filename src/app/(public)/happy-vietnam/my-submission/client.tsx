@@ -13,7 +13,6 @@ import { LOCATION_OPTIONS } from "@/common/options";
 import EmptyData from "@/components/EmptyData";
 import { useAuth } from "@/providers/auth";
 import { IHpvnEvent } from "@/models/hpvn";
-import { getLang } from "@/utils/vlang";
 import { getLangClient } from "@/utils/vlang-client";
 
 const { Option } = Select;
@@ -39,7 +38,7 @@ const filterGroupOptions = [
         ],
     },
 ];
-const VoteSubmission = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
+const VoteSubmission = ({ happyEvent, profileId }: { happyEvent: IHpvnEvent; profileId: number }) => {
     const dispatch = useAppDispatch();
     const submissions = useSelector((state: RootState) => state.happy.submissions);
     const page = useSelector((state: RootState) => state.happy.page);
@@ -51,7 +50,7 @@ const VoteSubmission = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const loading = status == "init" || status == "loading";
 
     const handleFetchMoreItem = () => {
-        dispatch(fetchSubmissionsAsync({ search: { ...search, eventId: happyEvent.eventId }, page: page, pageSize, more: true }));
+        dispatch(fetchSubmissionsAsync({ search: { ...search, eventId: happyEvent.eventId, authorId: profileId }, page: page, pageSize, more: true }));
     };
 
     if (!loading && !submissions) {
@@ -87,8 +86,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const search = useSelector((state: RootState) => state.happy.search);
     const searchStatus = useSelector((state: RootState) => state.happy.searchStatus);
     const [text, setText] = useState<string>("");
-    const { statusUser, t, profile, useActionPermisson, isMobile } = useAuth();
-    const vLang = getLangClient();
+    const { statusUser, t, profile, useActionPermisson, isMobile, lang } = useAuth();
 
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {
@@ -101,7 +99,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                 dispatch(fetchSubmissionsAsync({ search: { ...search, eventId: "", authorId: profile.userId + "" }, page: 0, pageSize: 6, more: false }));
             }
         }
-    }, [statusUser, search, searchStatus, profile, dispatch, vLang]);
+    }, [statusUser, search, searchStatus, profile, dispatch, lang]);
 
     const handleFindText = () => {
         dispatch(reSetSubmissions({ ...search, text: text }));
@@ -213,7 +211,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                     </Radio.Group>
                 </div>
             </div>
-            <VoteSubmission happyEvent={happyEvent} />
+            <VoteSubmission happyEvent={happyEvent} profileId={profile?.userId} />
         </div>
     );
 };
