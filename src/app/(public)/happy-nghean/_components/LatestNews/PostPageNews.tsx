@@ -60,8 +60,8 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
     const authorUrl = getS3URL(submission?.author?.avatarUrl);
 
     const countryMap = useMemo(() => {
-        return getCountryList(lang);
-    }, [lang]);
+        return getCountryList("en");
+    }, []);
 
     const getAddress = () => {
         if (!submission) {
@@ -79,7 +79,10 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
             address.push(submission.commune);
         }
         if (submission.district) {
-            address.push(PROVINCE_OPTIONS.flatMap(p => p.districts).find(e => e.codename === submission.district)?.name || submission.district);
+            const districtName = PROVINCE_OPTIONS.flatMap(p => p.districts).find(e => e.codename === submission.district)?.name;
+            if (districtName) {
+                address.push(districtName);
+            }
         }
         if (submission.province) {
             address.push(LOCATION_OPTIONS.find(e => e.value == submission.province)?.label || submission.province);

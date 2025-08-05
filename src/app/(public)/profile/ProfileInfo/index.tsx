@@ -49,8 +49,8 @@ const ProfileInfo = () => {
     }, [statusUser, dispatch]);
 
     const countryMap = useMemo(() => {
-        return getCountryList(lang);
-    }, [lang]);
+        return getCountryList("en");
+    }, []);
 
     if (statusUser == "init" || statusUser == "loading" || status == "init" || status == "loading") {
         return <LoadingData className="h-[400px]" />;

@@ -99,8 +99,8 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     };
 
     const countryMap = useMemo(() => {
-        return getCountryList(lang);
-    }, [lang]);
+        return getCountryList("en");
+    }, []);
 
     return (
         <div className="w-full flex-center max-w-[792px] p-4">
