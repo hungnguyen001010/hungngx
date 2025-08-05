@@ -438,7 +438,17 @@
         "ev_calendar": "Calendario de eventos",
         "coop_intro": "Un municipio, un producto (OCOP) - Esencia local, alcanzando mercados globales. ¡Mostrando las especialidades de Vietnam a amigos dentro y fuera del país!",
         "coop_contact": "Para productos OCOP que buscan promoción en Vietnam.vn, ¡contáctenos",
-        "data_intro": "Para buscar y descargar un documento, puedes ingresar una palabra clave en el cuadro de búsqueda. Luego, haz clic en el nombre del documento para verlo directamente o selecciona el ícono de descarga para guardarlo en tu dispositivo."
+        "data_intro": "Para buscar y descargar un documento, puedes ingresar una palabra clave en el cuadro de búsqueda. Luego, haz clic en el nombre del documento para verlo directamente o selecciona el ícono de descarga para guardarlo en tu dispositivo.",
+        "province": "Provincia / Ciudad",
+        "commune": "Comuna / Barrio",
+        "country": "País",
+        "select_country": "Por favor, seleccione un país",
+        "select_province": "Por favor, seleccione una provincia / ciudad",
+        "select_commune": "Por favor, seleccione una comuna / barrio",
+        "select_upload": "Por favor, seleccione el contenido para subir",
+        "upload_success": "Envío exitoso",
+        "upload_error": "¡Ocurrió un error durante el envío!",
+        "album_error_at_least": "Se requiere una foto de portada y al menos una foto para el concurso"
     },
     "new": {
         "same_category": "Misma categoría",

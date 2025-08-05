@@ -437,7 +437,19 @@
         "coop_intro": "Mỗi xã một sản phẩm OCOP - Tinh hoa địa phương, vươn tầm quốc tế. Giới thiệu đặc sản Việt Nam đến bạn bè trong nước và thế giới!",
         "coop_contact": "Sản phẩm OCOP có nhu cầu quảng bá trên Vietnam.vn vui lòng liên hệ",
         "data_intro": "Để tìm và tải văn bản, bạn có thể nhập từ khóa vào ô tìm kiếm. Sau đó, nhấp vào tên văn bản để xem trực tiếp hoặc chọn biểu tượng tải xuống để lưu văn bản về thiết bị của bạn.",
-        "mysubmit": "Tác phẩm của tôi"
+        "mysubmit": "Tác phẩm của tôi",
+        "province": "Tỉnh / Thành phố",
+        "commune": "Xã / Phường",
+        "country": "Quốc gia",
+        "select_country": "Vui lòng chọn quốc gia",
+        "select_province": "Vui lòng chọn tỉnh / thành phố",
+        "select_commune": "Vui lòng chọn xã / phường",
+        "select_upload": "Vui lòng chọn nội dung upload",
+        "upload_success": "Gửi thành công",
+        "upload_error": "Có lỗi xảy ra trong quá trình gửi!",
+        "album_error_at_least": "Phải có ảnh đại diện và ít nhất 1 ảnh dự thi",
+        "date_from": "Thời gian nhận tác phẩm tham dự Giải: từ ngày",
+        "date_to": "đến hết ngày"
     },
     "new": {
         "same_category": "Cùng chuyên mục",

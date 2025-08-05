@@ -5,13 +5,14 @@ import { Form, Input, Button, Select, Row, Typography, Col, message, Checkbox } 
 import { Content } from "antd/es/layout/layout";
 import UploadPhotoCollection from "./UploadPhotoCollection";
 import { postContestEntryClient } from "@/modules/hpvn/post-contest-entry-client";
-import { COUNTRY_OPTIONS, LOCATION_OPTIONS, ORG_TYPE_OPTIONS } from "@/common/options";
+import { COUNTRY_OPTIONS, LOCATION_OPTIONS, useOrgTypeOptions } from "@/common/options";
 import { useAuth } from "@/providers/auth";
 import { IHpvnEvent } from "@/models/hpvn";
 import { textIncludes } from "@/utils/common-utils";
 import { PROVINCE_OPTIONS } from "@/common/location";
 import { getCountryList } from "@/utils/dayutils";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
+import { TuneRounded } from "@mui/icons-material";
 
 const { TextArea } = Input;
 const { Option } = Select;
@@ -35,6 +36,8 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const { t, lang, getLink } = useAuth();
 
     const defaultCountry = "vn";
+    const ORG_TYPE_OPTIONS = useOrgTypeOptions();
+    console.log(ORG_TYPE_OPTIONS);
 
     const isVN = !country || country === defaultCountry;
 
@@ -43,8 +46,8 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
             setLoading(true);
             console.log("Success:", values);
             if (values.resources?.length < 2 || !values.resources?.[0]?.resource || !values.resources?.[1]?.resource) {
-                message.error("Phải có ảnh đại diện và ít nhất 1 ảnh dự thi");
-                throw new Error("Phải có ảnh đại diện và ít nhất 1 ảnh dự thi");
+                message.error(t("tund.album_error_at_least"));
+                throw new Error(t("tund.album_error_at_least"));
             }
             const response = await postContestEntryClient(
                 {
@@ -73,10 +76,10 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
 
             // Kiểm tra nếu phản hồi lỗi
             if (!response) {
-                throw new Error("Có lỗi xảy ra!");
+                throw new Error(t("tund.upload_error"));
             }
 
-            message.success("Dự thi thành công!");
+            message.success(t("tund.upload_success"));
 
             form.resetFields();
 
@@ -85,7 +88,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
             // setTimeout(() => setResetPhotoCollection(false), 0);
         } catch (error) {
             // Hiển thị thông báo lỗi
-            message.error(error.message || "Có lỗi xảy ra trong quá trình gửi!");
+            message.error(error.message || t("tund.upload_error"));
             console.error("Error:", error);
         } finally {
             setLoading(false);
@@ -94,7 +97,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
 
     const onFinishFailed = (errorInfo: any) => {
         console.log("Failed:", errorInfo);
-        message.error("Dự thi thất bại!");
+        message.error(t("tund.upload_error"));
     };
 
     const countryMap = useMemo(() => {
@@ -179,7 +182,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                     </Row>
                     <Row gutter={[16, 16]} className="mb-2">
                         <Col span={24}>
-                            <span className="text-gray-700 font-inter-menu">Địa điểm sáng tác</span>
+                            <span className="text-gray-700 font-inter-menu">{t("share.location")}</span>
                         </Col>
                     </Row>
 
@@ -187,10 +190,10 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                         <Col md={8} sm={24} xs={24}>
                             <Form.Item
                                 className="mb-0"
-                                label={<span className="text-gray-500 finter-left">{"Quốc gia"}</span>}
+                                label={<span className="text-gray-500 finter-left">{t("tund.country")}</span>}
                                 name="country"
                                 initialValue={"vn"}
-                                rules={[{ required: true, message: "Vui lòng chọn quốc gia" }]}
+                                rules={[{ required: true, message: t("tund.select_country") }]}
                             >
                                 <Select
                                     disabled
@@ -207,14 +210,14 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                                 <Form.Item
                                     className="mb-0"
                                     name="province"
-                                    label={<span className="text-gray-500 finter-left">{"Tỉnh / Thành phố"}</span>}
+                                    label={<span className="text-gray-500 finter-left">{t("tund.province")}</span>}
                                     initialValue={"nghe-an"}
                                     rules={[
                                         {
                                             validator: async (_, value) => {
                                                 const country = form.getFieldValue("country");
                                                 if ((!country || country === "vi") && !value) {
-                                                    throw new Error("Vui lòng chọn tỉnh / thành phố");
+                                                    throw new Error(t("tund.select_province"));
                                                 }
                                             },
                                         },
@@ -235,13 +238,13 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                                 <Form.Item
                                     className="mb-0"
                                     name="district"
-                                    label={<span className="text-gray-500 finter-left">{"Xã / Phường"}</span>}
+                                    label={<span className="text-gray-500 finter-left">{t("tund.commune")}</span>}
                                     rules={[
                                         {
                                             validator: async (_, value) => {
                                                 const country = form.getFieldValue("country");
                                                 if ((!country || country === "vi") && !value) {
-                                                    throw new Error("Vui lòng chọn xã / phường");
+                                                    throw new Error(t("tund.select_commune"));
                                                 }
                                             },
                                         },

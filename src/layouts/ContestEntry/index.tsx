@@ -4,7 +4,7 @@ import React, { useMemo, useState } from "react";
 import { Form, Input, Button, Upload, Select, Row, Typography, Col, message, Checkbox } from "antd";
 import { Content } from "antd/es/layout/layout";
 import { postContestEntryClient } from "@/modules/hpvn/post-contest-entry-client";
-import { COUNTRY_OPTIONS, LOCATION_OPTIONS, ORG_TYPE_OPTIONS } from "@/common/options";
+import { COUNTRY_OPTIONS, LOCATION_OPTIONS, useOrgTypeOptions } from "@/common/options";
 import { useAuth } from "@/providers/auth";
 import { IHpvnEvent } from "@/models/hpvn";
 import { textIncludes } from "@/utils/common-utils";
@@ -33,6 +33,7 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
     const [loading, setLoading] = useState(false);
 
     const defaultCountry = "vn";
+    const ORG_TYPE_OPTIONS = useOrgTypeOptions();
 
     const isVN = !country || country === defaultCountry;
 
@@ -56,7 +57,7 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
                 !values.resources[0].resource.resourceId ||
                 !values.resources[0].thump.resourceId
             ) {
-                throw new Error("Vui lòng chọn nội dung upload!");
+                throw new Error(t("tund.select_upload"));
             }
             // Gửi dữ liệu lên server
             const response = await postContestEntryClient(
@@ -85,14 +86,14 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
 
             // Kiểm tra nếu phản hồi lỗi
             if (!response) {
-                throw new Error("Có lỗi xảy ra!");
+                throw new Error(t("tund.upload_error"));
             }
 
-            message.success("Gửi thành công!");
+            message.success(t("tund.upload_success"));
             form.resetFields();
         } catch (error) {
             // Hiển thị thông báo lỗi
-            message.error(error.message || "Có lỗi xảy ra trong quá trình gửi!");
+            message.error(error.message || t("tund.upload_error"));
             console.error("Error:", error);
         } finally {
             setLoading(false);
@@ -104,8 +105,8 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
     };
 
     const countryMap = useMemo(() => {
-        return getCountryList(lang);
-    }, [lang]);
+        return getCountryList("en");
+    }, []);
 
     return (
         <div className="w-full flex-center max-w-[792px] p-4">
@@ -173,7 +174,7 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
                     </Row>
                     <Row gutter={[16, 16]} className="mb-2">
                         <Col span={24}>
-                            <span className="text-gray-700 font-inter-menu">Địa điểm sáng tác</span>
+                            <span className="text-gray-700 font-inter-menu">{t("share.location")}</span>
                         </Col>
                     </Row>
 
@@ -181,9 +182,9 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
                         <Col md={8} sm={24} xs={24}>
                             <Form.Item
                                 className="mb-0"
-                                label={<span className="text-gray-500 finter-left">{"Quốc gia"}</span>}
+                                label={<span className="text-gray-500 finter-left">{t("tund.country")}</span>}
                                 name="country"
-                                rules={[{ required: true, message: "Vui lòng chọn quốc gia" }]}
+                                rules={[{ required: true, message: t("tund.select_country") }]}
                             >
                                 <Select
                                     disabled={disable}
@@ -200,14 +201,14 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
                                 <Form.Item
                                     className="mb-0"
                                     name="province"
-                                    label={<span className="text-gray-500 finter-left">{"Tỉnh / Thành phố"}</span>}
+                                    label={<span className="text-gray-500 finter-left">{t("tund.province")}</span>}
                                     initialValue={initProvince}
                                     rules={[
                                         {
                                             validator: async (_, value) => {
                                                 const country = form.getFieldValue("country");
                                                 if ((!country || country === "vi") && !value) {
-                                                    throw new Error("Vui lòng chọn tỉnh / thành phố");
+                                                    throw new Error(t("tund.select_province"));
                                                 }
                                             },
                                         },
@@ -228,13 +229,13 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
                                 <Form.Item
                                     className="mb-0"
                                     name="district"
-                                    label={<span className="text-gray-500 finter-left">{"Xã / Phường"}</span>}
+                                    label={<span className="text-gray-500 finter-left">{t("tund.commune")}</span>}
                                     rules={[
                                         {
                                             validator: async (_, value) => {
                                                 const country = form.getFieldValue("country");
                                                 if ((!country || country === "vi") && !value) {
-                                                    throw new Error("Vui lòng chọn xã / phường");
+                                                    throw new Error(t("tund.select_commune"));
                                                 }
                                             },
                                         },
@@ -255,7 +256,11 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
                             </Col>
                         )}
                         <Col span={24}>
-                            <Form.Item name="address" label={<span className="text-gray-500 finter-left">{"Địa chỉ"}</span>} rules={[{ required: false }]}>
+                            <Form.Item
+                                name="address"
+                                label={<span className="text-gray-500 finter-left">{t("share.address")}</span>}
+                                rules={[{ required: false }]}
+                            >
                                 <TextArea rows={2} />
                             </Form.Item>
                         </Col>

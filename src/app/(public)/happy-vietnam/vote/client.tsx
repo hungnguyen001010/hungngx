@@ -187,7 +187,7 @@ const ClientCommopment = ({ happyEvent, pageType }: { happyEvent: IHpvnEvent; pa
                                     }}
                                 >
                                     <FilterOutlined />
-                                    {!isMobile && <span>Sắp xếp</span>}
+                                    {!isMobile && <span>{t("share.sort")}</span>}
                                 </div>
                             )} // Ghi đè label thành "Sắp xếp"
                             dropdownRender={menu => <React.Fragment>{menu}</React.Fragment>}

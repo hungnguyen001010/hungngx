@@ -414,7 +414,7 @@
         "write_brief": "Write a brief introduction about this artwork"
     },
     "tund": {
-        "vote_nghean" : "Voter pour les œuvres participantes au concours Happy Nghệ An",
+        "vote_nghean": "Voter pour les œuvres participantes au concours Happy Nghệ An",
         "photo_album_nghean": "Participez au concours de collection de photos Heureux Nghệ An",
         "video_nghean": "Participez au concours de vidéos Heureux Nghệ An",
         "photo_nghean": "Participez au concours de photos Heureux Nghệ An",
@@ -444,7 +444,17 @@
         "ev_calendar": "Calendrier des événements",
         "coop_intro": "Un village, un produit (OCOP) - L’essence locale à la conquête des marchés mondiaux. Présentation des spécialités vietnamiennes aux amis du pays et de l’étranger !",
         "coop_contact": "Pour les produits OCOP souhaitant être promus sur Vietnam.vn, veuillez nous contacter",
-        "data_intro": "Pour rechercher et télécharger un document, vous pouvez saisir un mot-clé dans la barre de recherche. Ensuite, cliquez sur le nom du document pour le consulter directement ou sélectionnez l'icône de téléchargement pour l'enregistrer sur votre appareil."
+        "data_intro": "Pour rechercher et télécharger un document, vous pouvez saisir un mot-clé dans la barre de recherche. Ensuite, cliquez sur le nom du document pour le consulter directement ou sélectionnez l'icône de téléchargement pour l'enregistrer sur votre appareil.",
+        "province": "Province / Ville",
+        "commune": "Commune / Quartier",
+        "country": "Pays",
+        "select_country": "Veuillez sélectionner un pays",
+        "select_province": "Veuillez sélectionner une province / ville",
+        "select_commune": "Veuillez sélectionner une commune / quartier",
+        "select_upload": "Veuillez sélectionner le contenu à télécharger",
+        "upload_success": "Envoi réussi",
+        "upload_error": "Une erreur est survenue lors de l'envoi !",
+        "album_error_at_least": "Une photo de couverture et au moins une photo de participation sont requises"
     },
     "new": {
         "same_category": "Même catégorie",

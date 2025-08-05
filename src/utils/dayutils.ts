@@ -22,7 +22,7 @@ countries.registerLocale(vi);
 
 export const setLocale = lang => {
     dayjs.locale(lang);
-    countries.registerLocale(lang != 'vi'? en: vi);
+    countries.registerLocale(lang != "vi" ? en : vi);
 };
 
 export const getDateTimeDay = () => {
@@ -80,7 +80,7 @@ export const getTimeStatus = (tsStart: string | number, tsEnd: string | number) 
         }
     }
 };
-
+countries.registerLocale(en);
 export const getCountryList = (lang: string) => {
     return Object.entries(countries.getNames(lang, { select: "official" })).map(([code, name]) => ({
         label: name,
