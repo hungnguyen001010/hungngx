@@ -45,7 +45,6 @@ const HappyVietNamNews = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                         <h1 className="font-merr-h1 text-[#142A6C] mb-0">Happy Vietnam news</h1>
                         <p className="finter-body-1-happy mb-0" suppressHydrationWarning>
                             {t("tund.date_from")} {formatDate(happyEvent.tsStart, "", true)} {t("tund.date_to")} {formatDate(happyEvent.tsEnd, "", true)}
-                            {formatDate(happyEvent.tsEnd, "", true)}
                         </p>
                     </Header>
                     <Content className="">
