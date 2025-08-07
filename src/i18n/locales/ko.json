@@ -325,7 +325,8 @@
         "news": "새 소식",
         "tlct": "대회 규정",
         "search": "검색...",
-        "contest": "참가"
+        "contest": "참가",
+        "guild": "콘테스트 가이드라인"
     },
     "thaonk": {
         "comment": "댓글",

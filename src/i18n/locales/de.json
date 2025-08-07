@@ -326,7 +326,8 @@
         "news": "Nachricht",
         "tlct": "Wettbewerbskategorie",
         "search": "Suchen...",
-        "contest": "Wettbewerb"
+        "contest": "Wettbewerb",
+        "guild": "Wettbewerbsrichtlinien"
     },
     "thaonk": {
         "comment": "Kommentar",
