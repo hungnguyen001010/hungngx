@@ -4,7 +4,8 @@
         "contest": "Contest",
         "news": "News",
         "search": "Search...",
-        "tlct": "Contest category"
+        "tlct": "Contest category",
+        "guild": "Guide du concours"
     },
     "layout": {
         "drawer": {
