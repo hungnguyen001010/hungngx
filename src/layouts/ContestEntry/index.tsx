@@ -105,7 +105,8 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
     };
 
     const countryMap = useMemo(() => {
-        return getCountryList("en");
+        const list = getCountryList("en");
+        return list.map(item => (item.value === "vn" ? { ...item, label: "Việt Nam" } : item));
     }, []);
 
     return (

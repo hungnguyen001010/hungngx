@@ -61,7 +61,8 @@ const PostPage = (props: IPostPage) => {
     const authorUrl = getS3URL(submission?.author?.avatarUrl);
 
     const countryMap = useMemo(() => {
-        return getCountryList("en");
+        const list = getCountryList("en");
+        return list.map(item => (item.value === "vn" ? { ...item, label: "Việt Nam" } : item));
     }, []);
 
     const getAddress = () => {

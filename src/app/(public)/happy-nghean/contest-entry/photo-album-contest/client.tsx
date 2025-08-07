@@ -101,7 +101,8 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     };
 
     const countryMap = useMemo(() => {
-        return getCountryList("en");
+        const list = getCountryList("en");
+        return list.map(item => (item.value === "vn" ? { ...item, label: "Việt Nam" } : item));
     }, []);
 
     return (
