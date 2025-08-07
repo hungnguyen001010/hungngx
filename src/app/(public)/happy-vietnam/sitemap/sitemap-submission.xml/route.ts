@@ -17,7 +17,7 @@ export async function GET() {
         random: 0,
         text: "",
     };
-    const submissions = await getSubmissions(search, 0, 5000);
+    const submissions = await getSubmissions(search, 0, 2000);
     const vlang = getLang();
 
     const xsl = `<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type="text/xsl" href="/sitemap/default-sitemap.xsl"?>

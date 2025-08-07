@@ -16,6 +16,42 @@ export async function GET() {
                 <loc>${getLinkHappyByLang("/happy-vietnam/sitemap/sitemap-submission.xml", vlang)}</loc>
                 <lastmod>${currentDate.toISOString()}</lastmod>
             </sitemap>
+            <sitemap>
+                <loc>${getLinkByLang("/happy-vietnam/sitemap/submission/happy-2025/photo.xml", vlang)}</loc>
+                <lastmod>${currentDate.toISOString()}</lastmod>
+            </sitemap>
+            <sitemap>
+                <loc>${getLinkByLang("/happy-vietnam/sitemap/submission/happy-2025/video.xml", vlang)}</loc>
+                <lastmod>${currentDate.toISOString()}</lastmod>
+            </sitemap>
+            <sitemap>
+                <loc>${getLinkByLang("/happy-vietnam/sitemap/submission/happy-2025/photo_album.xml", vlang)}</loc>
+                <lastmod>${currentDate.toISOString()}</lastmod>
+            </sitemap>
+            <sitemap>
+                <loc>${getLinkByLang("/happy-vietnam/sitemap/submission/happy-2024/photo.xml", vlang)}</loc>
+                <lastmod>${currentDate.toISOString()}</lastmod>
+            </sitemap>
+            <sitemap>
+                <loc>${getLinkByLang("/happy-vietnam/sitemap/submission/happy-2024/video.xml", vlang)}</loc>
+                <lastmod>${currentDate.toISOString()}</lastmod>
+            </sitemap>
+            <sitemap>
+                <loc>${getLinkByLang("/happy-vietnam/sitemap/submission/happy-2024/photo_album.xml", vlang)}</loc>
+                <lastmod>${currentDate.toISOString()}</lastmod>
+            </sitemap>
+            <sitemap>
+                <loc>${getLinkByLang("/happy-vietnam/sitemap/submission/happy-2023/photo.xml", vlang)}</loc>
+                <lastmod>${currentDate.toISOString()}</lastmod>
+            </sitemap>
+            <sitemap>
+                <loc>${getLinkByLang("/happy-vietnam/sitemap/submission/happy-2023/video.xml", vlang)}</loc>
+                <lastmod>${currentDate.toISOString()}</lastmod>
+            </sitemap>
+            <sitemap>
+                <loc>${getLinkByLang("/happy-vietnam/sitemap/submission/happy-2023/photo_album.xml", vlang)}</loc>
+                <lastmod>${currentDate.toISOString()}</lastmod>
+            </sitemap>
     </sitemapindex>
   `;
 
