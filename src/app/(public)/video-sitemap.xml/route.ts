@@ -27,7 +27,7 @@ export async function GET(req: Request) {
                     page.thumbType == "VIDEO" && isLinkS3URL(getS3URL(page.thumbVideo))
                         ? `<video:video>
                     ${isLinkS3URL(getS3URL(page.thumbUrl)) ? `<video:thumbnail_loc>${getS3URL(page.thumbUrl)}</video:thumbnail_loc>` : ``}
-                    <video:title>![CDATA[ ${decodeTitle(page.title)} ]]</video:title>
+                    <video:title><![CDATA[ ${decodeTitle(page.title)} ]]></video:title>
                     <video:content_loc>${getS3URL(page.thumbVideo)}</video:content_loc>
                     <video:player_loc>${getS3URL(page.thumbVideo)}</video:player_loc>
                    ${page.author?.displayName ? `<video:uploader>${getS3URL(page.author?.displayName)}</video:uploader>` : ``}
