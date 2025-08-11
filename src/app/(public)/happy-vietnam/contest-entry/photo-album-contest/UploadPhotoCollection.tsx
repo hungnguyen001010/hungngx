@@ -98,7 +98,7 @@ const UploadPhotoCollection = ({
                                 });
                                 resolve(thumbnailFile);
                             } else {
-                                reject(new Error("Failed to create thumbnail with watermark."));
+                                reject(new Error(t("hpvn.errThumb")));
                             }
                         },
                         "image/jpeg",
@@ -107,12 +107,12 @@ const UploadPhotoCollection = ({
                 };
 
                 watermark.onerror = error => {
-                    reject(new Error("Failed to load watermark image."));
+                    reject(new Error(t("hpvn.failwatermark")));
                 };
             };
 
             image.onerror = error => {
-                reject(new Error("Failed to load image."));
+                reject(new Error(t("hpvn.uploadfail")));
             };
         });
     };
@@ -129,19 +129,19 @@ const UploadPhotoCollection = ({
                 try {
                     const thumbnailFile = await generateThumbnailFromImage(file);
                     if (thumbnailFile == null) {
-                        reject("file upload failed!");
+                        reject(t("hpvn.uploadfail"));
                         return;
                     }
 
                     const resourceThumbnail = await postUploadResource(happyEvent.slug, thumbnailFile, "thump");
                     if (resourceThumbnail == null) {
-                        reject(`${file.name} file upload failed.`);
+                        reject(`${file.name} ${t("hpvn.uploadfail")}`);
                         return;
                     }
 
                     const resource = await postUploadResource(happyEvent.slug, file, "image");
                     if (!resource) {
-                        reject(`${file.name} file upload failed.`);
+                        reject(`${file.name} ${t("hpvn.uploadfail")}`);
                         return;
                     }
 
@@ -150,7 +150,7 @@ const UploadPhotoCollection = ({
                         thump: resourceThumbnail,
                     });
                 } catch (error) {
-                    reject(`${file.name} file upload failed.`);
+                    reject(`${file.name} ${t("hpvn.uploadfail")}`);
                 }
             })();
         });
@@ -167,7 +167,7 @@ const UploadPhotoCollection = ({
         if (onChange) {
             onChange(newfileList);
         }
-        message.success("Image removed successfully.");
+        message.success(t("hpvn.delete_success"));
     };
 
     const renderUploadItem = (label: string, index: number) => {
@@ -208,7 +208,7 @@ const UploadPhotoCollection = ({
                                     onChange(newfileList);
                                 }
                                 console.log("newfileList", newfileList);
-                                message.success(`${file.name} file uploaded successfully.`);
+                                message.success(`${file.name} ${t("hpvn.upload_success")}`);
                                 onSuccess(null, file);
                             } catch (error) {
                                 onError(error);
@@ -216,14 +216,23 @@ const UploadPhotoCollection = ({
                         }}
                         beforeUpload={(file: File) => {
                             const isImage = file.type === "image/png" || file.type === "image/jpeg" || file.type === "image/jpg" || file.type === "image/gif";
+
                             if (!isImage) {
                                 message.error("You can only upload PNG, JPG, JPEG, or GIF files!");
+                                return false;
                             }
-                            const isLt10M = file.size / 1024 / 1024 < 10;
-                            if (!isLt10M) {
-                                message.error("Image must be smaller than 10MB!");
+
+                            const sizeMB = file.size / 1024 / 1024;
+                            if (sizeMB < 1) {
+                                message.error(t("hpvn.limitup"));
+                                return false;
                             }
-                            return isImage && isLt10M;
+                            if (sizeMB > 10) {
+                                message.error(t("hpvn.limitdown"));
+                                return false;
+                            }
+
+                            return true;
                         }}
                         style={{ border: "1px dashed #d9d9d9", padding: 16 }}
                     >
@@ -242,7 +251,7 @@ const UploadPhotoCollection = ({
                         if (fileList[index] && fileList[index].resource && fileList[index].resource.resourceId) {
                             setShowIndex(index);
                         } else {
-                            message.error("Vui lòng upload ảnh trước");
+                            message.error(t("hpvn.please_upload"));
                         }
                     }}
                 >

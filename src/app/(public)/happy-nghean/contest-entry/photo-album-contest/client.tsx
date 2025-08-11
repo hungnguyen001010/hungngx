@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo } from "react";
 import { Form, Input, Button, Select, Row, Typography, Col, message, Checkbox } from "antd";
 import { Content } from "antd/es/layout/layout";
-import UploadPhotoCollection from "./UploadPhotoCollection";
+
 import { postContestEntryClient } from "@/modules/hpvn/post-contest-entry-client";
 import { COUNTRY_OPTIONS, LOCATION_OPTIONS, useOrgTypeOptions } from "@/common/options";
 import { useAuth } from "@/providers/auth";
@@ -13,6 +13,7 @@ import { PROVINCE_OPTIONS } from "@/common/location";
 import { getCountryList } from "@/utils/dayutils";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { TuneRounded } from "@mui/icons-material";
+import UploadPhotoCollection from "@/app/(public)/happy-vietnam/contest-entry/photo-album-contest/UploadPhotoCollection";
 
 const { TextArea } = Input;
 const { Option } = Select;
@@ -271,7 +272,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                             </Form.Item>
                         </Col>
                     </Row>
-                    <Form.Item name="checkbox" valuePropName="checked" rules={[{ required: true, message: t("tund.plesae_agree") }]}>
+                    <Form.Item name="checkbox" valuePropName="checked" rules={[{ required: true, message: t("tund.please_agree") }]}>
                         <Checkbox>
                             {t("tund.read_agree")}{" "}
                             <a
