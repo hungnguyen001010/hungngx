@@ -265,7 +265,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                             </Form.Item>
                         </Col>
                     </Row>
-                    <Form.Item name="checkbox" valuePropName="checked" rules={[{ required: true, message: t("tund.plesae_agree") }]}>
+                    <Form.Item name="checkbox" valuePropName="checked" rules={[{ required: true, message: t("tund.please_agree") }]}>
                         <Checkbox>
                             {t("tund.read_agree")}{" "}
                             <a

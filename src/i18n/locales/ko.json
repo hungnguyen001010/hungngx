@@ -326,7 +326,16 @@
         "tlct": "대회 규정",
         "search": "검색...",
         "contest": "참가",
-        "guide": "콘테스트 가이드라인"
+        "guide": "콘테스트 가이드라인",
+        "input_limit": "PNG, JPG, GIF 파일 (1MB ~ 10MB)",
+        "limitup": "이미지는 1MB보다 커야 합니다",
+        "limitdown": "이미지는 10MB보다 작아야 합니다",
+        "errThumb": "워터마크가 포함된 썸네일을 만들 수 없습니다",
+        "failwatermark": "워터마크 업데이트에 실패했습니다",
+        "uploadfail": "업로드 실패",
+        "upload_success": "업로드 성공",
+        "delete_success": "삭제 성공",
+        "please_upload": "먼저 이미지를 업로드하세요"
     },
     "thaonk": {
         "comment": "댓글",

@@ -327,7 +327,16 @@
         "tlct": "Wettbewerbskategorie",
         "search": "Suchen...",
         "contest": "Wettbewerb",
-        "guide": "Guía del concurso"
+        "guide": "Guía del concurso",
+        "input_limit": "Archivos PNG, JPG, GIF de 1 MB a 10 MB",
+        "limitup": "La imagen debe ser mayor de 1 MB",
+        "limitdown": "La imagen debe ser menor de 10 MB",
+        "errThumb": "No se pudo crear la miniatura con marca de agua",
+        "failwatermark": "No se pudo actualizar la marca de agua",
+        "uploadfail": "Carga fallida",
+        "upload_success": "Carga exitosa",
+        "delete_success": "Eliminación exitosa",
+        "please_upload": "Por favor, suba una imagen primero"
     },
     "thaonk": {
         "comment": "Kommentar",

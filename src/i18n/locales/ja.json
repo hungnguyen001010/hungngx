@@ -327,7 +327,16 @@
         "tlct": "コンテスト部門",
         "search": "検索...",
         "contest": "コンテスト",
-        "guide": "コンテストガイドライン"
+        "guide": "コンテストガイドライン",
+        "input_limit": "PNG、JPG、GIF ファイル（1MB〜10MB）",
+        "limitup": "画像は1MBより大きくする必要があります",
+        "limitdown": "画像は10MBより小さくする必要があります",
+        "errThumb": "ウォーターマーク付きのサムネイルを作成できませんでした",
+        "failwatermark": "ウォーターマークの更新に失敗しました",
+        "uploadfail": "アップロードに失敗しました",
+        "upload_success": "アップロード成功",
+        "delete_success": "削除成功",
+        "please_upload": "まず画像をアップロードしてください"
     },
     "thaonk": {
         "comment": "コメント",

@@ -327,7 +327,16 @@
         "tlct": "Contest category",
         "search": "Search...",
         "contest": "Contest",
-        "guide": "Contest Guidelines"
+        "guide": "Contest Guidelines",
+        "input_limit": "PNG, JPG, GIF files from 1MB to 10MB",
+        "limitup": "Image must be larger than 1MB",
+        "limitdown": "Image must be smaller than 10MB",
+        "errThumb": "Failed to create thumbnail with watermark",
+        "failwatermark": "Failed to update watermark",
+        "uploadfail": "Upload failed",
+        "upload_success": "Upload successful",
+        "delete_success": "Deleted successfully",
+        "please_upload": "Please upload an image first"
     },
     "thaonk": {
         "comment": "Comment",

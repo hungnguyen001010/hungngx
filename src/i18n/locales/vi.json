@@ -326,7 +326,16 @@
         "tlct": "Thể lệ cuộc thi",
         "search": "Tìm kiếm...",
         "contest": "Dự thi",
-        "guide": "Hướng dẫn dự thi"
+        "guide": "Hướng dẫn dự thi",
+        "input_limit": "File PNG, JPG, GIF từ 1MB đến 10MB",
+        "limitup": "Hình ảnh phải lớn hơn 1MB",
+        "limitdown": "Hình ảnh phải nhỏ hơn 10MB",
+        "errThumb": "Không thể tạo ảnh đại diện với watermark",
+        "failwatermark": "Không thể update watermark",
+        "uploadfail": "gửi không thành công",
+        "upload_success": "gửi thành công",
+        "delete_success": "xóa thành công",
+        "please_upload": "Vui lòng upload ảnh trước"
     },
     "thaonk": {
         "comment": "Bình luận",
@@ -423,7 +432,7 @@
         "constest_rule": "Thể lệ cuộc thi",
         "privacy_policy": "Chính sách bảo mật",
         "and": "và",
-        "plesae_agree": "Vui lòng đồng ý với thể lệ cuộc thi và chính sách bảo mật để tiếp tục",
+        "please_agree": "Vui lòng đồng ý với thể lệ cuộc thi và chính sách bảo mật để tiếp tục",
         "vote_contest": "Bình chọn tác phẩm",
         "photo": "Ảnh",
         "album_photo": "Ảnh bộ",
