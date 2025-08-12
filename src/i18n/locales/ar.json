@@ -336,7 +336,10 @@
         "uploadfail": "فشل التحميل",
         "upload_success": "تم التحميل بنجاح",
         "delete_success": "تم الحذف بنجاح",
-        "please_upload": "يرجى تحميل الصورة أولاً"
+        "please_upload": "يرجى تحميل الصورة أولاً",
+        "WAITING": "في انتظار الموافقة",
+        "REJECT": "مرفوض",
+        "PUBLISHED": "تمت الموافقة"
     },
     "thaonk": {
         "comment": "تعليق",

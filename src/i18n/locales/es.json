@@ -336,7 +336,10 @@
         "uploadfail": "Carga fallida",
         "upload_success": "Carga exitosa",
         "delete_success": "Eliminación exitosa",
-        "please_upload": "Por favor, suba una imagen primero"
+        "please_upload": "Por favor, suba una imagen primero",
+        "WAITING": "En espera de aprobación",
+        "REJECT": "Rechazado",
+        "PUBLISHED": "Aprobado"
     },
     "thaonk": {
         "comment": "Kommentar",

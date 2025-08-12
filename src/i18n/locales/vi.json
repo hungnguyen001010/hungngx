@@ -335,7 +335,10 @@
         "uploadfail": "gửi không thành công",
         "upload_success": "gửi thành công",
         "delete_success": "xóa thành công",
-        "please_upload": "Vui lòng upload ảnh trước"
+        "please_upload": "Vui lòng upload ảnh trước",
+        "WAITING": "Chờ phê duyệt",
+        "REJECT": "Bị từ chối",
+        "PUBLISHED": "Được duyệt"
     },
     "thaonk": {
         "comment": "Bình luận",

@@ -336,7 +336,10 @@
         "uploadfail": "បញ្ជូនបរាជ័យ",
         "upload_success": "បញ្ជូនជោគជ័យ",
         "delete_success": "លុបជោគជ័យ",
-        "please_upload": "សូមផ្ទុករូបភាពមុន"
+        "please_upload": "សូមផ្ទុករូបភាពមុន",
+        "WAITING": "រង់ចាំការអនុម័ត",
+        "REJECT": "ត្រូវបានបដិសេធ",
+        "PUBLISHED": "បានអនុម័ត"
     },
     "thaonk": {
         "comment": "Kommentar",

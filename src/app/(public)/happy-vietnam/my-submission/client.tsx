@@ -64,7 +64,9 @@ const VoteSubmission = ({ happyEvent, profileId }: { happyEvent: IHpvnEvent; pro
     return (
         <React.Fragment>
             {submissions.map((submission, idx) => {
-                return <PostPage key={submission.submissionId} contentClassName="p-4 happy-vote-content m-auto" submission={submission}></PostPage>;
+                return (
+                    <PostPage key={submission.submissionId} contentClassName="p-4 happy-vote-content m-auto" submission={submission} mySub={true}></PostPage>
+                );
             })}
             {loading && (
                 <div className="w-full h-[200px]">

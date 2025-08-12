@@ -335,7 +335,10 @@
         "uploadfail": "업로드 실패",
         "upload_success": "업로드 성공",
         "delete_success": "삭제 성공",
-        "please_upload": "먼저 이미지를 업로드하세요"
+        "please_upload": "먼저 이미지를 업로드하세요",
+        "WAITING": "승인 대기 중",
+        "REJECT": "거부됨",
+        "PUBLISHED": "승인됨"
     },
     "thaonk": {
         "comment": "댓글",

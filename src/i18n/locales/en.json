@@ -336,7 +336,10 @@
         "uploadfail": "Upload failed",
         "upload_success": "Upload successful",
         "delete_success": "Deleted successfully",
-        "please_upload": "Please upload an image first"
+        "please_upload": "Please upload an image first",
+        "WAITING": "Waiting",
+        "REJECT": "Reject",
+        "PUBLISHED": "Published"
     },
     "thaonk": {
         "comment": "Comment",

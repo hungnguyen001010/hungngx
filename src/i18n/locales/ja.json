@@ -336,7 +336,10 @@
         "uploadfail": "アップロードに失敗しました",
         "upload_success": "アップロード成功",
         "delete_success": "削除成功",
-        "please_upload": "まず画像をアップロードしてください"
+        "please_upload": "まず画像をアップロードしてください",
+        "WAITING": "承認待ち",
+        "REJECT": "却下",
+        "PUBLISHED": "承認済み"
     },
     "thaonk": {
         "comment": "コメント",

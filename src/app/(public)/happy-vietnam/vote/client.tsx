@@ -99,6 +99,7 @@ const ClientCommopment = ({ happyEvent, pageType }: { happyEvent: IHpvnEvent; pa
         }
         const searchParams = {
             ...search,
+            authorId: "",
             eventId: happyEvent.eventId,
             type: pageType || search.type || "PHOTO",
         };

@@ -336,7 +336,10 @@
         "uploadfail": "Upload fehlgeschlagen",
         "upload_success": "Upload erfolgreich",
         "delete_success": "Löschung erfolgreich",
-        "please_upload": "Bitte laden Sie zuerst ein Bild hoch"
+        "please_upload": "Bitte laden Sie zuerst ein Bild hoch",
+        "WAITING": "Genehmigung ausstehend",
+        "REJECT": "Abgelehnt",
+        "PUBLISHED": "Genehmigt"
     },
     "thaonk": {
         "comment": "Kommentar",

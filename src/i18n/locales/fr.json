@@ -14,7 +14,10 @@
         "uploadfail": "Échec du téléchargement",
         "upload_success": "Téléchargement réussi",
         "delete_success": "Suppression réussie",
-        "please_upload": "Veuillez télécharger une image d'abord"
+        "please_upload": "Veuillez télécharger une image d'abord",
+        "WAITING": "En attente d'approbation",
+        "REJECT": "Rejeté",
+        "PUBLISHED": "Approuvé"
     },
     "layout": {
         "drawer": {

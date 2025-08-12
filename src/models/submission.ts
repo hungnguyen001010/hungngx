@@ -63,6 +63,7 @@ export interface ISubmission {
     voteCounter: number;
     commentCounter: number;
     sharedCounter: number;
+    status?: "WAITING" | "PUBLISHED" | "REJECT";
 }
 
 export interface ISubmissionAdd {

@@ -336,7 +336,10 @@
         "uploadfail": "อัปโหลดไม่สำเร็จ",
         "upload_success": "อัปโหลดสำเร็จ",
         "delete_success": "ลบสำเร็จ",
-        "please_upload": "กรุณาอัปโหลดภาพก่อน"
+        "please_upload": "กรุณาอัปโหลดภาพก่อน",
+        "WAITING": "รอการอนุมัติ",
+        "REJECT": "ถูกปฏิเสธ",
+        "PUBLISHED": "ได้รับการอนุมัติ"
     },
     "thaonk": {
         "comment": "การแสดงความคิดเห็น",
