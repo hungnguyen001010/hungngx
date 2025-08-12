@@ -42,20 +42,20 @@ const filterGroupOptions = [
         ],
     },
 ];
-const VoteSubmission = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
+const VoteSubmission = ({ happyEvent, pageType }: { happyEvent: IHpvnEvent; pageType?: string }) => {
     const dispatch = useAppDispatch();
     const submissions = useSelector((state: RootState) => state.happy.submissions);
-    const pageSize = useSelector((state: RootState) => state.happy.pageSize);
-    const total = useSelector((state: RootState) => state.happy.total);
+    const page = useSelector((state: RootState) => state.happy.page);
     const more = useSelector((state: RootState) => state.happy.more);
     const search = useSelector((state: RootState) => state.happy.search);
     const status = useSelector((state: RootState) => state.happy.status);
-    const nextPage = Math.floor(total / 6);
     const { t } = useAuth();
     const loading = status == "init" || status == "loading";
 
     const handleFetchMoreItem = () => {
-        dispatch(fetchSubmissionsAsync({ search: { ...search, eventId: happyEvent.eventId, location: "nghe-an" }, page: nextPage, pageSize, more: true }));
+        dispatch(
+            fetchSubmissionsAsync({ search: { ...search, eventId: happyEvent.eventId, location: "nghe-an", type: pageType }, page, pageSize: 18, more: true }),
+        );
     };
 
     if (!loading && !submissions) {
@@ -215,7 +215,7 @@ const ClientCommopment = ({ happyEvent, pageType }: { happyEvent: IHpvnEvent; pa
                     </Radio.Group>
                 </div>
             </div>
-            <VoteSubmission happyEvent={happyEvent} />
+            <VoteSubmission happyEvent={happyEvent} pageType={pageType} />
         </div>
     );
 };
