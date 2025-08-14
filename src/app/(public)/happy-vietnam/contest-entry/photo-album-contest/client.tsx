@@ -212,7 +212,6 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                                     rules={[{ required: true, message: t("tund.select_province") }]}
                                 >
                                     <Select
-                                        disabled={disable}
                                         placeholder={t("thaonk.choose")}
                                         showSearch
                                         filterOption={(input, option) => textIncludes(option.label, input) || textIncludes(option.value, input)}

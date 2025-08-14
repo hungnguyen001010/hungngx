@@ -27,6 +27,7 @@ interface ContestEntryLayoutProps {
 }
 
 const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel, happyEvent, children, initProvince, disable }) => {
+    console.log(initProvince, disable);
     const [form] = Form.useForm();
     const country = Form.useWatch("country", form);
     const province = Form.useWatch("province", form);
@@ -204,6 +205,7 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
                                     name="province"
                                     label={<span className="text-gray-500 finter-left">{t("tund.province")}</span>}
                                     preserve={false}
+                                    initialValue={initProvince}
                                     rules={[{ required: true, message: t("tund.select_province") }]}
                                 >
                                     <Select

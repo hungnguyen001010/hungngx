@@ -213,11 +213,11 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                                     className="mb-0"
                                     name="province"
                                     label={<span className="text-gray-500 finter-left">{t("tund.province")}</span>}
-                                    preserve={false}
+                                    initialValue={"nghe-an"}
                                     rules={[{ required: true, message: t("tund.select_province") }]}
                                 >
                                     <Select
-                                        disabled={disable}
+                                        disabled
                                         placeholder={t("thaonk.choose")}
                                         showSearch
                                         filterOption={(input, option) => textIncludes(option.label, input) || textIncludes(option.value, input)}
@@ -226,7 +226,6 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                                 </Form.Item>
                             </Col>
                         )}
-
                         {isVN && (
                             <Col md={8} sm={24} xs={24}>
                                 <Form.Item
