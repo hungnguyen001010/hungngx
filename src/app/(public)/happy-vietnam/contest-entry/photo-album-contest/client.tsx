@@ -208,53 +208,38 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                                     className="mb-0"
                                     name="province"
                                     label={<span className="text-gray-500 finter-left">{t("tund.province")}</span>}
-                                    rules={[
-                                        {
-                                            validator: async (_, value) => {
-                                                const country = form.getFieldValue("country");
-                                                if ((!country || country === "vi") && !value) {
-                                                    throw new Error(t("tund.select_province"));
-                                                }
-                                            },
-                                        },
-                                    ]}
+                                    preserve={false}
+                                    rules={[{ required: true, message: t("tund.select_province") }]}
                                 >
                                     <Select
+                                        disabled={disable}
                                         placeholder={t("thaonk.choose")}
                                         showSearch
                                         filterOption={(input, option) => textIncludes(option.label, input) || textIncludes(option.value, input)}
-                                        options={LOCATION_OPTIONS.filter(e => e.value != "all")}
+                                        options={LOCATION_OPTIONS.filter(e => e.value !== "all")}
                                     />
                                 </Form.Item>
                             </Col>
                         )}
+
                         {isVN && (
                             <Col md={8} sm={24} xs={24}>
                                 <Form.Item
                                     className="mb-0"
                                     name="district"
                                     label={<span className="text-gray-500 finter-left">{t("tund.commune")}</span>}
-                                    rules={[
-                                        {
-                                            validator: async (_, value) => {
-                                                const country = form.getFieldValue("country");
-                                                if ((!country || country === "vi") && !value) {
-                                                    throw new Error(t("tund.select_commune"));
-                                                }
-                                            },
-                                        },
-                                    ]}
+                                    preserve={false}
+                                    rules={[{ required: true, message: t("tund.select_commune") }]}
                                 >
                                     <Select
                                         placeholder={t("thaonk.choose")}
                                         showSearch
                                         filterOption={(input, option) => textIncludes(option.label, input) || textIncludes(option.value, input)}
-                                        options={PROVINCE_OPTIONS.find(e => e.value == province)
-                                            ?.districts?.sort((a, b) => a?.name?.localeCompare(b?.name))
-                                            .map(e => ({
-                                                label: e.name,
-                                                value: e.codename,
-                                            }))}
+                                        options={
+                                            PROVINCE_OPTIONS.find(e => e.value === province)
+                                                ?.districts?.sort((a, b) => a?.name?.localeCompare(b?.name))
+                                                .map(e => ({ label: e.name, value: e.codename })) || []
+                                        }
                                     />
                                 </Form.Item>
                             </Col>
