@@ -53,7 +53,7 @@ const UploadPhoto = ({
                 context?.drawImage(image, 0, 0, targetWidth, targetHeight);
 
                 // Tải watermark sau khi ảnh chính đã sẵn sàng
-                watermark.src = `${getHappyStatic("images/happy-vietnam-logo.png")}?ts=${Date.now()}`;
+                watermark.src = getHappyStatic("images/happy-vietnam-watermark.png");
                 watermark.crossOrigin = "anonymous";
                 watermark.onload = () => {
                     const watermarkWidth = targetWidth * 0.25; // Watermark chiếm 20% chiều rộng ảnh
