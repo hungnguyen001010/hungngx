@@ -22,7 +22,7 @@ export async function GET() {
     const sitemaps = getListSiteMapPost(startDate, currentDate, vlang);
     const lastUpdate = sitemaps.length > 0 ? sitemaps[0].lastUpdate : currentDate;
 
-    const sitemapTags = getListSiteMapTag(sitemapInfo?.maxTagSeq, 1000, currentDate, vlang);
+    const sitemapTags = getListSiteMapTag(sitemapInfo?.maxTagSeq, 10, 1000, currentDate, vlang);
 
     const xsl = `<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type="text/xsl" href="/sitemap/default-sitemap.xsl"?>
          <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

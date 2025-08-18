@@ -37,7 +37,7 @@ const filterGroupOptions = [
         ],
     },
 ];
-const VoteSubmission = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
+const VoteSubmission = ({ happyEvent, profileId }: { happyEvent: IHpvnEvent; profileId: number }) => {
     const dispatch = useAppDispatch();
     const submissions = useSelector((state: RootState) => state.happy.submissions);
     const page = useSelector((state: RootState) => state.happy.page);
@@ -49,7 +49,14 @@ const VoteSubmission = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const loading = status == "init" || status == "loading";
 
     const handleFetchMoreItem = () => {
-        dispatch(fetchSubmissionsAsync({ search: { ...search, eventId: happyEvent.eventId }, page: page, pageSize, more: true }));
+        dispatch(
+            fetchSubmissionsAsync({
+                search: { ...search, eventId: happyEvent.eventId, location: "nghe-an", authorId: profileId },
+                page: page,
+                pageSize,
+                more: true,
+            }),
+        );
     };
 
     if (!loading && !submissions) {
@@ -63,7 +70,9 @@ const VoteSubmission = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     return (
         <React.Fragment>
             {submissions.map((submission, idx) => {
-                return <PostPage key={submission.submissionId} contentClassName="p-4 happy-vote-content m-auto" submission={submission}></PostPage>;
+                return (
+                    <PostPage key={submission.submissionId} contentClassName="p-4 happy-vote-content m-auto" submission={submission} mySub={true}></PostPage>
+                );
             })}
             {loading && (
                 <div className="w-full h-[200px]">
@@ -85,7 +94,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const search = useSelector((state: RootState) => state.happy.search);
     const searchStatus = useSelector((state: RootState) => state.happy.searchStatus);
     const [text, setText] = useState<string>("");
-    const { statusUser, t, profile, useActionPermisson, isMobile } = useAuth();
+    const { statusUser, t, profile, useActionPermisson, isMobile, lang } = useAuth();
 
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {
@@ -98,7 +107,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                 dispatch(fetchSubmissionsAsync({ search: { ...search, eventId: "", authorId: profile.userId + "" }, page: 0, pageSize: 6, more: false }));
             }
         }
-    }, [statusUser, search, searchStatus, profile, dispatch]);
+    }, [statusUser, search, searchStatus, profile, dispatch, lang]);
 
     const handleFindText = () => {
         dispatch(reSetSubmissions({ ...search, text: text }));
@@ -168,7 +177,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                                     }}
                                 >
                                     <FilterOutlined />
-                                    {!isMobile && <span>Sắp xếp</span>}
+                                    {!isMobile && <span>{t("share.sort")}</span>}
                                 </div>
                             )} // Ghi đè label thành "Sắp xếp"
                             dropdownRender={menu => <React.Fragment>{menu}</React.Fragment>}
@@ -202,7 +211,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                     </Radio.Group>
                 </div>
             </div>
-            <VoteSubmission happyEvent={happyEvent} />
+            <VoteSubmission happyEvent={happyEvent} profileId={profile?.userId} />
         </div>
     );
 };

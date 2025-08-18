@@ -326,7 +326,20 @@
         "news": "News",
         "tlct": "Contest category",
         "search": "Search...",
-        "contest": "Contest"
+        "contest": "Contest",
+        "guide": "Contest Guidelines",
+        "input_limit": "PNG, JPG, GIF files from 1MB to 10MB",
+        "limitup": "Image must be larger than 1MB",
+        "limitdown": "Image must be smaller than 10MB",
+        "errThumb": "Failed to create thumbnail with watermark",
+        "failwatermark": "Failed to update watermark",
+        "uploadfail": "Upload failed",
+        "upload_success": "Upload successful",
+        "delete_success": "Deleted successfully",
+        "please_upload": "Please upload an image first",
+        "WAITING": "Waiting",
+        "REJECT": "Reject",
+        "PUBLISHED": "Published"
     },
     "thaonk": {
         "comment": "Comment",
@@ -438,7 +451,17 @@
         "ev_calendar": "Event calendar",
         "coop_intro": "One Commune One Product (OCOP) - Local essence, reaching global markets. Showcasing Vietnam's specialties to friends at home and abroad!",
         "coop_contact": "For OCOP products seeking promotion on Vietnam.vn, please contact us",
-        "data_intro": "To search for and download a document, you can enter a keyword in the search box. Then, click on the document name to view it directly or select the download icon to save the document to your device."
+        "data_intro": "To search for and download a document, you can enter a keyword in the search box. Then, click on the document name to view it directly or select the download icon to save the document to your device.",
+        "province": "Province / City",
+        "commune": "Commune / Ward",
+        "country": "Country",
+        "select_country": "Please select a country",
+        "select_province": "Please select a province / city",
+        "select_commune": "Please select a commune / ward",
+        "select_upload": "Please select content to upload",
+        "upload_success": "Submission successful",
+        "upload_error": "An error occurred during submission!",
+        "album_error_at_least": "A cover photo and at least one contest photo are required"
     },
     "new": {
         "same_category": "Same category",

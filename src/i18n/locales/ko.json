@@ -325,7 +325,20 @@
         "news": "새 소식",
         "tlct": "대회 규정",
         "search": "검색...",
-        "contest": "참가"
+        "contest": "참가",
+        "guide": "콘테스트 가이드라인",
+        "input_limit": "PNG, JPG, GIF 파일 (1MB ~ 10MB)",
+        "limitup": "이미지는 1MB보다 커야 합니다",
+        "limitdown": "이미지는 10MB보다 작아야 합니다",
+        "errThumb": "워터마크가 포함된 썸네일을 만들 수 없습니다",
+        "failwatermark": "워터마크 업데이트에 실패했습니다",
+        "uploadfail": "업로드 실패",
+        "upload_success": "업로드 성공",
+        "delete_success": "삭제 성공",
+        "please_upload": "먼저 이미지를 업로드하세요",
+        "WAITING": "승인 대기 중",
+        "REJECT": "거부됨",
+        "PUBLISHED": "승인됨"
     },
     "thaonk": {
         "comment": "댓글",
@@ -437,7 +450,17 @@
         "ev_calendar": "이벤트 캘린더",
         "coop_intro": "한 마을, 한 제품 (OCOP) - 지역의 정수를 세계 시장으로. 베트남 특산품을 국내외 친구들에게 소개합니다!",
         "coop_contact": "Vietnam.vn에서 OCOP 제품 홍보를 원하시면 문의해주세요",
-        "data_intro": "문서를 찾고 다운로드하려면 검색창에 키워드를 입력하세요. 그런 다음 문서 이름을 클릭하여 바로 보거나, 다운로드 아이콘을 선택하여 기기에 저장할 수 있습니다."
+        "data_intro": "문서를 찾고 다운로드하려면 검색창에 키워드를 입력하세요. 그런 다음 문서 이름을 클릭하여 바로 보거나, 다운로드 아이콘을 선택하여 기기에 저장할 수 있습니다.",
+        "province": "도 / 시",
+        "commune": "읍 / 면 / 동",
+        "country": "국가",
+        "select_country": "국가를 선택해 주세요",
+        "select_province": "도 / 시를 선택해 주세요",
+        "select_commune": "읍 / 면 / 동을 선택해 주세요",
+        "select_upload": "업로드할 내용을 선택해 주세요",
+        "upload_success": "성공적으로 전송되었습니다",
+        "upload_error": "전송 중 오류가 발생했습니다!",
+        "album_error_at_least": "대표 사진과 최소 1장의 출품 사진이 필요합니다"
     },
     "new": {
         "same_category": "같은 카테고리",

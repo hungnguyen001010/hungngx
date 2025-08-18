@@ -1,3 +1,5 @@
+import { useAuth } from "@/providers/auth";
+
 export const LOCATION_OPTIONS = [
     { value: "all", label: "Tất cả", default: true },
     { value: "ha-noi", label: "Hà Nội" },
@@ -82,10 +84,13 @@ export const COUNTRY_OPTIONS = [
     { value: "en", label: "Anh" },
     { value: "ko", label: "Nhật" },
 ];
-export const ORG_TYPE_OPTIONS = [
-    { value: "INDIVIDUAL", label: "Cá nhân", default: true },
-    { value: "ORGANIZATION", label: "Tổ chức" },
-];
+export const useOrgTypeOptions = () => {
+    const { t } = useAuth();
+    return [
+        { value: "INDIVIDUAL", label: t("options.orgType.INDIVIDUAL"), default: true },
+        { value: "ORGANIZATION", label: t("options.orgType.ORGANIZATION") },
+    ];
+};
 
 export const JOB_OPTIONS = [
     { value: "artists-and-creatives", label: "Văn hóa - Nghệ thuật" },
@@ -105,7 +110,8 @@ export function getLabelLocation(val: string, def: string = "") {
     return LOCATION_OPTIONS.find(e => e.value == val)?.label || def;
 }
 export function getLabelOriType(val: string, def: string = "") {
-    return ORG_TYPE_OPTIONS.find(e => e.value == val)?.label || def;
+    const options = useOrgTypeOptions();
+    return options.find(e => e.value == val)?.label || def;
 }
 export function getLabelJob(val: string, def: string = "") {
     return JOB_OPTIONS.find(e => e.value == val)?.label || def;

@@ -7,6 +7,7 @@ export async function GET() {
        <xsl:stylesheet version="2.0"
             xmlns:html="http://www.w3.org/TR/REC-html40"
             xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+            xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"
             xmlns:sitemap="http://www.sitemaps.org/schemas/sitemap/0.9"
             xmlns:kml="http://www.opengis.net/kml/2.2"
             xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
@@ -225,8 +226,9 @@ export async function GET() {
 
                                             <thead>
                                                 <tr>
-                                                    <th width="75%">URL</th>
+                                                    <th width="70%">URL</th>
                                                     <th width="5%">Hình ảnh</th>
+                                                    <th width="5%">Video</th>
                                                     <th title="Last Modification Time" width="20%">Sửa đổi lần cuối.</th>
                                                 </tr>
                                             </thead>
@@ -246,6 +248,9 @@ export async function GET() {
                                                         </td>
                                                                                                         <td>
                                                             <xsl:value-of select="count(image:image)"/>
+                                                        </td>
+                                                        <td>
+                                                            <xsl:value-of select="count(video:video)"/>
                                                         </td>
                                                                                                         <td>
                                                             <xsl:value-of select="sitemap:lastmod"/>

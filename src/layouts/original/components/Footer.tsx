@@ -12,6 +12,7 @@ import { subListTwo } from "@/utils/common-utils";
 import { usePathname, useRouter } from "next/navigation";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { useSettings } from "@/providers/setting";
+import { useEffect, useState } from "react";
 
 const Footer = () => {
     const { isMobile, useOpen, t, gotoHome, getLink, getStatic } = useAuth();
@@ -52,10 +53,13 @@ const Footer = () => {
         }
     };
 
-    const isHappyDomain = () => {
-        if (typeof window === "undefined") return false;
-        return window.location.origin === MAP_WEB_DOMAIN.HAPPY.domain;
-    };
+    const [isMounted, setIsMounted] = useState(false);
+    const [isHappy, setIsHappy] = useState(false);
+
+    useEffect(() => {
+        setIsMounted(true);
+        setIsHappy(window.location.origin === MAP_WEB_DOMAIN.HAPPY.domain);
+    }, []);
 
     return (
         <footer className={`bg-white w-full text-sm ${!isMobile ? "flex-center pl-[80px]" : ""}`}>
@@ -192,7 +196,7 @@ const Footer = () => {
                         }`}
                     >
                         <span className={`text-sm text-gray-900 ${isMobile ? "text-center" : ""}`}>
-                            {isHappyDomain() ? t("tund.happy_license") : t("thaonk.bus_license")}
+                            {isMounted && (isHappy ? t("tund.happy_license") : t("thaonk.bus_license"))}
                         </span>
                         <div className={`flex ${isMobile ? "flex-col space-y-4" : "space-x-4"}`}>
                             <span className="finter-tech text-gray-400">

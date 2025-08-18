@@ -5,7 +5,7 @@ import { useEffect } from "react";
 import { ITag } from "@/models/tag";
 import { RootState, useAppDispatch } from "@/store/store";
 import { useSelector } from "react-redux";
-import { fetchPostsByTagIdAsync, updatePosts } from "@/action/postSlice";
+import { fetchPostsByTagIdAsync, reSetPosts, setTagPost, updatePosts } from "@/action/postSlice";
 import { PostAuthorSectionCard } from "@/components/PostAuthorSectionCard";
 import { Button } from "antd";
 import { useAuth } from "@/providers/auth";
@@ -27,7 +27,7 @@ const TagInfo = ({ tag, posts }: { tag: ITag; posts: IPost[] }) => {
 
     useEffect(() => {
         dispatch(updatePosts({ more: posts?.length < 24, page: 1, pageSize: 24 }));
-    }, [dispatch, posts]);
+    }, [dispatch, posts?.length]);
 
     return (
         <div className="w-full max-w-[1192px]">

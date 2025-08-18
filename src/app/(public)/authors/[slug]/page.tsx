@@ -9,6 +9,7 @@ import { getDateSEO } from "@/utils/dayutils";
 import { getPostByAuthor } from "@/modules/pages/get-post";
 import LDJson from "./lgjson";
 import { getLang } from "@/utils/vlang";
+import { LANGE_SUPPORT } from "@/common/constant";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
     if (!slug) {
@@ -22,11 +23,18 @@ export async function generateMetadata({ params: { slug = "" } }: { params: { sl
     }
     const vlang = getLang();
 
+    const languageUrls = {};
+    LANGE_SUPPORT.forEach(e => {
+        if (e != vlang) {
+            languageUrls[e] = getLinkByLang("authors/" + slug, e);
+        }
+    });
     const metaSeo = getMetaSeo({
         title: author.displayName,
         description: author.displayName,
         image: getS3URL(author.avatarUrl || author.avatar, "128x128"),
         url: getLinkByLang("authors/" + slug, vlang),
+        languageUrls: languageUrls,
         type: "article",
         other: {
             "article:publisher": "https://www.facebook.com/congthongtinvietnam",

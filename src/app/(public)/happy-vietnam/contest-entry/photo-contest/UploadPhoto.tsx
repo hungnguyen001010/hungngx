@@ -53,7 +53,7 @@ const UploadPhoto = ({
                 context?.drawImage(image, 0, 0, targetWidth, targetHeight);
 
                 // Tải watermark sau khi ảnh chính đã sẵn sàng
-                watermark.src = getHappyStatic("images/happy-vietnam-logo.png");
+                watermark.src = getHappyStatic("images/happy-vietnam-watermark.png");
                 watermark.crossOrigin = "anonymous";
                 watermark.onload = () => {
                     const watermarkWidth = targetWidth * 0.25; // Watermark chiếm 20% chiều rộng ảnh
@@ -88,7 +88,7 @@ const UploadPhoto = ({
                                 });
                                 resolve(thumbnailFile);
                             } else {
-                                reject(new Error("Failed to create thumbnail with watermark."));
+                                reject(new Error(t("hpvn.errThumb")));
                             }
                         },
                         "image/jpeg",
@@ -98,12 +98,12 @@ const UploadPhoto = ({
 
                 watermark.onerror = error => {
                     console.log("vao day ma watermark", error);
-                    reject(new Error("Failed to load watermark image."));
+                    reject(new Error(t("hpvn.failwatermark")));
                 };
             };
 
             image.onerror = error => {
-                reject(new Error("Failed to load image."));
+                reject(new Error(t("hpvn.uploadfail")));
             };
         });
     };
@@ -118,22 +118,22 @@ const UploadPhoto = ({
                 const thumbnailFile = await generateThumbnailFromImage(file);
 
                 if (thumbnailFile == null) {
-                    message.error("file upload failed!");
-                    onError("file upload failed!");
+                    message.error(t("hpvn.uploadfail"));
+                    onError(t("hpvn.uploadfail"));
                     return;
                 }
 
                 const resourceThumbnail = await postUploadResource(happyEvent.slug, thumbnailFile, "thump");
                 if (resourceThumbnail == null) {
                     onError("Upload failed");
-                    message.error(`${file.name} file upload failed.`);
+                    message.error(`${file.name} ${t("hpvn.uploadfail")}`);
                     return;
                 }
 
                 const resource = await postUploadResource(happyEvent.slug, file, "image");
                 if (resource == null) {
                     onError("Upload failed");
-                    message.error(`${file.name} file upload failed.`);
+                    message.error(`${file.name} ${t("hpvn.uploadfail")}`);
                     return;
                 }
                 const data = [
@@ -147,29 +147,38 @@ const UploadPhoto = ({
                     onChange(data);
                 }
                 onSuccess(data, file);
-                message.success(`${file.name} file uploaded successfully.`);
+                message.success(`${file.name} ${t("hpvn.upload_success")}`);
             } catch (error) {
                 onError(error);
-                message.error(`${file.name} file upload failed.`);
+                message.error(`${file.name} ${t("hpvn.uploadfail")}`);
             }
         },
         beforeUpload: (file: File) => {
             const isImage = file.type === "image/png" || file.type === "image/jpeg" || file.type === "image/jpg" || file.type === "image/gif";
+
             if (!isImage) {
                 message.error("You can only upload PNG, JPG, JPEG, or GIF files!");
+                return false;
             }
-            const isLt10M = file.size / 1024 / 1024 < 10;
-            if (!isLt10M) {
-                message.error("Image must be smaller than 10MB!");
+
+            const sizeMB = file.size / 1024 / 1024;
+            if (sizeMB < 1) {
+                message.error(t("hpvn.limitup"));
+                return false;
             }
-            return isImage && isLt10M;
+            if (sizeMB > 10) {
+                message.error(t("hpvn.limitdown"));
+                return false;
+            }
+
+            return true;
         },
         onChange: (info: any) => {
             const { status } = info.file;
             if (status === "done") {
-                console.log(`${info.file.name} file uploaded successfully.`);
+                console.log(`${info.file.name} ${t("hpvn.upload_success")}`);
             } else if (status === "error") {
-                console.log(`${info.file.name} file upload failed.`);
+                console.log(`${info.file.name} ${t("hpvn.uploadfail")}`);
             }
         },
     };
@@ -177,7 +186,7 @@ const UploadPhoto = ({
     const handleRemoveImage = (e: React.MouseEvent) => {
         e.stopPropagation();
         onChange(null);
-        message.success("Image removed successfully.");
+        message.success(t("hpvn.delete_success"));
     };
 
     return (
@@ -212,7 +221,7 @@ const UploadPhoto = ({
                     <p className="ant-upload-text">
                         <span style={{ color: "#1890ff", cursor: "pointer" }}>{t("thaonk.upl_file")}</span> {t("thaonk.drag_drop")}
                     </p>
-                    <p className="ant-upload-hint">PNG, JPG, GIF up to 10MB</p>
+                    <p className="ant-upload-hint">{t("hpvn.input_limit")}</p>
                 </Dragger>
             )}
         </div>

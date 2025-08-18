@@ -2,11 +2,12 @@
 
 import { Form, Input } from "antd";
 import ContestEntryLayout from "@/layouts/ContestEntry";
-import UploadPhoto from "./UploadPhoto";
+
 import { useAppDispatch } from "@/store/store";
 import { useAuth } from "@/providers/auth";
 import LoadingData from "@/components/LoadingData";
 import { IHappyEventAwards, IHpvnEvent } from "@/models/hpvn";
+import UploadPhoto from "@/app/(public)/happy-vietnam/contest-entry/photo-contest/UploadPhoto";
 
 const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const { t } = useAuth();

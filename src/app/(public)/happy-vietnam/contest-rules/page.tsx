@@ -17,7 +17,7 @@ function removeInternalLinks(html: string): string {
 
 export default async function Page({ params: { slug = "" } }: { params: any }) {
     const post = await getPostBySlug("the-le-cuoc-thi-anh-video-viet-nam-hanh-phuc-happy-vietnam-2025");
-
+    console.log(post);
     return (
         <LayoutHappy>
             <div className="w-full font-merr-body-1 flex justify-center px-4">

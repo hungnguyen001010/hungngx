@@ -19,7 +19,12 @@ const { Header, Content } = Layout;
 const { Title, Paragraph, Text, Link } = Typography;
 const { Meta } = Card;
 
-const PostPage = ({ submission, contentClassName }: { submission: ISubmission; contentClassName: string }) => {
+interface Props {
+    submission: ISubmission;
+    contentClassName: string;
+    mySub?: boolean;
+}
+const PostPage = ({ submission, contentClassName, mySub = false }: Props) => {
     const dispatch = useAppDispatch();
     // const pageSize = useSelector((state: RootState) => state.happy.pageSize);
     // const search = useSelector((state: RootState) => state.happy.search);
@@ -60,9 +65,9 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
     const authorUrl = getS3URL(submission?.author?.avatarUrl);
 
     const countryMap = useMemo(() => {
-        return getCountryList(lang);
-    }, [lang]);
-
+        const list = getCountryList("en");
+        return list.map(item => (item.value === "vn" ? { ...item, label: "Việt Nam" } : item));
+    }, []);
     const getAddress = () => {
         if (!submission) {
             return "";
@@ -78,6 +83,13 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
         if (submission.commune) {
             address.push(submission.commune);
         }
+        if (submission.district) {
+            const districtName = PROVINCE_OPTIONS.flatMap(p => p.districts).find(e => e.codename === submission.district)?.name;
+            if (districtName) {
+                address.push(districtName);
+            }
+        }
+
         if (submission.province) {
             address.push(LOCATION_OPTIONS.find(e => e.value == submission.province)?.label || submission.province);
         }
@@ -91,6 +103,9 @@ const PostPage = ({ submission, contentClassName }: { submission: ISubmission; c
         <Content className={contentClassName ?? "py-4 w-[70%] m-auto"}>
             <Card hoverable>
                 <div className="">
+                    {mySub && submission?.status && (
+                        <div className={"absolute top-2 right-2 z-10 px-2 py-1 font-semibold rounded-md shadow"}>{t(`hpvn.${submission.status}`)}</div>
+                    )}
                     <Meta
                         avatar={<Avatar src={authorUrl} alt={authorUrl} className="h-14 w-14 rounded-full" />}
                         title={

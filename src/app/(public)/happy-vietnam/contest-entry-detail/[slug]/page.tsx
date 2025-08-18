@@ -3,22 +3,26 @@ import { getMetaSeo } from "@/utils/metaseo-utils";
 import LayoutHappy from "../../layout-happy";
 import ContestEntryDetail from "./ContestEntryDetail";
 import RelatedSubmissions from "./relate";
-import { getS3URL } from "@/utils/url-utils";
+import { getLinkSubmissionDetailServer, getS3URL } from "@/utils/url-utils";
 import { getSubmissionBySlug } from "@/modules/hpvn/get-hpvn";
+import { getLang } from "@/utils/vlang";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
     if (!slug) {
         return getMetaSeo();
     }
     const submission = await getSubmissionBySlug(slug);
+    const vlang = getLang();
 
     if (!submission) {
         return getMetaSeo();
     }
+
     const metaSeo = getMetaSeo({
-        title: "Tác phẩm " + submission.title + " - " + "Happy Vietnam 2025 - Vietnam.vn",
+        title: "Tác phẩm " + submission.title + " - " + submission?.event?.description + " - Vietnam.vn",
         description: submission.title,
-        image: getS3URL(submission?.data?.resources?.[0]?.thumpId),
+        url: getLinkSubmissionDetailServer(slug, vlang),
+        image: getS3URL(submission?.data?.resources?.[0]?.thumpId, "500x261"),
     });
 
     return {

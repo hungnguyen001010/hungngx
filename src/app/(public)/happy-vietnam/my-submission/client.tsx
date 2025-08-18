@@ -13,6 +13,7 @@ import { LOCATION_OPTIONS } from "@/common/options";
 import EmptyData from "@/components/EmptyData";
 import { useAuth } from "@/providers/auth";
 import { IHpvnEvent } from "@/models/hpvn";
+import { getLangClient } from "@/utils/vlang-client";
 
 const { Option } = Select;
 
@@ -37,7 +38,7 @@ const filterGroupOptions = [
         ],
     },
 ];
-const VoteSubmission = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
+const VoteSubmission = ({ happyEvent, profileId }: { happyEvent: IHpvnEvent; profileId: number }) => {
     const dispatch = useAppDispatch();
     const submissions = useSelector((state: RootState) => state.happy.submissions);
     const page = useSelector((state: RootState) => state.happy.page);
@@ -49,7 +50,7 @@ const VoteSubmission = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const loading = status == "init" || status == "loading";
 
     const handleFetchMoreItem = () => {
-        dispatch(fetchSubmissionsAsync({ search: { ...search, eventId: happyEvent.eventId }, page: page, pageSize, more: true }));
+        dispatch(fetchSubmissionsAsync({ search: { ...search, eventId: happyEvent.eventId, authorId: profileId }, page: page, pageSize, more: true }));
     };
 
     if (!loading && !submissions) {
@@ -63,7 +64,9 @@ const VoteSubmission = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     return (
         <React.Fragment>
             {submissions.map((submission, idx) => {
-                return <PostPage key={submission.submissionId} contentClassName="p-4 happy-vote-content m-auto" submission={submission}></PostPage>;
+                return (
+                    <PostPage key={submission.submissionId} contentClassName="p-4 happy-vote-content m-auto" submission={submission} mySub={true}></PostPage>
+                );
             })}
             {loading && (
                 <div className="w-full h-[200px]">
@@ -85,7 +88,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const search = useSelector((state: RootState) => state.happy.search);
     const searchStatus = useSelector((state: RootState) => state.happy.searchStatus);
     const [text, setText] = useState<string>("");
-    const { statusUser, t, profile, useActionPermisson, isMobile } = useAuth();
+    const { statusUser, t, profile, useActionPermisson, isMobile, lang } = useAuth();
 
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {
@@ -98,7 +101,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                 dispatch(fetchSubmissionsAsync({ search: { ...search, eventId: "", authorId: profile.userId + "" }, page: 0, pageSize: 6, more: false }));
             }
         }
-    }, [statusUser, search, searchStatus, profile, dispatch]);
+    }, [statusUser, search, searchStatus, profile, dispatch, lang]);
 
     const handleFindText = () => {
         dispatch(reSetSubmissions({ ...search, text: text }));
@@ -135,19 +138,16 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                     <div className="flex justify-center items-center h-10 gap-2">
                         <div className="w-full flex justify-center items-center">
                             <Select
+                                showSearch
                                 defaultValue=""
                                 className="flex grid-rows-1 h-10"
                                 dropdownStyle={{ minWidth: "200px" }}
                                 value={search.location}
                                 onChange={e => dispatch(reSetSubmissions({ ...search, location: e }))}
-                                labelRender={props => {
-                                    const { label, value } = props;
-                                    if (value) {
-                                        return label;
-                                    }
-                                    return <span>{t("thaonk.province")}</span>;
-                                }}
-                                menuItemSelectedIcon={<CheckOutlined />} // C
+                                labelRender={({ label, value }) => (value ? label : <span>{t("thaonk.province")}</span>)}
+                                optionFilterProp="children"
+                                filterOption={(input, option) => (option?.children as unknown as string).toLowerCase().includes(input.toLowerCase())}
+                                menuItemSelectedIcon={<CheckOutlined />}
                             >
                                 {LOCATION_OPTIONS.map(option => (
                                     <Option key={option.value} value={option.value}>
@@ -179,7 +179,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                                     }}
                                 >
                                     <FilterOutlined />
-                                    {!isMobile && <span>Sắp xếp</span>}
+                                    {!isMobile && <span>{t("share.sort")}</span>}
                                 </div>
                             )} // Ghi đè label thành "Sắp xếp"
                             dropdownRender={menu => <React.Fragment>{menu}</React.Fragment>}
@@ -213,7 +213,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                     </Radio.Group>
                 </div>
             </div>
-            <VoteSubmission happyEvent={happyEvent} />
+            <VoteSubmission happyEvent={happyEvent} profileId={profile?.userId} />
         </div>
     );
 };

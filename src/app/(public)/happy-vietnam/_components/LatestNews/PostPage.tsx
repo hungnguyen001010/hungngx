@@ -13,6 +13,8 @@ import { RootState, useAppDispatch } from "@/store/store";
 import PostComment from "@/components/PostComment/PostComment";
 import { IComment } from "@/models/comment";
 import { useSelector } from "react-redux";
+import { MAP_WEB_DOMAIN } from "@/common/constant";
+import { PROVINCE_OPTIONS } from "@/common/location";
 
 const { Header, Content } = Layout;
 const { Title, Paragraph, Text, Link } = Typography;
@@ -27,7 +29,7 @@ const PostPage = (props: IPostPage) => {
     const dispatch = useAppDispatch();
     const submission = props.submission;
     const comments = props.comments;
-    const { profile, usePopupShareLink, t, lang } = useAuth();
+    const { profile, usePopupShareLink, t, lang, getLink } = useAuth();
     const records = useSelector((state: RootState) => state.comment.records);
     const commentCount = records[submission?.submissionId]?.commentCounter || 0;
 
@@ -45,7 +47,8 @@ const PostPage = (props: IPostPage) => {
         dispatch(postShareLinkSubmissionAsync({ id: submission?.submissionId }));
         usePopupShareLink(linkDetail, submission?.event?.name ? ["HappyVietnam" + submission?.event?.name] : []);
     };
-    const linkDetail = getLinkSubmissionDetail(submission?.submissionId);
+
+    const linkDetail = getLink(MAP_WEB_DOMAIN.SUBMISSION, submission?.submissionId, "_blank");
 
     const copyLink = (url: string) => {
         message.success("Copy thành công");
@@ -58,8 +61,9 @@ const PostPage = (props: IPostPage) => {
     const authorUrl = getS3URL(submission?.author?.avatarUrl);
 
     const countryMap = useMemo(() => {
-        return getCountryList(lang);
-    }, [lang]);
+        const list = getCountryList("en");
+        return list.map(item => (item.value === "vn" ? { ...item, label: "Việt Nam" } : item));
+    }, []);
 
     const getAddress = () => {
         if (!submission) {
@@ -75,6 +79,12 @@ const PostPage = (props: IPostPage) => {
         }
         if (submission.commune) {
             address.push(submission.commune);
+        }
+        if (submission.district) {
+            const districtName = PROVINCE_OPTIONS.flatMap(p => p.districts).find(e => e.codename === submission.district)?.name;
+            if (districtName) {
+                address.push(districtName);
+            }
         }
         if (submission.province) {
             address.push(LOCATION_OPTIONS.find(e => e.value == submission.province)?.label || submission.province);
@@ -161,12 +171,12 @@ const PostPage = (props: IPostPage) => {
                         </Col>
                         <Col>
                             <Button icon={<CommentOutlined />} type="text">
-                                {commentCount} Bình luận
+                                {commentCount} {t("thaonk.comment")}
                             </Button>
                         </Col>
                         <Col>
                             <Button icon={<ShareAltOutlined />} type="text" onClick={() => handleShareLinkClick(linkDetail)}>
-                                {submission.sharedCounter || 0} Chia sẻ
+                                {submission.sharedCounter || 0} {t("share.share")}
                             </Button>
                         </Col>
                     </Row>

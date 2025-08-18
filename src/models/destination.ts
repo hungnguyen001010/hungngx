@@ -17,3 +17,10 @@ export interface IDestination {
     category: ICategory;
     listGroupCategory?: IGroupCategory[];
 }
+
+export interface IDestinationInfoItem {
+    icon: React.ReactNode;
+    label: string;
+    value: string;
+    hasDetail?: boolean;
+}
