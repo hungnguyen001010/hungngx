@@ -24,11 +24,11 @@ const LocalDestination: React.FC = () => {
     const { t } = useAuth();
 
     const handleFetchMoreItem = () => {
-        dispatch(fetchPostsByCategoryIdExtraAsync({ categoryId: "8f5303a8073b467786b98979a699e512", type: 1, page: page, pageSize, more: true }));
+        dispatch(fetchPostsByCategoryIdExtraAsync({ categoryId: "8f5303a8073b467786b98979a699e512", type: 1, page: page + 1, pageSize, more: true, child: 1 }));
     };
 
     useEffect(() => {
-        dispatch(fetchPostsByCategoryIdExtraAsync({ categoryId: "8f5303a8073b467786b98979a699e512", type: 1, page: 0, pageSize: 12, more: false }));
+        dispatch(fetchPostsByCategoryIdExtraAsync({ categoryId: "8f5303a8073b467786b98979a699e512", type: 1, page: 0, pageSize: 12, more: false, child: 1 }));
     }, [dispatch]);
 
     if (status === "loading" || status === "init") {

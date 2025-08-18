@@ -9,7 +9,7 @@ import { SectionCard3 } from "../../_components/client/SectionCard3";
 import { RootState, useAppDispatch } from "@/store/store";
 import { useSelector } from "react-redux";
 import { useAuth } from "@/providers/auth";
-import { fetchEventsByAuthorAsync, fetchEventsByDestinationAsync, fetchMoreEventsByDestinationAsync } from "@/action/eventAuthorSlice";
+import { fetchEventsByDestinationAsync, fetchMoreEventsByDestinationAsync } from "@/action/eventAuthorSlice";
 import { Button, Modal } from "antd";
 import { IEvent } from "@/models/event";
 import { IStatus } from "@/models/types";
@@ -78,7 +78,7 @@ export const SectionInfo = ({ info }: { info: SectionInfo }) => {
                         </div>
                     }
                     open={open}
-                    onClose={handleClose}
+                    centered
                     onCancel={handleClose}
                     footer={null}
                 >
@@ -89,22 +89,15 @@ export const SectionInfo = ({ info }: { info: SectionInfo }) => {
     );
 };
 
-export const StatisticInfo = ({ info }) => {
-    const { t, isMobile } = useAuth();
-    const [open, setOpen] = useState<boolean>(false);
-    const handleClose = () => {
-        setOpen(false);
-    };
-
-    return (
-        <div className={`flex flex-col w-full min-h-[120px] max-w-[320px] ${isMobile ? "flex-center" : ""}`}>
-            <div className="text-blue-900 finter-700-title">{info.value}</div>
-            <div className="mt-1 finter-h1 text-gray-500">{info.description}</div>
-        </div>
-    );
-};
-
-const ClientCommopment = ({ destination, category, listGroupCategory }: { destination: IAuthor; category: ICategory; listGroupCategory: IGroupCategory[] }) => {
+const DestinationDetail = ({
+    destination,
+    category,
+    listGroupCategory,
+}: {
+    destination: IAuthor;
+    category: ICategory;
+    listGroupCategory: IGroupCategory[];
+}) => {
     const dispatch = useAppDispatch();
     const { relations, status: statusRelationAuthor } = useSelector((state: RootState) => state.relation);
     const { events, status: statusEventAuthor, page, statusMore, more } = useSelector((state: RootState) => state.eventAuthor);
@@ -119,7 +112,7 @@ const ClientCommopment = ({ destination, category, listGroupCategory }: { destin
         dispatch(fetchMoreEventsByDestinationAsync({ location: destination?.slug, page: page, pageSize: 6 }));
     };
 
-    const customOrder = ["destination-tin-tuc", "thoi-su-dia-phuong", "kinh-te-dia-phuong", "van-hoa-dia-phuong", "du-lich-dia-phuong", "san-pham-dia-phuong"];
+    const customOrder = ["thoi-su-dia-phuong", "kinh-te-dia-phuong", "van-hoa-dia-phuong", "du-lich-dia-phuong", "san-pham-dia-phuong"];
     const orderMap = new Map(customOrder.map((slug, index) => [slug, index]));
 
     const sectionData: SectionInfo[] = [
@@ -174,46 +167,19 @@ const ClientCommopment = ({ destination, category, listGroupCategory }: { destin
         },
     ];
 
-    const statisticsData = {
-        items: [
-            {
-                value: destination?.info?.parindex,
-                description: "Chỉ số cc hành chính - PAR Index",
-            },
-            {
-                value: destination?.info?.pci,
-                description: "Chỉ số năng lực cạnh tranh cấp tỉnh - PCI",
-            },
-            {
-                value: destination?.info?.papi,
-                description: "Chỉ số hiệu quả quản trị và hc công - PAPI",
-            },
-            {
-                value: destination?.info?.pii,
-                description: "Chỉ số đổi mới sáng tạo - PII",
-            },
-            {
-                value: destination?.info?.dti,
-                description: "BCS đánh giá, xếp hạng mức độ CĐS (DTI)",
-            },
-        ],
-    };
-
     return (
         <div className="flex-col w-full flex-center">
-            {(destination?.slug == "nghe-an" ) && (
-                <BannerHappyNgheAn />
-            )}
+            {destination?.slug == "nghe-an" && <BannerHappyNgheAn />}
             <div className={`relative w-full max-w-[1192px] px-11 ${isMobile ? "pt-6" : "pt-20"} pb-20`}>
                 <div className="absolute inset-0 bg-[url('/assets/images/destination-info.png')] bg-cover bg-center opacity-10" style={{ zIndex: -1 }}></div>
-                
+
                 <div className={`grid grid-cols-1 md:grid-cols-3 gap-10 mt-4`}>
                     {sectionData.map((info, idx) => {
                         return <SectionInfo key={idx} info={info} />;
                     })}
                 </div>
             </div>
-            
+
             <div className="w-full max-w-[1192px] px-4">
                 {listGroupCategory?.map((groupCategory, idx) => (
                     <DestinationGallerySlide
@@ -236,16 +202,7 @@ const ClientCommopment = ({ destination, category, listGroupCategory }: { destin
                     />
                 ))}
             </div>
-            {/* <div className={`relative w-full max-w-[1192px] px-11 bg-[#F9FAFB] ${isMobile ? "pt-6" : "pt-20"} pb-20`}>
-                <div className={`grid grid-cols-1 md:grid-cols-3 gap-10 mt-4`}>
-                    <div className={`flex flex-col w-full min-h-[120px] max-w-[320px] ${isMobile ? "flex-center" : ""}`}>
-                        <div className="text-blue-900 font-merr-h1">Đánh giá xếp hạng (2023)</div>
-                    </div>
-                    {statisticsData.items.map((info, idx) => {
-                        return <StatisticInfo key={idx} info={info} />;
-                    })}
-                </div>
-            </div> */}
+
             <div className="w-full max-w-[1192px] px-4">
                 <span className="text-blue-900 font-merr-slice">Sự kiện địa phương</span>
                 <ShowDetailEvent events={events} status={statusEventAuthor} />
@@ -265,4 +222,4 @@ const ClientCommopment = ({ destination, category, listGroupCategory }: { destin
     );
 };
 
-export default ClientCommopment;
+export default DestinationDetail;

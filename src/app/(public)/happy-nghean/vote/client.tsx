@@ -42,20 +42,20 @@ const filterGroupOptions = [
         ],
     },
 ];
-const VoteSubmission = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
+const VoteSubmission = ({ happyEvent, pageType }: { happyEvent: IHpvnEvent; pageType?: string }) => {
     const dispatch = useAppDispatch();
     const submissions = useSelector((state: RootState) => state.happy.submissions);
-    const pageSize = useSelector((state: RootState) => state.happy.pageSize);
-    const total = useSelector((state: RootState) => state.happy.total);
+    const page = useSelector((state: RootState) => state.happy.page);
     const more = useSelector((state: RootState) => state.happy.more);
     const search = useSelector((state: RootState) => state.happy.search);
     const status = useSelector((state: RootState) => state.happy.status);
-    const nextPage = Math.floor(total / 6);
     const { t } = useAuth();
     const loading = status == "init" || status == "loading";
 
     const handleFetchMoreItem = () => {
-        dispatch(fetchSubmissionsAsync({ search: { ...search, eventId: happyEvent.eventId }, page: nextPage, pageSize, more: true }));
+        dispatch(
+            fetchSubmissionsAsync({ search: { ...search, eventId: happyEvent.eventId, location: "nghe-an", type: pageType }, page, pageSize: 18, more: true }),
+        );
     };
 
     if (!loading && !submissions) {
@@ -90,7 +90,7 @@ const ClientCommopment = ({ happyEvent, pageType }: { happyEvent: IHpvnEvent; pa
     const pageSize = useSelector((state: RootState) => state.happy.pageSize);
     const search = useSelector((state: RootState) => state.happy.search);
     const [text, setText] = useState<string>("");
-    const { statusUser, t, isMobile } = useAuth();
+    const { statusUser, t, isMobile, lang } = useAuth();
     const router = useRouter();
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {
@@ -99,6 +99,7 @@ const ClientCommopment = ({ happyEvent, pageType }: { happyEvent: IHpvnEvent; pa
         const searchParams = {
             ...search,
             location: "nghe-an",
+            authorId: "",
             eventId: happyEvent.eventId,
             type: pageType || search.type || "PHOTO",
         };
@@ -111,16 +112,16 @@ const ClientCommopment = ({ happyEvent, pageType }: { happyEvent: IHpvnEvent; pa
 
     const handleTypeChange = (type: string) => {
         const currentHash = window.location.hash || `#${happyEvent.slug}`;
-
+        const langPrefix = lang === "vi" ? "" : `/${lang}`;
         switch (type) {
             case "VIDEO":
-                router.push(`/happy-nghean/vote/video${currentHash}`);
+                router.push(`${langPrefix}/happy-nghean/vote/video${currentHash}`);
                 break;
             case "PHOTO_ALBUM":
-                router.push(`/happy-nghean/vote/album${currentHash}`);
+                router.push(`${langPrefix}/happy-nghean/vote/album${currentHash}`);
                 break;
             default:
-                router.push(`/happy-nghean/vote${currentHash}`);
+                router.push(`${langPrefix}/happy-nghean/vote${currentHash}`);
         }
     };
 
@@ -180,7 +181,7 @@ const ClientCommopment = ({ happyEvent, pageType }: { happyEvent: IHpvnEvent; pa
                                     }}
                                 >
                                     <FilterOutlined />
-                                    {!isMobile && <span>Sắp xếp</span>}
+                                    {!isMobile && <span>{t("share.sort")}</span>}
                                 </div>
                             )} // Ghi đè label thành "Sắp xếp"
                             dropdownRender={menu => <React.Fragment>{menu}</React.Fragment>}
@@ -208,14 +209,13 @@ const ClientCommopment = ({ happyEvent, pageType }: { happyEvent: IHpvnEvent; pa
                         <Radio.Button onClick={() => handleTypeChange("PHOTO_ALBUM")} value="PHOTO_ALBUM">
                             {t("share.photo_album")}
                         </Radio.Button>
-
                         <Radio.Button onClick={() => handleTypeChange("VIDEO")} value="VIDEO">
                             Video
                         </Radio.Button>
                     </Radio.Group>
                 </div>
             </div>
-            <VoteSubmission happyEvent={happyEvent} />
+            <VoteSubmission happyEvent={happyEvent} pageType={pageType} />
         </div>
     );
 };

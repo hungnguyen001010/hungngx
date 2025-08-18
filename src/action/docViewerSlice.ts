@@ -4,15 +4,15 @@ import { getEventsByDate } from "@/modules/events/get-event-client";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
 interface DocState {
-    url: string
-    name: string
-    error: string
-    type: string
-    contentType: string
-    loading: boolean
-    open: boolean
-    search: string
-    category: string
+    url: string;
+    name: string;
+    error: string;
+    type: string;
+    contentType: string;
+    loading: boolean;
+    open: boolean;
+    search: string;
+    category: string;
 }
 
 const initialState: DocState = {
@@ -32,15 +32,13 @@ const docViewerSlice = createSlice({
     initialState,
     reducers: {
         openDoc: (state, action) => {
-            let url = action.payload?.url
+            const url = action.payload?.url;
             if (action.payload?.type?.includes("pdf")) {
-                url = "https://archive.vietnam.vn/wp-viewer-pdf.php?url=" + encodeURIComponent(url);
                 state.type = "PDF";
             } else {
-                url = "https://view.officeapps.live.com/op/embed.aspx?src=" + encodeURIComponent(url);
                 state.type = "DOCX";
             }
-            state.url = url;
+            state.url = `https://docs.google.com/gview?url=${encodeURIComponent(url)}&embedded=true`;
             state.name = action.payload?.name;
             state.contentType = action.payload?.type;
             // state.loading = true;
@@ -51,7 +49,7 @@ const docViewerSlice = createSlice({
                 state.loading = false;
             }
         },
-        closeDoc: (state) => {
+        closeDoc: state => {
             state.url = "";
             state.name = "";
             state.open = false;
@@ -59,11 +57,9 @@ const docViewerSlice = createSlice({
         changeSearch: (state, action) => {
             state.category = action.payload.category;
             state.search = action.payload.search;
-        }
+        },
     },
-    extraReducers: builder => {
-
-    },
+    extraReducers: builder => {},
 });
 
 export const { openDoc, doneDoc, closeDoc, changeSearch } = docViewerSlice.actions;

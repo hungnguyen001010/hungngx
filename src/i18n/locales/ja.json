@@ -326,7 +326,20 @@
         "news": "ニュース",
         "tlct": "コンテスト部門",
         "search": "検索...",
-        "contest": "コンテスト"
+        "contest": "コンテスト",
+        "guide": "コンテストガイドライン",
+        "input_limit": "PNG、JPG、GIF ファイル（1MB〜10MB）",
+        "limitup": "画像は1MBより大きくする必要があります",
+        "limitdown": "画像は10MBより小さくする必要があります",
+        "errThumb": "ウォーターマーク付きのサムネイルを作成できませんでした",
+        "failwatermark": "ウォーターマークの更新に失敗しました",
+        "uploadfail": "アップロードに失敗しました",
+        "upload_success": "アップロード成功",
+        "delete_success": "削除成功",
+        "please_upload": "まず画像をアップロードしてください",
+        "WAITING": "承認待ち",
+        "REJECT": "却下",
+        "PUBLISHED": "承認済み"
     },
     "thaonk": {
         "comment": "コメント",
@@ -438,7 +451,17 @@
         "ev_calendar": "イベントカレンダー",
         "coop_intro": "一村一品 (OCOP) - 地域の特産品を世界市場へ。ベトナムの特産品を国内外の友人に紹介！",
         "coop_contact": "OCOP製品をVietnam.vnで宣伝したい場合は、お問い合わせください",
-        "data_intro": "文書を検索してダウンロードするには、検索ボックスにキーワードを入力してください。その後、文書名をクリックして直接閲覧するか、ダウンロードアイコンを選択してデバイスに保存してください。"
+        "data_intro": "文書を検索してダウンロードするには、検索ボックスにキーワードを入力してください。その後、文書名をクリックして直接閲覧するか、ダウンロードアイコンを選択してデバイスに保存してください。",
+        "province": "都道府県 / 市",
+        "commune": "町 / 区",
+        "country": "国",
+        "select_country": "国を選択してください",
+        "select_province": "都道府県 / 市を選択してください",
+        "select_commune": "町 / 区を選択してください",
+        "select_upload": "アップロードするコンテンツを選択してください",
+        "upload_success": "送信に成功しました",
+        "upload_error": "送信中にエラーが発生しました！",
+        "album_error_at_least": "カバー写真と少なくとも1枚の応募写真が必要です"
     },
     "new": {
         "same_category": "同じカテゴリー",

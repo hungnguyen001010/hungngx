@@ -37,6 +37,7 @@ export interface IHpvnEventDT {
     running: boolean;
     tsStart: number;
     tsEnd: number;
+    description: string;
     categoryId: string;
 }
 
@@ -53,6 +54,7 @@ export interface ISubmission {
     orgType: string;
     data: ISubmissionData;
     tsPublished: number;
+    tsUpdated: number;
     author: IAuthor;
     content: string;
     voted: boolean;
@@ -61,6 +63,7 @@ export interface ISubmission {
     voteCounter: number;
     commentCounter: number;
     sharedCounter: number;
+    status?: "WAITING" | "PUBLISHED" | "REJECT";
 }
 
 export interface ISubmissionAdd {

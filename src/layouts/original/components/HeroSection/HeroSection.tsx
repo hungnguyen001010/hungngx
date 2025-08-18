@@ -33,6 +33,7 @@ const HeroSection = ({ posts, lazy = false }: { posts: IPost[]; lazy?: boolean }
                                 src={getS3URL(post.thumbUrl, isMobile ? "382x610" : "1200x675")}
                                 alt={post.title}
                                 className="w-full h-hero object-cover"
+                                fetchPriority="high"
                             />
                         </a>
                         <div className="absolute bottom-0 left-0 right-0 bg-opacity-50 text-white text-center py-4">

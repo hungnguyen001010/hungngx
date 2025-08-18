@@ -12,14 +12,14 @@ export const BannerHappy = () => {
     if (isMobile) {
         return (
             <section className="container mx-auto p-4">
-                <img className="cursor-pointer" src={getStatic("/images/banner-happy-mobile.png")} alt="banner-happy" onClick={handleJoin} />
+                <img className="cursor-pointer" src={getStatic("/images/banner-happy-mobile.png")} alt="banner-happy" onClick={handleJoin} loading="lazy" />
             </section>
         );
     }
 
     return (
         <section className="container mx-auto p-4">
-            <img className="cursor-pointer w-full" src={getStatic("/images/banner-happy-desktop.png")} alt="banner-happy" onClick={handleJoin} />
+            <img className="cursor-pointer w-full" src={getStatic("/images/banner-happy-desktop.png")} alt="banner-happy" onClick={handleJoin} loading="lazy" />
         </section>
     );
 };
@@ -32,7 +32,7 @@ export const BannerHappyNgheAn = () => {
 
     return (
         <section className="container mx-auto p-4">
-            <img className="cursor-pointer w-full" src={getStatic("/images/banner-happy-nghean.png")} alt="banner-happy" onClick={handleJoin} />
+            <img className="cursor-pointer w-full" src={getStatic("/images/banner-happy-nghean.png")} alt="banner-happy" onClick={handleJoin} loading="lazy" />
         </section>
     );
 };

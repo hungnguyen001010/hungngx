@@ -5,6 +5,8 @@ export const LANG_COOKIE_NAME = "vLang";
 export const DEFAULT_LANG = "vi";
 export const DEFAULT_REVALIDATE = 300;
 
+export const LANGE_SUPPORT = ["vi", "en", "ar", "de", "es", "fr", "ja", "km", "ko", "ru", "th"];
+
 export const PUBLIC_DOMAIN = process.env.NEXT_PUBLIC_WEB_DOMAIN || "https://www.vietnam.vn";
 
 export const PUBLIC_DOMAIN_WEB: string = process.env.NEXT_PUBLIC_WEB_DOMAIN || "https://www.vietnam.vn";

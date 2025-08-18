@@ -17,6 +17,7 @@ import { Button, Col, Row, Tooltip, Typography } from "antd";
 import PostComment from "@/components/PostComment/PostComment";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { CommentOutlined, LikeOutlined, ShareAltOutlined } from "@ant-design/icons";
+import { PROVINCE_OPTIONS } from "@/common/location";
 const { Title, Paragraph, Text, Link } = Typography;
 
 const AuthorPost = ({ submission }: { submission: ISubmission }) => {
@@ -123,8 +124,9 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
     const linkDetail = getLink(MAP_WEB_DOMAIN.SUBMISSION, submission?.submissionId, "_blank");
 
     const countryMap = useMemo(() => {
-        return getCountryList(lang);
-    }, [lang]);
+        const list = getCountryList("en");
+        return list.map(item => (item.value === "vn" ? { ...item, label: "Việt Nam" } : item));
+    }, []);
 
     const getAddress = () => {
         if (!submission) {
@@ -140,6 +142,12 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
         }
         if (submission.commune) {
             address.push(submission.commune);
+        }
+        if (submission.district) {
+            const districtName = PROVINCE_OPTIONS.flatMap(p => p.districts).find(e => e.codename === submission.district)?.name;
+            if (districtName) {
+                address.push(districtName);
+            }
         }
         if (submission.province) {
             address.push(LOCATION_OPTIONS.find(e => e.value == submission.province)?.label || submission.province);

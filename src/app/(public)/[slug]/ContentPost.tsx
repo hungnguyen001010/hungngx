@@ -25,7 +25,7 @@ const ContentPost = ({ postDetail }: { postDetail: IPostDetail }) => {
 
     const { statusUser, profile, useActionPermisson, getLink } = useAuth();
 
-    const link = getLink(MAP_WEB_DOMAIN.POST, postDetail?.slug, '_blank');
+    const link = getLink(MAP_WEB_DOMAIN.POST, postDetail?.slug, "_blank");
 
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {
@@ -42,12 +42,12 @@ const ContentPost = ({ postDetail }: { postDetail: IPostDetail }) => {
                 <div
                     className={`ql-editor text-content content-auth-${postDetail?.author?.slug}`}
                     dangerouslySetInnerHTML={{
-                        __html: postDetail.layout.content
-                        .replaceAll("https://www.vietnam.vn/wp-content/", "https://cdn.vietnam.vn/wp-content/")
-                        .replace(/\[ad_\d+\]/g, "")
-                        .replace(/\[videopack id=".*?"](.+?)\[\/videopack]/g, (match, videoUrl) => {
-                            return `<video src="${videoUrl.trim()}" controls></video>`;
-                        }),
+                        __html: postDetail?.layout?.content
+                            ?.replaceAll("https://www.vietnam.vn/wp-content/", "https://cdn.vietnam.vn/wp-content/")
+                            .replace(/\[ad_\d+\]/g, "")
+                            .replace(/\[videopack id=".*?"](.+?)\[\/videopack]/g, (match, videoUrl) => {
+                                return `<video src="${videoUrl.trim()}" controls></video>`;
+                            }),
                     }}
                 ></div>
             </div>
