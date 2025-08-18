@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Dropdown } from "antd";
+import { Dropdown, Image } from "antd";
 import { DownOutlined } from "@ant-design/icons";
 import { useRouter } from "next/navigation";
 import { IMenu } from "@/app/interfaces/types";
@@ -17,6 +17,25 @@ const LinkTitle = (props: LinkTitleProps) => {
     const active = props.active;
     const children = props.children;
     return <li className={`flex items-center gap-1 cursor-pointer ${active ? "font-bold border-b" : "text-gray-500"}`}>{children}</li>;
+};
+
+const renderLabel = (label?: React.ReactNode) => {
+    const { getStatic } = useAuth();
+    if (typeof label === "string" && label.startsWith("https://")) {
+        return (
+            <img
+                src={getStatic(label)}
+                alt=""
+                style={{
+                    height: "48px",
+                    width: "auto",
+                    minWidth: "48px",
+                    objectFit: "contain",
+                }}
+            />
+        );
+    }
+    return <span className="align-middle">{label}</span>;
 };
 
 export function NestedMenu({ item }: { item: IMenu }) {
@@ -55,13 +74,13 @@ export function NestedMenu({ item }: { item: IMenu }) {
     if (!item.children || item.children.length == 0) {
         return (
             <a
-                className={`pb-4 flex items-center cursor-pointer text-menu ${item.active ? "border-active" : ""}`}
+                className={`pb-1 flex items-center cursor-pointer text-menu ${item.active ? "border-active" : ""}`}
                 onClick={e => {
                     e.preventDefault();
                     handleClick(item);
                 }}
             >
-                <div className={`cursor-pointer text-menu ${item.active ? "menu-active" : ""} `}>{item.label}</div>
+                <div className={`cursor-pointer text-menu ${item.active ? "menu-active" : ""} `}>{renderLabel(item.label)}</div>
             </a>
         );
     }
@@ -77,7 +96,7 @@ export function NestedMenu({ item }: { item: IMenu }) {
             onOpenChange={handleOpenChange}
             open={open}
         >
-            <a className={`pb-4 flex items-center cursor-pointer text-menu ${item.active ? "border-active" : ""}`} onClick={e => e.preventDefault()}>
+            <a className={`pb-1 flex items-center cursor-pointer text-menu ${item.active ? "border-active" : ""}`} onClick={e => e.preventDefault()}>
                 <div
                     className={`cursor-pointer mr-2 text-menu ${item.active ? "menu-active" : ""}`}
                     onClick={e => {
@@ -85,7 +104,7 @@ export function NestedMenu({ item }: { item: IMenu }) {
                         handleClick(item);
                     }}
                 >
-                    {item.label}
+                    {renderLabel(item.label)}
                 </div>
                 <DownOutlined style={{ color: "#808080" }} />
             </a>
