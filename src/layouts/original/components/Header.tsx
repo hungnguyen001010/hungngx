@@ -149,9 +149,8 @@ const Header = ({ vLang }: { vLang: string }) => {
 
     const { isMobile, useOpen, gotoHome, getLink } = useAuth();
 
-    const router = useRouter();
     const pathname = usePathname();
-
+    const is29 = pathname === "/ky-niem-80-nam-cach-mang-thang-8-va-quoc-khanh-2-9";
     const toggleDropdown = () => {
         setDropdownOpen(!dropdownOpen);
     };

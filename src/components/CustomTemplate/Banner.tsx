@@ -11,7 +11,16 @@ interface Props {
 }
 
 export const BannerTop = ({ category, imgDesk, imgMb }: Props) => {
-    const { getStatic, isMobile } = useAuth();
+    const { getStatic, isMobile, lang } = useAuth();
+    const renderTitle = (label: string, lang: string) => {
+        if (lang === "vi") {
+            const parts = label.match(/(Kỷ niệm 80 năm)(.*Cách mạng Tháng 8)(.*Quốc khánh 2\/9)/)?.slice(1);
+            if (parts) {
+                return parts.map((line, i) => <div key={i}>{line.trim()}</div>);
+            }
+        }
+        return label;
+    };
 
     if (isMobile)
         return (
@@ -20,7 +29,9 @@ export const BannerTop = ({ category, imgDesk, imgMb }: Props) => {
                     <Image src={getStatic(imgMb)} alt={category?.slug} fill style={{ objectFit: "cover" }} priority />
                 </div>
                 <div className="text-center px-4 py-6">
-                    <h1 className="mt-5 text-center text-[#142A6C] font-merriweather text-3xl leading-[49.5px] font-bold">{category?.label}</h1>
+                    <h1 className="mt-5 text-center text-[#142A6C] font-merriweather text-3xl leading-[49.5px] font-bold">
+                        {category?.label && renderTitle(category.label, lang)}
+                    </h1>
                     <h2 className="text-center font-merr-body-1 cinfo px-4 md:px-20 lg:px-60 pb-10 md:pb-14">{category?.description}</h2>
                 </div>
             </div>
@@ -43,12 +54,12 @@ export const BannerTop = ({ category, imgDesk, imgMb }: Props) => {
 
 export const BannerBottom = ({ img }: { img: string }) => {
     const { getStatic, isMobile } = useAuth();
-    const height = isMobile ? 160 : 280;
+    const height = isMobile ? 100 : 280;
 
     return (
         <div className="w-full ">
             <div className="relative w-full" style={{ height }}>
-                <Image src={getStatic(img)} alt="" fill priority={false} />
+                <Image src={getStatic(img)} alt="" fill priority={false} className="object-contain" />
             </div>
         </div>
     );

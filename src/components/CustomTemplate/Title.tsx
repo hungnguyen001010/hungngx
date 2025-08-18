@@ -8,10 +8,10 @@ interface Props {
     titleBg: string;
 }
 const TitleCustom = ({ category, titleBg }: Props) => {
-    const { getStatic } = useAuth();
+    const { getStatic, isMobile } = useAuth();
     return (
         <h2
-            className="font-merr-title mb-4 pl-12 h-10 flex items-center"
+            className={`font-merr-title mb-4 pl-12 flex items-center ${isMobile ? "h-14" : "h-10"}`}
             style={{
                 backgroundImage: "url('" + getStatic(titleBg) + "')",
                 backgroundRepeat: "no-repeat",
