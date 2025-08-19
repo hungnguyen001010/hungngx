@@ -216,15 +216,15 @@ const Header = ({ vLang }: { vLang: string }) => {
                     </div>
                     <div className="flex items-center gap-4 py-4">
                         <div className="flex-center w-10 h-10">
-                            <MagnifyingGlassIcon className="h-[28px] w-[28px] text-[#0B0C0D]" onClick={() => handleOnClick()} />
+                            <MagnifyingGlassIcon className="h-[28px] w-[28px]  text-white" onClick={() => handleOnClick()} />
                         </div>
                         <div className="flex-grow-1 min-w-14">
                             <button onClick={toggleDropdown} className="py-2 rounded flex items-center gap-1 h-10 justify-between">
-                                <span className="flex-center gap-2 font-inter-body-small">
+                                <span className="flex-center gap-2 font-inter-body-small  text-white">
                                     {selectedOption.icon}
                                     {selectedOption.textMB}
                                 </span>
-                                <ChevronDownIcon className="h-4 w-4" />
+                                <ChevronDownIcon className="h-4 w-4  text-white" />
                             </button>
                             {dropdownOpen && (
                                 <div
