@@ -53,14 +53,11 @@ export const BannerTop = ({ category, imgDesk, imgMb }: Props) => {
 };
 
 export const BannerBottom = ({ img }: { img: string }) => {
-    const { getStatic, isMobile } = useAuth();
-    const height = isMobile ? 100 : 280;
+    const { getStatic } = useAuth();
 
     return (
-        <div className="w-full ">
-            <div className="relative w-full" style={{ height }}>
-                <Image src={getStatic(img)} alt="" fill priority={false} className="object-contain" />
-            </div>
+        <div className="w-full">
+            <Image src={getStatic(img)} alt="" width={1920} height={0} priority={false} className="w-full h-auto" />
         </div>
     );
 };
