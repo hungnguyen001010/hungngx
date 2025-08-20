@@ -37,7 +37,7 @@ const LDJson = ({ destination }: { destination: IAuthor }) => {
                 "@type": "ListItem",
             },
             {
-                position: 1,
+                position: 2,
                 item: {
                     name: destination.displayName,
                     "@id": getLink(MAP_WEB_DOMAIN.VIETNAM, "/destination/" + destination.slug, "_blank"),

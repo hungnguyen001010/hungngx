@@ -33,7 +33,7 @@ const LDJson = ({ tag }: { tag: ITag }) => {
                 "@type": "ListItem",
             },
             {
-                position: 1,
+                position: 2,
                 item: {
                     name: tag.label,
                     "@id": getLink(MAP_WEB_DOMAIN.TAG, tag.slug, "_blank"),
