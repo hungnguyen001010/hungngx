@@ -29,7 +29,7 @@ export async function generateMetadata() {
             description: category?.description,
             image: category?.thumbUrl,
             url: getLinkByLang("ky-niem-80-nam-cach-mang-thang-8-va-quoc-khanh-2-9", vlang),
-            type: "article",
+            type: "website",
             other: {
                 "article:publisher": "https://www.facebook.com/congthongtinvietnam",
             },
