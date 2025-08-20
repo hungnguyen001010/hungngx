@@ -29,6 +29,7 @@ interface ContestEntryLayoutProps {
 const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel, happyEvent, children, initProvince, disable }) => {
     console.log(initProvince, disable);
     const [form] = Form.useForm();
+    console.log(title, imgLabel, happyEvent, children, initProvince, disable);
     const country = Form.useWatch("country", form);
     const province = Form.useWatch("province", form);
     const [loading, setLoading] = useState(false);

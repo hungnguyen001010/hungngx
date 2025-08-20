@@ -149,7 +149,6 @@ const Header = ({ vLang }: { vLang: string }) => {
 
     const { isMobile, useOpen, gotoHome, getLink } = useAuth();
 
-    const router = useRouter();
     const pathname = usePathname();
 
     const toggleDropdown = () => {
@@ -201,26 +200,31 @@ const Header = ({ vLang }: { vLang: string }) => {
 
     if (isMobile) {
         return (
-            <header className="bg-white shadow w-full">
+            <header
+                className=" shadow w-full bg-[#FFFCE8] bg-no-repeat bg-cover"
+                style={{
+                    backgroundImage: `url(${getStatic("/images/custom/headerbg-mobile.png")})`,
+                }}
+            >
                 <div className="mx-auto flex justify-between items-center px-4">
                     <div className="flex items-center">
                         <h2>
                             <a href={getLink(MAP_WEB_DOMAIN.VIETNAM, "/", "_self")} title={META_DATA.title}>
-                                <img className="h-12 w-22 cp-hover" alt={META_DATA.title} src={getStatic("/assets/images/full-logo.png")} />
+                                <img className="h-12 w-22 cp-hover" alt={META_DATA.title} src={getStatic("/images/vietnam-logo.png")} />
                             </a>
                         </h2>
                     </div>
                     <div className="flex items-center gap-4 py-4">
                         <div className="flex-center w-10 h-10">
-                            <MagnifyingGlassIcon className="h-[28px] w-[28px] text-[#0B0C0D]" onClick={() => handleOnClick()} />
+                            <MagnifyingGlassIcon className="h-[28px] w-[28px]  text-white" onClick={() => handleOnClick()} />
                         </div>
                         <div className="flex-grow-1 min-w-14">
-                            <button onClick={toggleDropdown} className="py-2 rounded bg-white flex items-center gap-1 h-10 justify-between">
-                                <span className="flex-center gap-2 font-inter-body-small">
+                            <button onClick={toggleDropdown} className="py-2 rounded flex items-center gap-1 h-10 justify-between">
+                                <span className="flex-center gap-2 font-inter-body-small  text-white">
                                     {selectedOption.icon}
                                     {selectedOption.textMB}
                                 </span>
-                                <ChevronDownIcon className="h-4 w-4" />
+                                <ChevronDownIcon className="h-4 w-4  text-white" />
                             </button>
                             {dropdownOpen && (
                                 <div
@@ -250,19 +254,34 @@ const Header = ({ vLang }: { vLang: string }) => {
                         <AuthenTitle />
                     </div>
                 </div>
+                <div className="flex-1 flex justify-center">
+                    <img src={getStatic("/images/custom/slogan.png")} alt="Độc lập - Tự do - Hạnh phúc" className="object-contain rotate-[-6deg] max-w-80" />
+                </div>
             </header>
         );
     }
 
     return (
-        <header className="bg-white shadow w-full">
-            <div className="mx-auto flex justify-between items-center py-2 pl-4 pr-8">
+        <header
+            className=" shadow w-full bg-[#FFFCE8] bg-no-repeat bg-cover bg-center"
+            style={{
+                backgroundImage: `url(${getStatic("/images/custom/headerbg.png")})`,
+            }}
+        >
+            <div className="mx-auto flex justify-between items-center pl-4 pr-8">
                 <div className="flex items-center">
                     <h2>
                         <a href={getLink(MAP_WEB_DOMAIN.VIETNAM, "/", "_self")} title={META_DATA.title}>
-                            <img className="h-16 w-34 cp-hover" alt={META_DATA.title} src={getStatic("/assets/images/full-logo.png")} />
+                            <img className="h-16 w-34 cp-hover" alt={META_DATA.title} src={getStatic("/images/vietnam-logo.png")} />
                         </a>
                     </h2>
+                </div>
+                <div className="flex-1 flex justify-start px-10">
+                    <img
+                        src={getStatic("/images/custom/slogan.png")}
+                        alt="Độc lập - Tự do - Hạnh phúc"
+                        className="object-contain rotate-[-6deg]  max-w-25 h-[80px]"
+                    />
                 </div>
                 <div className="flex items-center py-2 gap-6">
                     <div className="relative flex-grow-2 max-w-md w-[400px] h-10">

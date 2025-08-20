@@ -37,7 +37,7 @@ const LDJson = ({ category }: { category: ICategory }) => {
                 "@type": "ListItem",
             },
             {
-                position: 1,
+                position: 2,
                 item: {
                     name: category.label,
                     "@id": getLink(MAP_WEB_DOMAIN.CATEGORY, category.slug, "_blank"),
