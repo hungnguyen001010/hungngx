@@ -37,7 +37,7 @@ const LDJson = ({ category, destination = null }: { category: ICategory; destina
                 "@type": "ListItem",
             },
             {
-                position: 1,
+                position: 2,
                 item: {
                     name: destination.displayName,
                     "@id": getLink(MAP_WEB_DOMAIN.VIETNAM, "/destination/" + destination.slug, "_blank"),
@@ -45,7 +45,7 @@ const LDJson = ({ category, destination = null }: { category: ICategory; destina
                 "@type": "ListItem",
             },
             {
-                position: 2,
+                position: 3,
                 item: {
                     name: category.label,
                     "@id": getLink(MAP_WEB_DOMAIN.VIETNAM, "/destination/" + destination.slug + "/category/" + category.slug, "_blank"),
