@@ -74,7 +74,6 @@ export default async function Home() {
                     <BannerHappy />
                     <NewsSection slug="quoc-khanh-2-9" type="tag" limit={30} />
                     <NewsSection slug="80-nam-ngay-truyen-thong-nganh-van-hoa" type="tag" limit={30} />
-                    <NewsSection slug="tong-bi-thu-to-lam-va-phu-nhan-tham-cap-nha-nuoc-han-quoc" type="tag" limit={30} />
                     <NewsSection slug="news" type="page" limit={30} tick={1} />
                     <NewsSection slug="political-activities" type="page" child={1} limit={30} />
                     <NewsSection slug="destination" type="page" child={1} limit={30} />
