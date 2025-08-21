@@ -53,7 +53,7 @@ export function UserInfo({ profile }: { profile: IAuthor }) {
                 ) : (
                     <AvatarDefault name={profile?.displayName} size={"24px"} />
                 )}
-                <DownOutlined />
+                <DownOutlined className="text-white" />
             </Space>
         </Dropdown>
     );
