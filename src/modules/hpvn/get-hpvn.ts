@@ -67,7 +67,7 @@ export const getSubmissionBySlug = async (slug: string, isPreview: boolean = fal
         params = "?isPreview=" + isPreview;
     }
 
-    const data = await getApiRequest<GetSubmissionResponse>(`/happy/submission/detail/${slug}${isPreview}`, {
+    const data = await getApiRequest<GetSubmissionResponse>(`/happy/submission/detail/${slug}${params}`, {
         vLang: lang,
         noCache: true,
         cache: "no-cache",
