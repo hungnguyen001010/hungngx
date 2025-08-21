@@ -18,6 +18,8 @@ import PostComment from "@/components/PostComment/PostComment";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { CommentOutlined, LikeOutlined, ShareAltOutlined } from "@ant-design/icons";
 import { PROVINCE_OPTIONS } from "@/common/location";
+import LoadingData from "@/components/LoadingData";
+
 const { Title, Paragraph, Text, Link } = Typography;
 
 const AuthorPost = ({ submission }: { submission: ISubmission }) => {
@@ -103,8 +105,9 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
     const dispatch = useAppDispatch();
     const records = useSelector((state: RootState) => state.comment.records);
     const submission = useSelector((state: RootState) => state.happy.submissionModel.submission) || submissionServer;
+    const submissionStatus = useSelector((state: RootState) => state.happy.submissionModel.status);
     const commentCount = records[submissionServer?.submissionId]?.commentCounter || 0;
-    const { useActionPermisson, usePopupShareLink, getLink, t, lang, statusUser } = useAuth();
+    const { useActionPermisson, usePopupShareLink, getLink, t, lang, profile, statusUser } = useAuth();
 
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {
@@ -112,6 +115,10 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
         }
         dispatch(fetchSubmissionBySlugAsync({ slug: submissionServer.submissionId }));
     }, [statusUser, submissionServer, dispatch]);
+
+    const isLoading = submissionStatus == "init" || submissionStatus == "loading";
+
+    const isView = submissionServer.status == "PUBLISHED" || (!isLoading && submissionServer.author.authorId == profile.userId);
 
     const handleShareLinkClick = (linkDetail: string) => {
         dispatch(postShareLinkSubmissionAsync({ id: submission.submissionId }));
@@ -167,116 +174,155 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
                         background: "white",
                     }}
                 >
-                    <div className="w-full flex-center">
-                        <div className="mt-5 ml-5 mr-5 container mx-auto w-[760px] max-w-[760px]">
-                            <AntdHeader className="bg-white mt-4 pl-0 h-full">
-                                <div className="container mx-auto">
-                                    <h1 className="text-3xl text-gray-900 font-bold mb-4 font-merr-h1">{submission.title}</h1>
-                                    <AuthorPost submission={submission} />
-                                </div>
-                            </AntdHeader>
-                            <Content>
-                                <div className="flex flex-col gap-4">
-                                    <hr className="" />
-                                    <ActionBar
-                                        fetchData={true}
-                                        postId={submission?.submissionId}
-                                        type="SUBMISSION"
-                                        comment={commentCount}
-                                        link={linkDetail}
-                                        hashtag={[
-                                            "#HappyVietnam" +
-                                                (submission?.eventId == "9de21a8a328d41dda9db54415ebee696"
-                                                    ? "2024"
-                                                    : submission?.eventId == "b20e8c96368b4e5c87130444e558b731"
-                                                    ? "2023"
-                                                    : "2025"),
-                                        ]}
-                                        onShared={() => {
-                                            handleShareLinkClick(linkDetail);
-                                        }}
-                                    ></ActionBar>
-                                    <div className="container">
-                                        <div className="mt-4">
-                                            <Title level={5}>
-                                                <Text className="font-normal">
-                                                    {t("share.submissionId")}: {submission.submissionId}
-                                                </Text>
-                                            </Title>
-                                            <Title level={5}>
-                                                <Text className="font-normal">
-                                                    {t("share.unit")}: {getLabelOriType(submission.orgType)}
-                                                </Text>
-                                            </Title>
-                                            <Title level={5}>
-                                                <Text className="font-normal">
-                                                    {t("share.capture_at")}: {getAddress()}
-                                                </Text>
-                                            </Title>
-                                            <Title level={5}>
-                                                <Text className="font-normal">{submission.content}</Text>
-                                            </Title>
-                                            <div className="relative">
-                                                <SubmissionResource alt={submission.title} type={submission.type} resources={submission.data.resources} />
+                    {isView && (
+                        <div className="w-full flex-center">
+                            <div className="mt-5 ml-5 mr-5 container mx-auto w-[760px] max-w-[760px]">
+                                <AntdHeader className="bg-white mt-4 pl-0 h-full">
+                                    <div className="container mx-auto">
+                                        <h1 className="text-3xl text-gray-900 font-bold mb-4 font-merr-h1">{submission.title}</h1>
+                                        <AuthorPost submission={submission} />
+                                    </div>
+                                </AntdHeader>
+                                <Content>
+                                    <div className="flex flex-col gap-4">
+                                        <hr className="" />
+                                        <ActionBar
+                                            fetchData={true}
+                                            postId={submission?.submissionId}
+                                            type="SUBMISSION"
+                                            comment={commentCount}
+                                            link={linkDetail}
+                                            hashtag={[
+                                                "#HappyVietnam" +
+                                                    (submission?.eventId == "9de21a8a328d41dda9db54415ebee696"
+                                                        ? "2024"
+                                                        : submission?.eventId == "b20e8c96368b4e5c87130444e558b731"
+                                                        ? "2023"
+                                                        : "2025"),
+                                            ]}
+                                            onShared={() => {
+                                                handleShareLinkClick(linkDetail);
+                                            }}
+                                        ></ActionBar>
+                                        <div className="container">
+                                            <div className="mt-4">
+                                                <Title level={5}>
+                                                    <Text className="font-normal">
+                                                        {t("share.submissionId")}: {submission.submissionId}
+                                                    </Text>
+                                                </Title>
+                                                <Title level={5}>
+                                                    <Text className="font-normal">
+                                                        {t("share.unit")}: {getLabelOriType(submission.orgType)}
+                                                    </Text>
+                                                </Title>
+                                                <Title level={5}>
+                                                    <Text className="font-normal">
+                                                        {t("share.capture_at")}: {getAddress()}
+                                                    </Text>
+                                                </Title>
+                                                <Title level={5}>
+                                                    <Text className="font-normal">{submission.content}</Text>
+                                                </Title>
+                                                <div className="relative">
+                                                    <SubmissionResource alt={submission.title} type={submission.type} resources={submission.data.resources} />
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <hr className="" />
-                                    <ActionBar
-                                        postId={submission?.submissionId}
-                                        type="SUBMISSION"
-                                        comment={commentCount}
-                                        link={linkDetail}
-                                        hashtag={[
-                                            "#HappyVietnam" +
+                                        <hr className="" />
+                                        <ActionBar
+                                            postId={submission?.submissionId}
+                                            type="SUBMISSION"
+                                            comment={commentCount}
+                                            link={linkDetail}
+                                            hashtag={[
+                                                "#HappyVietnam" +
+                                                    (submission?.eventId == "9de21a8a328d41dda9db54415ebee696"
+                                                        ? "2024"
+                                                        : submission?.eventId == "b20e8c96368b4e5c87130444e558b731"
+                                                        ? "2023"
+                                                        : "2025"),
+                                            ]}
+                                            onShared={() => {
+                                                handleShareLinkClick(linkDetail);
+                                            }}
+                                        ></ActionBar>
+
+                                        <TagSection
+                                            tag={
+                                                "#HappyVietnam" +
                                                 (submission?.eventId == "9de21a8a328d41dda9db54415ebee696"
                                                     ? "2024"
                                                     : submission?.eventId == "b20e8c96368b4e5c87130444e558b731"
                                                     ? "2023"
-                                                    : "2025"),
-                                        ]}
-                                        onShared={() => {
-                                            handleShareLinkClick(linkDetail);
-                                        }}
-                                    ></ActionBar>
-
-                                    <TagSection
-                                        tag={
-                                            "#HappyVietnam" +
-                                            (submission?.eventId == "9de21a8a328d41dda9db54415ebee696"
-                                                ? "2024"
-                                                : submission?.eventId == "b20e8c96368b4e5c87130444e558b731"
-                                                ? "2023"
-                                                : "2025")
-                                        }
-                                    />
-                                    <Row justify="space-between" align="middle" gutter={[8, 8]} className="mt-2">
-                                        <Col className="flex-center">
-                                            <Button
-                                                style={{ color: submission?.voted ? "#1D4ED8" : "inherit" }}
-                                                icon={<LikeOutlined style={{ color: submission?.voted ? "#1D4ED8" : "inherit" }} />}
-                                                type="text"
-                                                onClick={() => handleVoteClick(!submission?.voted)}
-                                            >
-                                                {submission.voteCounter || 0} {t("thaonk.vote")}
-                                            </Button>
-                                        </Col>
-                                        <Col className="flex-center">
-                                            <Button icon={<ShareAltOutlined />} type="text" onClick={() => handleShareLinkClick(linkDetail)}>
-                                                {submission.sharedCounter || 0} {t("thaonk.share")}
-                                            </Button>
-                                        </Col>
-                                    </Row>
-                                    <PostComment
-                                        postId={submission?.submissionId}
-                                        type={"SUBMISSION"}
-                                        commentName={"comment-post"}
-                                        showTop={true}
-                                    ></PostComment>
-                                </div>
-                            </Content>
+                                                    : "2025")
+                                            }
+                                        />
+                                        <Row justify="space-between" align="middle" gutter={[8, 8]} className="mt-2">
+                                            <Col className="flex-center">
+                                                <Button
+                                                    style={{ color: submission?.voted ? "#1D4ED8" : "inherit" }}
+                                                    icon={<LikeOutlined style={{ color: submission?.voted ? "#1D4ED8" : "inherit" }} />}
+                                                    type="text"
+                                                    onClick={() => handleVoteClick(!submission?.voted)}
+                                                >
+                                                    {submission.voteCounter || 0} {t("thaonk.vote")}
+                                                </Button>
+                                            </Col>
+                                            <Col className="flex-center">
+                                                <Button icon={<ShareAltOutlined />} type="text" onClick={() => handleShareLinkClick(linkDetail)}>
+                                                    {submission.sharedCounter || 0} {t("thaonk.share")}
+                                                </Button>
+                                            </Col>
+                                        </Row>
+                                        <PostComment
+                                            postId={submission?.submissionId}
+                                            type={"SUBMISSION"}
+                                            commentName={"comment-post"}
+                                            showTop={true}
+                                        ></PostComment>
+                                    </div>
+                                </Content>
+                            </div>
                         </div>
-                    </div>
+                    )}
+                    {!isView && isLoading && (
+                        <div className="w-full flex-center">
+                            <div className="container h-[450px]">
+                                <LoadingData />
+                            </div>
+                        </div>
+                    )}
+                    {!isView && !isLoading && (
+                        <div className="w-full flex-center">
+                            <div className="container h-[450px]">
+                                <div className="w-full h-full flex-center">
+                                    <div
+                                        style={{
+                                            fontSize: "24px",
+                                            fontWeight: "500",
+                                            lineHeight: "49px",
+                                            borderRight: "1px solid rgba(0, 0, 0, .3)",
+                                            margin: "0px 20px 0px 0px",
+                                            padding: "0px 23px 0px 0px",
+                                        }}
+                                    >
+                                        404
+                                    </div>
+                                    <div
+                                        style={{
+                                            fontSize: "14px",
+                                            fontWeight: "400",
+                                            lineHeight: "49px",
+                                            margin: "0px",
+                                        }}
+                                    >
+                                        This page could not be found.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    )}
                 </Layout>
             </div>
         </div>

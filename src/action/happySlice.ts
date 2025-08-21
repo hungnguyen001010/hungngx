@@ -318,16 +318,17 @@ const happySlice = createSlice({
 
         builder
             .addCase(fetchSubmissionBySlugAsync.pending, state => {
-                state.status = "loading";
+                state.submissionModel.status = "loading";
             })
             .addCase(fetchSubmissionBySlugAsync.fulfilled, (state, action) => {
                 state.submissionModel.open = false;
                 state.submissionModel.submission = action.payload;
                 state.submissionModel.comments = [];
                 state.submissionModel.likeIds = {};
+                state.submissionModel.status = "succeeded";
             })
             .addCase(fetchSubmissionBySlugAsync.rejected, (state, action) => {
-                state.status = "failed";
+                state.submissionModel.status = "failed";
                 state.error = action.error.message || null;
             });
 
@@ -339,7 +340,6 @@ const happySlice = createSlice({
             .addCase(postVoteSubmissionAsync.fulfilled, (state, action) => {
                 const voteIds = state.voteIds[action.meta.arg.id];
                 let submission = state.submissions.find(sub => sub.submissionId == action.meta.arg.id);
-                console.log("submission", state.submissions.length, submission);
                 if (voteIds && submission) {
                     submission.voted = action.meta.arg.vote;
                     if (action.meta.arg.vote) {
