@@ -48,6 +48,7 @@ const AuthenTitle = () => {
         return (
             <Button
                 type="primary"
+                style={{ backgroundColor: "#E44C15" }}
                 onClick={() => {
                     let url = getLink(MAP_WEB_DOMAIN.ID, "login");
                     if (typeof window !== "undefined") {
@@ -203,7 +204,7 @@ const Header = ({ vLang }: { vLang: string }) => {
             <header
                 className=" shadow w-full bg-[#FFFCE8] bg-no-repeat bg-cover"
                 style={{
-                    backgroundImage: `url(${getStatic("/images/custom/headerbg-mobile.png")})`,
+                    backgroundImage: `url(${getStatic("/images/custom/headerbg.png")})`,
                 }}
             >
                 <div className="mx-auto flex justify-between items-center px-4">
@@ -299,11 +300,11 @@ const Header = ({ vLang }: { vLang: string }) => {
                             onClick={toggleDropdown}
                             className="px-4 py-2 rounded bg-white hover:bg-gray-200 flex items-center gap-2 w-[180px] h-10 justify-between"
                         >
-                            <span className="flex-center gap-2">
+                            <span className="flex-center  text-[#A92A2B] gap-2">
                                 {selectedOption.icon}
                                 {selectedOption.text}
                             </span>
-                            <ChevronDownIcon className="h-5 w-5 ml-2" />
+                            <ChevronDownIcon className="h-5 w-5 ml-2 text-[#A92A2B]" />
                         </button>
                         {dropdownOpen && (
                             <div
@@ -317,7 +318,7 @@ const Header = ({ vLang }: { vLang: string }) => {
                                     <a
                                         key={index}
                                         href="#"
-                                        className="px-4 py-2 text-gray-800 hover:bg-gray-100 flex items-center"
+                                        className="px-4 py-2  text-[#A92A2B] hover:bg-gray-100 flex items-center"
                                         onClick={() => handleOptionClick(option)}
                                     >
                                         <span className="mr-4">{option.icon}</span>
