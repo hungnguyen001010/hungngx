@@ -11,7 +11,7 @@ export async function generateMetadata({ params: { slug = "" } }: { params: { sl
     if (!slug) {
         return getMetaSeo();
     }
-    const submission = await getSubmissionBySlug(slug);
+    const submission = await getSubmissionBySlug(slug, false);
     const vlang = getLang();
 
     if (!submission) {
@@ -35,7 +35,7 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
         return notFound();
     }
 
-    const submission = await getSubmissionBySlug(slug);
+    const submission = await getSubmissionBySlug(slug, true);
 
     if (!submission) {
         return notFound();
