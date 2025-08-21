@@ -104,7 +104,8 @@ function SubmissionResource({ alt, type, resources }: { alt: string; type: strin
 const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmission }) => {
     const dispatch = useAppDispatch();
     const records = useSelector((state: RootState) => state.comment.records);
-    const submission = useSelector((state: RootState) => state.happy.submissionModel.submission) || submissionServer;
+    const submissionClient = useSelector((state: RootState) => state.happy.submissionModel.submission);
+    const submission = submissionClient || submissionServer;
     const submissionStatus = useSelector((state: RootState) => state.happy.submissionModel.status);
     const commentCount = records[submissionServer?.submissionId]?.commentCounter || 0;
     const { useActionPermisson, usePopupShareLink, getLink, t, lang, profile, statusUser } = useAuth();
@@ -118,7 +119,7 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
 
     const isLoading = submissionStatus == "init" || submissionStatus == "loading";
 
-    const isView = submissionServer.status == "PUBLISHED" || (!isLoading && submissionServer.author.authorId == profile.userId);
+    const isView = submissionServer.status == "PUBLISHED" || (!isLoading && (submissionServer.author.authorId == profile.userId || submissionClient != null));
 
     const handleShareLinkClick = (linkDetail: string) => {
         dispatch(postShareLinkSubmissionAsync({ id: submission.submissionId }));
