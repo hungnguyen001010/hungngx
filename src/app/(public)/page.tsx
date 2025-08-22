@@ -88,7 +88,7 @@ export default async function Home() {
                     <NewsSection slug="enterprise" type="page" child={2} limit={30} />
                     <NewsSection slug="product" type="page" child={1} limit={30} />
                     <NewsSection slug="di-san" type="page" child={1} limit={30} />
-                    <NewsSection slug="vietnam-3d" type="page" child={1} limit={30} />
+                    <NewsSection slug="vietnam-3d" type="category" child={1} limit={30} />
                     <NewsSection slug="museum" type="page" child={1} limit={30} />
                     <NewsSection slug="figure" type="page" child={1} limit={30} />
                     <HomeVideoGallery postsVideo={postsVideo}></HomeVideoGallery>
