@@ -80,11 +80,13 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
             if (!response) {
                 setIsOk(false);
                 setIsFail(true);
+                setOpenModal(true);
                 throw new Error(t("tund.upload_error"));
             }
 
             setIsOk(true);
             setIsFail(false);
+            setOpenModal(true);
             form.resetFields();
 
             // form.resetFields();
@@ -94,6 +96,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
             // Hiển thị thông báo lỗi
             setIsOk(false);
             setIsFail(true);
+            setOpenModal(true);
             console.error("Error:", error);
         } finally {
             setLoading(false);
@@ -104,6 +107,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
         console.log("Failed:", errorInfo);
         setIsOk(false);
         setIsFail(true);
+        setOpenModal(true);
     };
 
     const countryMap = useMemo(() => {

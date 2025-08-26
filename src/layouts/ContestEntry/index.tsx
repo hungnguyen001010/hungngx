@@ -92,15 +92,18 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
             if (!response) {
                 setIsOk(false);
                 setIsFail(true);
+                setOpenModal(true);
                 throw new Error(t("tund.upload_error"));
             }
 
             setIsOk(true);
             setIsFail(false);
+            setOpenModal(true);
             form.resetFields();
         } catch (error) {
             setIsOk(false);
             setIsFail(true);
+            setOpenModal(true);
             console.error("Error:", error);
         } finally {
             setLoading(false);
@@ -110,6 +113,7 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
     const onFinishFailed = (errorInfo: any) => {
         setIsOk(false);
         setIsFail(true);
+        setOpenModal(true);
         console.log("Failed:", errorInfo);
     };
 
