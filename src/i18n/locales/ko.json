@@ -338,7 +338,9 @@
         "please_upload": "먼저 이미지를 업로드하세요",
         "WAITING": "승인 대기 중",
         "REJECT": "거부됨",
-        "PUBLISHED": "승인됨"
+        "PUBLISHED": "승인됨",
+        "please_wait": "이 작품은 현재 심사 중입니다. 나중에 다시 확인해 주세요.",
+        "rejected_message": "이 작품은 거부되어 열람할 수 없습니다."
     },
     "thaonk": {
         "comment": "댓글",

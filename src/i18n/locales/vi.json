@@ -338,7 +338,9 @@
         "please_upload": "Vui lòng upload ảnh trước",
         "WAITING": "Chờ phê duyệt",
         "REJECT": "Bị từ chối",
-        "PUBLISHED": "Được duyệt"
+        "PUBLISHED": "Được duyệt",
+        "please_wait": "Tác phẩm này hiện đang chờ xét duyệt. Vui lòng quay lại sau.",
+        "rejected_message": "Tác phẩm này đã bị từ chối và không khả dụng để xem."
     },
     "thaonk": {
         "comment": "Bình luận",

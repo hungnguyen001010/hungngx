@@ -17,7 +17,9 @@
         "please_upload": "Veuillez télécharger une image d'abord",
         "WAITING": "En attente d'approbation",
         "REJECT": "Rejeté",
-        "PUBLISHED": "Approuvé"
+        "PUBLISHED": "Approuvé",
+        "please_wait": "Cette œuvre est actuellement en cours d'examen. Veuillez revenir plus tard.",
+        "rejected_message": "Cette œuvre a été rejetée et n'est pas disponible pour consultation."
     },
     "layout": {
         "drawer": {

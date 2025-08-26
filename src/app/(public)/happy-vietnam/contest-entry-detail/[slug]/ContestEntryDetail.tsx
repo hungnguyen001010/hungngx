@@ -120,6 +120,7 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
     const isLoading = submissionStatus == "init" || submissionStatus == "loading";
 
     const isView = submissionServer.status == "PUBLISHED" || (!isLoading && (submissionServer.author.authorId == profile.userId || submissionClient != null));
+    const isReject = submissionServer.status === "REJECT" || (!isLoading && submission?.status === "REJECT");
 
     const handleShareLinkClick = (linkDetail: string) => {
         dispatch(postShareLinkSubmissionAsync({ id: submission.submissionId }));
@@ -294,7 +295,38 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
                             </div>
                         </div>
                     )}
-                    {!isView && !isLoading && (
+                    {!isView && !isLoading && isReject && (
+                        <div className="w-full flex-center">
+                            <div className="container h-[450px]">
+                                <div className="w-full h-full flex-center">
+                                    <div
+                                        style={{
+                                            fontSize: "24px",
+                                            fontWeight: "600",
+                                            lineHeight: "49px",
+                                            borderRight: "1px solid rgba(0, 0, 0, .3)",
+                                            margin: "0 20px 0 0",
+                                            padding: "0 23px 0 0",
+                                            color: "#b91c1c",
+                                        }}
+                                    >
+                                        {t("hpvn.REJECT")}
+                                    </div>
+                                    <div
+                                        style={{
+                                            fontSize: "14px",
+                                            fontWeight: "400",
+                                            lineHeight: "22px",
+                                            margin: 0,
+                                        }}
+                                    >
+                                        {t("hpvn.rejected_message")}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+                    {!isView && !isLoading && !isReject && (
                         <div className="w-full flex-center">
                             <div className="container h-[450px]">
                                 <div className="w-full h-full flex-center">
@@ -306,9 +338,10 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
                                             borderRight: "1px solid rgba(0, 0, 0, .3)",
                                             margin: "0px 20px 0px 0px",
                                             padding: "0px 23px 0px 0px",
+                                            color: "#1cb941ff",
                                         }}
                                     >
-                                        404
+                                        {t("hpvn.WAITING")}
                                     </div>
                                     <div
                                         style={{
@@ -318,7 +351,7 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
                                             margin: "0px",
                                         }}
                                     >
-                                        This page could not be found.
+                                        {t("hpvn.please_wait")}
                                     </div>
                                 </div>
                             </div>

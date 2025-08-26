@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { Form, Input, Button, Upload, Select, Row, Typography, Col, message, Checkbox } from "antd";
+import { Form, Input, Button, Upload, Select, Row, Typography, Col, message, Checkbox, Modal } from "antd";
 import { Content } from "antd/es/layout/layout";
 import { postContestEntryClient } from "@/modules/hpvn/post-contest-entry-client";
 import { COUNTRY_OPTIONS, LOCATION_OPTIONS, useOrgTypeOptions } from "@/common/options";
@@ -92,10 +92,22 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
             }
 
             message.success(t("tund.upload_success"));
+            Modal.success({
+                title: t("tund.upload_success_title") || "Gửi bài thành công",
+                content: (
+                    <div>
+                        <div>{t("hpvn.WAITING") || "ĐANG CHỜ DUYỆT"}</div>
+                        <div className="mt-1">{t("hpvn.please_wait") || "Tác phẩm này hiện đang chờ xét duyệt. Vui lòng quay lại sau."}</div>
+                    </div>
+                ),
+                centered: true,
+                maskClosable: true,
+            });
             form.resetFields();
         } catch (error) {
             // Hiển thị thông báo lỗi
             message.error(error.message || t("tund.upload_error"));
+
             console.error("Error:", error);
         } finally {
             setLoading(false);
