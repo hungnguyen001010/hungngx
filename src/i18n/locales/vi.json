@@ -340,7 +340,11 @@
         "REJECT": "Bị từ chối",
         "PUBLISHED": "Được duyệt",
         "please_wait": "Tác phẩm này hiện đang chờ xét duyệt. Vui lòng quay lại sau.",
-        "rejected_message": "Tác phẩm này đã bị từ chối và không khả dụng để xem."
+        "rejected_message": "Tác phẩm này đã bị từ chối và không khả dụng để xem.",
+        "submitOk": "Bạn đã dự thi thành công",
+        "submitFail": "Dự thi không thành công",
+        "submitOkms": "Cảm ơn bạn đã gửi bài dự thi! Tác phẩm hiện đang chờ phê duyệt. Hãy theo dõi tại mục 'Tác phẩm của tôi' để cập nhật trạng thái.",
+        "submitFailms": "Có lỗi xảy ra trong quá trình gửi. Vui lòng thử lại hoặc liên hệ với chúng tôi để được hỗ trợ"
     },
     "thaonk": {
         "comment": "Bình luận",
