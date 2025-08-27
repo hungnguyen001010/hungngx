@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
-import { Form, Input, Button, Upload, Select, Row, Typography, Col, message, Checkbox } from "antd";
+import React, { use, useMemo, useState } from "react";
+import { Form, Input, Button, Upload, Select, Row, Typography, Col, message, Checkbox, Modal } from "antd";
 import { Content } from "antd/es/layout/layout";
 import { postContestEntryClient } from "@/modules/hpvn/post-contest-entry-client";
 import { COUNTRY_OPTIONS, LOCATION_OPTIONS, useOrgTypeOptions } from "@/common/options";
@@ -12,6 +12,7 @@ import { PROVINCE_OPTIONS } from "@/common/location";
 import { getCountryList } from "@/utils/dayutils";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { usePathname } from "next/navigation";
+import ContestModal from "./ContestModal";
 
 const { TextArea } = Input;
 const { Option } = Select;
@@ -27,12 +28,13 @@ interface ContestEntryLayoutProps {
 }
 
 const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel, happyEvent, children, initProvince, disable }) => {
-    console.log(initProvince, disable);
     const [form] = Form.useForm();
-    console.log(title, imgLabel, happyEvent, children, initProvince, disable);
     const country = Form.useWatch("country", form);
     const province = Form.useWatch("province", form);
     const [loading, setLoading] = useState(false);
+    const [openModal, setOpenModal] = useState(false);
+    const [isOk, setIsOk] = useState(false);
+    const [isFail, setIsFail] = useState(false);
 
     const defaultCountry = "vn";
     const ORG_TYPE_OPTIONS = useOrgTypeOptions();
@@ -88,14 +90,20 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
 
             // Kiểm tra nếu phản hồi lỗi
             if (!response) {
+                setIsOk(false);
+                setIsFail(true);
+                setOpenModal(true);
                 throw new Error(t("tund.upload_error"));
             }
 
-            message.success(t("tund.upload_success"));
+            setIsOk(true);
+            setIsFail(false);
+            setOpenModal(true);
             form.resetFields();
         } catch (error) {
-            // Hiển thị thông báo lỗi
-            message.error(error.message || t("tund.upload_error"));
+            setIsOk(false);
+            setIsFail(true);
+            setOpenModal(true);
             console.error("Error:", error);
         } finally {
             setLoading(false);
@@ -103,6 +111,9 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
     };
 
     const onFinishFailed = (errorInfo: any) => {
+        setIsOk(false);
+        setIsFail(true);
+        setOpenModal(true);
         console.log("Failed:", errorInfo);
     };
 
@@ -274,6 +285,7 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
                     </Form.Item>
                 </Form>
             </Content>
+            <ContestModal open={openModal} onClose={() => setOpenModal(false)} isOk={isOk} isFail={isFail} />
         </div>
     );
 };

@@ -339,7 +339,9 @@
         "please_upload": "まず画像をアップロードしてください",
         "WAITING": "承認待ち",
         "REJECT": "却下",
-        "PUBLISHED": "承認済み"
+        "PUBLISHED": "承認済み",
+        "please_wait": "この作品は現在審査中です。しばらくしてからもう一度お越しください。",
+        "rejected_message": "この作品は却下され、閲覧できません。"
     },
     "thaonk": {
         "comment": "コメント",

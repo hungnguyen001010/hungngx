@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Form, Input, Button, Select, Row, Typography, Col, message, Checkbox } from "antd";
 import { Content } from "antd/es/layout/layout";
 import UploadPhotoCollection from "./UploadPhotoCollection";
@@ -12,6 +12,7 @@ import { textIncludes } from "@/utils/common-utils";
 import { PROVINCE_OPTIONS } from "@/common/location";
 import { getCountryList } from "@/utils/dayutils";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
+import ContestModal from "@/layouts/ContestEntry/ContestModal";
 
 const { TextArea } = Input;
 const { Option } = Select;
@@ -31,6 +32,9 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
 
     const [resetPhotoCollection, setResetPhotoCollection] = React.useState(false);
     const [loading, setLoading] = React.useState(false);
+    const [openModal, setOpenModal] = useState(false);
+    const [isOk, setIsOk] = useState(false);
+    const [isFail, setIsFail] = useState(false);
 
     const { t, lang, getLink } = useAuth();
 
@@ -74,11 +78,15 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
 
             // Kiểm tra nếu phản hồi lỗi
             if (!response) {
+                setIsOk(false);
+                setIsFail(true);
+                setOpenModal(true);
                 throw new Error(t("tund.upload_error"));
             }
 
-            message.success(t("tund.upload_success"));
-
+            setIsOk(true);
+            setIsFail(false);
+            setOpenModal(true);
             form.resetFields();
 
             // form.resetFields();
@@ -86,7 +94,9 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
             // setTimeout(() => setResetPhotoCollection(false), 0);
         } catch (error) {
             // Hiển thị thông báo lỗi
-            message.error(error.message || t("tund.upload_error"));
+            setIsOk(false);
+            setIsFail(true);
+            setOpenModal(true);
             console.error("Error:", error);
         } finally {
             setLoading(false);
@@ -95,7 +105,9 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
 
     const onFinishFailed = (errorInfo: any) => {
         console.log("Failed:", errorInfo);
-        message.error(t("tund.upload_error"));
+        setIsOk(false);
+        setIsFail(true);
+        setOpenModal(true);
     };
 
     const countryMap = useMemo(() => {
@@ -274,6 +286,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                     </Form.Item>
                 </Form>
             </Content>
+            <ContestModal open={openModal} onClose={() => setOpenModal(false)} isOk={isOk} isFail={isFail} />
         </div>
     );
 };

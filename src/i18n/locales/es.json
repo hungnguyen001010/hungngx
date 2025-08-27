@@ -339,7 +339,9 @@
         "please_upload": "Por favor, suba una imagen primero",
         "WAITING": "En espera de aprobación",
         "REJECT": "Rechazado",
-        "PUBLISHED": "Aprobado"
+        "PUBLISHED": "Aprobado",
+        "please_wait": "Esta obra está actualmente en revisión. Por favor, vuelva más tarde.",
+        "rejected_message": "Esta obra ha sido rechazada y no está disponible para su visualización."
     },
     "thaonk": {
         "comment": "Kommentar",

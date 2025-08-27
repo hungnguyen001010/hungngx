@@ -18,6 +18,7 @@ import PostComment from "@/components/PostComment/PostComment";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { CommentOutlined, LikeOutlined, ShareAltOutlined } from "@ant-design/icons";
 import { PROVINCE_OPTIONS } from "@/common/location";
+import LoadingData from "@/components/LoadingData";
 const { Title, Paragraph, Text, Link } = Typography;
 
 const AuthorPost = ({ submission }: { submission: ISubmission }) => {
@@ -109,9 +110,11 @@ function SubmissionResource({ alt, type, resources }: { alt: string; type: strin
 const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmission }) => {
     const dispatch = useAppDispatch();
     const records = useSelector((state: RootState) => state.comment.records);
-    const submission = useSelector((state: RootState) => state.happy.submissionModel.submission) || submissionServer;
+    const submissionClient = useSelector((state: RootState) => state.happy.submissionModel.submission);
+    const submission = submissionClient || submissionServer;
+    const submissionStatus = useSelector((state: RootState) => state.happy.submissionModel.status);
     const commentCount = records[submissionServer?.submissionId]?.commentCounter || 0;
-    const { useActionPermisson, usePopupShareLink, getLink, t, lang, statusUser } = useAuth();
+    const { useActionPermisson, usePopupShareLink, getLink, t, lang, profile, statusUser } = useAuth();
 
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {
@@ -119,6 +122,11 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
         }
         dispatch(fetchSubmissionBySlugAsync({ slug: submissionServer.submissionId }));
     }, [statusUser, submissionServer, dispatch]);
+
+    const isLoading = submissionStatus == "init" || submissionStatus == "loading";
+
+    const isView = submissionServer.status == "PUBLISHED" || (!isLoading && (submissionServer.author.authorId == profile.userId || submissionClient != null));
+    const isReject = submissionServer.status === "REJECT" || (!isLoading && submission?.status === "REJECT");
 
     const handleShareLinkClick = (linkDetail: string) => {
         dispatch(postShareLinkSubmissionAsync({ id: submission.submissionId }));
@@ -151,7 +159,10 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
             address.push(submission.commune);
         }
         if (submission.district) {
-            address.push(PROVINCE_OPTIONS.flatMap(p => p.districts).find(e => e.codename === submission.district)?.name || submission.district);
+            const districtName = PROVINCE_OPTIONS.flatMap(p => p.districts).find(e => e.codename === submission.district)?.name;
+            if (districtName) {
+                address.push(districtName);
+            }
         }
         if (submission.province) {
             address.push(LOCATION_OPTIONS.find(e => e.value == submission.province)?.label || submission.province);
@@ -171,124 +182,196 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
                         background: "white",
                     }}
                 >
-                    <div className="w-full flex-center">
-                        <div className="mt-5 ml-5 mr-5 container mx-auto w-[760px] max-w-[760px]">
-                            <AntdHeader className="bg-white mt-4 pl-0 h-full">
-                                <div className="container mx-auto">
-                                    <h1 className="text-3xl text-gray-900 font-bold mb-4 font-merr-h1">{submission.title}</h1>
-                                    <AuthorPost submission={submission} />
-                                </div>
-                            </AntdHeader>
-                            <Content>
-                                <div className="flex flex-col gap-4">
-                                    <hr className="" />
-                                    <ActionBar
-                                        fetchData={true}
-                                        postId={submission?.submissionId}
-                                        type="SUBMISSION"
-                                        comment={commentCount}
-                                        link={linkDetail}
-                                        hashtag={[
-                                            "#HappyNgheAn" +
-                                                (submission?.eventId == "9de21a8a328d41dda9db54415ebee696"
-                                                    ? "2024"
-                                                    : submission?.eventId == "b20e8c96368b4e5c87130444e558b731"
-                                                    ? "2023"
-                                                    : "2025"),
-                                        ]}
-                                        onShared={() => {
-                                            handleShareLinkClick(linkDetail);
-                                        }}
-                                    ></ActionBar>
-                                    <div className="container">
-                                        <div className="mt-4">
-                                            <Title level={5}>
-                                                <Text className="font-normal">
-                                                    {t("share.submissionId")}: {submission.submissionId}
-                                                </Text>
-                                            </Title>
-                                            <Title level={5}>
-                                                <Text className="font-normal">
-                                                    {t("share.unit")}: {getLabelOriType(submission.orgType)}
-                                                </Text>
-                                            </Title>
-                                            <Title level={5}>
-                                                <Text className="font-normal">
-                                                    {t("share.capture_at")}: {getAddress()}
-                                                </Text>
-                                            </Title>
-                                            <Title level={5}>
-                                                <Text className="font-normal">{submission.content}</Text>
-                                            </Title>
-                                            <div className="relative">
-                                                <SubmissionResource alt={submission.title} type={submission.type} resources={submission.data.resources} />
+                    {" "}
+                    {isView && (
+                        <div className="w-full flex-center">
+                            <div className="mt-5 ml-5 mr-5 container mx-auto w-[760px] max-w-[760px]">
+                                <AntdHeader className="bg-white mt-4 pl-0 h-full">
+                                    <div className="container mx-auto">
+                                        <h1 className="text-3xl text-gray-900 font-bold mb-4 font-merr-h1">{submission.title}</h1>
+                                        <AuthorPost submission={submission} />
+                                    </div>
+                                </AntdHeader>
+                                <Content>
+                                    <div className="flex flex-col gap-4">
+                                        <hr className="" />
+                                        <ActionBar
+                                            fetchData={true}
+                                            postId={submission?.submissionId}
+                                            type="SUBMISSION"
+                                            comment={commentCount}
+                                            link={linkDetail}
+                                            hashtag={[
+                                                "#HappyNgheAn" +
+                                                    (submission?.eventId == "9de21a8a328d41dda9db54415ebee696"
+                                                        ? "2024"
+                                                        : submission?.eventId == "b20e8c96368b4e5c87130444e558b731"
+                                                        ? "2023"
+                                                        : "2025"),
+                                            ]}
+                                            onShared={() => {
+                                                handleShareLinkClick(linkDetail);
+                                            }}
+                                        ></ActionBar>
+                                        <div className="container">
+                                            <div className="mt-4">
+                                                <Title level={5}>
+                                                    <Text className="font-normal">
+                                                        {t("share.submissionId")}: {submission.submissionId}
+                                                    </Text>
+                                                </Title>
+                                                <Title level={5}>
+                                                    <Text className="font-normal">
+                                                        {t("share.unit")}: {getLabelOriType(submission.orgType)}
+                                                    </Text>
+                                                </Title>
+                                                <Title level={5}>
+                                                    <Text className="font-normal">
+                                                        {t("share.capture_at")}: {getAddress()}
+                                                    </Text>
+                                                </Title>
+                                                <Title level={5}>
+                                                    <Text className="font-normal">{submission.content}</Text>
+                                                </Title>
+                                                <div className="relative">
+                                                    <SubmissionResource alt={submission.title} type={submission.type} resources={submission.data.resources} />
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    <hr className="" />
-                                    <ActionBar
-                                        postId={submission?.submissionId}
-                                        type="SUBMISSION"
-                                        comment={commentCount}
-                                        link={linkDetail}
-                                        hashtag={[
-                                            "#HappyNgheAn" +
+                                        <hr className="" />
+                                        <ActionBar
+                                            postId={submission?.submissionId}
+                                            type="SUBMISSION"
+                                            comment={commentCount}
+                                            link={linkDetail}
+                                            hashtag={[
+                                                "#HappyNgheAn" +
+                                                    (submission?.eventId == "9de21a8a328d41dda9db54415ebee696"
+                                                        ? "2024"
+                                                        : submission?.eventId == "b20e8c96368b4e5c87130444e558b731"
+                                                        ? "2023"
+                                                        : "2025"),
+                                            ]}
+                                            onShared={() => {
+                                                handleShareLinkClick(linkDetail);
+                                            }}
+                                        ></ActionBar>
+
+                                        <TagSection
+                                            tagNA={
+                                                "#HappyNgheAn" +
                                                 (submission?.eventId == "9de21a8a328d41dda9db54415ebee696"
                                                     ? "2024"
                                                     : submission?.eventId == "b20e8c96368b4e5c87130444e558b731"
                                                     ? "2023"
-                                                    : "2025"),
-                                        ]}
-                                        onShared={() => {
-                                            handleShareLinkClick(linkDetail);
-                                        }}
-                                    ></ActionBar>
-
-                                    <TagSection
-                                        tagNA={
-                                            "#HappyNgheAn" +
-                                            (submission?.eventId == "9de21a8a328d41dda9db54415ebee696"
-                                                ? "2024"
-                                                : submission?.eventId == "b20e8c96368b4e5c87130444e558b731"
-                                                ? "2023"
-                                                : "2025")
-                                        }
-                                        tagVN={
-                                            "#HappyVietnam" +
-                                            (submission?.eventId == "9de21a8a328d41dda9db54415ebee696"
-                                                ? "2024"
-                                                : submission?.eventId == "b20e8c96368b4e5c87130444e558b731"
-                                                ? "2023"
-                                                : "2025")
-                                        }
-                                    />
-                                    <Row justify="space-between" align="middle" gutter={[8, 8]} className="mt-2">
-                                        <Col className="flex-center">
-                                            <Button
-                                                style={{ color: submission?.voted ? "#1D4ED8" : "inherit" }}
-                                                icon={<LikeOutlined style={{ color: submission?.voted ? "#1D4ED8" : "inherit" }} />}
-                                                type="text"
-                                                onClick={() => handleVoteClick(!submission?.voted)}
-                                            >
-                                                {submission.voteCounter || 0} {t("thaonk.vote")}
-                                            </Button>
-                                        </Col>
-                                        <Col className="flex-center">
-                                            <Button icon={<ShareAltOutlined />} type="text" onClick={() => handleShareLinkClick(linkDetail)}>
-                                                {submission.sharedCounter || 0} {t("thaonk.share")}
-                                            </Button>
-                                        </Col>
-                                    </Row>
-                                    <PostComment
-                                        postId={submission?.submissionId}
-                                        type={"SUBMISSION"}
-                                        commentName={"comment-post"}
-                                        showTop={true}
-                                    ></PostComment>
-                                </div>
-                            </Content>
+                                                    : "2025")
+                                            }
+                                            tagVN={
+                                                "#HappyVietnam" +
+                                                (submission?.eventId == "9de21a8a328d41dda9db54415ebee696"
+                                                    ? "2024"
+                                                    : submission?.eventId == "b20e8c96368b4e5c87130444e558b731"
+                                                    ? "2023"
+                                                    : "2025")
+                                            }
+                                        />
+                                        <Row justify="space-between" align="middle" gutter={[8, 8]} className="mt-2">
+                                            <Col className="flex-center">
+                                                <Button
+                                                    style={{ color: submission?.voted ? "#1D4ED8" : "inherit" }}
+                                                    icon={<LikeOutlined style={{ color: submission?.voted ? "#1D4ED8" : "inherit" }} />}
+                                                    type="text"
+                                                    onClick={() => handleVoteClick(!submission?.voted)}
+                                                >
+                                                    {submission.voteCounter || 0} {t("thaonk.vote")}
+                                                </Button>
+                                            </Col>
+                                            <Col className="flex-center">
+                                                <Button icon={<ShareAltOutlined />} type="text" onClick={() => handleShareLinkClick(linkDetail)}>
+                                                    {submission.sharedCounter || 0} {t("thaonk.share")}
+                                                </Button>
+                                            </Col>
+                                        </Row>
+                                        <PostComment
+                                            postId={submission?.submissionId}
+                                            type={"SUBMISSION"}
+                                            commentName={"comment-post"}
+                                            showTop={true}
+                                        ></PostComment>
+                                    </div>
+                                </Content>
+                            </div>
                         </div>
-                    </div>
+                    )}
+                    {!isView && isLoading && (
+                        <div className="w-full flex-center">
+                            <div className="container h-[450px]">
+                                <LoadingData />
+                            </div>
+                        </div>
+                    )}
+                    {!isView && !isLoading && isReject && (
+                        <div className="w-full flex-center">
+                            <div className="container h-[450px]">
+                                <div className="w-full h-full flex-center">
+                                    <div
+                                        style={{
+                                            fontSize: "24px",
+                                            fontWeight: "600",
+                                            lineHeight: "49px",
+                                            borderRight: "1px solid rgba(0, 0, 0, .3)",
+                                            margin: "0 20px 0 0",
+                                            padding: "0 23px 0 0",
+                                            color: "#b91c1c",
+                                        }}
+                                    >
+                                        {t("hpvn.REJECT")}
+                                    </div>
+                                    <div
+                                        style={{
+                                            fontSize: "14px",
+                                            fontWeight: "400",
+                                            lineHeight: "22px",
+                                            margin: 0,
+                                        }}
+                                    >
+                                        {t("hpvn.rejected_message")}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+                    {!isView && !isLoading && !isReject && (
+                        <div className="w-full flex-center">
+                            <div className="container h-[450px]">
+                                <div className="w-full h-full flex-center">
+                                    <div
+                                        style={{
+                                            fontSize: "24px",
+                                            fontWeight: "500",
+                                            lineHeight: "49px",
+                                            borderRight: "1px solid rgba(0, 0, 0, .3)",
+                                            margin: "0px 20px 0px 0px",
+                                            padding: "0px 23px 0px 0px",
+                                            color: "#1cb941ff",
+                                        }}
+                                    >
+                                        {t("hpvn.WAITING")}
+                                    </div>
+                                    <div
+                                        style={{
+                                            fontSize: "14px",
+                                            fontWeight: "400",
+                                            lineHeight: "49px",
+                                            margin: "0px",
+                                        }}
+                                    >
+                                        {t("hpvn.please_wait")}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    )}
                 </Layout>
             </div>
         </div>
