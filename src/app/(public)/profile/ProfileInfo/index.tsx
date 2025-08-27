@@ -261,7 +261,7 @@ const ProfileInfo = () => {
                     <Row>
                         <Col xs={24} sm={24} md={11}>
                             <EditableInput
-                                label="CCCD/CMND"
+                                label="CCCD/Passport"
                                 value={profile?.info?.cccd}
                                 checkValid={e => {
                                     if (!e) {
@@ -270,7 +270,7 @@ const ProfileInfo = () => {
                                     if (validateCCCDCMND(e)) {
                                         return "";
                                     }
-                                    return "CCCD/CMND không hợp lệ";
+                                    return "CCCD/Passport không hợp lệ";
                                 }}
                                 onChange={e => {
                                     useActionPermisson("", () => {

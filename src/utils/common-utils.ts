@@ -15,7 +15,7 @@ function toLowerCaseNonAccentVietnamese(str: string): string {
     str = str.replace(/ù|ú|ụ|ủ|ũ|ư|ừ|ứ|ự|ử|ữ/g, "u");
     str = str.replace(/ỳ|ý|ỵ|ỷ|ỹ/g, "y");
     str = str.replace(/đ/g, "d");
-    str = str.replace(/\u0300|\u0301|\u0303|\u0309|\u0323/g, ""); // Huyền sắc hỏi ngã nặng 
+    str = str.replace(/\u0300|\u0301|\u0303|\u0309|\u0323/g, ""); // Huyền sắc hỏi ngã nặng
     str = str.replace(/\u02C6|\u0306|\u031B/g, ""); // Â, Ê, Ă, Ơ, Ư
     return str;
 }
@@ -40,7 +40,7 @@ export const validateEmail = (email: string) => {
     return String(email)
         .toLowerCase()
         .match(
-            /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|.(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
+            /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|.(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/,
         );
 };
 
@@ -73,7 +73,7 @@ export const validateVietnamPhone = (phone: string): boolean => {
     const vietnamPhoneRegex = /^(?:\+84|84|0)(?:3[2-9]|5[689]|7[06-9]|8[1-5]|9[0-9])[0-9]{7}$/;
 
     return vietnamPhoneRegex.test(phone);
-}
+};
 
 export const validateCCCDCMND = (cccc: string): boolean => {
     if (!cccc) {
@@ -86,10 +86,11 @@ export const validateCCCDCMND = (cccc: string): boolean => {
     // Regex kiểm tra CMND hoặc CCCD
     const cccdCmndRegex = /^(?:\d{9}|\d{12})$/;
 
-    // Trả về true nếu khớp với định dạng
-    return cccdCmndRegex.test(cccc);
-}
+    const passportRegex = /^[A-Z0-9]{6,9}$/;
 
+    // Trả về true nếu khớp với định dạng
+    return cccdCmndRegex.test(cccc) || passportRegex.test(cccc);
+};
 
 export const formatFileSize = (size: number): string => {
     if (size === 0) return "0 B";
