@@ -55,7 +55,7 @@ const LDJson = ({ category }: { category: ICategory }) => {
             <React.Fragment>
                 <link rel="canonical" href={getLink(MAP_WEB_DOMAIN.CATEGORY, category.slug, "_blank")} />
                 <link rel="alternate" hrefLang="vi" href={PUBLIC_DOMAIN_WEB + "/category/" + category.slug} />
-                <link rel="alternate" hrefLang="en" href={PUBLIC_DOMAIN_WEB + "/en/" + "/category/" + category.slug} />
+                <link rel="alternate" hrefLang="en" href={PUBLIC_DOMAIN_WEB + "/en" + "/category/" + category.slug} />
                 <link rel="alternate" hrefLang="ar" href={PUBLIC_DOMAIN_WEB + "/ar" + "/category/" + category.slug} />
                 <link rel="alternate" hrefLang="de" href={PUBLIC_DOMAIN_WEB + "/de" + "/category/" + category.slug} />
                 <link rel="alternate" hrefLang="es" href={PUBLIC_DOMAIN_WEB + "/es" + "/category/" + category.slug} />
