@@ -44,7 +44,7 @@ const LDJson = () => {
                 <link rel="alternate" hrefLang="pt" href={PUBLIC_DOMAIN_WEB + "/pt/"} />
                 <link rel="alternate" hrefLang="hi" href={PUBLIC_DOMAIN_WEB + "/hi/"} />
                 <link rel="alternate" hrefLang="ur" href={PUBLIC_DOMAIN_WEB + "/ur/"} />
-                <link rel="alternate" hrefLang="tr" href={PUBLIC_DOMAIN_WEB + "/tr/"} />
+                {/* <link rel="alternate" hrefLang="tr" href={PUBLIC_DOMAIN_WEB + "/tr/"} />
                 <link rel="alternate" hrefLang="bn" href={PUBLIC_DOMAIN_WEB + "/bn/"} />
                 <link rel="alternate" hrefLang="fa" href={PUBLIC_DOMAIN_WEB + "/fa/"} />
                 <link rel="alternate" hrefLang="pl" href={PUBLIC_DOMAIN_WEB + "/pl/"} />
@@ -57,7 +57,7 @@ const LDJson = () => {
                 <link rel="alternate" hrefLang="sv" href={PUBLIC_DOMAIN_WEB + "/sv/"} />
                 <link rel="alternate" hrefLang="cs" href={PUBLIC_DOMAIN_WEB + "/cs/"} />
                 <link rel="alternate" hrefLang="he" href={PUBLIC_DOMAIN_WEB + "/he/"} />
-                <link rel="alternate" hrefLang="no" href={PUBLIC_DOMAIN_WEB + "/no/"} />
+                <link rel="alternate" hrefLang="no" href={PUBLIC_DOMAIN_WEB + "/no/"} /> */}
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{

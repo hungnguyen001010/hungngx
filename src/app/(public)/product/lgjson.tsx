@@ -69,7 +69,7 @@ const LDJson = ({ slug, category }: { slug: string; category: ICategory }) => {
                 <link rel="alternate" hrefLang="pt" href={PUBLIC_DOMAIN_WEB + "/pt/" + slug} />
                 <link rel="alternate" hrefLang="hi" href={PUBLIC_DOMAIN_WEB + "/hi/" + slug} />
                 <link rel="alternate" hrefLang="ur" href={PUBLIC_DOMAIN_WEB + "/ur/" + slug} />
-                <link rel="alternate" hrefLang="tr" href={PUBLIC_DOMAIN_WEB + "/tr/" + slug} />
+                {/* <link rel="alternate" hrefLang="tr" href={PUBLIC_DOMAIN_WEB + "/tr/" + slug} />
                 <link rel="alternate" hrefLang="bn" href={PUBLIC_DOMAIN_WEB + "/bn/" + slug} />
                 <link rel="alternate" hrefLang="fa" href={PUBLIC_DOMAIN_WEB + "/fa/" + slug} />
                 <link rel="alternate" hrefLang="pl" href={PUBLIC_DOMAIN_WEB + "/pl/" + slug} />
@@ -82,7 +82,7 @@ const LDJson = ({ slug, category }: { slug: string; category: ICategory }) => {
                 <link rel="alternate" hrefLang="sv" href={PUBLIC_DOMAIN_WEB + "/sv/" + slug} />
                 <link rel="alternate" hrefLang="cs" href={PUBLIC_DOMAIN_WEB + "/cs/" + slug} />
                 <link rel="alternate" hrefLang="he" href={PUBLIC_DOMAIN_WEB + "/he/" + slug} />
-                <link rel="alternate" hrefLang="no" href={PUBLIC_DOMAIN_WEB + "/no/" + slug} />
+                <link rel="alternate" hrefLang="no" href={PUBLIC_DOMAIN_WEB + "/no/" + slug} /> */}
                 <script
                     type="application/ld+json"
                     dangerouslySetInnerHTML={{
