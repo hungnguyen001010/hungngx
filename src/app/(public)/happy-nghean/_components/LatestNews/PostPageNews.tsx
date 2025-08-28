@@ -102,10 +102,20 @@ const PostPage = ({ submission, contentClassName, mySub = false }: Props) => {
     return (
         <Content className={contentClassName ?? "py-4 w-[70%] m-auto"}>
             <Card hoverable>
-                <div className="">
-                    {mySub && submission?.status && (
-                        <div className={"absolute top-2 right-2 z-10 px-2 py-1 font-semibold rounded-md shadow"}>{t(`hpvn.${submission.status}`)}</div>
-                    )}
+                <div className="relative">
+                    <div
+                        className={`absolute top-2 right-2 z-1 px-2 py-1 font-semibold rounded-md shadow text-white ${
+                            submission.status === "PUBLISHED"
+                                ? "bg-green-600"
+                                : submission.status === "WAITING"
+                                ? "bg-yellow-500"
+                                : submission.status === "REJECT"
+                                ? "bg-red-600"
+                                : "bg-gray-500"
+                        }`}
+                    >
+                        {t(`hpvn.${submission.status}`)}
+                    </div>
                     <Meta
                         avatar={<Avatar src={authorUrl} alt={authorUrl} className="h-14 w-14 rounded-full" />}
                         title={

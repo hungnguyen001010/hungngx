@@ -102,10 +102,10 @@ const PostPage = ({ submission, contentClassName, mySub = false }: Props) => {
     return (
         <Content className={contentClassName ?? "py-4 w-[70%] m-auto"}>
             <Card hoverable>
-                <div className="">
+                <div className="relative ">
                     {mySub && submission?.status && (
                         <div
-                            className={`absolute top-2 right-2 z-10 px-2 py-1 font-semibold rounded-md shadow text-white ${
+                            className={`absolute top-2 right-2 px-2 py-1 font-semibold rounded-md shadow text-white ${
                                 submission.status === "PUBLISHED"
                                     ? "bg-green-600"
                                     : submission.status === "WAITING"

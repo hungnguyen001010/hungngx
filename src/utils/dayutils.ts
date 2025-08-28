@@ -14,6 +14,24 @@ import "dayjs/locale/km";
 import "dayjs/locale/ko";
 import "dayjs/locale/ru";
 import "dayjs/locale/th";
+import "dayjs/locale/id";
+import "dayjs/locale/pt";
+import "dayjs/locale/hi";
+import "dayjs/locale/ur";
+import "dayjs/locale/tr";
+import "dayjs/locale/bn";
+import "dayjs/locale/fa";
+import "dayjs/locale/pl";
+import "dayjs/locale/ms";
+import "dayjs/locale/uk";
+import "dayjs/locale/nl";
+import "dayjs/locale/ro";
+import "dayjs/locale/el";
+import "dayjs/locale/hu";
+import "dayjs/locale/sv";
+import "dayjs/locale/cs";
+import "dayjs/locale/he";
+import "dayjs/locale/nb";
 
 // Mở rộng plugin relativeTime cho dayjs
 dayjs.extend(relativeTime);
