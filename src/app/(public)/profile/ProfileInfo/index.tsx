@@ -356,7 +356,7 @@ const ProfileInfo = () => {
                             <Col xs={24} sm={24} md={2}></Col>
                             <Col xs={24} sm={24} md={11}>
                                 <EditableInput
-                                    label="Xã / Phường*"
+                                    label="Xã / Phường"
                                     type={"select"}
                                     value={
                                         PROVINCE_OPTIONS.find(e => e.value == profile?.info?.province)?.districts?.filter(
@@ -394,7 +394,7 @@ const ProfileInfo = () => {
                         </Row>
                     )}
                     <EditableInput
-                        label="Địa chỉ*"
+                        label="Địa chỉ"
                         value={profile?.info?.address}
                         checkValid={e => {
                             return "";
