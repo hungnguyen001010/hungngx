@@ -462,7 +462,9 @@
         "select_upload": "업로드할 내용을 선택해 주세요",
         "upload_success": "성공적으로 전송되었습니다",
         "upload_error": "전송 중 오류가 발생했습니다!",
-        "album_error_at_least": "대표 사진과 최소 1장의 출품 사진이 필요합니다"
+        "album_error_at_least": "대표 사진과 최소 1장의 출품 사진이 필요합니다",
+        "date_from": "공모전 작품 접수 기간: 시작일",
+        "date_to": "마감일"
     },
     "new": {
         "same_category": "같은 카테고리",

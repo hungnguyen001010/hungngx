@@ -463,7 +463,9 @@
         "select_upload": "Por favor, seleccione el contenido para subir",
         "upload_success": "Envío exitoso",
         "upload_error": "¡Ocurrió un error durante el envío!",
-        "album_error_at_least": "Se requiere una foto de portada y al menos una foto para el concurso"
+        "album_error_at_least": "Se requiere una foto de portada y al menos una foto para el concurso",
+        "date_from": "Período de recepción de obras para el concurso: desde",
+        "date_to": "hasta"
     },
     "new": {
         "same_category": "Misma categoría",

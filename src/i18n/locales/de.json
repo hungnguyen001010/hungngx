@@ -463,7 +463,9 @@
         "select_upload": "Bitte wählen Sie Inhalte zum Hochladen aus",
         "upload_success": "Erfolgreich gesendet",
         "upload_error": "Beim Senden ist ein Fehler aufgetreten!",
-        "album_error_at_least": "Ein Titelbild und mindestens ein Wettbewerbsfoto sind erforderlich"
+        "album_error_at_least": "Ein Titelbild und mindestens ein Wettbewerbsfoto sind erforderlich",
+        "date_from": "Zeitraum für die Einreichung der Wettbewerbsbeiträge: vom",
+        "date_to": "bis zum"
     },
     "new": {
         "same_category": "Gleiche Kategorie",
