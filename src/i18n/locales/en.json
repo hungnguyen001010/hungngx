@@ -463,7 +463,9 @@
         "select_upload": "Please select content to upload",
         "upload_success": "Submission successful",
         "upload_error": "An error occurred during submission!",
-        "album_error_at_least": "A cover photo and at least one contest photo are required"
+        "album_error_at_least": "A cover photo and at least one contest photo are required",
+        "date_from": "Submission period for the contest: from",
+        "date_to": "until"
     },
     "new": {
         "same_category": "Same category",

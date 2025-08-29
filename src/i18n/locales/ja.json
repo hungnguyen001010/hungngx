@@ -463,7 +463,9 @@
         "select_upload": "アップロードするコンテンツを選択してください",
         "upload_success": "送信に成功しました",
         "upload_error": "送信中にエラーが発生しました！",
-        "album_error_at_least": "カバー写真と少なくとも1枚の応募写真が必要です"
+        "album_error_at_least": "カバー写真と少なくとも1枚の応募写真が必要です",
+        "date_from": "コンテスト応募作品の受付期間：",
+        "date_to": "まで"
     },
     "new": {
         "same_category": "同じカテゴリー",

@@ -5,7 +5,37 @@ export const LANG_COOKIE_NAME = "vLang";
 export const DEFAULT_LANG = "vi";
 export const DEFAULT_REVALIDATE = 300;
 
-export const LANGE_SUPPORT = ["vi", "en", "ar", "de", "es", "fr", "ja", "km", "ko", "ru", "th"];
+export const LANGE_SUPPORT = [
+    "vi",
+    "en",
+    "ar",
+    "de",
+    "es",
+    "fr",
+    "ja",
+    "km",
+    "ko",
+    "ru",
+    "th",
+    "id",
+    "pt",
+    "hi",
+    "ur",
+    // "tr",
+    // "bn",
+    // "fa",
+    // "pl",
+    // "ms",
+    // "uk",
+    // "nl",
+    // "ro",
+    // "el",
+    // "hu",
+    // "sv",
+    // "cs",
+    // "he",
+    // "no",
+];
 
 export const PUBLIC_DOMAIN = process.env.NEXT_PUBLIC_WEB_DOMAIN || "https://www.vietnam.vn";
 

@@ -469,7 +469,9 @@
         "select_upload": "Veuillez sélectionner le contenu à télécharger",
         "upload_success": "Envoi réussi",
         "upload_error": "Une erreur est survenue lors de l'envoi !",
-        "album_error_at_least": "Une photo de couverture et au moins une photo de participation sont requises"
+        "album_error_at_least": "Une photo de couverture et au moins une photo de participation sont requises",
+        "date_from": "Période de réception des œuvres pour le concours : du",
+        "date_to": "jusqu'au"
     },
     "new": {
         "same_category": "Même catégorie",

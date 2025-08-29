@@ -62,17 +62,17 @@ export const validateVietnamPhone = (phone: string): boolean => {
     }
 
     if (phone.startsWith("+")) {
-        if (phone.length != 11) {
+        if (phone.length > 17) {
             return false;
         }
-    } else if (phone.length != 10) {
+    } else if (8 > phone.length || phone.length > 16) {
         return false;
     }
 
-    // Regex kiểm tra số điện thoại Việt Nam
-    const vietnamPhoneRegex = /^(?:\+84|84|0)(?:3[2-9]|5[689]|7[06-9]|8[1-5]|9[0-9])[0-9]{7}$/;
+    // // Regex kiểm tra số điện thoại Việt Nam
+    // const vietnamPhoneRegex = /^(?:\+84|84|0)(?:3[2-9]|5[689]|7[06-9]|8[1-5]|9[0-9])[0-9]{7}$/;
 
-    return vietnamPhoneRegex.test(phone);
+    return true;
 };
 
 export const validateCCCDCMND = (cccc: string): boolean => {
