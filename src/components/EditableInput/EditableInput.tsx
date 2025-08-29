@@ -114,7 +114,7 @@ const EditableInput: React.FC<EditableInputProps> = ({ label, value, icon, type 
                             ))}
                         </Radio.Group>
                     )}
-                     {type == "select" && (
+                    {type == "select" && (
                         <Select
                             disabled={!isEditable}
                             className={isEditable ? "" : "readonly-input"}
@@ -125,17 +125,16 @@ const EditableInput: React.FC<EditableInputProps> = ({ label, value, icon, type 
                             onChange={e => {
                                 handleChangeValue(e);
                             }}
-                            options={options?.map((e ,idx) => ({
+                            options={options?.map((e, idx) => ({
                                 value: e.value,
                                 label: e.label,
-                                text: e.label
+                                text: e.label,
                             }))}
-                        >
-                        </Select>
+                        ></Select>
                     )}
                     {!isEditable && (
                         <Button type="default" onClick={handleEditClick} className="ml-2">
-                            {t('share.edit')}
+                            {t("share.edit")}
                         </Button>
                     )}
                 </div>
@@ -152,10 +151,10 @@ const EditableInput: React.FC<EditableInputProps> = ({ label, value, icon, type 
                 {isEditable && (
                     <div className="flex justify-end gap-2 mt-2">
                         <Button color="primary" variant="filled" className="text-primary" onClick={handleCancelClick}>
-                            {t('share.cancel')}
+                            {t("share.cancel")}
                         </Button>
                         <Button color="primary" variant="solid" className="bg-primary" onClick={handleConfirmClick}>
-                            {t('new.confirm')}
+                            {t("thaonk.save")}
                         </Button>
                     </div>
                 )}
