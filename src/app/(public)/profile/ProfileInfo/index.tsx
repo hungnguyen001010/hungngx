@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useEffect, useMemo } from "react";
-import { Form, Input, Button, Select, DatePicker, Avatar, Typography, Space, Radio, notification, Row, Col } from "antd";
+import React, { useEffect, useMemo, useState } from "react";
+import { Form, Input, Button, Select, DatePicker, Avatar, Typography, Space, Radio, notification, Row, Col, message } from "antd";
 import {
     UserOutlined,
     MailOutlined,
@@ -36,9 +36,11 @@ import { PROVINCE_OPTIONS } from "@/common/location";
 const { Title } = Typography;
 
 const ProfileInfo = () => {
+    const { t } = useAuth();
     const dispatch = useAppDispatch();
     const comments = useSelector((state: RootState) => state.comment.comments);
     const status = useSelector((state: RootState) => state.comment.status);
+    const [saving, setSaving] = useState(false);
 
     const { profile, statusUser, useActionPermisson, isMobile, lang } = useAuth();
     useEffect(() => {
@@ -139,7 +141,7 @@ const ProfileInfo = () => {
                     <Row>
                         <Col xs={24} sm={24} md={11}>
                             <EditableInput
-                                label="Họ và tên"
+                                label="Họ và tên*"
                                 value={profile?.info?.fullname}
                                 onChange={e => {
                                     useActionPermisson("", () => {
@@ -160,7 +162,7 @@ const ProfileInfo = () => {
                         <Col xs={24} sm={24} md={2}></Col>
                         <Col xs={24} sm={24} md={11}>
                             <EditableInput
-                                label="Ngày sinh"
+                                label="Ngày sinh*"
                                 value={profile?.info?.date}
                                 type="date"
                                 checkValid={e => {
@@ -194,7 +196,7 @@ const ProfileInfo = () => {
                     <Row>
                         <Col xs={24} sm={24} md={11}>
                             <EditableInput
-                                label="Giới tính"
+                                label="Giới tính*"
                                 type={"radio"}
                                 value={profile?.info?.gender}
                                 options={[
@@ -229,7 +231,7 @@ const ProfileInfo = () => {
                         <Col xs={24} sm={24} md={2}></Col>
                         <Col xs={24} sm={24} md={11}>
                             <EditableInput
-                                label="Số điện thoại"
+                                label="Số điện thoại*"
                                 value={profile?.info?.phone}
                                 checkValid={e => {
                                     if (!e) {
@@ -261,7 +263,7 @@ const ProfileInfo = () => {
                     <Row>
                         <Col xs={24} sm={24} md={11}>
                             <EditableInput
-                                label="CCCD/Passport"
+                                label="CCCD/Passport*"
                                 value={profile?.info?.cccd}
                                 checkValid={e => {
                                     if (!e) {
@@ -291,7 +293,7 @@ const ProfileInfo = () => {
                         <Col xs={24} sm={24} md={2}></Col>
                         <Col xs={24} sm={24} md={11}>
                             <EditableInput
-                                label="Quốc gia"
+                                label="Quốc gia*"
                                 type={"select"}
                                 value={profile?.info?.country}
                                 options={countryMap}
@@ -323,7 +325,7 @@ const ProfileInfo = () => {
                         <Row>
                             <Col xs={24} sm={24} md={11}>
                                 <EditableInput
-                                    label="Tỉnh / Thành phố"
+                                    label="Tỉnh / Thành phố*"
                                     type={"select"}
                                     value={profile?.info?.province}
                                     allowClear={true}
@@ -354,7 +356,7 @@ const ProfileInfo = () => {
                             <Col xs={24} sm={24} md={2}></Col>
                             <Col xs={24} sm={24} md={11}>
                                 <EditableInput
-                                    label="Xã / Phường"
+                                    label="Xã / Phường*"
                                     type={"select"}
                                     value={
                                         PROVINCE_OPTIONS.find(e => e.value == profile?.info?.province)?.districts?.filter(
@@ -392,7 +394,7 @@ const ProfileInfo = () => {
                         </Row>
                     )}
                     <EditableInput
-                        label="Địa chỉ"
+                        label="Địa chỉ*"
                         value={profile?.info?.address}
                         checkValid={e => {
                             return "";
@@ -431,6 +433,24 @@ const ProfileInfo = () => {
                             <Button type="default">Xóa</Button>
                         </div>
                     </Form.Item> */}
+                    <Form.Item>
+                        <div className="flex justify-end">
+                            <Button
+                                type="primary"
+                                className="px-8"
+                                onClick={() => {
+                                    setSaving(true);
+                                    setTimeout(() => {
+                                        setSaving(false);
+                                        message.success("Lưu thông tin thành công!");
+                                    }, 500);
+                                }}
+                                loading={saving}
+                            >
+                                {t("thaonk.save")}
+                            </Button>
+                        </div>
+                    </Form.Item>
                 </Form>
             </Space>
         </div>
