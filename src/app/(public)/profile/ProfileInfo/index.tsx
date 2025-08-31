@@ -433,24 +433,6 @@ const ProfileInfo = () => {
                             <Button type="default">Xóa</Button>
                         </div>
                     </Form.Item> */}
-                    <Form.Item>
-                        <div className="flex justify-end">
-                            <Button
-                                type="primary"
-                                className="px-8"
-                                onClick={() => {
-                                    setSaving(true);
-                                    setTimeout(() => {
-                                        setSaving(false);
-                                        message.success("Lưu thông tin thành công!");
-                                    }, 500);
-                                }}
-                                loading={saving}
-                            >
-                                {t("thaonk.save")}
-                            </Button>
-                        </div>
-                    </Form.Item>
                 </Form>
             </Space>
         </div>
