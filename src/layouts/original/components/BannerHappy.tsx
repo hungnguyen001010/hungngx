@@ -36,3 +36,19 @@ export const BannerHappyNgheAn = () => {
         </section>
     );
 };
+
+export const BannerTLS = () => {
+    const { getStatic } = useAuth();
+
+    const handleClick = () => {
+        window.open("https://a80.vietnam.vn/a80", "_blank");
+    };
+
+    return (
+        <section className="container mx-auto p-4">
+            <video autoPlay loop muted playsInline onClick={handleClick} className="cursor-pointer w-full rounded-xl shadow-lg">
+                <source src={getStatic("/videos/banner-tls.mp4")} type="video/mp4" />
+            </video>
+        </section>
+    );
+};
