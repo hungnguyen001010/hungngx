@@ -46,7 +46,7 @@ export const BannerTLS = () => {
 
     return (
         <section className="container mx-auto p-4">
-            <video autoPlay loop muted playsInline onClick={handleClick} className="cursor-pointer w-full rounded-xl shadow-lg">
+            <video autoPlay loop muted playsInline onClick={handleClick} className="cursor-pointer w-full rounded-xl">
                 <source src={getStatic("/videos/banner-tls.mp4")} type="video/mp4" />
             </video>
         </section>
