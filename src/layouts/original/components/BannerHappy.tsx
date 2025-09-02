@@ -38,15 +38,15 @@ export const BannerHappyNgheAn = () => {
 };
 
 export const BannerTLS = () => {
-    const { getStatic } = useAuth();
+    const { getStatic, useOpen } = useAuth();
 
     const handleClick = () => {
-        window.open("https://a80.vietnam.vn/a80", "_blank");
+        useOpen(MAP_WEB_DOMAIN.VIETNAM, "trien-lam-so-thanh-tuu-kinh-te-xa-hoi-nhan-dip-ky-niem-80-nam-quoc-khanh-2-9");
     };
 
     return (
         <section className="container mx-auto p-4">
-            <video autoPlay loop muted playsInline onClick={handleClick} className="cursor-pointer w-full rounded-xl shadow-lg">
+            <video autoPlay loop muted playsInline onClick={handleClick} className="cursor-pointer w-full rounded-xl">
                 <source src={getStatic("/videos/banner-tls.mp4")} type="video/mp4" />
             </video>
         </section>
