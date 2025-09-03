@@ -38,10 +38,10 @@ export const BannerHappyNgheAn = () => {
 };
 
 export const BannerTLS = () => {
-    const { getStatic, useOpen } = useAuth();
+    const { getStatic } = useAuth();
 
     const handleClick = () => {
-        useOpen(MAP_WEB_DOMAIN.VIETNAM, "trien-lam-so-thanh-tuu-kinh-te-xa-hoi-nhan-dip-ky-niem-80-nam-quoc-khanh-2-9");
+        window.open("https://a80.vietnam.vn/a80", "_blank");
     };
 
     return (
