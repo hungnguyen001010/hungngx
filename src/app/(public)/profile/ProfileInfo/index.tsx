@@ -356,7 +356,7 @@ const ProfileInfo = () => {
                             <Col xs={24} sm={24} md={2}></Col>
                             <Col xs={24} sm={24} md={11}>
                                 <EditableInput
-                                    label="Xã / Phường*"
+                                    label="Xã / Phường"
                                     type={"select"}
                                     value={
                                         PROVINCE_OPTIONS.find(e => e.value == profile?.info?.province)?.districts?.filter(
@@ -394,7 +394,7 @@ const ProfileInfo = () => {
                         </Row>
                     )}
                     <EditableInput
-                        label="Địa chỉ*"
+                        label="Địa chỉ"
                         value={profile?.info?.address}
                         checkValid={e => {
                             return "";
@@ -433,24 +433,6 @@ const ProfileInfo = () => {
                             <Button type="default">Xóa</Button>
                         </div>
                     </Form.Item> */}
-                    <Form.Item>
-                        <div className="flex justify-end">
-                            <Button
-                                type="primary"
-                                className="px-8"
-                                onClick={() => {
-                                    setSaving(true);
-                                    setTimeout(() => {
-                                        setSaving(false);
-                                        message.success("Lưu thông tin thành công!");
-                                    }, 500);
-                                }}
-                                loading={saving}
-                            >
-                                {t("thaonk.save")}
-                            </Button>
-                        </div>
-                    </Form.Item>
                 </Form>
             </Space>
         </div>

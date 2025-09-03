@@ -36,3 +36,19 @@ export const BannerHappyNgheAn = () => {
         </section>
     );
 };
+
+export const BannerTLS = () => {
+    const { getStatic, useOpen } = useAuth();
+
+    const handleClick = () => {
+        useOpen(MAP_WEB_DOMAIN.VIETNAM, "trien-lam-so-thanh-tuu-kinh-te-xa-hoi-nhan-dip-ky-niem-80-nam-quoc-khanh-2-9");
+    };
+
+    return (
+        <section className="container mx-auto p-4">
+            <video autoPlay loop muted playsInline onClick={handleClick} className="cursor-pointer w-full rounded-xl">
+                <source src={getStatic("/videos/banner-tls.mp4")} type="video/mp4" />
+            </video>
+        </section>
+    );
+};

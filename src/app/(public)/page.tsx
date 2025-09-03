@@ -16,7 +16,7 @@ import { getPageBySlug } from "@/modules/pages/get-page";
 import LDJson from "./lgjson";
 import { getLang } from "@/utils/vlang";
 import { getSubmissions } from "@/modules/hpvn/get-hpvn";
-import { BannerHappy } from "@/layouts/original/components/BannerHappy";
+import { BannerHappy, BannerTLS } from "@/layouts/original/components/BannerHappy";
 
 export async function generateMetadata() {
     const slug = "";
@@ -71,11 +71,9 @@ export default async function Home() {
                         <h1 className="text-center text-[#142A6C] font-merriweather text-3xl leading-[49.5px] font-bold">{page?.title}</h1>
                         <h2 className="font-merr-body-1 px-4 md:px-20 lg:px-60 cinfo">{page?.description}</h2>
                     </div>
-                    <BannerHappy />
+                    <BannerTLS />
                     <NewsSection slug="trien-lam-thanh-tuu-kinh-te-xa-hoi-nhan-dip-ky-niem-80-nam-quoc-khanh-02-9" type="tag" limit={30} />
                     <NewsSection slug="quoc-khanh-2-9" type="tag" limit={30} />
-                    <NewsSection slug="80-nam-ngay-truyen-thong-nganh-van-hoa" type="tag" limit={30} />
-                    <NewsSection slug="diem-chuan-dai-hoc" type="tag" limit={30} />
                     <NewsSection slug="news" type="page" limit={30} tick={1} />
                     <NewsSection slug="political-activities" type="page" child={1} limit={30} />
                     <NewsSection slug="destination" type="page" child={1} limit={30} />
