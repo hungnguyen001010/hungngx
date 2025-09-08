@@ -341,7 +341,9 @@
         "REJECT": "Abgelehnt",
         "PUBLISHED": "Genehmigt",
         "please_wait": "Dieses Werk wird derzeit überprüft. Bitte kommen Sie später wieder.",
-        "rejected_message": "Dieses Werk wurde abgelehnt und ist nicht verfügbar zur Ansicht."
+        "rejected_message": "Dieses Werk wurde abgelehnt und ist nicht verfügbar zur Ansicht.",
+        "beforeStart": "Der Einreichungszeitraum hat noch nicht begonnen. Das Organisationskomitee dankt Ihnen herzlich für Ihr Interesse und lädt Sie ein, zum offiziellen Beginn des Wettbewerbs zurückzukehren.",
+        "afterEnd": "Der Einreichungszeitraum ist beendet. Das Organisationskomitee dankt Ihnen herzlich für Ihr Interesse und Ihre Teilnahme."
     },
     "thaonk": {
         "comment": "Kommentar",

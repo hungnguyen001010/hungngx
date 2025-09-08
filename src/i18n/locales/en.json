@@ -341,7 +341,9 @@
         "REJECT": "Reject",
         "PUBLISHED": "Published",
         "please_wait": "This work is currently under review. Please check back later.",
-        "rejected_message": "This work has been rejected and is not available for viewing."
+        "rejected_message": "This work has been rejected and is not available for viewing.",
+        "beforeStart": "The submission period has not yet opened. The Organizing Committee sincerely thanks you for your interest and kindly invites you to return when the contest officially begins.",
+        "afterEnd": "The submission period has ended. The Organizing Committee sincerely thanks you for your interest and participation."
     },
     "thaonk": {
         "comment": "Comment",

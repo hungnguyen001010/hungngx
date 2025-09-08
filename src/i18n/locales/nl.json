@@ -338,7 +338,11 @@
         "please_upload": "Upload eerst een afbeelding",
         "WAITING": "In afwachting van goedkeuring",
         "REJECT": "Afgewezen",
-        "PUBLISHED": "Goedgekeurd"
+        "PUBLISHED": "Goedgekeurd",
+        "please_wait": "Dit werk wordt momenteel beoordeeld. Kom later nog eens terug.",
+        "rejected_message": "Dit werk is afgewezen en kan niet worden bekeken.",
+        "beforeStart": "De inzendingsperiode is nog niet geopend. Het organisatiecomité dankt u hartelijk voor uw interesse en nodigt u vriendelijk uit terug te keren wanneer de wedstrijd officieel van start gaat.",
+        "afterEnd": "De inzendingsperiode is afgelopen. Het organisatiecomité dankt u hartelijk voor uw interesse en deelname."
     },
     "thaonk": {
         "comment": "Reactie",

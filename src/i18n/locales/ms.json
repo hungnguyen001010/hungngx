@@ -338,7 +338,11 @@
         "please_upload": "Sila muat naik gambar dahulu",
         "WAITING": "Menunggu kelulusan",
         "REJECT": "Ditolak",
-        "PUBLISHED": "Diluluskan"
+        "PUBLISHED": "Diluluskan",
+        "please_wait": "Karya ini sedang dalam semakan. Sila semak semula kemudian.",
+        "rejected_message": "Karya ini telah ditolak dan tidak tersedia untuk tontonan.",
+        "beforeStart": "Tempoh penghantaran belum dibuka. Jawatankuasa Penganjur dengan tulus mengucapkan terima kasih atas minat anda dan dengan hormat menjemput anda untuk kembali apabila pertandingan bermula secara rasmi.",
+        "afterEnd": "Tempoh penghantaran telah berakhir. Jawatankuasa Penganjur dengan tulus mengucapkan terima kasih atas minat dan penyertaan anda."
     },
     "thaonk": {
         "comment": "Komen",

@@ -338,7 +338,11 @@
         "please_upload": "Kérjük, először töltsön fel képet",
         "WAITING": "Jóváhagyásra vár",
         "REJECT": "Elutasítva",
-        "PUBLISHED": "Jóváhagyva"
+        "PUBLISHED": "Jóváhagyva",
+        "please_wait": "Ez a mű jelenleg felülvizsgálat alatt áll. Kérjük, térjen vissza később.",
+        "rejected_message": "Ez a mű elutasításra került, és nem érhető el megtekintésre.",
+        "beforeStart": "A benyújtási időszak még nem kezdődött el. A Szervezőbizottság őszintén köszöni érdeklődését, és tisztelettel meghívja, hogy térjen vissza, amikor a verseny hivatalosan megkezdődik.",
+        "afterEnd": "A benyújtási időszak véget ért. A Szervezőbizottság őszintén köszöni érdeklődését és részvételét."
     },
     "thaonk": {
         "comment": "Hozzászólás",

@@ -338,7 +338,11 @@
         "please_upload": "Silakan unggah gambar terlebih dahulu",
         "WAITING": "Menunggu persetujuan",
         "REJECT": "Ditolak",
-        "PUBLISHED": "Disetujui"
+        "PUBLISHED": "Disetujui",
+        "please_wait": "Karya ini saat ini sedang ditinjau. Silakan periksa kembali nanti.",
+        "rejected_message": "Karya ini telah ditolak dan tidak tersedia untuk ditampilkan.",
+        "beforeStart": "Periode pengiriman belum dibuka. Panitia Penyelenggara dengan tulus berterima kasih atas minat Anda dan dengan hormat mengundang Anda untuk kembali ketika kompetisi resmi dimulai.",
+        "afterEnd": "Periode pengiriman telah berakhir. Panitia Penyelenggara dengan tulus berterima kasih atas minat dan partisipasi Anda."
     },
     "thaonk": {
         "comment": "Komentar",

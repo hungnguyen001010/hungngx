@@ -338,7 +338,11 @@
         "please_upload": "Proszę najpierw przesłać obraz",
         "WAITING": "Oczekuje na zatwierdzenie",
         "REJECT": "Odrzucone",
-        "PUBLISHED": "Zatwierdzone"
+        "PUBLISHED": "Zatwierdzone",
+        "please_wait": "To dzieło jest obecnie w trakcie przeglądu. Proszę sprawdzić ponownie później.",
+        "rejected_message": "To dzieło zostało odrzucone i nie jest dostępne do wyświetlenia.",
+        "beforeStart": "Okres nadsyłania prac jeszcze się nie rozpoczął. Komitet Organizacyjny serdecznie dziękuje za zainteresowanie i uprzejmie zaprasza do powrotu, gdy konkurs oficjalnie się rozpocznie.",
+        "afterEnd": "Okres nadsyłania prac dobiegł końca. Komitet Organizacyjny serdecznie dziękuje za zainteresowanie i udział."
     },
     "thaonk": {
         "comment": "Komentarz",

@@ -338,7 +338,11 @@
         "please_upload": "Vänligen ladda upp en bild först",
         "WAITING": "Väntar på godkännande",
         "REJECT": "Avvisad",
-        "PUBLISHED": "Godkänd"
+        "PUBLISHED": "Godkänd",
+        "please_wait": "Detta verk granskas för närvarande. Vänligen kom tillbaka senare.",
+        "rejected_message": "Detta verk har avvisats och är inte tillgängligt för visning.",
+        "beforeStart": "Inlämningsperioden har ännu inte öppnat. Organisationskommittén tackar er uppriktigt för ert intresse och inbjuder er vänligen att återvända när tävlingen officiellt börjar.",
+        "afterEnd": "Inlämningsperioden har avslutats. Organisationskommittén tackar er uppriktigt för ert intresse och ert deltagande."
     },
     "thaonk": {
         "comment": "Kommentar",

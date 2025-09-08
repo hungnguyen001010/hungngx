@@ -338,7 +338,11 @@
         "please_upload": "Por favor, envie uma imagem primeiro",
         "WAITING": "Aguardando aprovação",
         "REJECT": "Rejeitado",
-        "PUBLISHED": "Aprovado"
+        "PUBLISHED": "Aprovado",
+        "please_wait": "Este trabalho está atualmente em análise. Por favor, volte mais tarde.",
+        "rejected_message": "Este trabalho foi rejeitado e não está disponível para visualização.",
+        "beforeStart": "O período de submissão ainda não foi aberto. O Comitê Organizador agradece sinceramente o seu interesse e convida-o a regressar quando o concurso começar oficialmente.",
+        "afterEnd": "O período de submissão terminou. O Comitê Organizador agradece sinceramente o seu interesse e a sua participação."
     },
     "thaonk": {
         "comment": "Comentário",

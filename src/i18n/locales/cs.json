@@ -338,7 +338,11 @@
         "please_upload": "Nejprve nahrajte obrázek",
         "WAITING": "Čeká na schválení",
         "REJECT": "Zamítnuto",
-        "PUBLISHED": "Schváleno"
+        "PUBLISHED": "Schváleno",
+        "please_wait": "Toto dílo je momentálně v procesu posuzování. Prosím, vraťte se později.",
+        "rejected_message": "Toto dílo bylo zamítnuto a nelze jej zobrazit.",
+        "beforeStart": "Období pro zasílání příspěvků dosud nebylo zahájeno. Organizátoři vám srdečně děkují za váš zájem a laskavě vás zvou, abyste se vrátili, až soutěž oficiálně začne.",
+        "afterEnd": "Období pro zasílání příspěvků již skončilo. Organizátoři vám srdečně děkují za váš zájem a účast."
     },
     "thaonk": {
         "comment": "Komentář",
