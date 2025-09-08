@@ -327,9 +327,9 @@
         "search": "Tìm kiếm...",
         "contest": "Dự thi",
         "guide": "Hướng dẫn dự thi",
-        "input_limit": "File PNG, JPG, GIF từ 1MB đến 10MB",
+        "input_limit": "File PNG, JPG, GIF từ 1MB đến 20MB",
         "limitup": "Hình ảnh phải lớn hơn 1MB",
-        "limitdown": "Hình ảnh phải nhỏ hơn 10MB",
+        "limitdown": "Hình ảnh phải nhỏ hơn 20MB",
         "errThumb": "Không thể tạo ảnh đại diện với watermark",
         "failwatermark": "Không thể update watermark",
         "uploadfail": "gửi không thành công",
@@ -344,7 +344,9 @@
         "submitOk": "Bạn đã dự thi thành công",
         "submitFail": "Dự thi không thành công",
         "submitOkms": "Cảm ơn bạn đã gửi bài dự thi! Tác phẩm hiện đang chờ phê duyệt. Hãy theo dõi tại mục 'Tác phẩm của tôi' để cập nhật trạng thái.",
-        "submitFailms": "Có lỗi xảy ra trong quá trình gửi. Vui lòng thử lại hoặc liên hệ với chúng tôi để được hỗ trợ"
+        "submitFailms": "Có lỗi xảy ra trong quá trình gửi. Vui lòng thử lại hoặc liên hệ với chúng tôi để được hỗ trợ",
+        "beforeStart": "Hiện nay chưa đến thời gian mở nhận tác phẩm. Ban Tổ chức trân trọng cảm ơn sự quan tâm của Quý thí sinh và kính mời Quý thí sinh quay lại vào thời gian chính thức bắt đầu cuộc thi.",
+        "afterEnd": "Thời gian nhận tác phẩm đã kết thúc. Ban Tổ chức xin chân thành cảm ơn sự quan tâm và tham gia của Quý thí sinh."
     },
     "thaonk": {
         "comment": "Bình luận",

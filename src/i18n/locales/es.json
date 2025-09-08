@@ -328,9 +328,9 @@
         "search": "Suchen...",
         "contest": "Wettbewerb",
         "guide": "Guía del concurso",
-        "input_limit": "Archivos PNG, JPG, GIF de 1 MB a 10 MB",
+        "input_limit": "Archivos PNG, JPG, GIF de 1 MB a 20 MB",
         "limitup": "La imagen debe ser mayor de 1 MB",
-        "limitdown": "La imagen debe ser menor de 10 MB",
+        "limitdown": "La imagen debe ser menor de 20 MB",
         "errThumb": "No se pudo crear la miniatura con marca de agua",
         "failwatermark": "No se pudo actualizar la marca de agua",
         "uploadfail": "Carga fallida",
@@ -341,7 +341,9 @@
         "REJECT": "Rechazado",
         "PUBLISHED": "Aprobado",
         "please_wait": "Esta obra está actualmente en revisión. Por favor, vuelva más tarde.",
-        "rejected_message": "Esta obra ha sido rechazada y no está disponible para su visualización."
+        "rejected_message": "Esta obra ha sido rechazada y no está disponible para su visualización.",
+        "beforeStart": "El período de envío aún no se ha abierto. El Comité Organizador agradece sinceramente su interés y le invita cordialmente a regresar cuando el concurso comience oficialmente.",
+        "afterEnd": "El período de envío ha finalizado. El Comité Organizador agradece sinceramente su interés y su participación."
     },
     "thaonk": {
         "comment": "Kommentar",

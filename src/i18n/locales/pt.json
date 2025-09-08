@@ -327,9 +327,9 @@
         "search": "Pesquisar...",
         "contest": "Participar",
         "guide": "Guia de participação",
-        "input_limit": "Arquivo PNG, JPG, GIF de 1MB a 10MB",
+        "input_limit": "Arquivo PNG, JPG, GIF de 1MB a 20MB",
         "limitup": "A imagem deve ter mais de 1MB",
-        "limitdown": "A imagem deve ter menos de 10MB",
+        "limitdown": "A imagem deve ter menos de 20MB",
         "errThumb": "Não é possível criar miniatura com marca d'água",
         "failwatermark": "Não é possível atualizar a marca d'água",
         "uploadfail": "falha ao enviar",
@@ -338,7 +338,11 @@
         "please_upload": "Por favor, envie uma imagem primeiro",
         "WAITING": "Aguardando aprovação",
         "REJECT": "Rejeitado",
-        "PUBLISHED": "Aprovado"
+        "PUBLISHED": "Aprovado",
+        "please_wait": "Este trabalho está atualmente em análise. Por favor, volte mais tarde.",
+        "rejected_message": "Este trabalho foi rejeitado e não está disponível para visualização.",
+        "beforeStart": "O período de submissão ainda não foi aberto. O Comitê Organizador agradece sinceramente o seu interesse e convida-o a regressar quando o concurso começar oficialmente.",
+        "afterEnd": "O período de submissão terminou. O Comitê Organizador agradece sinceramente o seu interesse e a sua participação."
     },
     "thaonk": {
         "comment": "Comentário",

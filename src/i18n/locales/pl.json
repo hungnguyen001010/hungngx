@@ -327,9 +327,9 @@
         "search": "Szukaj...",
         "contest": "Weź udział w konkursie",
         "guide": "Przewodnik konkursowy",
-        "input_limit": "Pliki PNG, JPG, GIF od 1MB do 10MB",
+        "input_limit": "Pliki PNG, JPG, GIF od 1MB do 20MB",
         "limitup": "Obraz musi być większy niż 1MB",
-        "limitdown": "Obraz musi być mniejszy niż 10MB",
+        "limitdown": "Obraz musi być mniejszy niż 20MB",
         "errThumb": "Nie można utworzyć miniatury z znakiem wodnym",
         "failwatermark": "Nie można zaktualizować znaku wodnego",
         "uploadfail": "przesyłanie nie powiodło się",
@@ -338,7 +338,11 @@
         "please_upload": "Proszę najpierw przesłać obraz",
         "WAITING": "Oczekuje na zatwierdzenie",
         "REJECT": "Odrzucone",
-        "PUBLISHED": "Zatwierdzone"
+        "PUBLISHED": "Zatwierdzone",
+        "please_wait": "To dzieło jest obecnie w trakcie przeglądu. Proszę sprawdzić ponownie później.",
+        "rejected_message": "To dzieło zostało odrzucone i nie jest dostępne do wyświetlenia.",
+        "beforeStart": "Okres nadsyłania prac jeszcze się nie rozpoczął. Komitet Organizacyjny serdecznie dziękuje za zainteresowanie i uprzejmie zaprasza do powrotu, gdy konkurs oficjalnie się rozpocznie.",
+        "afterEnd": "Okres nadsyłania prac dobiegł końca. Komitet Organizacyjny serdecznie dziękuje za zainteresowanie i udział."
     },
     "thaonk": {
         "comment": "Komentarz",

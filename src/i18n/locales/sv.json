@@ -327,9 +327,9 @@
         "search": "Sök...",
         "contest": "Delta i tävlingen",
         "guide": "Tävlingsguide",
-        "input_limit": "PNG, JPG, GIF filer från 1MB till 10MB",
+        "input_limit": "PNG, JPG, GIF filer från 1MB till 20MB",
         "limitup": "Bilden måste vara större än 1MB",
-        "limitdown": "Bilden måste vara mindre än 10MB",
+        "limitdown": "Bilden måste vara mindre än 20MB",
         "errThumb": "Det går inte att skapa miniatyr med vattenstämpel",
         "failwatermark": "Det går inte att uppdatera vattenstämpel",
         "uploadfail": "uppladdning misslyckades",
@@ -338,7 +338,11 @@
         "please_upload": "Vänligen ladda upp en bild först",
         "WAITING": "Väntar på godkännande",
         "REJECT": "Avvisad",
-        "PUBLISHED": "Godkänd"
+        "PUBLISHED": "Godkänd",
+        "please_wait": "Detta verk granskas för närvarande. Vänligen kom tillbaka senare.",
+        "rejected_message": "Detta verk har avvisats och är inte tillgängligt för visning.",
+        "beforeStart": "Inlämningsperioden har ännu inte öppnat. Organisationskommittén tackar er uppriktigt för ert intresse och inbjuder er vänligen att återvända när tävlingen officiellt börjar.",
+        "afterEnd": "Inlämningsperioden har avslutats. Organisationskommittén tackar er uppriktigt för ert intresse och ert deltagande."
     },
     "thaonk": {
         "comment": "Kommentar",

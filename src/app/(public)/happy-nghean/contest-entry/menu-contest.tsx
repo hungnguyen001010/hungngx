@@ -21,7 +21,7 @@ const MenuChild = ({ children, happyEvent }: { happyEvent: IHpvnEvent; children 
         return (
             <div className="w-full h-[250px] flex-center">
                 <div className="flex flex-col items-center" style={{ fontSize: "48px" }}>
-                    Hệ thống chưa tới thời gian mở
+                    {t("hpvn.beforeStart")}
                 </div>
             </div>
         );
@@ -31,7 +31,7 @@ const MenuChild = ({ children, happyEvent }: { happyEvent: IHpvnEvent; children 
         return (
             <div className="w-full h-[250px] flex-center">
                 <div className="flex flex-col items-center" style={{ fontSize: "48px" }}>
-                    Hệ thống đã đóng
+                    {t("hpvn.afterEnd")}
                 </div>
             </div>
         );

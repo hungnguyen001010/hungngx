@@ -327,9 +327,9 @@
         "search": "Søk...",
         "contest": "Delta i konkurransen",
         "guide": "Konkurranseguide",
-        "input_limit": "PNG, JPG, GIF filer fra 1MB til 10MB",
+        "input_limit": "PNG, JPG, GIF filer fra 1MB til 20MB",
         "limitup": "Bildet må være større enn 1MB",
-        "limitdown": "Bildet må være mindre enn 10MB",
+        "limitdown": "Bildet må være mindre enn 20MB",
         "errThumb": "Kan ikke opprette miniatyrbilde med vannmerke",
         "failwatermark": "Kan ikke oppdatere vannmerke",
         "uploadfail": "opplasting mislyktes",
@@ -338,7 +338,11 @@
         "please_upload": "Vennligst last opp et bilde først",
         "WAITING": "Venter på godkjenning",
         "REJECT": "Avvist",
-        "PUBLISHED": "Godkjent"
+        "PUBLISHED": "Godkjent",
+        "please_wait": "Dette arbeidet er for øyeblikket under vurdering. Vennligst kom tilbake senere.",
+        "rejected_message": "Dette arbeidet har blitt avslått og er ikke tilgjengelig for visning.",
+        "beforeStart": "Innsendingsperioden har ennå ikke åpnet. Arrangørkomiteen takker deg oppriktig for din interesse og inviterer deg til å komme tilbake når konkurransen offisielt starter.",
+        "afterEnd": "Innsendingsperioden er avsluttet. Arrangørkomiteen takker deg oppriktig for din interesse og deltakelse."
     },
     "thaonk": {
         "comment": "Kommentar",

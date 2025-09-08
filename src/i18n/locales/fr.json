@@ -6,9 +6,9 @@
         "search": "Search...",
         "tlct": "Contest category",
         "guide": "Guide du concours",
-        "input_limit": "Fichiers PNG, JPG, GIF de 1 Mo à 10 Mo",
+        "input_limit": "Fichiers PNG, JPG, GIF de 1 Mo à 20 Mo",
         "limitup": "L’image doit être supérieure à 1 Mo",
-        "limitdown": "L’image doit être inférieure à 10 Mo",
+        "limitdown": "L’image doit être inférieure à 20 Mo",
         "errThumb": "Impossible de créer la miniature avec filigrane",
         "failwatermark": "Échec de la mise à jour du filigrane",
         "uploadfail": "Échec du téléchargement",
@@ -19,7 +19,9 @@
         "REJECT": "Rejeté",
         "PUBLISHED": "Approuvé",
         "please_wait": "Cette œuvre est actuellement en cours d'examen. Veuillez revenir plus tard.",
-        "rejected_message": "Cette œuvre a été rejetée et n'est pas disponible pour consultation."
+        "rejected_message": "Cette œuvre a été rejetée et n'est pas disponible pour consultation.",
+        "beforeStart": "La période de soumission n'a pas encore commencé. Le Comité d'organisation vous remercie sincèrement de votre intérêt et vous invite cordialement à revenir lorsque le concours débutera officiellement.",
+        "afterEnd": "La période de soumission est terminée. Le Comité d'organisation vous remercie sincèrement de votre intérêt et de votre participation."
     },
     "layout": {
         "drawer": {

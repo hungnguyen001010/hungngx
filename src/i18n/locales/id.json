@@ -327,9 +327,9 @@
         "search": "Cari...",
         "contest": "Ikut lomba",
         "guide": "Panduan mengikuti kontes",
-        "input_limit": "File PNG, JPG, GIF dari 1MB hingga 10MB",
+        "input_limit": "File PNG, JPG, GIF dari 1MB hingga 20MB",
         "limitup": "Gambar harus lebih besar dari 1MB",
-        "limitdown": "Gambar harus lebih kecil dari 10MB",
+        "limitdown": "Gambar harus lebih kecil dari 20MB",
         "errThumb": "Tidak dapat membuat gambar thumbnail dengan watermark",
         "failwatermark": "Tidak dapat memperbarui watermark",
         "uploadfail": "gagal dikirim",
@@ -338,7 +338,11 @@
         "please_upload": "Silakan unggah gambar terlebih dahulu",
         "WAITING": "Menunggu persetujuan",
         "REJECT": "Ditolak",
-        "PUBLISHED": "Disetujui"
+        "PUBLISHED": "Disetujui",
+        "please_wait": "Karya ini saat ini sedang ditinjau. Silakan periksa kembali nanti.",
+        "rejected_message": "Karya ini telah ditolak dan tidak tersedia untuk ditampilkan.",
+        "beforeStart": "Periode pengiriman belum dibuka. Panitia Penyelenggara dengan tulus berterima kasih atas minat Anda dan dengan hormat mengundang Anda untuk kembali ketika kompetisi resmi dimulai.",
+        "afterEnd": "Periode pengiriman telah berakhir. Panitia Penyelenggara dengan tulus berterima kasih atas minat dan partisipasi Anda."
     },
     "thaonk": {
         "comment": "Komentar",

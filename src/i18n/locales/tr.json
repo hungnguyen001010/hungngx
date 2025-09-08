@@ -327,9 +327,9 @@
         "search": "Ara...",
         "contest": "Yarışmaya Katıl",
         "guide": "Yarışma Kılavuzu",
-        "input_limit": "PNG, JPG, GIF dosyaları 1MB ile 10MB arasında",
+        "input_limit": "PNG, JPG, GIF dosyaları 1MB ile 20MB arasında",
         "limitup": "Görsel 1MB'den büyük olmalıdır",
-        "limitdown": "Görsel 10MB'den küçük olmalıdır",
+        "limitdown": "Görsel 20MB'den küçük olmalıdır",
         "errThumb": "Filigran ile küçük resim oluşturulamaz",
         "failwatermark": "Filigran güncellenemedi",
         "uploadfail": "gönderim başarısız",
@@ -338,7 +338,11 @@
         "please_upload": "Lütfen önce görsel yükleyin",
         "WAITING": "Onay bekleniyor",
         "REJECT": "Reddedildi",
-        "PUBLISHED": "Onaylandı"
+        "PUBLISHED": "Onaylandı",
+        "please_wait": "Bu çalışma şu anda incelenmektedir. Lütfen daha sonra tekrar kontrol edin.",
+        "rejected_message": "Bu çalışma reddedildi ve görüntülenemiyor.",
+        "beforeStart": "Başvuru dönemi henüz açılmadı. Düzenleme Komitesi ilginiz için içtenlikle teşekkür eder ve yarışma resmi olarak başladığında tekrar gelmenizi rica eder.",
+        "afterEnd": "Başvuru dönemi sona erdi. Düzenleme Komitesi ilginiz ve katılımınız için içtenlikle teşekkür eder."
     },
     "thaonk": {
         "comment": "Yorum",

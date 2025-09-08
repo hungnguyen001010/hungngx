@@ -327,9 +327,9 @@
         "search": "Zoeken...",
         "contest": "Meedoen aan wedstrijd",
         "guide": "Wedstrijdgids",
-        "input_limit": "PNG, JPG, GIF bestanden van 1MB tot 10MB",
+        "input_limit": "PNG, JPG, GIF bestanden van 1MB tot 20MB",
         "limitup": "Afbeelding moet groter zijn dan 1MB",
-        "limitdown": "Afbeelding moet kleiner zijn dan 10MB",
+        "limitdown": "Afbeelding moet kleiner zijn dan 20MB",
         "errThumb": "Kan geen thumbnail maken met watermerk",
         "failwatermark": "Watermerk bijwerken mislukt",
         "uploadfail": "upload mislukt",
@@ -338,7 +338,11 @@
         "please_upload": "Upload eerst een afbeelding",
         "WAITING": "In afwachting van goedkeuring",
         "REJECT": "Afgewezen",
-        "PUBLISHED": "Goedgekeurd"
+        "PUBLISHED": "Goedgekeurd",
+        "please_wait": "Dit werk wordt momenteel beoordeeld. Kom later nog eens terug.",
+        "rejected_message": "Dit werk is afgewezen en kan niet worden bekeken.",
+        "beforeStart": "De inzendingsperiode is nog niet geopend. Het organisatiecomité dankt u hartelijk voor uw interesse en nodigt u vriendelijk uit terug te keren wanneer de wedstrijd officieel van start gaat.",
+        "afterEnd": "De inzendingsperiode is afgelopen. Het organisatiecomité dankt u hartelijk voor uw interesse en deelname."
     },
     "thaonk": {
         "comment": "Reactie",
