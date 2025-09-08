@@ -166,7 +166,7 @@ const UploadPhoto = ({
                 message.error(t("hpvn.limitup"));
                 return false;
             }
-            if (sizeMB > 10) {
+            if (sizeMB > 20) {
                 message.error(t("hpvn.limitdown"));
                 return false;
             }
