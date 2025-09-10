@@ -79,3 +79,17 @@ export const getSubmissionBySlug = async (slug: string, isPreview: boolean = fal
 
     return data.data.submission;
 };
+
+export const getHpvnEventContent = async (slug: string): Promise<IHpvnEvent> => {
+    const lang = await getLang();
+
+    const data = await getApiRequest<GetHpvnDetailResponse>(`/happy/detail/${slug}?content=1`, {
+        vLang: lang,
+    });
+
+    if (!data || data.error != 0 || !data.data || !data.data) {
+        return null;
+    }
+
+    return data.data.happyEvent;
+};

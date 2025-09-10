@@ -13,14 +13,14 @@ import { Link } from "react-router-dom";
 import { useSearchParams, useRouter } from "next/navigation";
 
 const MenuChild = ({ children, happyEvent }: { happyEvent: IHpvnEvent; children }) => {
-    const { statusUser, useActionPermisson, profile, t, useOpen } = useAuth();
+    const { statusUser, useActionPermisson, profile, t, useOpen, isMobile } = useAuth();
     const searchParams = useSearchParams();
     const isPreview = searchParams.get("isPreview");
 
     if (!isPreview && happyEvent.tsStart > new Date().getTime() && !happyEvent.running) {
         return (
-            <div className="w-full h-[250px] flex-center">
-                <div className="flex flex-col items-center" style={{ fontSize: "48px" }}>
+            <div className="w-full h-[250px] flex justify-center items-center">
+                <div className="text-center" style={{ fontSize: isMobile ? "20px" : "36px" }}>
                     {t("hpvn.beforeStart")}
                 </div>
             </div>
@@ -29,8 +29,8 @@ const MenuChild = ({ children, happyEvent }: { happyEvent: IHpvnEvent; children 
 
     if (!isPreview && (happyEvent.tsEnd < new Date().getTime() || !happyEvent.running)) {
         return (
-            <div className="w-full h-[250px] flex-center">
-                <div className="flex flex-col items-center" style={{ fontSize: "48px" }}>
+            <div className="w-full h-[250px] flex justify-center items-center">
+                <div className="text-center" style={{ fontSize: isMobile ? "20px" : "36px" }}>
                     {t("hpvn.afterEnd")}
                 </div>
             </div>

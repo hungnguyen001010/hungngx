@@ -19,4 +19,5 @@ export interface IHpvnEvent {
     categoryId: string;
     outstands?: ISubmission[];
     awards?: IHappyEventAwards;
+    content: string;
 }
