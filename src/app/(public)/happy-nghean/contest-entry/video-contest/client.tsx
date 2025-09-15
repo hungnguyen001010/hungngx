@@ -12,7 +12,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     return (
         <ContestEntryLayout
             happyEvent={happyEvent}
-            title={t("tund.video_nghean") + " " + happyEvent.title}
+            title={t("tund.video_nghean") + " " + happyEvent.name}
             imgLabel={t("thaonk.video_title")}
             initProvince="nghe-an"
             disable={true}

@@ -119,7 +119,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
         <div className="w-full flex-center max-w-[792px] p-4">
             <Content className="w-full">
                 <Title level={2} style={{ color: "#142A6C", textAlign: "center" }}>
-                    {t("tund.photo_album_nghean") + " " + happyEvent.title}
+                    {t("tund.photo_album_nghean") + " " + happyEvent.name}
                 </Title>
                 <Form
                     form={form}

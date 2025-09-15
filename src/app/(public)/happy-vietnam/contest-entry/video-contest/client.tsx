@@ -10,7 +10,7 @@ import UploadVideo from "./UploadVideo";
 const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const { t } = useAuth();
     return (
-        <ContestEntryLayout happyEvent={happyEvent} title={t("thaonk.par_video_hp2024") + " " + happyEvent.title} imgLabel={t("thaonk.video_title")}>
+        <ContestEntryLayout happyEvent={happyEvent} title={t("thaonk.par_video_hp2024") + " " + happyEvent.name} imgLabel={t("thaonk.video_title")}>
             <Form.Item name="type" initialValue="VIDEO" hidden>
                 <Input />
             </Form.Item>
