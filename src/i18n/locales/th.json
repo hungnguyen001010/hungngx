@@ -425,6 +425,10 @@
         "last": ""
     },
     "tund": {
+        "vote_daklak": "โหวตผลงานที่เข้าประกวด Happy Đắk Lắk",
+        "photo_album_daklak": "การประกวดอัลบั้มภาพ Happy Đắk Lắk",
+        "video_daklak": "การประกวดวิดีโอ Happy Đắk Lắk",
+        "photo_daklak": "การประกวดภาพถ่าย Happy Đắk Lắk",
         "vote_nghean": "โหวตให้ผลงานที่เข้าร่วมการแข่งขัน Happy Nghệ An",
         "photo_album_nghean": "เข้าร่วมการแข่งขันสะสมภาพถ่ายความสุขเงะอาน",
         "video_nghean": "เข้าร่วมการแข่งขันวิดีโอความสุขเงะอาน",

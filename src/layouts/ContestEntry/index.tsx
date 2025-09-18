@@ -46,9 +46,10 @@ const ContestEntryLayout: React.FC<ContestEntryLayoutProps> = ({ title, imgLabel
     const pathname = usePathname();
     const subPath = pathname?.split("/")?.[1] || "happy-vietnam";
 
-    const domainMap = subPath === "happy-nghean" ? MAP_WEB_DOMAIN.NGHEAN : MAP_WEB_DOMAIN.HAPPY;
+    const domainMap = subPath === "happy-nghean" ? MAP_WEB_DOMAIN.NGHEAN : subPath === "happy-daklak" ? MAP_WEB_DOMAIN.DAKLAK : MAP_WEB_DOMAIN.HAPPY;
 
     const contestRuleUrl = getLink(domainMap, "/contest-rules", "_blank");
+
     const onFinish = async (values: any) => {
         try {
             setLoading(true);
