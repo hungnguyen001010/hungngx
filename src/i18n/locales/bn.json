@@ -424,6 +424,10 @@
         "last": ""
     },
     "tund": {
+        "vote_daklak": "Гласувай за конкурсното произведение Happy Дак Лак",
+        "photo_album_daklak": "Участие с фотоалбум Happy Дак Лак",
+        "video_daklak": "Участие с видео Happy Дак Лак",
+        "photo_daklak": "Участие със снимка Happy Дак Лак",
         "vote_nghean": "হ্যাপি Nghệ An প্রতিযোগিতা সৃষ্টিতে ভোট দিন",
         "photo_album_nghean": "হ্যাপি Nghệ An ফটো অ্যালবাম প্রতিযোগিতায় অংশ নিন",
         "video_nghean": "হ্যাপি Nghệ An ভিডিও প্রতিযোগিতায় অংশ নিন",
