@@ -67,7 +67,7 @@ const Navigation = ({ menuSidebar, pageSidebar }: { menuSidebar?: IMenuSidebar; 
                         </div>
                     )}
                     <div className="mx-auto pl-4 pr-4">
-                        <ul className={`flex mb-0 ${isMobile ? "space-x-4" : "space-x-6"}`}>
+                        <ul className={`flex pt-4 mb-0 ${isMobile ? "space-x-4" : "space-x-6"}`}>
                             {menuNewItems.map((item, index) => {
                                 return <NestedMenu key={index} item={item} />;
                             })}
