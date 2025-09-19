@@ -431,6 +431,10 @@
         "write_brief": "Write a brief introduction about this artwork"
     },
     "tund": {
+        "vote_daklak": "Votez pour l’œuvre participante Happy Đắk Lắk",
+        "photo_album_daklak": "Concours d’album photo Happy Đắk Lắk",
+        "video_daklak": "Concours vidéo Happy Đắk Lắk",
+        "photo_daklak": "Concours photo Happy Đắk Lắk",
         "vote_nghean": "Voter pour les œuvres participantes au concours Happy Nghệ An",
         "photo_album_nghean": "Participez au concours de collection de photos Heureux Nghệ An",
         "video_nghean": "Participez au concours de vidéos Heureux Nghệ An",

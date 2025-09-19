@@ -425,6 +425,10 @@
         "last": ""
     },
     "tund": {
+        "vote_daklak": "Happy Đắk Lắk コンテスト作品に投票する",
+        "photo_album_daklak": "Happy Đắk Lắk フォトアルバムコンテスト",
+        "video_daklak": "Happy Đắk Lắk ビデオコンテスト",
+        "photo_daklak": "Happy Đắk Lắk 写真コンテスト",
         "vote_nghean": "ハッピーンゲアンコンテストの出品作品に投票",
         "photo_album_nghean": "ハッピー・ゲアン写真コレクションコンテストに参加する",
         "video_nghean": "ハッピー・ゲアンビデオコンテストに参加する",

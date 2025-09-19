@@ -424,6 +424,10 @@
         "last": ""
     },
     "tund": {
+        "vote_daklak": "Голосуйте за конкурсну роботу Happy Đắk Lắk",
+        "photo_album_daklak": "Конкурс фотоальбомів Happy Đắk Lắk",
+        "video_daklak": "Відеоконкурс Happy Đắk Lắk",
+        "photo_daklak": "Фотоконкурс Happy Đắk Lắk",
         "vote_nghean": "Голосування за конкурсну роботу Happy Nghệ An",
         "photo_album_nghean": "Взяти участь у фотоконкурсі альбомів Happy Nghệ An",
         "video_nghean": "Взяти участь у відеоконкурсі Happy Nghệ An",
