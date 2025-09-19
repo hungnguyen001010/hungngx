@@ -93,7 +93,6 @@ export default async function Page() {
                         <NewsSection slug="tong-bi-thu-tham-4-nuoc-ban-be-truyen-thong" type="tag" limit={18} />
                         <NewsSection slug="nguyen-chu-tich-nuoc-tran-duc-luong" type="tag" limit={18} />
                         <NewsSection slug="135-nam-ngay-sinh-chu-tich-ho-chi-minh" type="tag" limit={18} />
-                        <NewsSection slug="thu-tuong-thai-lan-tham-viet-nam" type="tag" limit={18} />
                         <NewsSection slug="dai-le-vesak-2025" type="tag" limit={18} />
                     </div>
                 </div>
