@@ -96,6 +96,10 @@ export const MAP_WEB_DOMAIN = {
         domain: NEXT_PUBLIC_DOMAIN_HAPPY,
         path: "/happy-daklak",
     },
+    TAYNINH: {
+        domain: NEXT_PUBLIC_DOMAIN_HAPPY,
+        path: "/happy-tayninh",
+    },
     FOREIGN: {
         domain: PUBLIC_DOMAIN_FOREIGN,
         path: "",
@@ -164,6 +168,10 @@ export const MAP_WEB_DOMAIN = {
     SUBMISSION_DAKLAK: {
         domain: NEXT_PUBLIC_DOMAIN_HAPPY,
         path: "/happy-daklak/contest-entry-detail",
+    },
+    SUBMISSION_TAYNINH: {
+        domain: NEXT_PUBLIC_DOMAIN_HAPPY,
+        path: "/happy-tayninh/contest-entry-detail",
     },
     HAPPY_NEW: {
         domain: NEXT_PUBLIC_DOMAIN_HAPPY,

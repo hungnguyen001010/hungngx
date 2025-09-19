@@ -356,25 +356,23 @@ const ProfileInfo = () => {
                             <Col xs={24} sm={24} md={2}></Col>
                             <Col xs={24} sm={24} md={11}>
                                 <EditableInput
+                                    key={profile?.info?.province}
                                     label="Xã / Phường"
                                     type={"select"}
                                     value={
-                                        PROVINCE_OPTIONS.find(e => e.value == profile?.info?.province)?.districts?.filter(
-                                            e => e.codename == profile?.info?.district,
+                                        PROVINCE_OPTIONS.find(p => p.value == profile?.info?.province)?.districts?.some(
+                                            d => d.codename == profile?.info?.district,
                                         )
                                             ? profile?.info?.district
                                             : ""
                                     }
                                     allowClear={true}
-                                    options={PROVINCE_OPTIONS.find(e => e.value == profile?.info?.province)
-                                        ?.districts?.sort((a, b) => a?.name?.localeCompare(b?.name))
-                                        .map(e => ({
-                                            label: e.name,
-                                            value: e.codename,
-                                        }))}
-                                    checkValid={e => {
-                                        return "";
-                                    }}
+                                    options={
+                                        PROVINCE_OPTIONS.find(p => p.value == profile?.info?.province)
+                                            ?.districts?.sort((a, b) => a?.name?.localeCompare(b?.name))
+                                            .map(d => ({ label: d.name, value: d.codename })) || []
+                                    }
+                                    checkValid={e => ""}
                                     onChange={e => {
                                         useActionPermisson("", () => {
                                             return postProfileInfoAsync({
@@ -382,7 +380,7 @@ const ProfileInfo = () => {
                                                     ...profile,
                                                     info: {
                                                         ...profile?.info,
-                                                        district: e,
+                                                        district: e || "",
                                                     },
                                                 },
                                             });

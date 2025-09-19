@@ -34,6 +34,12 @@ export default async function LayoutHappy({
                 domain: MAP_WEB_DOMAIN.DAKLAK,
                 target: "_self",
             },
+            {
+                name: "Bình chọn Bộ Ảnh",
+                value: "/vote/album#happy-2025",
+                domain: MAP_WEB_DOMAIN.DAKLAK,
+                target: "_self",
+            },
         ],
     };
 
