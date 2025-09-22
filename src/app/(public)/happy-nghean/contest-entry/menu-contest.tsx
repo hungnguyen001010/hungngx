@@ -49,7 +49,8 @@ const MenuChild = ({ children, happyEvent }: { happyEvent: IHpvnEvent; children 
         !profile?.info?.phone ||
         !profile?.info?.cccd ||
         !profile?.info?.country ||
-        (profile?.info?.country === "vn" && !profile?.info?.province)
+        !profile?.info?.address ||
+        (profile?.info?.country === "vn" && (!profile?.info?.province || !profile?.info?.district))
     ) {
         return (
             <div className="w-full h-[250px] flex-center flex-col gap-10">

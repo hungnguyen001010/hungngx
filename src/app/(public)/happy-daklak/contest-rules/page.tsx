@@ -26,7 +26,7 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
                         <ImageRule />
                         <div className="w-full h-full flex-center flex-col absolute bg-black bg-opacity-40 text-center px-4">
                             <p className="finter-h1 text-gray-200 drop-shadow">THỂ LỆ CUỘC THI ẢNH, VIDEO</p>
-                            <p className="font-merr-hp text-white drop-shadow-md">NGHỆ AN HẠNH PHÚC – HAPPY ĐẮK LẮK 2025</p>
+                            <p className="font-merr-hp text-white drop-shadow-md">ĐẮK LẮK HẠNH PHÚC – HAPPY ĐẮK LẮK 2025</p>
                         </div>
                     </div>
 

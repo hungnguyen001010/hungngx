@@ -228,6 +228,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                                         showSearch
                                         filterOption={(input, option) => textIncludes(option.label, input) || textIncludes(option.value, input)}
                                         options={LOCATION_OPTIONS.filter(e => e.value !== "all")}
+                                        onChange={() => form.setFieldsValue({ district: undefined })}
                                     />
                                 </Form.Item>
                             </Col>
