@@ -12,7 +12,7 @@ import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { useAuth } from "@/providers/auth";
 import { useState } from "react";
 import { Button } from "antd";
-import { ISubmission } from "@/models/submission";
+import { ISubmission, ISubmissionSearch } from "@/models/submission";
 import { max } from "moment";
 
 const SubmissionCard = ({ submission }: { submission: ISubmission }) => {
@@ -58,11 +58,11 @@ const RelatedSubmissions = ({ submission, type }: { submission: ISubmission; typ
 
     useEffect(() => {
         if (submission) {
-            const searchParams = {
+            const searchParams: ISubmissionSearch = {
                 ...search,
-
                 ...(type === "author" && { authorId: submission.author.userId, sort: "day", order: "desc" }),
                 ...(type === "location" && { location: submission.location, sort: "day", order: "desc" }),
+                home: 1,
             };
 
             dispatch(
