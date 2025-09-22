@@ -456,21 +456,23 @@ const CollapsePanel = ({ data: treeData }: { data: ITreeData }) => {
                 <ul className="ant-list">
                     <List
                         itemLayout="horizontal"
-                        dataSource={data?.files}
+                        dataSource={data?.files ?? []}
                         renderItem={item => (
                             <List.Item
                                 className="cp-hover pl-2"
+                                onClick={e => {
+                                    e.preventDefault();
+                                    handleViewDocument(item);
+                                }}
                                 actions={[
                                     <Button
                                         type="link"
-                                        icon={
-                                            <DownloadOutlined
-                                                onClick={e => {
-                                                    e.preventDefault();
-                                                    handleDownLoadDocument(item);
-                                                }}
-                                            />
-                                        }
+                                        icon={<DownloadOutlined />}
+                                        onClick={e => {
+                                            e.preventDefault();
+                                            e.stopPropagation();
+                                            handleDownLoadDocument(item);
+                                        }}
                                         key="download"
                                     />,
                                 ]}
@@ -478,13 +480,10 @@ const CollapsePanel = ({ data: treeData }: { data: ITreeData }) => {
                                     backgroundColor: "#FFFFFF",
                                     borderRadius: "8px",
                                     marginBottom: "8px",
-                                    //	border: '1px solid #d9d9d9'
                                 }}
                             >
                                 <List.Item.Meta
-                                    style={{
-                                        alignItems: "center",
-                                    }}
+                                    style={{ alignItems: "center" }}
                                     avatar={getFileIconByType(item?.contentType)}
                                     title={item?.fileName}
                                     description={formatFileSize(item.size || 0)}
