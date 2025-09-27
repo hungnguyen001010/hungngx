@@ -24,11 +24,6 @@ export function middleware(req: NextRequest) {
 
         return response;
     }
-    if (pathname === "/tag/quoc-khanh-2-9") {
-        const url = req.nextUrl.clone();
-        url.pathname = "/ky-niem-80-nam-cach-mang-thang-8-va-quoc-khanh-2-9";
-        return NextResponse.redirect(url);
-    }
     if (
         host.startsWith("id.") &&
         !(pathname.startsWith("/login") || pathname.startsWith("/logout") || pathname.startsWith("/signup") || pathname.startsWith("/forgot-password"))

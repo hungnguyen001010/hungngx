@@ -73,6 +73,7 @@ export default async function Home() {
                     </div>
                     <BannerTLS />
                     <BannerHappy />
+                    <NewsSection slug="ngay-van-hoa-nghe-thuat-quoc-te-tai-ha-noi" type="category" limit={30} />
                     <NewsSection slug="news" type="page" limit={30} tick={1} />
                     <NewsSection slug="political-activities" type="page" child={1} limit={30} />
                     <NewsSection slug="destination" type="page" child={1} limit={30} />
