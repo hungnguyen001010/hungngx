@@ -1,6 +1,6 @@
 import { getCategoryBySlug, getCategoryChildByParentId } from "@/modules/categories/get-category";
 import { notFound } from "next/navigation";
-import { LayoutMain, NewsSection } from "../layout";
+import { LayoutMain } from "../layout";
 import { getMetaSeo } from "@/utils/metaseo-utils";
 import { getLinkByLang, getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
 import { getPageSEO } from "@/modules/globals/get-setting";
@@ -9,7 +9,7 @@ import { MAP_WEB_DOMAIN, META_DATA } from "@/common/constant";
 import { getPageBySlug } from "@/modules/pages/get-page";
 import LDJson from "./lgjson";
 import { getLang } from "@/utils/vlang";
-import { getPostByCategories, getPostByCategory, getPostBySlug, getPostSessionByPostId } from "@/modules/pages/get-post";
+import { getPostByCategories, getPostByCategory, getPostByCategoryAndChild, getPostBySlug, getPostSessionByPostId } from "@/modules/pages/get-post";
 import ContentPost from "./ContentPost";
 import HeroPost from "./HeroPost";
 import CommentPost from "./CommentPost";
@@ -20,6 +20,7 @@ import HappyVietNameSection from "@/layouts/HomeLayout/components/HappyVietNam";
 import HomeVideoGallery from "@/layouts/HomeLayout/components/HomeVideoGallery";
 import NewsSectionHome from "@/layouts/original/components/NewsSectionHome";
 import { getDateSEO } from "@/utils/dayutils";
+import { promiseResultArray, promiseResultOject } from "@/utils/promise-utils";
 
 export async function generateMetadata({ searchParams: { isPreview = "" } }: { searchParams: { [key: string]: string } }) {
     const slug = "chi-tiet-3321-xa-phuong-tren-ca-nuoc-sau-sap-xep";
@@ -84,23 +85,51 @@ export default async function Page({ searchParams: { isPreview = "" } }: { searc
         location: "",
     };
 
-    const [postSessionRes, postHerosRes, postImgRes, postsVideoRes, submissionRes] = await Promise.allSettled([
+    const [
+        postSessionRes,
+        postHerosRes,
+        postImgRes,
+        postsVideoRes,
+        submissionRes,
+        diSanRes,
+        figureRes,
+        enterpriseRes,
+        newRes,
+        politicalRes,
+        destinationRes,
+        productRes,
+    ] = await Promise.allSettled([
         getPostSessionByPostId(postDetail.id, postDetail.slug, isPreview, ["tag", "category", "author"]),
         getPostByCategories(["55a162cb88a448e896ffe3eee6d2ecdb", "966830a9d2ea440d8c6946d1e1b08c20", "0599256757e84a2b9506a0d7367f24a2"], 6),
         getPostByCategory("55a162cb88a448e896ffe3eee6d2ecdb", 6),
         getPostByCategory("7d11554a79a34e10a4fa77bb2bdc7204", 4),
-        getSubmissions(searchHPVN, 0, 100),
+        getSubmissions(searchHPVN, 0, 48),
+        getPostByCategoryAndChild("603be883309d42d7864caec1dce82806", 30, 1, 0), // di-san
+        getPostByCategoryAndChild("301f71262c72446aa4b29878e421ab4b", 30, 1, 0), // figure
+        getPostByCategoryAndChild("eed54b2d4bf9474b8005b2e29f43f3be", 30, 2, 0), // enterprise
+        getPostByCategoryAndChild("a3fbc08eae814f6bab4ddc7937e226c8", 30, 0, 1), // news
+        getPostByCategoryAndChild("19c829e9f67041babe118e5dee0a0a36", 30, 1, 0), // political-activities
+        getPostByCategoryAndChild("8f5303a8073b467786b98979a699e512", 30, 1, 0), // destination
+        getPostByCategoryAndChild("0d72efe7b35140c68f9e6014e481b4e1", 30, 1, 0), // product
     ]);
 
-    const postHeros = (postHerosRes.status === "fulfilled" ? postHerosRes.value : [])?.sort((a, b) => 0.5 - Math.random()) || [];
+    const postSessions = promiseResultOject(postSessionRes);
 
-    const postSessions = postSessionRes.status === "fulfilled" ? postSessionRes.value : {};
+    const postHeros = promiseResultArray(postHerosRes, true);
 
-    const postImg = (postImgRes.status === "fulfilled" ? postImgRes.value : [])?.sort((a, b) => 0.5 - Math.random()) || [];
+    const postImg = promiseResultArray(postImgRes, true);
 
-    const postsVideo = (postsVideoRes.status === "fulfilled" ? postsVideoRes.value : []) || [];
+    const postsVideo = promiseResultArray(postsVideoRes);
 
-    const submissions = (submissionRes.status === "fulfilled" ? submissionRes.value || [] : []).sort((_a, _b) => 0.5 - Math.random())?.slice(0, 4);
+    const submissions = promiseResultArray(submissionRes, true, 4);
+
+    const postDiSan = promiseResultOject(diSanRes);
+    const postFigure = promiseResultOject(figureRes);
+    const postEnterprise = promiseResultOject(enterpriseRes);
+    const postNews = promiseResultOject(newRes);
+    const postPolitical = promiseResultOject(politicalRes);
+    const postDestination = promiseResultOject(destinationRes);
+    const postProduct = promiseResultOject(productRes);
 
     return (
         <LayoutMain sidebar={false}>
@@ -140,18 +169,18 @@ export default async function Page({ searchParams: { isPreview = "" } }: { searc
                 </div>
                 <div className="w-full flex-center flex-col gap-12">
                     <div className="w-full session-width">
-                        <NewsSection slug="di-san" type="page" child={1} limit={24} />
-                        <NewsSection slug="figure" type="page" child={1} limit={24} />
-                        <NewsSection slug="enterprise" type="page" child={1} limit={24} />
+                        <NewsSectionHome type="page" categoryInfo={postDiSan?.category} posts={postDiSan?.listNewsPage || []} />;
+                        <NewsSectionHome type="page" categoryInfo={postFigure?.category} posts={postFigure?.listNewsPage || []} />;
+                        <NewsSectionHome type="page" categoryInfo={postEnterprise?.category} posts={postEnterprise?.listNewsPage || []} />;
                     </div>
                     <div className="w-full ">
                         <Multimedia></Multimedia>
                     </div>
                     <div className="w-full session-width">
-                        <NewsSection slug="news" type="page" limit={24} tick={1} />
-                        <NewsSection slug="political-activities" type="page" child={1} limit={24} />
-                        <NewsSection slug="destination" type="page" child={1} limit={24} />
-                        <NewsSection slug="product" type="page" child={1} limit={24} />
+                        <NewsSectionHome type="page" categoryInfo={postNews?.category} posts={postNews?.listNewsPage || []} />;
+                        <NewsSectionHome type="page" categoryInfo={postPolitical?.category} posts={postPolitical?.listNewsPage || []} />;
+                        <NewsSectionHome type="page" categoryInfo={postDestination?.category} posts={postDestination?.listNewsPage || []} />;
+                        <NewsSectionHome type="page" categoryInfo={postProduct?.category} posts={postProduct?.listNewsPage || []} />;
                     </div>
                     <div className="w-full ">
                         <HappyVietNameSection submissionsServer={submissions}></HappyVietNameSection>

@@ -1,7 +1,7 @@
 import { getCategoryBySlug, getCategoryChildByParentId } from "@/modules/categories/get-category";
 import { notFound } from "next/navigation";
 
-import { LayoutMain, NewsSection } from "../layout";
+import { LayoutMain } from "../layout";
 import { getMetaSeo } from "@/utils/metaseo-utils";
 import { getLinkByLang } from "@/utils/url-utils";
 import { getPostByCategory } from "@/modules/pages/get-post";
