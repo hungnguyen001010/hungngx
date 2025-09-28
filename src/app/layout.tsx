@@ -80,7 +80,6 @@ export default async function RootLayout({
                 <link rel="dns-prefetch" href={NEXT_PUBLIC_S3_URL} />
                 {NEXT_PUBLIC_CDN_STATIC && <link rel="dns-prefetch" href={NEXT_PUBLIC_CDN_STATIC} />}
 
-                <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
                 <link rel="stylesheet" type="text/css" href={`${NEXT_PUBLIC_CDN_STATIC}/assets/3rd/slick/slick.css`} />
                 <link rel="stylesheet" type="text/css" href={`${NEXT_PUBLIC_CDN_STATIC}/assets/3rd/slick/slick-theme.css`} />
                 <meta name="robots" content="index,follow,noarchive" />

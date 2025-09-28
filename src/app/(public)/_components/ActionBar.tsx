@@ -34,7 +34,7 @@ const ActionBar = ({
     const dispatch = useAppDispatch();
 
     const records = useSelector((state: RootState) => state.bookmark.records);
-    const { statusUser, useActionPermisson } = useAuth();
+    const { statusUser, useActionPermisson, profile } = useAuth();
 
     const bookmark = records[postId]?.bookmark;
 
@@ -42,7 +42,9 @@ const ActionBar = ({
         if (!fetchData || statusUser == "init" || statusUser == "loading") {
             return;
         }
-        dispatch(fetchBookmarkAsync({ id: postId, type: type }));
+        if (profile && profile.userId) {
+            dispatch(fetchBookmarkAsync({ id: postId, type: type }));
+        }
     }, [postId, fetchData, type, statusUser, dispatch]);
 
     const handleShareLink = () => {
