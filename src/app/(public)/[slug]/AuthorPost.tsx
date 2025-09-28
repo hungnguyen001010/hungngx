@@ -15,7 +15,6 @@ const AuthorPost = ({ postDetail }: { postDetail: IPostDetail }) => {
         <div className="text-lg my-4">
             <div className="text-sm text-gray-900 flex items-center cp-hover" onClick={() => useOpen(MAP_WEB_DOMAIN.AUTHOR, postDetail?.author.slug)}>
                 <img
-                    loading="lazy"
                     src={getS3URL(postDetail?.author?.avatarUrl, "24x24")}
                     alt={postDetail?.author?.displayName}
                     className="w-6 h-6 rounded-full mr-2 cp-hover"

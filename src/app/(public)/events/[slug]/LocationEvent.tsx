@@ -61,13 +61,9 @@ export const LocationEvent = ({ event }: { event: IEventDetail }) => {
                 {t("thaonk.place")}
             </div>
             <div
-                className="flex mt-2 mb-2"
+                className="flex mt-2 mb-2 finter-body-1"
                 style={{
                     color: "#4B4C4E",
-                    fontFamily: "Inter",
-                    fontSize: 16,
-                    fontWeight: 400,
-                    lineHeight: "21px",
                     textAlign: "left",
                 }}
             >

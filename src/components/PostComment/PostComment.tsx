@@ -172,9 +172,8 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
             <Tabs defaultActiveKey="1" onChange={handleTabChange}>
                 <TabPane tab={t("thaonk.top_interests")} key="1">
                     <List
-                        className="comment-list"
+                        className="comment-list finter"
                         itemLayout="horizontal"
-                        style={{ fontFamily: "Inter" }}
                         dataSource={[...comments].sort((a, b) => b.likeCount - a.likeCount)}
                         renderItem={comment => (
                             <Comment

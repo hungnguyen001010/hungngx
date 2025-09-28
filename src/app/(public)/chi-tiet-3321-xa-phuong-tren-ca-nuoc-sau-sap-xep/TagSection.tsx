@@ -18,11 +18,9 @@ const TagSection = (props: ITagSectionProps) => {
     return (
         <div className="flex flex-wrap flex-items-center gap-2">
             <span
+                className="finter-l4-normal"
                 style={{
                     color: "#0B0C0D",
-                    fontFamily: "Inter",
-                    lineHeight: "16px",
-                    fontSize: "12px",
                 }}
             >
                 {t("page.manager_tag.key")}:{" "}

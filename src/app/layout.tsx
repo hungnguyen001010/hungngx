@@ -15,6 +15,18 @@ import { getAllsetting, getWebsetting as getWebSettings } from "@/modules/global
 import { getLang } from "@/utils/vlang";
 import { getS3URL } from "@/utils/url-utils";
 import { setLocale } from "@/utils/dayutils";
+import { Inter, Merriweather } from "next/font/google";
+
+const inter = Inter({
+    subsets: ["latin", "vietnamese"],
+    variable: "--font-inter",
+});
+
+const merriweather = Merriweather({
+    subsets: ["latin", "vietnamese"],
+    weight: ["300", "400", "700", "900"],
+    variable: "--font-merriweather",
+});
 
 export const metadata: Metadata = {
     title: META_DATA.title,
@@ -68,7 +80,6 @@ export default async function RootLayout({
                 <link rel="dns-prefetch" href={NEXT_PUBLIC_S3_URL} />
                 {NEXT_PUBLIC_CDN_STATIC && <link rel="dns-prefetch" href={NEXT_PUBLIC_CDN_STATIC} />}
 
-                <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
                 <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
                 <link rel="stylesheet" type="text/css" href={`${NEXT_PUBLIC_CDN_STATIC}/assets/3rd/slick/slick.css`} />
                 <link rel="stylesheet" type="text/css" href={`${NEXT_PUBLIC_CDN_STATIC}/assets/3rd/slick/slick-theme.css`} />
@@ -116,7 +127,7 @@ export default async function RootLayout({
                     }}
                 />
             </head>
-            <body className={`antialiased`}>
+            <body className={`antialiased ${inter.className} ${inter.variable} ${merriweather.variable}`}>
                 <div></div>
                 <ThemeProvider>
                     <SettingsProvider settings={settings}>
