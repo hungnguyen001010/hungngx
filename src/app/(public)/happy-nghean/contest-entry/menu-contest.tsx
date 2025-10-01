@@ -27,7 +27,7 @@ const MenuChild = ({ children, happyEvent }: { happyEvent: IHpvnEvent; children 
         );
     }
 
-    if (!isPreview && (happyEvent.tsEnd < new Date().getTime() || !happyEvent.running)) {
+    if (!isPreview && (1759338000 < new Date().getTime() || !happyEvent.running)) {
         return (
             <div className="w-full h-[250px] flex justify-center items-center">
                 <div className="text-center" style={{ fontSize: isMobile ? "20px" : "36px" }}>
