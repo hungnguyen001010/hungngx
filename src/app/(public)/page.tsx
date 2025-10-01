@@ -119,7 +119,6 @@ export default async function Home() {
                         <h2 className="font-merr-body-1 px-4 md:px-20 lg:px-60 cinfo">{page?.description}</h2>
                     </div>
                     <BannerTLS />
-                    <BannerHappy />
                     <NewsSectionHome type="category" categoryInfo={postNgayVanHoa?.category} posts={postNgayVanHoa?.listNewsPage || []} />;
                     <NewsSectionHome type="page" categoryInfo={postNews?.category} posts={postNews?.listNewsPage || []} />;
                     <NewsSectionHome type="page" categoryInfo={postPolitical?.category} posts={postPolitical?.listNewsPage || []} />;
