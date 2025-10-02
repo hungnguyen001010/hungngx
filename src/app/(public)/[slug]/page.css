@@ -153,8 +153,7 @@ iframe[data-lexical-iframe] {
 
 @media (max-width: 768px) {
     iframe[data-lexical-iframe] {
-        height: auto;
-        aspect-ratio: 16 / 9;
+        height: 400px;
     }
 }
 
