@@ -11,7 +11,7 @@
         margin-top: 5px !important;
         margin-left: 16px !important;
         margin-right: 16px !important;
-        width: 760px;
+        width: 100%;
         max-width: 760px;
 
         .post-detail-title {
@@ -155,6 +155,17 @@ iframe[data-lexical-iframe] {
     iframe[data-lexical-iframe] {
         height: 400px;
     }
+}
+
+iframe[data-lexical-youtube] {
+    width: 100%;
+    max-width: 100%;
+    height: auto !important;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    display: block;
+    margin: 0 auto;
+    border-radius: 3px;
 }
 
 td.PlaygroundEditorTheme__tableCell {
