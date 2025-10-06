@@ -23,7 +23,7 @@ export async function generateMetadata({ params: { slug = "" } }: { params: { sl
         {
             title: tag.label,
             description: tag.description,
-            image: tag.label,
+            image: tag?.thumbUrl,
             url: getLinkByLang("tag/" + slug, vlang),
             type: "article",
             other: {

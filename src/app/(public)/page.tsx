@@ -119,31 +119,31 @@ export default async function Home() {
                         <h2 className="font-merr-body-1 px-4 md:px-20 lg:px-60 cinfo">{page?.description}</h2>
                     </div>
                     <BannerTLS />
-                    <NewsSectionHome type="category" categoryInfo={postNgayVanHoa?.category} posts={postNgayVanHoa?.listNewsPage || []} />;
-                    <NewsSectionHome type="page" categoryInfo={postNews?.category} posts={postNews?.listNewsPage || []} />;
-                    <NewsSectionHome type="page" categoryInfo={postPolitical?.category} posts={postPolitical?.listNewsPage || []} />;
-                    <NewsSectionHome type="page" categoryInfo={postDestination?.category} posts={postDestination?.listNewsPage || []} />;
+                    <NewsSectionHome type="category" categoryInfo={postNgayVanHoa?.category} posts={postNgayVanHoa?.listNewsPage || []} />
+                    <NewsSectionHome type="page" categoryInfo={postNews?.category} posts={postNews?.listNewsPage || []} />
+                    <NewsSectionHome type="page" categoryInfo={postPolitical?.category} posts={postPolitical?.listNewsPage || []} />
+                    <NewsSectionHome type="page" categoryInfo={postDestination?.category} posts={postDestination?.listNewsPage || []} />
                     <CarouselEvent events={events} />
-                    <NewsSectionHome type="page" categoryInfo={postDulich?.category} posts={postDulich?.listNewsPage || []} />;
+                    <NewsSectionHome type="page" categoryInfo={postDulich?.category} posts={postDulich?.listNewsPage || []} />
                 </div>
                 <div className="w-full">
                     <HappyVietNameSection submissionsServer={submissions}></HappyVietNameSection>
                 </div>
                 <div className="w-full session-width">
-                    <NewsSectionHome type="category" categoryInfo={postAiSemiconductors?.category} posts={postAiSemiconductors?.listNewsPage || []} />;
-                    <NewsSectionHome type="page" categoryInfo={postEnterprise?.category} posts={postEnterprise?.listNewsPage || []} />;
-                    <NewsSectionHome type="page" categoryInfo={postProduct?.category} posts={postProduct?.listNewsPage || []} />;
-                    <NewsSectionHome type="page" categoryInfo={postDiSan?.category} posts={postDiSan?.listNewsPage || []} />;
-                    <NewsSectionHome type="category" categoryInfo={postVietnam3d?.category} posts={postVietnam3d?.listNewsPage || []} />;
-                    <NewsSectionHome type="page" categoryInfo={postMuseum?.category} posts={postMuseum?.listNewsPage || []} />;
-                    <NewsSectionHome type="page" categoryInfo={postFigure?.category} posts={postFigure?.listNewsPage || []} />;
+                    <NewsSectionHome type="category" categoryInfo={postAiSemiconductors?.category} posts={postAiSemiconductors?.listNewsPage || []} />
+                    <NewsSectionHome type="page" categoryInfo={postEnterprise?.category} posts={postEnterprise?.listNewsPage || []} />
+                    <NewsSectionHome type="page" categoryInfo={postProduct?.category} posts={postProduct?.listNewsPage || []} />
+                    <NewsSectionHome type="page" categoryInfo={postDiSan?.category} posts={postDiSan?.listNewsPage || []} />
+                    <NewsSectionHome type="category" categoryInfo={postVietnam3d?.category} posts={postVietnam3d?.listNewsPage || []} />
+                    <NewsSectionHome type="page" categoryInfo={postMuseum?.category} posts={postMuseum?.listNewsPage || []} />
+                    <NewsSectionHome type="page" categoryInfo={postFigure?.category} posts={postFigure?.listNewsPage || []} />
                     <HomeVideoGallery postsVideo={postsVideo}></HomeVideoGallery>
                 </div>
                 <div className="w-full ">
                     <Multimedia></Multimedia>
                 </div>
                 <div className="w-full session-width">
-                    <NewsSectionHome type="page" categoryInfo={postData?.category} posts={postData?.listNewsPage || []} />;
+                    <NewsSectionHome type="page" categoryInfo={postData?.category} posts={postData?.listNewsPage || []} />
                 </div>
             </div>
         </LayoutMain>

@@ -16,11 +16,18 @@ export interface ISidebar {
     children?: ISidebar[];
 }
 
+export interface IPartnerLogo {
+    label?: string;
+    logoUrl?: string;
+    linkUrl?: string;
+}
+
 export interface ISetting {
     "web-setting": IWebSetting;
     sidebar: ISidebar[];
     footer: IMenu[];
     menu: IMenu[];
+    "partner-logo": IPartnerLogo[];
 }
 
 export interface IPageSidebarSetting {

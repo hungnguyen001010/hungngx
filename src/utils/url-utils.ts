@@ -58,7 +58,10 @@ export function getS3URL(url?: string, WH?: string): string {
     if (NEXT_PUBLIC_VPHOTO_URL && NEXT_PUBLIC_S3_BUCKET && WH) {
         return NEXT_PUBLIC_VPHOTO_URL + "/thumb/" + WH + "/" + NEXT_PUBLIC_S3_BUCKET + "/" + url;
     }
-    return NEXT_PUBLIC_S3_URL + "" + url;
+    if (url.startsWith("/")) {
+        return NEXT_PUBLIC_S3_URL + "" + url;
+    }
+    return NEXT_PUBLIC_S3_URL + "/" + url;
 }
 
 export function isLinkS3URL(url?: string): boolean {
