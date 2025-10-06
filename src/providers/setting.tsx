@@ -15,6 +15,7 @@ export const SettingsProvider = ({ settings, children }: { settings: ISetting; c
                 footer: settings?.footer,
                 menu: settings?.menu,
                 sidebar: settings?.sidebar,
+                partnerLogo: settings?.["partner-logo"],
             }}
         >
             {children}

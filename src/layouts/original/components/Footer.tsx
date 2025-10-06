@@ -13,35 +13,16 @@ import { usePathname, useRouter } from "next/navigation";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { useSettings } from "@/providers/setting";
 import { useEffect, useState } from "react";
+import { getS3URL } from "@/utils/url-utils";
 
 const Footer = () => {
     const { isMobile, useOpen, t, gotoHome, getLink, getStatic } = useAuth();
-    const { footer } = useSettings();
+    const { footer, partnerLogo } = useSettings();
     const footerList = subListTwo(footer);
-    const items = [
-        {
-            src: "/assets/images/authors/techcity.png",
-            alt: "Techcity",
-            link: "https://techcity.cloud/",
-        },
-        {
-            src: "/assets/images/authors/vietnamnet.png",
-            alt: "VietNam Net",
-            link: "https://vietnamnet.vn",
-        },
-        {
-            src: "/assets/images/authors/vietbao.png",
-            alt: "Việt bảo",
-            link: "https://viet-bao.de",
-        },
-        {
-            src: "/assets/images/authors/vietnamplus.png",
-            alt: "Việt Nam +",
-            link: "https://vietnamplus.vn",
-        },
-    ];
+    const items = partnerLogo || [];
 
     const router = useRouter();
+    const pathname = usePathname();
 
     const customUrl = (url: string, open: boolean) => {
         useOpen(MAP_WEB_DOMAIN.VIETNAM, url, open ? "_blank" : "_self");
@@ -53,13 +34,7 @@ const Footer = () => {
         }
     };
 
-    const [isMounted, setIsMounted] = useState(false);
-    const [isHappy, setIsHappy] = useState(false);
-
-    useEffect(() => {
-        setIsMounted(true);
-        setIsHappy(window.location.origin === MAP_WEB_DOMAIN.HAPPY.domain);
-    }, []);
+    const isHappy = pathname.startsWith("/happy-");
 
     return (
         <footer className={`bg-white w-full text-sm ${!isMobile ? "flex-center pl-[80px]" : ""}`}>
@@ -77,9 +52,9 @@ const Footer = () => {
                                         height={72}
                                         className="h-18 max-w-[200px] min-w-32 w-auto"
                                         key={idx}
-                                        src={getStatic(item.src)}
-                                        alt={item.alt}
-                                        onClick={() => window.open(item.link, "_blank")}
+                                        src={getS3URL(item.logoUrl)}
+                                        alt={item?.label}
+                                        onClick={() => window.open(item?.linkUrl, "_blank")}
                                     />
                                 );
                             })}
@@ -196,7 +171,7 @@ const Footer = () => {
                         }`}
                     >
                         <span className={`text-sm text-gray-900 ${isMobile ? "text-center" : ""}`}>
-                            {isMounted && (isHappy ? t("tund.happy_license") : t("thaonk.bus_license"))}
+                            {isHappy ? t("tund.happy_license") : t("thaonk.bus_license")}
                         </span>
                         <div className={`flex ${isMobile ? "flex-col space-y-4" : "space-x-4"}`}>
                             <span className="finter-tech text-gray-400">
