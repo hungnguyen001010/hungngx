@@ -1,6 +1,6 @@
 {
     "name": "vietnam-frontend",
-    "version": "1.4.3.6",
+    "version": "1.4.3.6.1",
     "private": true,
     "scripts": {
         "dev": "next dev --turbo -H 0.0.0.0",
