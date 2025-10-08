@@ -1,5 +1,5 @@
 import NewsSectionHome from "@/layouts/original/components/NewsSectionHome";
-import { getPostByCategory, getPostByCategoryAndChild, getPostByTag, getPostByTags } from "@/modules/pages/get-post";
+import { getPostByCategory, getPostByCategoryAndChild, getPostByTag, getPostByTagAndChild, getPostByTags } from "@/modules/pages/get-post";
 import React from "react";
 import { LayoutMain } from "./layout";
 import CarouselEvent from "@/components/client/pages/home/carousel-event";
@@ -51,6 +51,7 @@ export default async function Home() {
         eventsRes,
         postsVideoRes,
         submissionRes,
+        topicRes,
         ngayVanHoaRes,
         aiSemiconductorsRes,
         vietnam3dRes,
@@ -69,6 +70,7 @@ export default async function Home() {
         getEventTops(),
         getPostByCategory("7d11554a79a34e10a4fa77bb2bdc7204", 4),
         getSubmissions(searchHPVN, 0, 48),
+        getPostByTagAndChild("7bb34cdebf5c497bbf926d710a411720", 30),
         getPostByCategoryAndChild("ef98b36874134d34b0ab63d0a65c4a3c", 30, 1, 0), // ngay-van-hoa-nghe-thuat-quoc-te-tai-ha-noi
         getPostByCategoryAndChild("0151cf05aec84765bfbe4c7d782add99", 30, 1, 0), // ai-semiconductors
         getPostByCategoryAndChild("7b9a9454700d43b39f36776104433bf8", 30, 1, 0), // vietnam-3d
@@ -92,6 +94,7 @@ export default async function Home() {
 
     const submissions = (submissionRes.status === "fulfilled" ? submissionRes.value || [] : []).sort((_a, _b) => 0.5 - Math.random())?.slice(0, 7);
 
+    const postTopic = promiseResultOject(topicRes);
     const postNgayVanHoa = promiseResultOject(ngayVanHoaRes);
     const postAiSemiconductors = promiseResultOject(aiSemiconductorsRes);
     const postVietnam3d = promiseResultOject(vietnam3dRes);
@@ -119,6 +122,7 @@ export default async function Home() {
                         <h2 className="font-merr-body-1 px-4 md:px-20 lg:px-60 cinfo">{page?.description}</h2>
                     </div>
                     <BannerTLS />
+                    <NewsSectionHome type="tag" categoryInfo={postTopic?.tag} posts={postTopic?.listNewsPage || []} />
                     <NewsSectionHome type="category" categoryInfo={postNgayVanHoa?.category} posts={postNgayVanHoa?.listNewsPage || []} />
                     <NewsSectionHome type="page" categoryInfo={postNews?.category} posts={postNews?.listNewsPage || []} />
                     <NewsSectionHome type="page" categoryInfo={postPolitical?.category} posts={postPolitical?.listNewsPage || []} />

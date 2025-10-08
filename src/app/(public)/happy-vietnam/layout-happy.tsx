@@ -57,12 +57,6 @@ export default async function LayoutHappy({
                 target: "_blank",
             },
             {
-                name: "Happy Đắk Lắk",
-                value: "/",
-                domain: MAP_WEB_DOMAIN.DAKLAK,
-                target: "_blank",
-            },
-            {
                 name: "Happy Tây Ninh",
                 value: "/",
                 domain: MAP_WEB_DOMAIN.TAYNINH,
