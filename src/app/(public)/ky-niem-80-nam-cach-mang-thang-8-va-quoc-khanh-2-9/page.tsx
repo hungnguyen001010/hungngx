@@ -10,7 +10,6 @@ import { getLang } from "@/utils/vlang";
 import LDJson from "./lgjson";
 import { BannerBottom, BannerTop } from "@/components/CustomTemplate/Banner";
 import { CustomSectionCategory } from "@/components/CustomTemplate/layout";
-import Multimedia from "@/layouts/HomeLayout/components/Multimedia";
 import MultimediaCustom from "@/components/CustomTemplate/Multimedia";
 import { IMenuSidebar } from "@/models/types";
 import { MAP_WEB_DOMAIN } from "@/common/constant";

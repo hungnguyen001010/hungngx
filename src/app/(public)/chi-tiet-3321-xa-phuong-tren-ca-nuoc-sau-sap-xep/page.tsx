@@ -91,6 +91,7 @@ export default async function Page({ searchParams: { isPreview = "" } }: { searc
         postImgRes,
         postsVideoRes,
         submissionRes,
+        mutilMediaRes,
         diSanRes,
         figureRes,
         enterpriseRes,
@@ -104,6 +105,7 @@ export default async function Page({ searchParams: { isPreview = "" } }: { searc
         getPostByCategory("55a162cb88a448e896ffe3eee6d2ecdb", 6),
         getPostByCategory("7d11554a79a34e10a4fa77bb2bdc7204", 4),
         getSubmissions(searchHPVN, 0, 48),
+        getPostByCategoryAndChild("0599256757e84a2b9506a0d7367f24a2", 6, 1, 0, 1), // mutil-media
         getPostByCategoryAndChild("603be883309d42d7864caec1dce82806", 30, 1, 0), // di-san
         getPostByCategoryAndChild("301f71262c72446aa4b29878e421ab4b", 30, 1, 0), // figure
         getPostByCategoryAndChild("eed54b2d4bf9474b8005b2e29f43f3be", 30, 2, 0), // enterprise
@@ -122,6 +124,8 @@ export default async function Page({ searchParams: { isPreview = "" } }: { searc
     const postsVideo = promiseResultArray(postsVideoRes);
 
     const submissions = promiseResultArray(submissionRes, true, 4);
+
+    const postMutilMedia = promiseResultOject(mutilMediaRes)?.listNewsPage || [];
 
     const postDiSan = promiseResultOject(diSanRes);
     const postFigure = promiseResultOject(figureRes);
@@ -174,7 +178,7 @@ export default async function Page({ searchParams: { isPreview = "" } }: { searc
                         <NewsSectionHome type="page" categoryInfo={postEnterprise?.category} posts={postEnterprise?.listNewsPage || []} />
                     </div>
                     <div className="w-full ">
-                        <Multimedia></Multimedia>
+                        <Multimedia posts={postMutilMedia} />
                     </div>
                     <div className="w-full session-width">
                         <NewsSectionHome type="page" categoryInfo={postNews?.category} posts={postNews?.listNewsPage || []} />
