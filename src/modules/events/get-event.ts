@@ -1,5 +1,6 @@
 import { GetEventResponse, GetListEventResponse, GetTopEventResponse } from "@/app/interfaces/api-response/api-response";
 import { ListEventResponse } from "@/app/interfaces/api-response/api-success-response";
+import { DEFAULT_REVALIDATE } from "@/common/constant";
 import { getApiRequest } from "@/utils/make-api-request";
 import { getLang } from "@/utils/vlang";
 
@@ -17,14 +18,18 @@ export const getEventBySlug = async (slug: string) => {
 export const getEventTops = async () => {
     const lang = await getLang();
 
-    const data = await getApiRequest<GetTopEventResponse>("/event/top-event/30d", { vLang: lang });
+    const data = await getApiRequest<GetTopEventResponse>("/event/top-event/30d", {
+        vLang: lang,
+        next: {
+            revalidate: DEFAULT_REVALIDATE,
+        },
+    });
 
     if (!data || data.error != 0 || !data.data || !data.data || !data.data.topEvent) {
         return [];
     }
     return data.data.topEvent;
 };
-
 
 export const getEvents = async (date?: string) => {
     const lang = await getLang();

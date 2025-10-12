@@ -1,5 +1,6 @@
 import { GetPageSEOResponse, GetSettingResponse } from "@/app/interfaces/api-response/api-response";
 import { FooterListResponse, ListPostResponse, MenuListResponse } from "@/app/interfaces/api-response/api-success-response";
+import { DEFAULT_REVALIDATE } from "@/common/constant";
 import { ISetting, IWebSetting } from "@/models/websetting";
 import { getApiRequest, makeApiRequest } from "@/utils/make-api-request";
 import { getLang } from "@/utils/vlang";
@@ -28,7 +29,12 @@ export const getWebsetting = async () => {
 };
 
 export const getPageSEO = async (slug: string) => {
-    const data = await getApiRequest<GetPageSEOResponse>(`/setting/page-seo`, { vLang: getLang() });
+    const data = await getApiRequest<GetPageSEOResponse>(`/setting/page-seo`, {
+        vLang: getLang(),
+        next: {
+            revalidate: DEFAULT_REVALIDATE,
+        },
+    });
 
     if (!data || !data.success || !data.data || !data.data.pageSEO) {
         return null;
