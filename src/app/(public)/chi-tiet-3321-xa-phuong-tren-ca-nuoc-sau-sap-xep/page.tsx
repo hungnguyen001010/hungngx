@@ -77,6 +77,7 @@ export default async function Page({ searchParams: { isPreview = "" } }: { searc
     const searchHPVN = {
         eventId: "b947611fcc2f41d28c6770428aae4c67",
         type: "PHOTO",
+        reason: "post-1",
         sort: "random",
         order: "desc",
         text: "",

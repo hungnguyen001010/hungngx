@@ -41,6 +41,7 @@ export default async function Home() {
         type: "PHOTO",
         sort: "random",
         order: "desc",
+        reason: "page",
         text: "",
         home: 1,
         random: new Date().getTime() / 300000,

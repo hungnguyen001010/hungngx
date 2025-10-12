@@ -20,6 +20,7 @@ export async function GET(req: Request, { params }: { params: { slug: string; sl
         authorId: "",
         location: "",
         home: 0,
+        reason: "sitemap-slug",
         sort: "tsPublished",
         order: "desc",
         random: 0,

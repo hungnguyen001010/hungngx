@@ -12,6 +12,7 @@ export async function GET() {
         authorId: "",
         location: "",
         home: 0,
+        reason: "sitemap",
         sort: "tsPublished",
         order: "desc",
         random: 0,

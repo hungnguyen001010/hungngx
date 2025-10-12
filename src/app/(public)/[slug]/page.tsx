@@ -114,6 +114,7 @@ export default async function Page({
         type: "PHOTO",
         sort: "random",
         order: "desc",
+        reason: "post",
         text: "",
         home: 1,
         random: new Date().getTime() / 300000,

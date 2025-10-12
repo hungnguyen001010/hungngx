@@ -8,6 +8,7 @@ export interface ISubmissionSearch {
     order: string;
     text: string;
     eventId: string;
+    reason?: string;
     random?: number;
     home?: number;
     authorId?: string | number;
