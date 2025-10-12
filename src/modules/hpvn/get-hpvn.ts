@@ -7,6 +7,7 @@ import {
     PostSubmissionResponse,
     RelationResponse,
 } from "@/app/interfaces/api-response/api-response";
+import { DEFAULT_REVALIDATE } from "@/common/constant";
 import { IHpvnEvent } from "@/models/hpvn";
 import { ISubmission, ISubmissionAdd, ISubmissionSearch } from "@/models/submission";
 import { getApiRequest, postApiRequest } from "@/utils/make-api-request";
@@ -49,6 +50,9 @@ export const getSubmissions = async (search: ISubmissionSearch, page: number, pa
         }&page=${page}&limit=${pageSize}&reason=${encodeURIComponent(search.reason)}&text=${encodeURIComponent(search.text)}`,
         {
             vLang: lang,
+            next: {
+                revalidate: 600,
+            },
         },
     );
 
