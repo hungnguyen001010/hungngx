@@ -20,6 +20,7 @@ export interface IPost {
     destination: string;
     categories: ICategory[];
     meta?: IMetaSEO;
+    commentCounter?: number;
 }
 
 export interface IPostDetail {
@@ -36,6 +37,7 @@ export interface IPostDetail {
     tsUpdated: number;
     description: string;
     commentCounter: number;
+    totalCommentCounter: number;
     thumbUrl: string;
     meta?: IMetaSEO;
     sessions: {

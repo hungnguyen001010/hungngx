@@ -16,7 +16,7 @@ import { MAP_WEB_DOMAIN, META_DATA } from "@/common/constant";
 
 const ContentPost = ({ postDetail }: { postDetail: IPostDetail }) => {
     const records = useSelector((state: RootState) => state.comment.records);
-    const commentCount = records[postDetail?.id]?.commentCounter || 0;
+    const commentCount = records[postDetail?.id]?.commentCounter || postDetail.commentCounter || 0;
 
     const hashtag = postDetail.tags?.map(e => e.label);
 
@@ -37,7 +37,7 @@ const ContentPost = ({ postDetail }: { postDetail: IPostDetail }) => {
     return (
         <div className="flex flex-col gap-4 font-merr-body-3">
             <hr className="" />
-            <ActionBar fetchData={true} postId={postDetail?.id} type="POST" link={link} comment={commentCount} hashtag={hashtag}></ActionBar>
+            <ActionBar fetchData={true} postId={postDetail?.id} type="POST" link={link} comment={commentCount} hashtag={hashtag} ></ActionBar>
             <div className="container post-detail-body">
                 <div
                     className={`ql-editor text-content content-auth-${postDetail?.author?.slug}`}
@@ -54,7 +54,14 @@ const ContentPost = ({ postDetail }: { postDetail: IPostDetail }) => {
             <ActionBar postId={postDetail?.id} type="POST" link={link} comment={commentCount} hashtag={hashtag}></ActionBar>
             <hr className="" />
             <TagSection detailPost={postDetail} />
-            <PostComment showTop={true} postId={postDetail?.id} type={"POST"} commentName={"comment-post"}></PostComment>
+            <PostComment
+                showTop={true}
+                postId={postDetail?.id}
+                type={"POST"}
+                commentName={"comment-post"}
+                commentCounter={postDetail.commentCounter}
+                totalCommentCounter={postDetail.totalCommentCounter}
+            ></PostComment>
         </div>
     );
 };

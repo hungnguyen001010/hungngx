@@ -23,9 +23,11 @@ interface IPostCommentProps {
     commentName?: string;
     type?: string;
     showTop?: boolean;
+    commentCounter?: number;
+    totalCommentCounter?: number;
 }
 
-const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", commentName = "", showTop }) => {
+const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", commentName = "", commentCounter = 0, totalCommentCounter = null,  showTop }) => {
     const [replyContent, setReplyContent] = useState("");
     const [activeCommentId, setActiveCommentId] = useState<string | null>(null);
     const [newCommentContent, setNewCommentContent] = useState("");
@@ -40,13 +42,15 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
     const { statusUser, useActionPermisson, t, useOpen, isMobile } = useAuth();
 
     const comments = records[postId]?.comments || [];
-    const commentCount = records[postId]?.commentCounter || 0;
+    const commentCount = records[postId]?.commentCounter || commentCounter || 0;
 
     useEffect(() => {
         if (statusUser == "init" || statusUser == "loading") {
             return;
         }
-        dispatch(fetchCommentSubmissionAsync({ id: postId, type: type }));
+        if(totalCommentCounter == null || totalCommentCounter > 0) {
+            dispatch(fetchCommentSubmissionAsync({ id: postId, type: type }));
+        }
     }, [postId, statusUser, dispatch, type]);
 
     const addComment = (comment: string, parentId: string): Promise<boolean> => {
