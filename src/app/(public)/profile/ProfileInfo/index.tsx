@@ -38,17 +38,9 @@ const { Title } = Typography;
 const ProfileInfo = () => {
     const { t } = useAuth();
     const dispatch = useAppDispatch();
-    const comments = useSelector((state: RootState) => state.comment.comments);
-    const status = useSelector((state: RootState) => state.comment.status);
     const [saving, setSaving] = useState(false);
 
     const { profile, statusUser, useActionPermisson, isMobile, lang } = useAuth();
-    useEffect(() => {
-        if (statusUser == "init" || statusUser == "loading") {
-            return;
-        }
-        dispatch(fetchCommentByMeAsync({}));
-    }, [statusUser, dispatch]);
 
     const countryMap = useMemo(() => {
         const list = getCountryList("en");
