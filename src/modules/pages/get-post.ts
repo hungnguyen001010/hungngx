@@ -84,7 +84,6 @@ export const getPostByCategoryAndChild = async (
     limit: number = 500,
     child: number = 0,
     tick: number = undefined,
-    page: number = undefined,
 ): Promise<GetListPostResponse> => {
     if (!categoryId) {
         return {} as GetListPostResponse;
@@ -95,10 +94,6 @@ export const getPostByCategoryAndChild = async (
 
     if (tick !== undefined && tick !== null) {
         param = "&tick=" + tick;
-    }
-
-    if (page !== undefined && page !== null) {
-        param = "&page=" + page;
     }
 
     const data = await getApiRequest<GetListPostResponse>(`/page/category/${categoryId}?limit=${limit}&child=${child}${param}`, {

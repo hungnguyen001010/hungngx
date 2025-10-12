@@ -11,10 +11,16 @@ import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
 import LinkHref from "@/components/LinkHref";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { useAuth } from "@/providers/auth";
-import { IPost } from "@/models/post";
 
-const Multimedia = ({ posts }: { posts: IPost[] }) => {
+const Multimedia = () => {
+    const dispatch = useAppDispatch();
+    const posts = useSelector((state: RootState) => state.posts.posts);
+    const categoryId = "0599256757e84a2b9506a0d7367f24a2";
     const { t, useOpen, isMobile } = useAuth();
+
+    useEffect(() => {
+        dispatch(fetchPostsByCategoryIdAsync({ categoryId: categoryId, page: 1, pageSize: 6, more: false }));
+    }, [dispatch]);
 
     const featuredVideos = posts.map(post => ({
         thumbUrl: getS3URL(post.thumbUrl, isMobile ? "382x610" : "1200x675"),

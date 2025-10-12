@@ -51,7 +51,6 @@ export default async function Home() {
         eventsRes,
         postsVideoRes,
         submissionRes,
-        mutilMediaRes,
         topicRes,
         ngayVanHoaRes,
         aiSemiconductorsRes,
@@ -71,7 +70,6 @@ export default async function Home() {
         getEventTops(),
         getPostByCategory("7d11554a79a34e10a4fa77bb2bdc7204", 4),
         getSubmissions(searchHPVN, 0, 48),
-        getPostByCategoryAndChild("0599256757e84a2b9506a0d7367f24a2", 6, 1, 0, 1), // mutil-media
         getPostByTagAndChild("7bb34cdebf5c497bbf926d710a411720", 30),
         getPostByCategoryAndChild("ef98b36874134d34b0ab63d0a65c4a3c", 30, 1, 0), // ngay-van-hoa-nghe-thuat-quoc-te-tai-ha-noi
         getPostByCategoryAndChild("0151cf05aec84765bfbe4c7d782add99", 30, 1, 0), // ai-semiconductors
@@ -95,8 +93,6 @@ export default async function Home() {
     const postsVideo = postsVideoRes.status === "fulfilled" ? postsVideoRes.value : null;
 
     const submissions = (submissionRes.status === "fulfilled" ? submissionRes.value || [] : []).sort((_a, _b) => 0.5 - Math.random())?.slice(0, 7);
-
-    const postMutilMedia = (promiseResultOject(mutilMediaRes)?.listNewsPage || []);
 
     const postTopic = promiseResultOject(topicRes);
     const postNgayVanHoa = promiseResultOject(ngayVanHoaRes);
@@ -148,7 +144,7 @@ export default async function Home() {
                     <HomeVideoGallery postsVideo={postsVideo}></HomeVideoGallery>
                 </div>
                 <div className="w-full ">
-                    <Multimedia posts={postMutilMedia}/>
+                    <Multimedia></Multimedia>
                 </div>
                 <div className="w-full session-width">
                     <NewsSectionHome type="page" categoryInfo={postData?.category} posts={postData?.listNewsPage || []} />
