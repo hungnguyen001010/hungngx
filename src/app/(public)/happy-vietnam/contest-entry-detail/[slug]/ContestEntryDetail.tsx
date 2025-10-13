@@ -192,6 +192,7 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
                                             type="SUBMISSION"
                                             comment={commentCount}
                                             link={linkDetail}
+                                            active={false}
                                             hashtag={[
                                                 "#HappyVietnam" +
                                                     (submission?.eventId == "9de21a8a328d41dda9db54415ebee696"
@@ -235,6 +236,7 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
                                             type="SUBMISSION"
                                             comment={commentCount}
                                             link={linkDetail}
+                                            active={false}
                                             hashtag={[
                                                 "#HappyVietnam" +
                                                     (submission?.eventId == "9de21a8a328d41dda9db54415ebee696"
