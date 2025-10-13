@@ -73,8 +73,8 @@ export default async function Home() {
         getPostByCategory("7d11554a79a34e10a4fa77bb2bdc7204", 4),
         getSubmissions(searchHPVN, 0, 48),
         getPostByCategoryAndChild("0599256757e84a2b9506a0d7367f24a2", 6, 1, 0, 1), // mutil-media
-        getPostByTagAndChild("7bb34cdebf5c497bbf926d710a411720", 30),
-        getPostByCategoryAndChild("ef98b36874134d34b0ab63d0a65c4a3c", 30, 1, 0), // ngay-van-hoa-nghe-thuat-quoc-te-tai-ha-noi
+        getPostByTagAndChild("61f10f86a4484c4b8e7535b57b6fdd80", 30), // hoi-cho-mua-thu-2025
+        getPostByCategoryAndChild("ef98b36874134d34b0ab63d0a65c4a3c", 30, 1, 0), // ngay-van-hoa-the-gioi-tai-ha-noi
         getPostByCategoryAndChild("0151cf05aec84765bfbe4c7d782add99", 30, 1, 0), // ai-semiconductors
         getPostByCategoryAndChild("7b9a9454700d43b39f36776104433bf8", 30, 1, 0), // vietnam-3d
         getPostByCategoryAndChild("603be883309d42d7864caec1dce82806", 30, 1, 0), // di-san
@@ -97,7 +97,7 @@ export default async function Home() {
 
     const submissions = (submissionRes.status === "fulfilled" ? submissionRes.value || [] : []).sort((_a, _b) => 0.5 - Math.random())?.slice(0, 7);
 
-    const postMutilMedia = (promiseResultOject(mutilMediaRes)?.listNewsPage || []);
+    const postMutilMedia = promiseResultOject(mutilMediaRes)?.listNewsPage || [];
 
     const postTopic = promiseResultOject(topicRes);
     const postNgayVanHoa = promiseResultOject(ngayVanHoaRes);
@@ -149,7 +149,7 @@ export default async function Home() {
                     <HomeVideoGallery postsVideo={postsVideo}></HomeVideoGallery>
                 </div>
                 <div className="w-full ">
-                    <Multimedia posts={postMutilMedia}/>
+                    <Multimedia posts={postMutilMedia} />
                 </div>
                 <div className="w-full session-width">
                     <NewsSectionHome type="page" categoryInfo={postData?.category} posts={postData?.listNewsPage || []} />
