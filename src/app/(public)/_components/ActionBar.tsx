@@ -20,6 +20,7 @@ const ActionBar = ({
     type = "POST",
     hashtag = [],
     fetchData = false,
+    active = true,
 }: {
     postId?: string;
     fetchData?: boolean;
@@ -28,6 +29,7 @@ const ActionBar = ({
     link?: string;
     hashtag?: string[];
     onShared?: () => void;
+    active?: boolean;
 }) => {
     const { usePopupShareLink, t } = useAuth();
 
@@ -120,16 +122,18 @@ const ActionBar = ({
                     />
                 </Tooltip>
 
-                <Tooltip title="Bookmark">
-                    <Button
-                        shape="circle"
-                        size="large"
-                        styles={{ icon: { width: "40px", height: "40px", display: "flex", justifyContent: "center", alignItems: "center" } }}
-                        icon={bookmark ? <BookmarkIconSolid style={{ width: "24px" }} /> : <BookmarkIcon style={{ width: "24px" }} />}
-                        className={`border-[#d9d9d9] hover:text-[#4096ff] hover:border-[#4096ff] ${bookmark ? "#4096ff" : "#4B4C4E"}`}
-                        onClick={handleBookmark}
-                    />
-                </Tooltip>
+                {active && (
+                    <Tooltip title="Bookmark">
+                        <Button
+                            shape="circle"
+                            size="large"
+                            styles={{ icon: { width: "40px", height: "40px", display: "flex", justifyContent: "center", alignItems: "center" } }}
+                            icon={bookmark ? <BookmarkIconSolid style={{ width: "24px" }} /> : <BookmarkIcon style={{ width: "24px" }} />}
+                            className={`border-[#d9d9d9] hover:text-[#4096ff] hover:border-[#4096ff] ${bookmark ? "#4096ff" : "#4B4C4E"}`}
+                            onClick={handleBookmark}
+                        />
+                    </Tooltip>
+                )}
 
                 <Tooltip title="Comments">
                     <Button
