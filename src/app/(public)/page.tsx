@@ -54,7 +54,7 @@ export default async function Home() {
         submissionRes,
         mutilMediaRes,
         topicRes,
-        ngayVanHoaRes,
+        hoiChoRes,
         aiSemiconductorsRes,
         vietnam3dRes,
         diSanRes,
@@ -74,7 +74,7 @@ export default async function Home() {
         getSubmissions(searchHPVN, 0, 48),
         getPostByCategoryAndChild("0599256757e84a2b9506a0d7367f24a2", 6, 1, 0, 1), // mutil-media
         getPostByTagAndChild("4fe8045f30ad4df18e409f7c4d368c4a", 30), // hoi-nghi-amms-8-tai-viet-nam
-        getPostByCategoryAndChild("ef98b36874134d34b0ab63d0a65c4a3c", 30, 1, 0), // ngay-van-hoa-the-gioi-tai-ha-noi
+        getPostByTagAndChild("61f10f86a4484c4b8e7535b57b6fdd80", 30), // ngay-van-hoa-the-gioi-tai-ha-noi
         getPostByCategoryAndChild("0151cf05aec84765bfbe4c7d782add99", 30, 1, 0), // ai-semiconductors
         getPostByCategoryAndChild("7b9a9454700d43b39f36776104433bf8", 30, 1, 0), // vietnam-3d
         getPostByCategoryAndChild("603be883309d42d7864caec1dce82806", 30, 1, 0), // di-san
@@ -100,7 +100,7 @@ export default async function Home() {
     const postMutilMedia = promiseResultOject(mutilMediaRes)?.listNewsPage || [];
 
     const postTopic = promiseResultOject(topicRes);
-    const postNgayVanHoa = promiseResultOject(ngayVanHoaRes);
+    const postHoiCho = promiseResultOject(hoiChoRes);
     const postAiSemiconductors = promiseResultOject(aiSemiconductorsRes);
     const postVietnam3d = promiseResultOject(vietnam3dRes);
 
@@ -128,7 +128,7 @@ export default async function Home() {
                     </div>
                     <BannerTLS />
                     <NewsSectionHome type="tag" categoryInfo={postTopic?.tag} posts={postTopic?.listNewsPage || []} />
-                    <NewsSectionHome type="category" categoryInfo={postNgayVanHoa?.category} posts={postNgayVanHoa?.listNewsPage || []} />
+                    <NewsSectionHome type="tag" categoryInfo={postHoiCho?.tag} posts={postHoiCho?.listNewsPage || []} />
                     <NewsSectionHome type="page" categoryInfo={postNews?.category} posts={postNews?.listNewsPage || []} />
                     <NewsSectionHome type="page" categoryInfo={postPolitical?.category} posts={postPolitical?.listNewsPage || []} />
                     <NewsSectionHome type="page" categoryInfo={postDestination?.category} posts={postDestination?.listNewsPage || []} />
