@@ -52,7 +52,6 @@ export default async function CustomSection({ configs, customPage }: CustomSecti
                         type={cfg.type}
                         categoryInfo={categoryInfo}
                         posts={posts}
-                        customName={cfg.customName || ""}
                         target={cfg.target || "_self"}
                     />
                 );
