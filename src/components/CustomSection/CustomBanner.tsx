@@ -1,9 +1,8 @@
 "use client";
 
-import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { useAuth } from "@/providers/auth";
 
-type BannerType = "image" | "video";
+type BannerType = "image" | "video" | "iframe";
 
 interface BannerItem {
     type: BannerType;
@@ -31,7 +30,6 @@ export const CustomBanner = ({ items }: Props) => {
 
     const handleClick = (item: BannerItem) => {
         if (!item.slug) return;
-
         if (item.slug.startsWith("http")) {
             window.open(item.slug, item.target || "_blank");
         } else {
@@ -41,22 +39,38 @@ export const CustomBanner = ({ items }: Props) => {
 
     return (
         <section className="container mx-auto p-4 grid gap-4">
-            {visibleItems.map((item, index) =>
-                item.type === "image" ? (
-                    <img
-                        key={index}
-                        src={getStatic(item.src)}
-                        alt={item.alt || "banner"}
-                        onClick={() => handleClick(item)}
-                        className="cursor-pointer w-full rounded-xl"
-                        loading="lazy"
-                    />
-                ) : (
-                    <video key={index} autoPlay loop muted playsInline onClick={() => handleClick(item)} className="cursor-pointer w-full rounded-xl">
-                        <source src={getStatic(item.src)} type="video/mp4" />
-                    </video>
-                ),
-            )}
+            {visibleItems.map((item, index) => {
+                if (item.type === "image") {
+                    return (
+                        <img
+                            key={index}
+                            src={getStatic(item.src)}
+                            alt={item.alt || "banner"}
+                            onClick={() => handleClick(item)}
+                            className="cursor-pointer w-full rounded-xl"
+                            loading="lazy"
+                        />
+                    );
+                }
+
+                if (item.type === "video") {
+                    return (
+                        <video key={index} autoPlay loop muted playsInline onClick={() => handleClick(item)} className="cursor-pointer w-full rounded-xl">
+                            <source src={getStatic(item.src)} type="video/mp4" />
+                        </video>
+                    );
+                }
+
+                if (item.type === "iframe") {
+                    return (
+                        <div key={index} className="relative w-full overflow-hidden rounded-xl aspect-video">
+                            <iframe src={item.src} title={item.alt || "iframe-banner"} loading="lazy" className="w-full h-full border-none" allowFullScreen />
+                        </div>
+                    );
+                }
+
+                return null;
+            })}
         </section>
     );
 };
