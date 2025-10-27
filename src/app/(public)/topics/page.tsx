@@ -8,6 +8,8 @@ import { IMenuSidebar } from "@/models/types";
 import { getPageBySlug } from "@/modules/pages/get-page";
 import LDJson from "./lgjson";
 import { getLang } from "@/utils/vlang";
+import TopicsSection from "@/components/CustomSection/TopicsSection";
+import { getCustomBanner } from "@/modules/customBanner/get-customBanner";
 
 export async function generateMetadata() {
     const category = await getCategoryBySlug("topics");
@@ -54,6 +56,7 @@ export default async function Page() {
         children: categoryChild?.map(c => ({ domain: MAP_WEB_DOMAIN.CATEGORY, name: c.label, value: c.slug })),
     };
 
+    const templateTopics = await getCustomBanner();
     return (
         <LayoutMain menuSidebar={menuSidebar} pageSidebar={page?.setting?.sidebar}>
             <LDJson slug="topics" category={category} />
@@ -72,26 +75,7 @@ export default async function Page() {
                     <div className="w-full session-width">
                         <h1 className="mt-5 text-center text-[#142A6C] font-merriweather text-3xl leading-[49.5px] font-bold">{category?.label}</h1>
                         <h2 className="text-center font-merr-body-1 cinfo px-4 md:px-20 lg:px-56 pb-8 md:pb-10">{category?.description}</h2>
-                        <NewsSection slug="hoi-nghi-amms-8-tai-viet-nam" type="tag" limit={18} />
-                        <NewsSection slug="ngay-van-hoa-the-gioi-tai-ha-noi" type="category" limit={18} />
-                        <NewsSection slug="tong-bi-thu-to-lam-tham-cap-nha-nuoc-va-du-le-ky-niem-80-nam-dang-lao-dong-trieu-tien" type="tag" limit={18} />
-                        <NewsSection slug="nang-cao-vi-the-viet-nam-tren-truong-quoc-te" type="tag" limit={18} />
-                        <NewsSection slug="trien-lam-thanh-tuu-kinh-te-xa-hoi-nhan-dip-ky-niem-80-nam-quoc-khanh-02-9" type="tag" limit={18} />
-                        <NewsSection slug="quoc-khanh-2-9" type="tag" limit={18} />
-                        <NewsSection slug="80-nam-ngay-truyen-thong-nganh-van-hoa" type="tag" limit={18} />
-                        <NewsSection slug="diem-chuan-dai-hoc" type="tag" limit={18} />
-                        <NewsSection slug="tong-bi-thu-to-lam-va-phu-nhan-tham-cap-nha-nuoc-han-quoc" type="tag" limit={18} />
-                        <NewsSection slug="cung-co-quan-he-huu-nghi-truyen-thong-giua-viet-nam-voi-cac-ban-be-chau-phi" type="tag" limit={18} />
-                        <NewsSection slug="hoi-nghi-cac-chu-tich-quoc-hoi-the-gioi-lan-thu-6" type="tag" limit={18} />
-                        <NewsSection slug="sap-xep-lai-giang-son" type="tag" limit={18} />
-                        <NewsSection slug="le-hoi-phao-hoa-quoc-te-da-nang" type="tag" limit={18} />
-                        <NewsSection slug="thu-tuong-tham-du-hoi-nghi-thuong-dinh-brics-mo-rong-va-hoat-dong-song-phuong-tai-brazil" type="tag" limit={18} />
-                        <NewsSection slug="lien-hoan-phim" type="tag" limit={18} />
-                        <NewsSection slug="ky-nguyen-vuon-minh" type="tag" limit={18} />
-                        <NewsSection slug="chuyen-cong-tac-chau-au-cua-thu-tuong-pham-minh-chinh" type="tag" limit={18} />
-                        <NewsSection slug="tong-thong-hungary-va-phu-nhan-tham-chinh-thuc-viet-nam" type="tag" limit={18} />
-                        <NewsSection slug="tong-thong-phap-va-phu-nhan-tham-viet-nam" type="tag" limit={18} />
-                        <NewsSection slug="thu-tuong-tham-malaysia-va-du-hoi-nghi-cap-cao-asean-lan-thu-46" type="tag" limit={18} />
+                        <TopicsSection templateTopics={templateTopics} />
                     </div>
                 </div>
             </div>

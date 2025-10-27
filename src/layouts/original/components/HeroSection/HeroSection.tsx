@@ -14,7 +14,7 @@ const HeroSection = ({ posts, lazy = false }: { posts: IPost[]; lazy?: boolean }
 
     const settings = {
         dots: false,
-        infinite: true,
+        infinite: posts.length > 1,
         speed: 500,
         slidesToShow: 1,
         slidesToScroll: 1,
@@ -29,7 +29,7 @@ const HeroSection = ({ posts, lazy = false }: { posts: IPost[]; lazy?: boolean }
                     <div key={index} className="relative">
                         <a href={getLink(MAP_WEB_DOMAIN.POST, post.slug)} title={post.title}>
                             <img
-                                loading={(lazy || index > 1) ? "lazy" : undefined}
+                                loading={lazy || index > 1 ? "lazy" : undefined}
                                 src={getS3URL(post.thumbUrl, isMobile ? "382x610" : "1200x675")}
                                 alt={post.title}
                                 className="w-full h-hero object-cover"

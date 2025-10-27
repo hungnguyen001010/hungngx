@@ -18,6 +18,8 @@ import { getLang } from "@/utils/vlang";
 import { getSubmissions } from "@/modules/hpvn/get-hpvn";
 import { BannerHappy, BannerTLS } from "@/layouts/original/components/BannerHappy";
 import { promiseResultOject } from "@/utils/promise-utils";
+import { getCustomBanner } from "@/modules/customBanner/get-customBanner";
+import HomeSections from "@/components/CustomSection/HomeSection";
 
 export async function generateMetadata() {
     const slug = "";
@@ -116,7 +118,7 @@ export default async function Home() {
     const postData = promiseResultOject(dataRes);
 
     const hero = ["55a162cb88a448e896ffe3eee6d2ecdb", "966830a9d2ea440d8c6946d1e1b08c20", "0599256757e84a2b9506a0d7367f24a2"];
-
+    const templateHome = await getCustomBanner();
     return (
         <LayoutMain hero={hero} tick={1} pageSidebar={page?.setting?.sidebar}>
             <LDJson />
@@ -126,7 +128,8 @@ export default async function Home() {
                         <h1 className="text-center text-[#142A6C] font-merriweather text-3xl leading-[49.5px] font-bold">{page?.title}</h1>
                         <h2 className="font-merr-body-1 px-4 md:px-20 lg:px-60 cinfo">{page?.description}</h2>
                     </div>
-                    <BannerTLS />
+                    {/* <BannerTLS /> */}
+                    <HomeSections templateHome={templateHome} />
                     <NewsSectionHome type="tag" categoryInfo={postQuocHoi?.tag} posts={postQuocHoi?.listNewsPage || []} />
                     <NewsSectionHome type="tag" categoryInfo={postHoiCho?.tag} posts={postHoiCho?.listNewsPage || []} />
                     <NewsSectionHome type="page" categoryInfo={postNews?.category} posts={postNews?.listNewsPage || []} />
