@@ -57,6 +57,7 @@ export default async function Home() {
         mutilMediaRes,
         quocHoiRes,
         hoiChoRes,
+        congUocRes,
         aiSemiconductorsRes,
         vietnam3dRes,
         diSanRes,
@@ -77,6 +78,7 @@ export default async function Home() {
         getPostByCategoryAndChild("0599256757e84a2b9506a0d7367f24a2", 6, 1, 0, 1), // mutil-media
         getPostByTagAndChild("9b9b0b1578124c9195e441c458129b3d", 30), // ky-hop-lan-thu-10-quoc-hoi-khoa-xv
         getPostByTagAndChild("61f10f86a4484c4b8e7535b57b6fdd80", 30), // ngay-van-hoa-the-gioi-tai-ha-noi
+        getPostByTagAndChild("4d0979a71fad47d7a11af120e9033485", 30), // cong-uoc-ha-noi
         getPostByCategoryAndChild("0151cf05aec84765bfbe4c7d782add99", 30, 1, 0), // ai-semiconductors
         getPostByCategoryAndChild("7b9a9454700d43b39f36776104433bf8", 30, 1, 0), // vietnam-3d
         getPostByCategoryAndChild("603be883309d42d7864caec1dce82806", 30, 1, 0), // di-san
@@ -103,6 +105,8 @@ export default async function Home() {
 
     const postQuocHoi = promiseResultOject(quocHoiRes);
     const postHoiCho = promiseResultOject(hoiChoRes);
+    const postCongUoc = promiseResultOject(congUocRes);
+
     const postAiSemiconductors = promiseResultOject(aiSemiconductorsRes);
     const postVietnam3d = promiseResultOject(vietnam3dRes);
 
