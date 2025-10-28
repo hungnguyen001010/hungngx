@@ -27,7 +27,7 @@ const MapView: FC<Props> = ({ srcMap, displayName }) => {
                 <button
                     type="button"
                     onClick={() => isCaoBang && setOpen(true)}
-                    className={`relative block ${isCaoBang ? "cursor-pointer" : "cursor-default"}`}
+                    className={`relative block rounded-md overflow-hidden ${isCaoBang ? "cursor-pointer group" : "cursor-default"}`}
                 >
                     <img
                         src={getStatic(srcMap)}
@@ -40,6 +40,11 @@ const MapView: FC<Props> = ({ srcMap, displayName }) => {
                             display: "block",
                         }}
                     />
+                    {isCaoBang && (
+                        <div className="absolute inset-0 flex items-center justify-center bg-black/0 group-hover:bg-black/30 transition duration-300">
+                            <span className="text-white text-sm opacity-0 group-hover:opacity-100 transition">Xem bản đồ 360°</span>
+                        </div>
+                    )}
                 </button>
             </div>
             {isCaoBang && (
