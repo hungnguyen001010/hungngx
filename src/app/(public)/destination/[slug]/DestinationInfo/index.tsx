@@ -69,9 +69,9 @@ const DestinationInfo: FC<Props> = ({ destination }) => {
     ];
     if (destination?.slug === "cao-bang") {
         return (
-            <div>
+            <div className="mx-4 my-6">
                 <MapDestination displayName={destination.displayName} />
-                <div className="mx-4 my-6 flex flex-col sm:flex-row">
+                <div className="flex flex-col sm:flex-row">
                     <div className="grid grid-cols-1 md:grid-cols-3 mt-4">
                         {sectionData.map((info, idx) => {
                             const isLastColumn = (idx + 1) % 3 === 0;

@@ -14,7 +14,7 @@ const MapDestination: FC<Props> = ({ displayName }) => {
     const src = `https://vr360.yoolife.vn/map-34-province?project=34&city=${displayName}`;
 
     return (
-        <div className={`relative w-full overflow-hidden rounded-xl ${isMobile ? "h-[800px]" : "aspect-video"}`}>
+        <div className={`relative w-full overflow-hidden rounded-xl ${isMobile ? "h-[600px]" : "aspect-video"}`}>
             <iframe
                 src={src}
                 title={`VR360 - ${displayName}`}
