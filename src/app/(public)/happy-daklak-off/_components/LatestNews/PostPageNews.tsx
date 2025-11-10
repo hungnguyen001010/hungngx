@@ -209,7 +209,7 @@ const PostPage = ({ submission, contentClassName, mySub = false }: Props) => {
                                 type="text"
                                 onClick={() => handleVoteClick(!submission?.voted)}
                             >
-                                {submission.voteCounter || 0} {t("thaonk.vote")}
+                                {submission.voteCounter || 0} {t("share.like")}
                             </Button>
                         </Col>
                         <Col className="flex-center">

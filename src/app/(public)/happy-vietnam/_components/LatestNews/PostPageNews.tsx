@@ -166,7 +166,7 @@ const PostPage = ({ submission, contentClassName, mySub = false }: Props) => {
                             {t("share.submissionId")}: <Text className="font-normal">{submission.submissionId}</Text>
                         </Title>
                         <Title level={5}>
-                            {t("share.creation")}: <Text className="font-normal">{submission?.title}</Text>
+                            {t("share.creation")}: <Text className="font-normal">{submission.title}</Text>
                         </Title>
                         <Title level={5}>
                             {t("share.capture_at")}: <Text className="font-normal">{getAddress()}</Text>
@@ -201,7 +201,7 @@ const PostPage = ({ submission, contentClassName, mySub = false }: Props) => {
                                 type="text"
                                 onClick={() => handleVoteClick(!submission?.voted)}
                             >
-                                {submission.voteCounter || 0} {t("thaonk.vote")}
+                                {submission.voteCounter || 0} {t("share.like")}
                             </Button>
                         </Col>
                         <Col className="flex-center">
