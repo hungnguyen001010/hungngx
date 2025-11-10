@@ -59,12 +59,13 @@ const PhotoNewHappy = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
 
                             <div className="flex gap-2 md:gap-4">
                                 {happyEvent.running && (
-                                    <Button color="primary" variant="filled" onClick={() => useOpen(MAP_WEB_DOMAIN.HAPPY, "vote")}>
-                                        {t("tund.vote")}
+                                    <Button type="primary" className="bg-primary" onClick={() => handleJoin()}>
+                                        {t("tund.join")} {t("tund.photo")}
                                     </Button>
                                 )}
-                                <Button type="primary" className="bg-primary" onClick={() => handleJoin()}>
-                                    {t("tund.join")} {t("tund.photo")}
+
+                                <Button color="primary" variant="filled" onClick={() => useOpen(MAP_WEB_DOMAIN.HAPPY, "vote")}>
+                                    {t("tund.vote")}
                                 </Button>
                             </div>
                         </div>

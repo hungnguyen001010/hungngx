@@ -157,7 +157,7 @@ const PostPage = ({ submission, contentClassName, mySub = false }: Props) => {
                             }}
                         />
                     ) : (
-                        <img loading="lazy" alt={submission.title} src={getS3URL(submission.data.resources?.[0]?.thumpId)} className="w-full" />
+                        <img loading="lazy" alt={submission?.title} src={getS3URL(submission.data.resources?.[0]?.thumpId)} className="w-full" />
                     )}
                 </div>
                 <div className="">
@@ -166,7 +166,7 @@ const PostPage = ({ submission, contentClassName, mySub = false }: Props) => {
                             {t("share.submissionId")}: <Text className="font-normal">{submission.submissionId}</Text>
                         </Title>
                         <Title level={5}>
-                            {t("share.creation")}: <Text className="font-normal">{submission.title}</Text>
+                            {t("share.creation")}: <Text className="font-normal">{submission?.title}</Text>
                         </Title>
                         <Title level={5}>
                             {t("share.capture_at")}: <Text className="font-normal">{getAddress()}</Text>

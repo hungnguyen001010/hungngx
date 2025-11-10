@@ -53,7 +53,7 @@ const ClientCommopment = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
             }
             const response = await postContestEntryClient(
                 {
-                    title: values.title,
+                    title: values?.title,
                     type: values.type,
                     content: values.introduction,
                     data: {
