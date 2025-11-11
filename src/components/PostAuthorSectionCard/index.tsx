@@ -72,7 +72,7 @@ export const PostAuthorSectionCard = ({
                 )}
             </div>
             <div className="w-full flex-col flex gap-2">
-                <h3 className="font-inter-body-2-trong cursor-pointer v-link-title overflow-hidden mb-0" style={{ maxHeight: "44px" }}>
+                <h3 className="font-inter-body-2-trong cursor-pointer v-link-title overflow-hidden mb-0 line-clamp-3">
                     <a className="v-link-title" title={post.title} href={getLink(MAP_WEB_DOMAIN.POST, post.slug)}>
                         {post.title}
                     </a>

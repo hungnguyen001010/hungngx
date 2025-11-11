@@ -281,7 +281,7 @@ const ContestEntryDetailPost = ({ submissionServer }: { submissionServer: ISubmi
                                                     type="text"
                                                     onClick={() => handleVoteClick(!submission?.voted)}
                                                 >
-                                                    {submission.voteCounter || 0} {t("thaonk.vote")}
+                                                    {submission.voteCounter || 0} {t("share.like")}
                                                 </Button>
                                             </Col>
                                             <Col className="flex-center">

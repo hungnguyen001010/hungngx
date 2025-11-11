@@ -157,7 +157,7 @@ const PostPage = ({ submission, contentClassName, mySub = false }: Props) => {
                             }}
                         />
                     ) : (
-                        <img loading="lazy" alt={submission.title} src={getS3URL(submission.data.resources?.[0]?.thumpId)} className="w-full" />
+                        <img loading="lazy" alt={submission?.title} src={getS3URL(submission.data.resources?.[0]?.thumpId)} className="w-full" />
                     )}
                 </div>
                 <div className="">
@@ -201,7 +201,7 @@ const PostPage = ({ submission, contentClassName, mySub = false }: Props) => {
                                 type="text"
                                 onClick={() => handleVoteClick(!submission?.voted)}
                             >
-                                {submission.voteCounter || 0} {t("thaonk.vote")}
+                                {submission.voteCounter || 0} {t("share.like")}
                             </Button>
                         </Col>
                         <Col className="flex-center">

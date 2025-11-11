@@ -57,23 +57,25 @@ const PhotoHappyVietNamContest = ({ happyEvent }: { happyEvent: IHpvnEvent }) =>
 
     return (
         <Content className="h-auto">
-            <Row gutter={[16, 16]} className=" bg-[#EFF6FF] h-full  mx-0 py-10">
-                <Col span={isMobile ? 24 : 8} className="m-auto h-full flex flex-col items-center space-y-3">
-                    <Text className="font-merr-title text-gray-700">{t("tund.vote_contest")}</Text>
-                    <div className="flex flex-col">
-                        <Text className="font-merr-h1 text-[#142A6C]">{t("tund.photo")}</Text>
-                        <Text className="font-merr-h1 text-[#142A6C]">Happy VietNam</Text>
-                        <Text className="font-merr-h1 text-[#142A6C]">{happyEvent.name}</Text>
-                    </div>
-                    <div className="flex gap-2 md:gap-4">
-                        <Button color="primary" variant="filled" onClick={() => useOpen(MAP_WEB_DOMAIN.HAPPY, "vote/#" + happyEvent.slug)}>
-                            {t("tund.vote")}
-                        </Button>
-                        {happyEvent.running && (
-                            <Button type="primary" className="bg-primary" onClick={() => handleJoin()}>
-                                {t("tund.join")} {t("tund.photo")}
+            <Row gutter={[16, 16]} className="bg-[#EFF6FF] mx-0 py-10">
+                <Col span={isMobile ? 24 : 8} className="m-auto h-full w-full flex flex-col items-center space-y-3">
+                    <div className="flex flex-col gap-4 md:gap-6">
+                        <Text className="font-merr-title text-gray-700">{t("tund.explore_contest")}</Text>
+                        <div className="flex flex-col">
+                            <Text className="font-merr-h1 text-[#142A6C]">{t("tund.photo")}</Text>
+                            <Text className="font-merr-h1 text-[#142A6C]">Happy VietNam</Text>
+                            <Text className="font-merr-h1 text-[#142A6C]">{happyEvent.name}</Text>
+                        </div>
+                        <div className="flex gap-2 md:gap-4">
+                            <Button color="primary" variant="filled" onClick={() => useOpen(MAP_WEB_DOMAIN.HAPPY, "vote/#" + happyEvent.slug)}>
+                                {t("tund.explore")}
                             </Button>
-                        )}
+                            {happyEvent.running && (
+                                <Button type="primary" className="bg-primary" onClick={() => handleJoin()}>
+                                    {t("tund.join")} {t("tund.photo")}
+                                </Button>
+                            )}
+                        </div>
                     </div>
                 </Col>
                 <Col span={isMobile ? 24 : 16} className="h-full w-full">
@@ -82,7 +84,7 @@ const PhotoHappyVietNamContest = ({ happyEvent }: { happyEvent: IHpvnEvent }) =>
                             <img
                                 loading="lazy"
                                 src={getS3URL(submissions?.[0]?.data?.resources?.[0]?.thumpId)}
-                                alt={submissions?.[0].title}
+                                alt={submissions?.[0]?.title}
                                 className="h-full w-full object-cover cursor-pointer"
                                 onClick={() => {
                                     useOpen(MAP_WEB_DOMAIN.SUBMISSION, submissions?.[0]?.submissionId, "_blank");
@@ -93,7 +95,7 @@ const PhotoHappyVietNamContest = ({ happyEvent }: { happyEvent: IHpvnEvent }) =>
                             <img
                                 loading="lazy"
                                 src={getS3URL(submissions?.[1]?.data?.resources?.[0]?.thumpId)}
-                                alt={submissions?.[1].title}
+                                alt={submissions?.[1]?.title}
                                 className="h-full w-full object-cover cursor-pointer"
                                 onClick={() => {
                                     useOpen(MAP_WEB_DOMAIN.SUBMISSION, submissions?.[1]?.submissionId, "_blank");
@@ -104,7 +106,7 @@ const PhotoHappyVietNamContest = ({ happyEvent }: { happyEvent: IHpvnEvent }) =>
                             <img
                                 loading="lazy"
                                 src={getS3URL(submissions?.[2]?.data?.resources?.[0]?.thumpId)}
-                                alt={submissions?.[2].title}
+                                alt={submissions?.[2]?.title}
                                 className="max-h-2/5 h-[200px] w-full object-cover cursor-pointer"
                                 onClick={() => {
                                     useOpen(MAP_WEB_DOMAIN.SUBMISSION, submissions?.[2]?.submissionId, "_blank");
@@ -114,7 +116,7 @@ const PhotoHappyVietNamContest = ({ happyEvent }: { happyEvent: IHpvnEvent }) =>
                                 <img
                                     loading="lazy"
                                     src={getS3URL(submissions?.[3]?.data?.resources?.[0]?.thumpId)}
-                                    alt={submissions?.[3].title}
+                                    alt={submissions?.[3]?.title}
                                     className="max-h-3/5 h-[400px] w-full object-cover pt-1 cursor-pointer"
                                     onClick={() => {
                                         useOpen(MAP_WEB_DOMAIN.SUBMISSION, submissions?.[3]?.submissionId, "_blank");

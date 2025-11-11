@@ -150,7 +150,7 @@ const HighlightPhotosSection = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                                         hoverable
                                         cover={
                                             <img
-                                                alt={outstand.title}
+                                                alt={outstand?.title}
                                                 src={getS3URL(outstand.data?.resources?.[0]?.thumpId)}
                                                 className={`w-full object-cover cursor-pointer rounded-[4px] ${isMobile ? "h-[250px]" : "h-auto"} `}
                                             />

@@ -23,7 +23,7 @@ const SubmissionCard = ({ submission }: { submission: ISubmission }) => {
             <div className="relative h-auto aspect-video">
                 <img
                     src={getS3URL(submission?.data?.resources?.[0]?.thumpId)}
-                    alt={submission.title}
+                    alt={submission?.title}
                     className="absolute cursor-pointer top-0 left-0 w-full h-full object-cover"
                     onClick={() => {
                         window.open(getLink(MAP_WEB_DOMAIN.SUBMISSION, submission.submissionId), "_self");
@@ -33,7 +33,7 @@ const SubmissionCard = ({ submission }: { submission: ISubmission }) => {
             <div className="p-4">
                 <h3 className=" font-inter-body-1-strong text-gray-900 v-link-title">
                     <a className=" v-link" href={getLink(MAP_WEB_DOMAIN.SUBMISSION, submission.submissionId, "_self")}>
-                        {submission.title}
+                        {submission?.title}
                     </a>
                 </h3>
                 <p className="font-normal mt-1">{formatDate(submission.tsPublished)}</p>

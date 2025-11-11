@@ -22,7 +22,7 @@ export const Author: React.FC<AuthorProps> = ({ imageUrl, name, role, onClick })
                 loading="lazy"
                 src={imageUrl}
                 alt={`Profile picture of ${name}`}
-                className="object-cover shrink-0 self-end -mt-6 w-12 aspect-square rounded-[50px] w-[64px] h-[64px] p-[8px]"
+                className="object-cover shrink-0 self-end -mt-6 aspect-square rounded-[50px] w-[64px] h-[64px] p-[8px]"
                 style={{
                     background: "white",
                 }}
@@ -50,7 +50,7 @@ export const ImageGrid = ({ posts }: { posts: IPost[] }) => {
                             useOpen(MAP_WEB_DOMAIN.POST, post.slug, "_self");
                         }}
                     />
-                    <div className="flex flex-col w-full h-[113px]">
+                    <div className="flex flex-col w-full">
                         <Author
                             imageUrl={getS3URL(post.figure?.avatarUrl, "128x128")}
                             name={post.figure?.displayName}
@@ -60,12 +60,12 @@ export const ImageGrid = ({ posts }: { posts: IPost[] }) => {
                             }}
                         />
                         <div
-                            className="flex flex-col w-full text-base font-semibold text-gray-900 h-[78px] cursor-pointer"
+                            className="flex flex-col w-full text-base font-semibold text-gray-900 pb-4"
                             onClick={() => {
                                 useOpen(MAP_WEB_DOMAIN.POST, post.slug, "_self");
                             }}
                         >
-                            <h2 className="overflow-hidden flex-1 shrink gap-2.5 self-stretch w-full">{post?.title}</h2>
+                            <h3 className="font-inter-body-2-trong v-link-title mb-0 line-clamp-2">{post?.title}</h3>
                         </div>
                     </div>
                 </article>
@@ -88,7 +88,7 @@ export const ImageHero = ({ post }: { post: IPost }) => {
                         isMobile ? "381x610" : "800x450",
                     )}
                     alt={post.title}
-                    className={`object-contain w-full rounded aspect-[1.78] h-[670px] bg-gradient-to-t from-black to-transparent opacity-75 max-md:max-w-full object-cover cursor-pointer`}
+                    className={` w-full rounded aspect-[1.78] h-[670px] bg-gradient-to-t from-black to-transparent opacity-75 max-md:max-w-full object-cover cursor-pointer`}
                     onClick={() => {
                         useOpen(MAP_WEB_DOMAIN.POST, post.slug, "_self");
                     }}
