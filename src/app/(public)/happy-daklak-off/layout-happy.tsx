@@ -23,19 +23,19 @@ export default async function LayoutHappy({
         target: "_blank",
         children: [
             {
-                name: "Bình chọn Ảnh",
+                name: "Khám phá Ảnh",
                 value: "/vote#happy-2025",
                 domain: MAP_WEB_DOMAIN.DAKLAK,
                 target: "_self",
             },
             {
-                name: "Bình chọn Video",
+                name: "Khám phá Video",
                 value: "/vote/video#happy-2025",
                 domain: MAP_WEB_DOMAIN.DAKLAK,
                 target: "_self",
             },
             {
-                name: "Bình chọn Bộ Ảnh",
+                name: "Khám phá Bộ Ảnh",
                 value: "/vote/album#happy-2025",
                 domain: MAP_WEB_DOMAIN.DAKLAK,
                 target: "_self",
