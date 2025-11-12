@@ -424,6 +424,11 @@
         "last": ""
     },
     "tund": {
+        "destination": {
+            "overview": "Přehled",
+            "map360": "Zobrazit 360° mapu",
+            "explore360": "Zažijte VR360"
+        },
         "vote_tayninh": "Objevte soutěžní díla Happy Tây Ninh",
         "photo_album_tayninh": "Soutěž fotoalb Happy Tây Ninh",
         "video_tayninh": "Soutěž videí Happy Tây Ninh",

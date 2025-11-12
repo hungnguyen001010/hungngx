@@ -425,6 +425,11 @@
         "last": ""
     },
     "tund": {
+        "destination": {
+            "overview": "نظرة عامة",
+            "map360": "عرض الخريطة بزاوية 360°",
+            "explore360": "تجربة VR360"
+        },
         "vote_tayninh": "اكتشف الأعمال المشاركة في Happy Tây Ninh",
         "photo_album_tayninh": "مسابقة ألبوم الصور Happy Tây Ninh",
         "video_tayninh": "مسابقة الفيديو Happy Tây Ninh",

@@ -428,6 +428,11 @@
         "last": ""
     },
     "tund": {
+        "destination": {
+            "overview": "Tổng quan",
+            "map360": "Xem bản đồ 360°",
+            "explore360": "Trải nghiệm VR360"
+        },
         "vote_tayninh": "Khám phá tác phẩm dự thi Happy Tây Ninh",
         "photo_album_tayninh": "Dự thi ảnh bộ Happy Tây Ninh",
         "video_tayninh": "Dự thi video Happy Tây Ninh",

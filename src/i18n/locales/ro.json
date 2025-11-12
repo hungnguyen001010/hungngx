@@ -424,6 +424,11 @@
         "last": ""
     },
     "tund": {
+        "destination": {
+            "overview": "Prezentare generală",
+            "map360": "Vezi harta 360°",
+            "explore360": "Experimentează VR360"
+        },
         "vote_tayninh": "Descoperiți lucrările participante la concursul Happy Tây Ninh",
         "photo_album_tayninh": "Concurs de albume foto Happy Tây Ninh",
         "video_tayninh": "Concurs video Happy Tây Ninh",

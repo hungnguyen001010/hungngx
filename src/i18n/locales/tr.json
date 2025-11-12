@@ -424,6 +424,11 @@
         "last": ""
     },
     "tund": {
+        "destination": {
+            "overview": "Genel Bakış",
+            "map360": "360° Haritayı Görüntüle",
+            "explore360": "VR360 Deneyimi"
+        },
         "vote_tayninh": "Happy Tây Ninh yarışmasına katılan eserleri keşfedin",
         "photo_album_tayninh": "Happy Tây Ninh fotoğraf albümü yarışması",
         "video_tayninh": "Happy Tây Ninh video yarışması",
