@@ -8,6 +8,8 @@ export type ItemPost = {
     type: SectionType;
     target?: "_self" | "_blank";
     typeSection: "post";
+    tick: number;
+    child: number;
 };
 
 export type ItemBanner = {

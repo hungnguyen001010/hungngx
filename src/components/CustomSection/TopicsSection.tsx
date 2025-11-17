@@ -39,6 +39,8 @@ export default function TopicsSection({ templateTopics }: { templateTopics: Temp
                         id: item.id,
                         customName: item.label,
                         target: item.target || "_self",
+                        tick: item.tick || 0,
+                        child: item.child || 1,
                     };
                     return <CustomSection key={`post-${item.id}-${idx}`} configs={[cfg]} customPage="topics" />;
                 }

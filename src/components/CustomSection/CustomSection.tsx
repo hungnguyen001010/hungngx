@@ -30,7 +30,7 @@ export default async function CustomSection({ configs, customPage }: CustomSecti
         if (cfg.type === "tag") {
             return getPostByTagAndChild(cfg.id, cfg.limit ?? defaultLimit);
         }
-        return getPostByCategoryAndChild(cfg.id, cfg.limit ?? defaultLimit, cfg.child ?? 1, cfg.tick ?? 0, cfg.page ?? 0);
+        return getPostByCategoryAndChild(cfg.id, cfg.limit ?? defaultLimit, cfg.child ?? 1, cfg.tick ?? 0, cfg.page);
     });
 
     const settled = await Promise.allSettled(requests);
