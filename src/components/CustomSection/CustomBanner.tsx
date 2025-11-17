@@ -20,6 +20,8 @@ interface Props {
 export const CustomBanner = ({ items }: Props) => {
     const { isMobile, getStatic } = useAuth();
 
+    console.log("items", items);
+
     const visibleItems = items.filter(item => {
         if (item.only === "mobile") return isMobile;
         if (item.only === "desktop") return !isMobile;
@@ -30,8 +32,11 @@ export const CustomBanner = ({ items }: Props) => {
 
     const handleClick = (item: BannerItem) => {
         if (!item.slug) return;
-        if (item.slug.startsWith("http")) {
-            window.open(item.slug, item.target || "_blank");
+
+        const target = item.target || "_self";
+
+        if (target === "_blank") {
+            window.open(item.slug, "_blank");
         } else {
             window.location.href = item.slug;
         }
