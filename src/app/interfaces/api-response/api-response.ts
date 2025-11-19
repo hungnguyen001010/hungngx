@@ -100,6 +100,10 @@ export interface GetTopEventResponse {
     topEvent: IEvent[];
 }
 
+export interface GetAllFigureResponse {
+    figures: IAuthor[];
+}
+
 export interface GetListEventResponse {
     listEvent: IEvent[];
 }

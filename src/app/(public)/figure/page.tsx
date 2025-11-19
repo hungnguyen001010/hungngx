@@ -2,7 +2,7 @@ import { getPostByCategory, getPostTopFigure } from "@/modules/pages/get-post";
 import { notFound } from "next/navigation";
 import ClientCommopment from "./client";
 import { LayoutMain } from "../layout";
-import { getTopFigure } from "@/modules/authors/get-author";
+import { getAllFigure, getTopFigure } from "@/modules/authors/get-author";
 import { getPageBySlug } from "@/modules/pages/get-page";
 import { getCategoryBySlug } from "@/modules/categories/get-category";
 import { getMetaSeo } from "@/utils/metaseo-utils";
@@ -47,6 +47,8 @@ export default async function Page({}) {
 
     const celebrities = await getTopFigure();
 
+    const allFigure = await getAllFigure();
+
     if (!topFigure) {
         return notFound();
     }
@@ -64,7 +66,7 @@ export default async function Page({}) {
             <div className="w-full section-full flex-center ">
                 <CategoryInfo posts={post} category={category} categoryIds={[category.categoryId]} />
             </div>
-            <ClientCommopment posts={topFigure} celebrities={celebrities} />
+            <ClientCommopment posts={topFigure} allFigure={allFigure} celebrities={celebrities} />
         </LayoutMain>
     );
 }
