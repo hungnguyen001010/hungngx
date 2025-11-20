@@ -13,7 +13,7 @@ const MapView: FC<Props> = ({ srcMap, displayName }) => {
     const [open, setOpen] = useState(false);
 
     const iframeSrc = useMemo(() => {
-        return `https://vr360.yoolife.vn/map-34-province?project=34&city=${displayName}`;
+        return `https://vr360.yoolife.vn/map-34-province?project=34&city=${encodeURIComponent(displayName)}`;
     }, [displayName]);
 
     return (
@@ -21,7 +21,6 @@ const MapView: FC<Props> = ({ srcMap, displayName }) => {
             <p className="font-bold text-[19px] mb-6 text-left">{t("tund.destination.overview")}</p>
 
             <div className="w-full flex flex-col justify-center items-center mb-6 sm:justify-start gap-3">
-                {/* Ảnh bản đồ */}
                 <button type="button" onClick={() => setOpen(true)} className="relative block rounded-md overflow-hidden cursor-pointer group">
                     <img
                         src={getStatic(srcMap)}
@@ -35,7 +34,6 @@ const MapView: FC<Props> = ({ srcMap, displayName }) => {
                         }}
                     />
 
-                    {/* Overlay hover */}
                     <div className="absolute inset-0 flex items-center justify-center bg-black/0 group-hover:bg-black/30 transition duration-300">
                         <span className="text-white text-sm opacity-0 group-hover:opacity-100 transition">{t("tund.destination.map360")}</span>
                     </div>
@@ -49,7 +47,6 @@ const MapView: FC<Props> = ({ srcMap, displayName }) => {
                 </button>
             </div>
 
-            {/* Modal hiển thị bản đồ 360° */}
             <Modal
                 open={open}
                 onCancel={() => setOpen(false)}
