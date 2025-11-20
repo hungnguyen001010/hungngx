@@ -53,12 +53,12 @@ const EventCalendarItem = ({ event }: { event: IEvent }) => {
                             <a
                                 href={getLink(MAP_WEB_DOMAIN.ORGANIZATION, event?.author?.slug)}
                                 title={event?.author?.displayName}
-                                className={"flex-items-center v-link"}
+                                className={"flex-items-center v-link min-h-[44px]"}
                             >
                                 <span className="finter-caption">{event?.author?.displayName}</span>
                             </a>
                             <div className="bg-gray-400 rounded-[4px] w-1 min-w-1 h-1 min-h-1 sm-hidden"></div>
-                            <span className="font-inter-time min-w-[80px] text-gray-400" suppressHydrationWarning>
+                            <span className="font-inter-time min-w-[80px] text-[#666666]" suppressHydrationWarning>
                                 {formatDate(event?.tsStart)}
                             </span>
                         </div>

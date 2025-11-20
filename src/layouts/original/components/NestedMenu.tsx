@@ -111,7 +111,7 @@ export function NestedMenu({ item }: { item: IMenu }) {
                 >
                     {renderLabel(item.label)}
                 </div>
-                <DownOutlined style={{ color: "#808080" }} />
+                <DownOutlined style={{ color: "#666666" }} />
             </a>
         </Dropdown>
     );

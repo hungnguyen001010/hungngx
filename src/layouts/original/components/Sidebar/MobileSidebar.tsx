@@ -61,9 +61,9 @@ const WebsiteSidebarItem = ({ isHovered, item }: { isHovered: boolean; item: IMe
                     item?.children &&
                     item.children.length > 0 &&
                     (isNews ? (
-                        <UpOutlined style={{ color: "#808080" }} onClick={() => setIsNews(false)} />
+                        <UpOutlined style={{ color: "#666666" }} onClick={() => setIsNews(false)} />
                     ) : (
-                        <DownOutlined style={{ color: "#808080" }} onClick={() => setIsNews(true)} />
+                        <DownOutlined style={{ color: "#666666" }} onClick={() => setIsNews(true)} />
                     ))}
             </div>
             <div className={`flex flex-col w-full finter-news text-[#1E1E1E] ${(isHappyVietnam || isNews) && isHovered ? "flex" : "hidden"}`}>
@@ -327,7 +327,7 @@ const MobileSidebar = ({ isOpen, onClose, vLang, menu }: { isOpen?: boolean; onC
                                 }}
                             />
                             <div className={`px-6`}>
-                                <span className="text-[#808080] font-inter-by">Powered by </span>
+                                <span className="text-[#666666] font-inter-by">Powered by </span>
                                 <span className="finter-tech text-[#0B0C0D] cp-hover" onClick={() => window.open("https://techcity.cloud/", "_blank")}>
                                     Techcity
                                 </span>
