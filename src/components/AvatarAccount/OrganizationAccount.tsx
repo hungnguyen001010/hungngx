@@ -16,7 +16,7 @@ export default function OrganizationAccount({ author, className }: { author: IAu
                 <img
                     loading="lazy"
                     src={getS3URL(author?.avatarUrl, "24x24")}
-                    alt={author?.slug}
+                    alt={author?.slug || "organization"}
                     className="min-w-6 min-h-6 w-6 h-6 rounded-full"
                     style={{
                         border: "0.96px solid #D1D5DB",

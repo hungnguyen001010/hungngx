@@ -260,7 +260,7 @@ const UploadPhotoCollection = ({
                             <React.Fragment>{fileList[index].desc}</React.Fragment>
                         </div>
                     ) : (
-                        <div className="text-multi-line-2 mt-3 text-gray-400 font-inter-menu">
+                        <div className="text-multi-line-2 mt-3 text-[#666666] font-inter-menu">
                             <React.Fragment>+ {t("thaonk.add_des")}</React.Fragment>
                         </div>
                     )}

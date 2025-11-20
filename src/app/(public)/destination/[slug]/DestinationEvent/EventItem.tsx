@@ -41,7 +41,7 @@ const EventItem: FC<Props> = ({ event }) => {
                             }}
                         />
                     </picture>
-                    <p className="font-normal m-0 text-gray-400 text-[11px]">{event.author.displayName}</p>
+                    <p className="font-normal m-0 text-[#666666] text-[11px]">{event.author.displayName}</p>
                 </div>
                 <a className="v-link-title" href={getLink(MAP_WEB_DOMAIN.EVENTS, event.slug)} title={event.title}>
                     <p className="line-clamp-2 font-semibold text-[12px]">{event.title}</p>

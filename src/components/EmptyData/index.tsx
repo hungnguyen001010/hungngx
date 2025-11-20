@@ -1,22 +1,11 @@
-
 function ItemEmpty(props) {
     return (
-        <svg
-            width={88}
-            height={88}
-            viewBox="0 0 88 88"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            {...props}
-        >
+        <svg width={88} height={88} viewBox="0 0 88 88" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
             <path
                 d="M77.684 88H10.309C4.619 88-.004 83.376-.004 77.687V19.25c0-5.69 4.624-10.313 10.313-10.313h67.375c5.689 0 10.312 4.624 10.312 10.313v58.437c0 5.69-4.623 10.313-10.312 10.313z"
                 fill="#F3F4F6"
             />
-            <path
-                d="M87.996 30.422h-88V19.25c0-5.69 4.624-10.313 10.313-10.313h67.375c5.689 0 10.312 4.624 10.312 10.313v11.172z"
-                fill="#D1D5DB"
-            />
+            <path d="M87.996 30.422h-88V19.25c0-5.69 4.624-10.313 10.313-10.313h67.375c5.689 0 10.312 4.624 10.312 10.313v11.172z" fill="#D1D5DB" />
             <path
                 d="M65.652 17.187a4.298 4.298 0 01-4.297-4.297V4.297A4.298 4.298 0 0165.653 0a4.298 4.298 0 014.297 4.297v8.593a4.298 4.298 0 01-4.297 4.297zM22.34 17.187a4.298 4.298 0 01-4.297-4.297V4.297A4.298 4.298 0 0122.34 0a4.298 4.298 0 014.297 4.297v8.593a4.298 4.298 0 01-4.297 4.297z"
                 fill="#F3F4F6"
@@ -26,15 +15,15 @@ function ItemEmpty(props) {
                 fill="#D1D5DB"
             />
         </svg>
-    )
+    );
 }
 function EmptyData({ text }: { text: string }) {
     return (
         <div className={`flex-col flex-items-center gap-6 mt-10 flex`}>
             <ItemEmpty />
-            <div className="finter-l4-normal color-[#808080]">{text}</div>
+            <div className="finter-l4-normal color-[#666666]">{text}</div>
         </div>
-    )
+    );
 }
 
 export default EmptyData;
