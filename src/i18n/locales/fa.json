@@ -424,6 +424,11 @@
         "last": ""
     },
     "tund": {
+        "destination": {
+            "overview": "نمای کلی",
+            "map360": "مشاهده نقشه ۳۶۰ درجه",
+            "explore360": "تجربه VR360"
+        },
         "vote_tayninh": "آثار شرکت‌کننده در مسابقه Happy Tây Ninh را کشف کنید",
         "photo_album_tayninh": "مسابقه آلبوم عکس Happy Tây Ninh",
         "video_tayninh": "مسابقه ویدئو Happy Tây Ninh",

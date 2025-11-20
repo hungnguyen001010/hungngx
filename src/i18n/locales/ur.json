@@ -424,6 +424,11 @@
         "last": ""
     },
     "tund": {
+        "destination": {
+            "overview": "جائزہ",
+            "map360": "360° نقشہ دیکھیں",
+            "explore360": "VR360 کا تجربہ کریں"
+        },
         "vote_tayninh": "Happy Tây Ninh کے مقابلے میں شریک فن پاروں کو دریافت کریں",
         "photo_album_tayninh": "Happy Tây Ninh فوٹو البم مقابلہ",
         "video_tayninh": "Happy Tây Ninh ویڈیو مقابلہ",

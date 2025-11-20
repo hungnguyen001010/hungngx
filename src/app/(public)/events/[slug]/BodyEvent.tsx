@@ -66,9 +66,9 @@ function DetailEventInfo({ event }: { event: IEventDetail }) {
                     className="mt-2"
                     style={{
                         fontFamily: "Merriweather",
-                        fontSize: 15,
+                        fontSize: 16,
                         fontWeight: 300,
-                        lineHeight: "23px",
+                        lineHeight: "25px",
                         letterSpacing: "0.5px",
                         textAlign: "left",
                     }}

@@ -424,6 +424,11 @@
         "last": ""
     },
     "tund": {
+        "destination": {
+            "overview": "Áttekintés",
+            "map360": "360°-os térkép megtekintése",
+            "explore360": "VR360 élmény"
+        },
         "vote_tayninh": "Fedezd fel a Happy Tây Ninh pályaműveit",
         "photo_album_tayninh": "Happy Tây Ninh fotóalbum verseny",
         "video_tayninh": "Happy Tây Ninh videóverseny",

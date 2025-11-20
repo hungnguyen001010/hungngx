@@ -424,6 +424,11 @@
         "last": ""
     },
     "tund": {
+        "destination": {
+            "overview": "সংক্ষিপ্ত বিবরণ",
+            "map360": "৩৬০° মানচিত্র দেখুন",
+            "explore360": "VR360 অভিজ্ঞতা"
+        },
         "vote_tayninh": "Happy Tây Ninh প্রতিযোগিতার অংশগ্রহণকারী কাজগুলি আবিষ্কার করুন",
         "photo_album_tayninh": "Soutěž fotoalb Happy Tây Ninh",
         "video_tayninh": "Soutěž videí Happy Tây Ninh",

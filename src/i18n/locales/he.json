@@ -424,6 +424,11 @@
         "last": ""
     },
     "tund": {
+        "destination": {
+            "overview": "סקירה כללית",
+            "map360": "צפה במפה ב־360°",
+            "explore360": "חוויית VR360"
+        },
         "vote_tayninh": "גלו את היצירות המשתתפות בתחרות Happy Tây Ninh",
         "photo_album_tayninh": "תחרות אלבום התמונות Happy Tây Ninh",
         "video_tayninh": "תחרות הווידאו Happy Tây Ninh",

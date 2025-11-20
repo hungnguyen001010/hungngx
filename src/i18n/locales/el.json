@@ -424,6 +424,11 @@
         "last": ""
     },
     "tund": {
+        "destination": {
+            "overview": "Επισκόπηση",
+            "map360": "Προβολή χάρτη 360°",
+            "explore360": "Ζήστε το VR360"
+        },
         "vote_tayninh": "Ανακαλύψτε τα έργα που συμμετέχουν στον διαγωνισμό Happy Tây Ninh",
         "photo_album_tayninh": "Διαγωνισμός άλμπουμ φωτογραφιών Happy Tây Ninh",
         "video_tayninh": "Διαγωνισμός βίντεο Happy Tây Ninh",

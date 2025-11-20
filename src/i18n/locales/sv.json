@@ -424,6 +424,11 @@
         "last": ""
     },
     "tund": {
+        "destination": {
+            "overview": "Översikt",
+            "map360": "Visa 360°-karta",
+            "explore360": "Upplev VR360"
+        },
         "vote_tayninh": "Utforska tävlingsbidragen till Happy Tây Ninh",
         "photo_album_tayninh": "Happy Tây Ninh fotoalbumtävling",
         "video_tayninh": "Happy Tây Ninh videotävling",

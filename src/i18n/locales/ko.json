@@ -424,6 +424,11 @@
         "last": ""
     },
     "tund": {
+        "destination": {
+            "overview": "개요",
+            "map360": "360° 지도 보기",
+            "explore360": "VR360 체험하기"
+        },
         "vote_tayninh": "Happy Tây Ninh 공모전 출품작을 탐색하세요",
         "photo_album_tayninh": "Happy Tây Ninh 사진 앨범 공모전",
         "video_tayninh": "Happy Tây Ninh 비디오 공모전",
