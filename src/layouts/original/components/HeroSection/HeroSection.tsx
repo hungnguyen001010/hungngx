@@ -35,7 +35,7 @@ const HeroSection = ({ posts, lazy = false }: { posts: IPost[]; lazy?: boolean }
                                 width={isMobile ? 382 : 1200}
                                 height={isMobile ? 610 : 675}
                                 className="w-full h-hero object-cover"
-                                loading={lazy || index > 1 ? "lazy" : "eager"}
+                                priority={index === 0 && !lazy}
                             />
                         </a>
                         <div className="absolute bottom-0 left-0 right-0 bg-opacity-50 text-white text-center py-4">
