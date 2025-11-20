@@ -126,7 +126,7 @@ const Footer = () => {
                                             <li key={id}>
                                                 <a
                                                     key={id}
-                                                    // href={item.linkUrl}
+                                                    href={item.linkUrl}
                                                     onClick={e => {
                                                         e.preventDefault();
                                                         handleClick(item);

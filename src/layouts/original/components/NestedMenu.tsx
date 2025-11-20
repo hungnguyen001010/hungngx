@@ -52,7 +52,7 @@ export function NestedMenu({ item }: { item: IMenu }) {
         // e.preventDefault();
         setOpen(false);
         const itemCurrent = item?.children[e.key];
-        if (itemCurrent && itemCurrent.linkUrl && itemCurrent.linkUrl) {
+        if (itemCurrent && itemCurrent.linkUrl) {
             customUrl(itemCurrent.linkUrl, itemCurrent.openNewTab);
         }
     };
@@ -75,6 +75,7 @@ export function NestedMenu({ item }: { item: IMenu }) {
         return (
             <a
                 className={`pb-4 flex items-center cursor-pointer text-menu ${item.active ? "border-active" : ""}`}
+                href={item.linkUrl || ""}
                 onClick={e => {
                     e.preventDefault();
                     handleClick(item);
@@ -96,7 +97,11 @@ export function NestedMenu({ item }: { item: IMenu }) {
             onOpenChange={handleOpenChange}
             open={open}
         >
-            <a className={`pb-4 flex items-center cursor-pointer text-menu ${item.active ? "border-active" : ""}`} onClick={e => e.preventDefault()}>
+            <a
+                href={item.linkUrl || ""}
+                className={`pb-4 flex items-center cursor-pointer text-menu ${item.active ? "border-active" : ""}`}
+                onClick={e => e.preventDefault()}
+            >
                 <div
                     className={`cursor-pointer mr-2 text-menu ${item.active ? "menu-active" : ""}`}
                     onClick={e => {
