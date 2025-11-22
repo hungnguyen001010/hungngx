@@ -57,7 +57,7 @@ export const API_VERSION = process.env.NEXT_PUBLIC_API_PREFIX_VERSION || "api";
 
 export const NEXT_PUBLIC_API_LOGIN = process.env.NEXT_PUBLIC_API_LOGIN || "https://api.vietnam.vn";
 
-export const NEXT_PUBLIC_S3_URL = process.env.NEXT_PUBLIC_S3_URL || "https://www.vietnam.vn/vietnam";
+export const NEXT_PUBLIC_S3_URL = process.env.NEXT_PUBLIC_S3_URL || "https://vstatic.vietnam.vn/vietnam";
 
 export const NEXT_PUBLIC_S3_HAPPY_URL = process.env.NEXT_PUBLIC_S3_HAPPY_URL || NEXT_PUBLIC_S3_URL;
 
