@@ -60,7 +60,16 @@ export const CustomBanner = ({ items }: Props) => {
 
                 if (item.type === "video") {
                     return (
-                        <video key={index} autoPlay loop muted playsInline onClick={() => handleClick(item)} className="cursor-pointer w-full rounded-xl">
+                        <video
+                            key={index}
+                            autoPlay
+                            loop
+                            muted
+                            playsInline
+                            onClick={() => handleClick(item)}
+                            className="cursor-pointer w-full rounded-xl "
+                            aria-hidden="true"
+                        >
                             <source src={getStatic(item.src)} type="video/mp4" />
                         </video>
                     );
