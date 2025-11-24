@@ -50,7 +50,7 @@ const PhotoNewHappy = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                 <Row gutter={[16, 16]} className="bg-[#EFF6FF] mx-0 py-10">
                     <Col span={isMobile ? 24 : 8} className="m-auto h-full w-full flex flex-col items-center space-y-3">
                         <div className="flex flex-col gap-4 md:gap-6">
-                            <Text className="font-merr-title text-gray-700">{t("tund.vote_contest")}</Text>
+                            <Text className="font-merr-title text-gray-700">{t("tund.explore_contest")}</Text>
                             <div className="flex flex-col">
                                 <Text className="font-merr-h1 text-[#142A6C]">{t("tund.photo")}</Text>
                                 <Text className="font-merr-h1 text-[#142A6C]">Happy VietNam</Text>
@@ -59,12 +59,13 @@ const PhotoNewHappy = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
 
                             <div className="flex gap-2 md:gap-4">
                                 {happyEvent.running && (
-                                    <Button color="primary" variant="filled" onClick={() => useOpen(MAP_WEB_DOMAIN.HAPPY, "vote")}>
-                                        {t("tund.vote")}
+                                    <Button type="primary" className="bg-primary" onClick={() => handleJoin()}>
+                                        {t("tund.join")} {t("tund.photo")}
                                     </Button>
                                 )}
-                                <Button type="primary" className="bg-primary" onClick={() => handleJoin()}>
-                                    {t("tund.join")} {t("tund.photo")}
+
+                                <Button color="primary" variant="filled" onClick={() => useOpen(MAP_WEB_DOMAIN.HAPPY, "vote")}>
+                                    {t("tund.explore")}
                                 </Button>
                             </div>
                         </div>

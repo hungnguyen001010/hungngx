@@ -159,7 +159,7 @@ const SigninForm: React.FC = () => {
                                     Email
                                 </label>
                                 <div className="flex flex-row items-center border rounded shadow appearance-none w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
-                                    <EnvelopeIcon className="h-5 w-5 text-gray-400 " />
+                                    <EnvelopeIcon className="h-5 w-5 text-[#666666] " />
                                     <input
                                         className="w-full focus:outline-none ml-1"
                                         id="username"
@@ -175,7 +175,7 @@ const SigninForm: React.FC = () => {
                                     {t("share.password")}
                                 </label>
                                 <div className="flex flex-row items-center border rounded shadow appearance-none w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
-                                    <LockClosedIcon className="h-5 w-5 text-gray-400 " />
+                                    <LockClosedIcon className="h-5 w-5 text-[#666666] " />
                                     <input
                                         className="w-full focus:outline-none ml-1"
                                         id="password"
@@ -196,7 +196,7 @@ const SigninForm: React.FC = () => {
                                     {t("share.repair_password")}
                                 </label>
                                 <div className="flex flex-row items-center border rounded shadow appearance-none w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
-                                    <LockClosedIcon className="h-5 w-5 text-gray-400 " />
+                                    <LockClosedIcon className="h-5 w-5 text-[#666666] " />
                                     <input
                                         className="w-full focus:outline-none ml-1"
                                         type={repairshow ? "text" : "password"}
@@ -308,7 +308,7 @@ const SigninForm: React.FC = () => {
                                 Email
                             </label>
                             <div className="flex flex-row items-center border rounded shadow appearance-none w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
-                                <EnvelopeIcon className="h-5 w-5 text-gray-400 " />
+                                <EnvelopeIcon className="h-5 w-5 text-[#666666] " />
                                 <input
                                     className="w-full focus:outline-none ml-1"
                                     id="username"
@@ -324,7 +324,7 @@ const SigninForm: React.FC = () => {
                                 {t("share.password")}
                             </label>
                             <div className="flex flex-row items-center border rounded shadow appearance-none w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
-                                <LockClosedIcon className="h-5 w-5 text-gray-400 " />
+                                <LockClosedIcon className="h-5 w-5 text-[#666666] " />
                                 <input
                                     className="w-full focus:outline-none ml-1"
                                     id="password"
@@ -345,7 +345,7 @@ const SigninForm: React.FC = () => {
                                 {t("share.repair_password")}
                             </label>
                             <div className="flex flex-row items-center border rounded shadow appearance-none w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
-                                <LockClosedIcon className="h-5 w-5 text-gray-400 " />
+                                <LockClosedIcon className="h-5 w-5 text-[#666666] " />
                                 <input
                                     className="w-full focus:outline-none ml-1"
                                     type={repairshow ? "text" : "password"}

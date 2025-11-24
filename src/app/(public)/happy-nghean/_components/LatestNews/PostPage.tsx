@@ -166,7 +166,7 @@ const PostPage = (props: IPostPage) => {
                                 type="text"
                                 onClick={() => handleVoteClick(!submission?.voted)}
                             >
-                                {submission.voteCounter || 0} Vote
+                                {submission.voteCounter || 0} {t("share.like")}
                             </Button>
                         </Col>
                         <Col>

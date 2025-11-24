@@ -8,6 +8,7 @@ import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { useAuth } from "@/providers/auth";
 import React from "react";
 import { getS3URL } from "@/utils/url-utils";
+import Image from "next/image";
 
 const HeroSection = ({ posts, lazy = false }: { posts: IPost[]; lazy?: boolean }) => {
     const { isMobile, useOpen, getLink } = useAuth();
@@ -28,12 +29,13 @@ const HeroSection = ({ posts, lazy = false }: { posts: IPost[]; lazy?: boolean }
                 {posts.map((post, index) => (
                     <div key={index} className="relative">
                         <a href={getLink(MAP_WEB_DOMAIN.POST, post.slug)} title={post.title}>
-                            <img
-                                loading={lazy || index > 1 ? "lazy" : undefined}
+                            <Image
                                 src={getS3URL(post.thumbUrl, isMobile ? "382x610" : "1200x675")}
                                 alt={post.title}
+                                width={isMobile ? 382 : 1200}
+                                height={isMobile ? 610 : 675}
                                 className="w-full h-hero object-cover"
-                                fetchPriority="high"
+                                priority={index === 0 && !lazy}
                             />
                         </a>
                         <div className="absolute bottom-0 left-0 right-0 bg-opacity-50 text-white text-center py-4">

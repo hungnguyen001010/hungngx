@@ -15,7 +15,7 @@ const { Meta } = Card;
 
 // Section: Ảnh nổi bật 2024
 const HighlightPhotosSection = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
-    const { useRedirectPermisson, useOpen, isMobile } = useAuth();
+    const { useRedirectPermisson, useOpen, isMobile, t } = useAuth();
     const dispatch = useAppDispatch();
     const is2025 = happyEvent.name == "2025";
     const handleVote = () => {
@@ -150,7 +150,7 @@ const HighlightPhotosSection = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                                         hoverable
                                         cover={
                                             <img
-                                                alt={outstand.title}
+                                                alt={outstand?.title}
                                                 src={getS3URL(outstand.data?.resources?.[0]?.thumpId)}
                                                 className={`w-full object-cover cursor-pointer rounded-[4px] ${isMobile ? "h-[250px]" : "h-auto"} `}
                                             />
@@ -171,7 +171,7 @@ const HighlightPhotosSection = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
 
                 <div className="flex justify-center mt-4 gap-4">
                     <Button color="primary" variant="filled" onClick={handleVote}>
-                        Bình chọn
+                        {t("share.seen_more")}
                     </Button>
                     {happyEvent.running && (
                         <Button type="primary" onClick={handleJoin}>

@@ -56,8 +56,8 @@ const HappyVietNamNews = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                                         cover={
                                             <img
                                                 loading="lazy"
-                                                alt={post.title}
-                                                src={post.thumbUrl}
+                                                alt={post?.title}
+                                                src={post?.thumbUrl}
                                                 className={`w-full object-cover cursor-pointer rounded-[4px] ${isMobile ? "h-[193px]" : "h-[228px]"} `}
                                             />
                                         }
@@ -83,7 +83,7 @@ const HappyVietNamNews = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                                                     style={{ maxHeight: "44px", whiteSpace: "normal", textOverflow: "ellipsis" }}
                                                 >
                                                     <a className="v-link-title" title={post.title} href={getLink(MAP_WEB_DOMAIN.POST, post.slug)}>
-                                                        {post.title}
+                                                        {post?.title}
                                                     </a>
                                                 </h3>
                                             }

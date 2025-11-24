@@ -125,7 +125,7 @@ const PostPage = ({ submission, contentClassName, mySub = false }: Props) => {
                                 <Text className="font-bold">{submission?.author?.displayName}</Text>
                                 <Tooltip title={getFullDate(submission?.tsPublished)}>
                                     <p
-                                        className="font-normal text-[#808080]"
+                                        className="font-normal text-[#666666]"
                                         suppressHydrationWarning
                                         style={{
                                             width: "fit-content",
@@ -209,7 +209,7 @@ const PostPage = ({ submission, contentClassName, mySub = false }: Props) => {
                                 type="text"
                                 onClick={() => handleVoteClick(!submission?.voted)}
                             >
-                                {submission.voteCounter || 0} {t("thaonk.vote")}
+                                {submission.voteCounter || 0} {t("share.like")}
                             </Button>
                         </Col>
                         <Col className="flex-center">

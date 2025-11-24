@@ -66,7 +66,7 @@ const HappyVietNameSection = ({ submissionsServer }: { submissionsServer?: ISubm
                     <img
                         loading="lazy"
                         src={getS3URL(submissions?.[0]?.data?.resources?.[0]?.thumpId)}
-                        alt={submissions?.[0]?.title}
+                        alt={submissions?.[0]?.title || "Happy Vietnam"}
                         className="w-full opacity-80 p-2"
                         onClick={() => useOpen(MAP_WEB_DOMAIN.SUBMISSION, submissions?.[0]?.submissionId, "_blank")}
                     />
@@ -90,7 +90,7 @@ const HappyVietNameSection = ({ submissionsServer }: { submissionsServer?: ISubm
                                 >
                                     <img
                                         src={getS3URL(submission.data?.resources?.[0]?.thumpId)}
-                                        alt={submission.title}
+                                        alt={submission.title || "Happy Vietnam"}
                                         className="w-full h-32 object-cover rounded-lg"
                                     />
                                     {/* Overlay gradient + title */}
@@ -127,7 +127,7 @@ const HappyVietNameSection = ({ submissionsServer }: { submissionsServer?: ISubm
                 <img
                     loading="lazy"
                     src={getS3URL(submissions?.[0]?.data?.resources?.[0]?.thumpId)}
-                    alt={submissions?.[0]?.title}
+                    alt={submissions?.[0]?.title || "Happy Vietnam"}
                     className="w-full h-full opacity-80 p-2 flex-center cursor-pointer"
                     style={{
                         objectFit: "cover",
@@ -151,7 +151,7 @@ const HappyVietNameSection = ({ submissionsServer }: { submissionsServer?: ISubm
                                             <div className="relative">
                                                 <img
                                                     loading="lazy"
-                                                    alt={submission?.[index]?.title}
+                                                    alt={submission?.[index]?.title || "Happy Vietnam"}
                                                     src={getS3URL(submission.data?.resources?.[0]?.thumpId)}
                                                     className="w-full h-48 object-cover"
                                                 />
