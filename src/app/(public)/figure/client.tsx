@@ -1,18 +1,25 @@
 "use client";
 
 import { IPost } from "@/models/post";
-import React from "react";
+import React, { useEffect } from "react";
 import { CelebrityGrid, ImageGrid, ImageHero } from "./ImageGrid";
 import { IAuthor } from "@/models/author";
 import { useAuth } from "@/providers/auth";
 import { IoIosArrowForward } from "react-icons/io";
 import ListFigureAll from "./ListFigureAll";
+import { useAppDispatch } from "@/store/store";
+import { fetchAllFigureAsync } from "@/action/figureSlice";
 
-export default function ClientCommopment({ posts, celebrities, allFigure }: { posts: IPost[]; celebrities: IAuthor[]; allFigure: IAuthor[] }) {
+export default function ClientCommopment({ posts, celebrities }: { posts: IPost[]; celebrities: IAuthor[] }) {
     const limit = Math.min(8, (posts.length || 0) > 0 ? posts.length - 1 : 0);
     const postFirst = posts.slice(1, limit + 1);
     const postEnd = posts.slice(limit + 1, posts.length || 0);
     const { t } = useAuth();
+    const dispatch = useAppDispatch();
+
+    useEffect(() => {
+        dispatch(fetchAllFigureAsync());
+    }, [dispatch]);
 
     const [openDialogAll, setOpenDialogAll] = React.useState(false);
 
@@ -37,7 +44,7 @@ export default function ClientCommopment({ posts, celebrities, allFigure }: { po
                     <ImageGrid posts={postEnd} />
                 </div>
             </div>
-            {openDialogAll ? <ListFigureAll onClose={() => setOpenDialogAll(false)} open={openDialogAll} data={allFigure} /> : null}
+            {openDialogAll ? <ListFigureAll onClose={() => setOpenDialogAll(false)} open={openDialogAll} /> : null}
         </div>
     );
 }

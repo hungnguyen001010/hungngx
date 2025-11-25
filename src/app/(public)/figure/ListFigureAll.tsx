@@ -1,26 +1,35 @@
+"use client";
+
 import { IAuthor } from "@/models/author";
-import { Modal, Input, List, Empty } from "antd";
+import { Modal, Input, Spin } from "antd";
 import { useState, useMemo } from "react";
-import AuthorAccount from "@/components/AvatarAccount/AuthorAccount";
 import { getS3URL } from "@/utils/url-utils";
-import { Author } from "./ImageGrid";
 import { getLabelJob } from "@/common/options";
 import { useAuth } from "@/providers/auth";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { TiInfoOutline } from "react-icons/ti";
+import { useSelector } from "react-redux";
+import { RootState } from "@/store/store";
+import { removeVietnameseTones } from "@/utils/common-utils";
 
 interface Props {
     open: boolean;
     onClose: () => void;
-    data: IAuthor[];
 }
-const ListFigureAll = ({ open, onClose, data }: Props) => {
+const ListFigureAll = ({ open, onClose }: Props) => {
     const { useOpen, isMobile, t } = useAuth();
     const [filter, setFilter] = useState("");
+    const figures = useSelector((state: RootState) => state.figure.figures);
+    const status = useSelector((state: RootState) => state.figure.status);
+
     const filteredData = useMemo(() => {
-        if (!filter) return data;
-        return data.filter(author => author.displayName?.toLowerCase().includes(filter.toLowerCase()));
-    }, [filter, data]);
+        if (!filter) return figures;
+        const filterText = removeVietnameseTones(filter.toLowerCase());
+        return figures.filter(author => {
+            const name = removeVietnameseTones(author.displayName?.toLowerCase() || "");
+            return name.includes(filterText);
+        });
+    }, [filter, figures]);
 
     return (
         <Modal
@@ -58,6 +67,7 @@ const ListFigureAll = ({ open, onClose, data }: Props) => {
                 <div style={{ padding: 16 }}>
                     <Input placeholder={t("hpvn.search")} value={filter} onChange={e => setFilter(e.target.value)} allowClear autoFocus />
                 </div>
+                {status === "init" || status === "loading" ? <Spin /> : null}
                 <div className="grid grid-cols-2 md:grid-cols-5 gap-5 w-full h">
                     {filteredData.length === 0 ? (
                         <div className="col-span-2 md:col-span-5 flex flex-col items-center justify-center py-10">

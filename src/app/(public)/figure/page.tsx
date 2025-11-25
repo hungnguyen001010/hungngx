@@ -2,12 +2,12 @@ import { getPostByCategory, getPostTopFigure } from "@/modules/pages/get-post";
 import { notFound } from "next/navigation";
 import ClientCommopment from "./client";
 import { LayoutMain } from "../layout";
-import { getAllFigure, getTopFigure } from "@/modules/authors/get-author";
+import { getTopFigure } from "@/modules/authors/get-author";
 import { getPageBySlug } from "@/modules/pages/get-page";
 import { getCategoryBySlug } from "@/modules/categories/get-category";
 import { getMetaSeo } from "@/utils/metaseo-utils";
 import { getLang } from "@/utils/vlang";
-import { getLinkByLang, getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
+import { getLinkByLang } from "@/utils/url-utils";
 import CategoryInfo from "./CategoryInfo";
 
 export async function generateMetadata() {
@@ -47,8 +47,6 @@ export default async function Page({}) {
 
     const celebrities = await getTopFigure();
 
-    const allFigure = await getAllFigure();
-
     if (!topFigure) {
         return notFound();
     }
@@ -66,7 +64,7 @@ export default async function Page({}) {
             <div className="w-full section-full flex-center ">
                 <CategoryInfo posts={post} category={category} categoryIds={[category.categoryId]} />
             </div>
-            <ClientCommopment posts={topFigure} allFigure={allFigure} celebrities={celebrities} />
+            <ClientCommopment posts={topFigure} celebrities={celebrities} />
         </LayoutMain>
     );
 }
