@@ -20,8 +20,6 @@ interface Props {
 export const CustomBanner = ({ items }: Props) => {
     const { isMobile, getStatic } = useAuth();
 
-    console.log("items", items);
-
     const visibleItems = items.filter(item => {
         if (item.only === "mobile") return isMobile;
         if (item.only === "desktop") return !isMobile;
