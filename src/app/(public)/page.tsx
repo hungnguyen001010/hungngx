@@ -1,22 +1,19 @@
 import NewsSectionHome from "@/layouts/original/components/NewsSectionHome";
-import { getPostByCategory, getPostByCategoryAndChild, getPostByTag, getPostByTagAndChild, getPostByTags } from "@/modules/pages/get-post";
+import { getPostByCategory, getPostByCategoryAndChild, getPostByTagAndChild } from "@/modules/pages/get-post";
 import React from "react";
 import { LayoutMain } from "./layout";
 import CarouselEvent from "@/components/client/pages/home/carousel-event";
-import { getEvents, getEventTops } from "@/modules/events/get-event";
-import { getCategoryBySlug } from "@/modules/categories/get-category";
+import { getEventTops } from "@/modules/events/get-event";
 import HappyVietNameSection from "@/layouts/HomeLayout/components/HappyVietNam";
 import HomeVideoGallery from "@/layouts/HomeLayout/components/HomeVideoGallery";
 import Multimedia from "@/layouts/HomeLayout/components/Multimedia";
 import { getMetaSeo } from "@/utils/metaseo-utils";
-import { getLinkByLang, getLinkVietnamPage } from "@/utils/url-utils";
+import { getLinkByLang } from "@/utils/url-utils";
 import { getPageSEO } from "@/modules/globals/get-setting";
-import { getTagBySlug } from "@/modules/tags/get-tag";
 import { getPageBySlug } from "@/modules/pages/get-page";
 import LDJson from "./lgjson";
 import { getLang } from "@/utils/vlang";
 import { getSubmissions } from "@/modules/hpvn/get-hpvn";
-import { BannerHappy, BannerTLS } from "@/layouts/original/components/BannerHappy";
 import { promiseResultOject } from "@/utils/promise-utils";
 import { getCustomBanner } from "@/modules/customBanner/get-customBanner";
 import HomeSections from "@/components/CustomSection/HomeSection";
@@ -126,7 +123,6 @@ export default async function Home() {
                         <h1 className="text-center text-[#142A6C] font-merriweather text-3xl leading-[49.5px] font-bold">{page?.title}</h1>
                         <h2 className="font-merr-body-1 px-4 md:px-20 lg:px-60 cinfo">{page?.description}</h2>
                     </div>
-                    {/* <BannerTLS /> */}
                     <HomeSections templateHome={templateHome} />
                     <NewsSectionHome type="tag" categoryInfo={postQuocHoi?.tag} posts={postQuocHoi?.listNewsPage || []} />
                     <NewsSectionHome type="page" categoryInfo={postNews?.category} posts={postNews?.listNewsPage || []} />

@@ -8,7 +8,7 @@ export interface TemplateResponse {
 export const getCustomBanner = async () => {
     const data = await getApiRequest<TemplateResponse>(`/template/home`, {
         next: {
-            revalidate: 0,
+            revalidate: 900,
         },
     });
     if (!data || !data.success || !data.data) {
