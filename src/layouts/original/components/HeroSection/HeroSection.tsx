@@ -15,7 +15,7 @@ const HeroSection = ({ posts, lazy = false }: { posts: IPost[]; lazy?: boolean }
 
     const settings = {
         dots: false,
-        infinite: true,
+        infinite: posts.length > 1,
         speed: 500,
         slidesToShow: 1,
         slidesToScroll: 1,
