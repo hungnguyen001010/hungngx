@@ -15,11 +15,13 @@ const NewsSectionHome = ({
     posts,
     type,
     customName = "",
+    target = "_self",
 }: {
     categoryInfo?: ICategory | ITag;
     posts: IPost[];
     type: string;
     customName?: string;
+    target?: "_self" | "_blank";
 }) => {
     const { t } = useAuth();
     const [visiblePosts, setVisiblePosts] = useState(6);
@@ -42,7 +44,7 @@ const NewsSectionHome = ({
                         className="text-primary"
                         type={type == "category" ? MAP_WEB_DOMAIN.CATEGORY : type == "tag" ? MAP_WEB_DOMAIN.TAG : MAP_WEB_DOMAIN.VIETNAM}
                         href={categoryInfo?.slug}
-                        target="_self"
+                        target={target}
                     >
                         {categoryInfo?.label}
                     </LinkHref>
