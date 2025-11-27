@@ -52,7 +52,6 @@ export default async function Home() {
         postsVideoRes,
         submissionRes,
         mutilMediaRes,
-        quocHoiRes,
         aiSemiconductorsRes,
         vietnam3dRes,
         diSanRes,
@@ -96,8 +95,6 @@ export default async function Home() {
 
     const postMutilMedia = promiseResultOject(mutilMediaRes)?.listNewsPage || [];
 
-    const postQuocHoi = promiseResultOject(quocHoiRes);
-
     const postAiSemiconductors = promiseResultOject(aiSemiconductorsRes);
     const postVietnam3d = promiseResultOject(vietnam3dRes);
 
@@ -124,7 +121,6 @@ export default async function Home() {
                         <h2 className="font-merr-body-1 px-4 md:px-20 lg:px-60 cinfo">{page?.description}</h2>
                     </div>
                     <HomeSections templateHome={templateHome} />
-                    <NewsSectionHome type="tag" categoryInfo={postQuocHoi?.tag} posts={postQuocHoi?.listNewsPage || []} />
                     <NewsSectionHome type="page" categoryInfo={postNews?.category} posts={postNews?.listNewsPage || []} />
                     <NewsSectionHome type="page" categoryInfo={postPolitical?.category} posts={postPolitical?.listNewsPage || []} />
                     <NewsSectionHome type="page" categoryInfo={postDestination?.category} posts={postDestination?.listNewsPage || []} />
