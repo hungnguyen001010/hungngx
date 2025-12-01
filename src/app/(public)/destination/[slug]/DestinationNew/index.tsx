@@ -62,7 +62,9 @@ const DestinationNew = ({ category, destination = null }: { category: ICategory;
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-y-10 md:gap-x-3">
                     {posts.map((item, index) => {
-                        return <PostAuthorSectionCard key={index} post={item} />;
+                        const offTime = category?.slug === "du-lich-dia-phuong" || category?.slug === "san-pham-dia-phuong";
+
+                        return <PostAuthorSectionCard key={index} post={item} offTime={offTime} />;
                     })}
                 </div>
             </section>

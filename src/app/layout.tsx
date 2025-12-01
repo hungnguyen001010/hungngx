@@ -16,6 +16,7 @@ import { getLang } from "@/utils/vlang";
 import { getS3URL } from "@/utils/url-utils";
 import { setLocale } from "@/utils/dayutils";
 import { Inter, Merriweather } from "next/font/google";
+import ReactQueryProvider from "@/providers/ReactQuery";
 
 const inter = Inter({
     subsets: ["latin", "vietnamese"],
@@ -128,13 +129,15 @@ export default async function RootLayout({
             </head>
             <body className={`antialiased ${inter.className} ${inter.variable} ${merriweather.variable}`}>
                 <div></div>
-                <ThemeProvider>
-                    <SettingsProvider settings={settings}>
-                        <AuthProvider isMobile={isMobile} vLang={vLang}>
-                            {children}
-                        </AuthProvider>
-                    </SettingsProvider>
-                </ThemeProvider>
+                <ReactQueryProvider>
+                    <ThemeProvider>
+                        <SettingsProvider settings={settings}>
+                            <AuthProvider isMobile={isMobile} vLang={vLang}>
+                                {children}
+                            </AuthProvider>
+                        </SettingsProvider>
+                    </ThemeProvider>
+                </ReactQueryProvider>
             </body>
         </html>
     );
