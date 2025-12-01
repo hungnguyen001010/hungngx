@@ -39,7 +39,7 @@ const HeroSection = ({ posts, lazy = false }: { posts: IPost[]; lazy?: boolean }
                             />
                         </a>
                         <div className="absolute bottom-0 left-0 right-0 bg-opacity-50 text-white text-center py-4">
-                            <div className="absolute bottom-0 left-0 right-0 h-[100px] bg-gradient-to-t from-black via-black/70 to-transparent opacity-95"></div>
+                            <div className="absolute bottom-0 left-0 right-0 h-[100px] bg-gradient-to-t from-black to-transparent opacity-80"></div>
                             <h2 className="relative text-lg md:text-2xl mx-1 font-semibold text-white v-link">
                                 <a className="v-link" href={getLink(MAP_WEB_DOMAIN.POST, post.slug)} title={post.title}>
                                     {post.title}

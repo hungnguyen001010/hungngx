@@ -21,7 +21,7 @@ const HappyFest = () => {
                 CategoryId, // categoryId
                 0, // type
                 0, // page
-                6, // pageSize
+                3, // pageSize
                 undefined, // destinationId
                 1, // child
             ),
