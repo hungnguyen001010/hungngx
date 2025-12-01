@@ -498,7 +498,8 @@
         "event": "Eveniment",
         "in_progress": "În desfășurare",
         "upcoming": "Urmează",
-        "has_taken_place": "A avut loc"
+        "has_taken_place": "A avut loc",
+        "please_comment": "Lăsați un comentariu pentru a vă împărtăși sentimentele!"
     },
     "new2": {
         "introduce": "Introducere",

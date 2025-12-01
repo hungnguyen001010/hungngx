@@ -498,7 +498,8 @@
         "event": "कार्यक्रम",
         "in_progress": "चालू है",
         "upcoming": "आगामी",
-        "has_taken_place": "हो चुका है"
+        "has_taken_place": "हो चुका है",
+        "please_comment": "अपनी भावनाएँ साझा करने के लिए कृपया एक टिप्पणी करें!"
     },
     "new2": {
         "introduce": "परिचय",

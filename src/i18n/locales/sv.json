@@ -498,7 +498,8 @@
         "event": "Evenemang",
         "in_progress": "Pågår",
         "upcoming": "Kommande",
-        "has_taken_place": "Har ägt rum"
+        "has_taken_place": "Har ägt rum",
+        "please_comment": "Lämna en kommentar för att dela dina känslor!"
     },
     "new2": {
         "introduce": "Introduktion",

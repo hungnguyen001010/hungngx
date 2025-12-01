@@ -498,7 +498,8 @@
         "event": "Evenement",
         "in_progress": "Bezig",
         "upcoming": "Aankomend",
-        "has_taken_place": "Heeft plaatsgevonden"
+        "has_taken_place": "Heeft plaatsgevonden",
+        "please_comment": "Laat een reactie achter om je gevoelens te delen!"
     },
     "new2": {
         "introduce": "Introductie",

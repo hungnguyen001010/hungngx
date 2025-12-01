@@ -498,7 +498,8 @@
         "event": "Událost",
         "in_progress": "Probíhá",
         "upcoming": "Nadcházející",
-        "has_taken_place": "Uskutečnilo se"
+        "has_taken_place": "Uskutečnilo se",
+        "please_comment": "Zanechte komentář a podělte se o své pocity!"
     },
     "new2": {
         "introduce": "Úvod",

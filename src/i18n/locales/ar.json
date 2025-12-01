@@ -499,7 +499,8 @@
         "event": "الحدث",
         "in_progress": "قيد التنفيذ",
         "upcoming": "قادم",
-        "has_taken_place": "تم"
+        "has_taken_place": "تم",
+        "please_comment": "يرجى ترك تعليق لمشاركة مشاعرك!"
     },
     "new2": {
         "introduce": "Introduce",

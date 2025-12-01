@@ -498,7 +498,8 @@
         "event": "Событие",
         "in_progress": "В процессе",
         "upcoming": "Скоро начнется",
-        "has_taken_place": "Завершено"
+        "has_taken_place": "Завершено",
+        "please_comment": "Оставьте комментарий, чтобы поделиться своими чувствами!"
     },
     "new2": {
         "introduce": "Introduce",

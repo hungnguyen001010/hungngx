@@ -499,7 +499,8 @@
         "event": "Event",
         "in_progress": "In progerss",
         "upcoming": "Upcoming",
-        "has_taken_place": "Has taken place"
+        "has_taken_place": "Has taken place",
+        "please_comment": "Please leave a comment to share your feelings!"
     },
     "new2": {
         "introduce": "Introduce",

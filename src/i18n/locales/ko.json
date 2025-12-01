@@ -498,7 +498,8 @@
         "event": "이벤트",
         "in_progress": "진행 중",
         "upcoming": "예정됨",
-        "has_taken_place": "종료됨"
+        "has_taken_place": "종료됨",
+        "please_comment": "댓글을 남겨 여러분의 감정을 공유해주세요!"
     },
     "new2": {
         "introduce": "Introduce",

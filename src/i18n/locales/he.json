@@ -498,7 +498,8 @@
         "event": "אירוע",
         "in_progress": "בתהליך",
         "upcoming": "בקרוב",
-        "has_taken_place": "התקיים"
+        "has_taken_place": "התקיים",
+        "please_comment": "השאירו תגובה כדי לשתף את התחושות שלכם!"
     },
     "new2": {
         "introduce": "הקדמה",

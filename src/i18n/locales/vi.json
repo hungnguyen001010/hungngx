@@ -502,7 +502,8 @@
         "event": "Sự kiện",
         "in_progress": "Đang diễn ra",
         "upcoming": "Sắp diễn ra",
-        "has_taken_place": "Đã diễn ra"
+        "has_taken_place": "Đã diễn ra",
+        "please_comment": "Hãy bình luận để chia sẻ cảm nhận của bạn nhé!"
     },
     "new2": {
         "introduce": "Giới thiệu",

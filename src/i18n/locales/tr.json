@@ -498,7 +498,8 @@
         "event": "Etkinlik",
         "in_progress": "Devam ediyor",
         "upcoming": "Yaklaşan",
-        "has_taken_place": "Gerçekleşti"
+        "has_taken_place": "Gerçekleşti",
+        "please_comment": "Duygularınızı paylaşmak için lütfen bir yorum bırakın!"
     },
     "new2": {
         "introduce": "Tanıtım",
