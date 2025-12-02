@@ -43,7 +43,7 @@ const HappyFest = () => {
                 <Layout className="pt-10 px-4 flex flex-col gap-6 bg-[#EFF6FF]">
                     <Header className="bg-[#EFF6FF] px-0 flex flex-col gap-2 h-full">
                         <h2 className="font-merr-h1 text-[#142A6C] mb-0 cursor-pointer" onClick={() => useOpen(MAP_WEB_DOMAIN.VIETNAM, CategorySlug, "_blank")}>
-                            Happy Fest
+                            Vietnam Happy Fest 2025
                         </h2>
                     </Header>
                     <Content>
