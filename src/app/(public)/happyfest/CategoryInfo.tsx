@@ -20,7 +20,6 @@ const CategoryInfoClient = ({ category, categoryIds }: { category: ICategory; ca
     const status = useSelector((state: RootState) => state.posts.status);
     const { t } = useAuth();
 
-    // CSR fetch like NewsInfo
     useEffect(() => {
         dispatch(
             fetchPostsByMutilCategoryIdAsync({
