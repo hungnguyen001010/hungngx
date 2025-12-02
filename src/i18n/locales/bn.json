@@ -498,7 +498,8 @@
         "event": "ইভেন্ট",
         "in_progress": "চলমান",
         "upcoming": "আসন্ন",
-        "has_taken_place": "সম্পন্ন হয়েছে"
+        "has_taken_place": "সম্পন্ন হয়েছে",
+        "please_comment": "আপনার অনুভূতি শেয়ার করতে একটি মন্তব্য করুন!"
     },
     "new2": {
         "introduce": "ভূমিকা",

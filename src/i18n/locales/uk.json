@@ -498,7 +498,8 @@
         "event": "Подія",
         "in_progress": "Триває",
         "upcoming": "Найближчі",
-        "has_taken_place": "Відбулося"
+        "has_taken_place": "Відбулося",
+        "please_comment": "Залиште коментар, щоб поділитися своїми почуттями!"
     },
     "new2": {
         "introduce": "Вступ",

@@ -499,7 +499,8 @@
         "event": "Evento",
         "in_progress": "En curso",
         "upcoming": "Próximamente",
-        "has_taken_place": "Finalizado"
+        "has_taken_place": "Finalizado",
+        "please_comment": "¡Deja un comentario para compartir tus sentimientos!"
     },
     "new2": {
         "introduce": "Introduce",

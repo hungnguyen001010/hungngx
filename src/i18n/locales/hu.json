@@ -498,7 +498,8 @@
         "event": "Esemény",
         "in_progress": "Folyamatban",
         "upcoming": "Közelgő",
-        "has_taken_place": "Már megtörtént"
+        "has_taken_place": "Már megtörtént",
+        "please_comment": "Kérjük, hagyj egy hozzászólást, és oszd meg az érzéseidet!"
     },
     "new2": {
         "introduce": "Bevezetés",

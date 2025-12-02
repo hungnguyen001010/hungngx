@@ -498,7 +498,8 @@
         "event": "Arrangement",
         "in_progress": "Pågår",
         "upcoming": "Kommende",
-        "has_taken_place": "Har funnet sted"
+        "has_taken_place": "Har funnet sted",
+        "please_comment": "Legg igjen en kommentar for å dele følelsene dine!"
     },
     "new2": {
         "introduce": "Introduksjon",

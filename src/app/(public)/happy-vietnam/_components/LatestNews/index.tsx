@@ -8,6 +8,7 @@ import PhotoHappyVietNamContest from "./PhotoHappyVietNamContest";
 import VideoHappyVietNamContest from "./VideoHappyVietNamContest";
 import React, { useEffect } from "react";
 import PhotoNewHappy from "./PhotoNewHappy";
+import HappyFest from "./HappyFest";
 
 const LatestNews = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const is2025 = happyEvent.name == "2025";
@@ -19,6 +20,7 @@ const LatestNews = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                     <HighlightPhotosSection happyEvent={happyEvent} />
                 </React.Fragment>
             )}
+            {is2025 && <HappyFest />}
             <HappyVietNamNews happyEvent={happyEvent}></HappyVietNamNews>
             <PhotoNewHappy happyEvent={happyEvent} />
             <PhotoCollectionHappyVNContest happyEvent={happyEvent}></PhotoCollectionHappyVNContest>

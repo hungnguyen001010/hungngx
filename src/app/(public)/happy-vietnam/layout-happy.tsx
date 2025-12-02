@@ -6,6 +6,7 @@ import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { ICategory } from "@/models/category";
 import { getCategoryBySlug } from "@/modules/categories/get-category";
 import { IPageSidebarSetting } from "@/models/websetting";
+import { menuSidebarHappy } from "@/common/menuSidebarHappy";
 
 export default async function LayoutHappy({
     children,
@@ -18,67 +19,8 @@ export default async function LayoutHappy({
 }) {
     const category = await getCategoryBySlug("happy-vietnam");
 
-    const menuSidebar: IMenuSidebar = {
-        name: "Việt Nam Hạnh Phúc",
-        value: "/",
-        domain: MAP_WEB_DOMAIN.HAPPY,
-        target: "_blank",
-        children: [
-            {
-                name: "Happy Vietnam 2025",
-                value: "/#happy-2025",
-                domain: MAP_WEB_DOMAIN.HAPPY,
-                target: "_blank",
-                children: [
-                    {
-                        name: "Khám phá Ảnh",
-                        value: "/vote/#happy-2025",
-                        domain: MAP_WEB_DOMAIN.HAPPY,
-                        target: "_self",
-                    },
-                    {
-                        name: "Khám phá Ảnh bộ",
-                        value: "/vote/album/#happy-2025",
-                        domain: MAP_WEB_DOMAIN.HAPPY,
-                        target: "_self",
-                    },
-                    {
-                        name: "Khám phá Video",
-                        value: "/vote/video/#happy-2025",
-                        domain: MAP_WEB_DOMAIN.HAPPY,
-                        target: "_self",
-                    },
-                ],
-            },
-            {
-                name: "Happy Nghệ An",
-                value: "/",
-                domain: MAP_WEB_DOMAIN.NGHEAN,
-                target: "_blank",
-            },
-            {
-                name: "Happy Tây Ninh",
-                value: "/",
-                domain: MAP_WEB_DOMAIN.TAYNINH,
-                target: "_blank",
-            },
-            {
-                name: "Happy Vietnam 2024",
-                value: "/#happy-2024",
-                domain: MAP_WEB_DOMAIN.HAPPY,
-                target: "_blank",
-            },
-            {
-                name: "Happy Vietnam 2023",
-                value: "/#happy-2023",
-                domain: MAP_WEB_DOMAIN.HAPPY,
-                target: "_blank",
-            },
-        ],
-    };
-
     return (
-        <LayoutMain menuSidebar={menuSidebar} pageSidebar={pageSidebar}>
+        <LayoutMain menuSidebar={menuSidebarHappy} pageSidebar={pageSidebar}>
             <div className="w-full">
                 {category && (
                     <div className="text-center pt-6 md:pt-8 lg:pt-10 px-4 md:px-20 lg:px-60 pb-10 md:pb-14">

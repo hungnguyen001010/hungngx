@@ -31,7 +31,7 @@ const nextConfig = {
         },
     },
     images: {
-        domains: ["zmp-community.zdn.vn", "vietnam.vn"],
+        domains: ["zmp-community.zdn.vn", "vietnam.vn", "vrviet.vn"],
         remotePatterns: [
             {
                 protocol: "http",
@@ -47,6 +47,16 @@ const nextConfig = {
             {
                 protocol: "https",
                 hostname: "*.vietnam.vn",
+                pathname: "/**",
+            },
+            {
+                protocol: "https",
+                hostname: "vrviet.vn",
+                pathname: "/**",
+            },
+            {
+                protocol: "https",
+                hostname: "*.vrviet.vn",
                 pathname: "/**",
             },
         ],

@@ -498,7 +498,8 @@
         "event": "Acara",
         "in_progress": "Sedang berlangsung",
         "upcoming": "Akan datang",
-        "has_taken_place": "Telah berlangsung"
+        "has_taken_place": "Telah berlangsung",
+        "please_comment": "Sila tinggalkan komen untuk berkongsi perasaan anda!"
     },
     "new2": {
         "introduce": "Pengenalan",

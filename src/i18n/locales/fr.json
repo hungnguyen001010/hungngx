@@ -505,7 +505,8 @@
         "event": "Événement",
         "in_progress": "En cours",
         "upcoming": "À venir",
-        "has_taken_place": "Terminé"
+        "has_taken_place": "Terminé",
+        "please_comment": "Laissez un commentaire pour partager vos ressentis !"
     },
     "new2": {
         "introduce": "Introduce",

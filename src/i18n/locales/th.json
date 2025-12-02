@@ -499,7 +499,8 @@
         "event": "กิจกรรม",
         "in_progress": "กำลังดำเนินการ",
         "upcoming": "กำลังจะมาถึง",
-        "has_taken_place": "จัดขึ้นแล้ว"
+        "has_taken_place": "จัดขึ้นแล้ว",
+        "please_comment": "กรุณาแสดงความคิดเห็นเพื่อแบ่งปันความรู้สึกของคุณ!"
     },
     "new2": {
         "introduce": "Introduce",

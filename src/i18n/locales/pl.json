@@ -498,7 +498,8 @@
         "event": "Wydarzenie",
         "in_progress": "W trakcie",
         "upcoming": "Nadchodzące",
-        "has_taken_place": "Odbyło się"
+        "has_taken_place": "Odbyło się",
+        "please_comment": "Zostaw komentarz, aby podzielić się swoimi odczuciami!"
     },
     "new2": {
         "introduce": "Wprowadzenie",

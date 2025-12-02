@@ -498,7 +498,8 @@
         "event": "رویداد",
         "in_progress": "در حال انجام",
         "upcoming": "آینده",
-        "has_taken_place": "انجام شده"
+        "has_taken_place": "انجام شده",
+        "please_comment": "لطفاً نظر دهید تا احساسات خود را با ما به اشتراک بگذارید!"
     },
     "new2": {
         "introduce": "معرفی",

@@ -16,16 +16,14 @@ import AuthorAccount from "../AvatarAccount/AuthorAccount";
 export const PostAuthorSectionCard = ({
     post,
     className = null,
-    isDisplayDestination = false,
-    destination = null,
     figure = false,
+    offTime = false,
 }: {
     post: IPost;
     type?: number;
     className?: string | undefined;
-    isDisplayDestination?: boolean;
-    destination?: ICategory;
     figure?: boolean;
+    offTime?: boolean;
 }) => {
     const { isMobile, useOpen, t, getLink } = useAuth();
     const dispatch = useAppDispatch();
@@ -35,13 +33,6 @@ export const PostAuthorSectionCard = ({
     }
     return (
         <div className="rounded-[8px] overflow-hidden flex-col flex gap-3">
-            {/* {destination && destination.label && (
-                <h3 className="mb-0 text-blue-700">
-                    <a className="finter-body-2 v-link" href={getLink(MAP_WEB_DOMAIN.DESTINATION, destination.slug, "_self")} title={destination.label}>
-                        {destination.label}
-                    </a>
-                </h3>
-            )} */}
             <div className="relative w-full overflow-hidden rounded-[8px]">
                 <img
                     src={getS3URL(post.thumbUrl, isMobile ? "343x193" : "402x226")}
@@ -79,10 +70,15 @@ export const PostAuthorSectionCard = ({
                 </h3>
                 <div className="w-full flex-items-center gap-2">
                     <AuthorAccount author={post?.author} className="gap-2 text-gray-900" />
-                    <div className="bg-gray-400 rounded-[4px] w-1 min-w-1 h-1 min-h-1"></div>
-                    <span className="font-inter-time min-w-[80px] text-[#000000B2]" suppressHydrationWarning>
-                        {formatDate(post.tsPublished)}
-                    </span>
+
+                    {!offTime && (
+                        <>
+                            <div className="bg-gray-400 rounded-[4px] w-1 min-w-1 h-1 min-h-1"></div>
+                            <span className="font-inter-time min-w-[80px] text-[#000000B2]" suppressHydrationWarning>
+                                {formatDate(post.tsPublished)}
+                            </span>
+                        </>
+                    )}
                 </div>
             </div>
         </div>

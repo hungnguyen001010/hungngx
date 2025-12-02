@@ -499,7 +499,8 @@
         "event": "Veranstaltung",
         "in_progress": "Laufend",
         "upcoming": "Bevorstehend",
-        "has_taken_place": "Abgeschlossen"
+        "has_taken_place": "Abgeschlossen",
+        "please_comment": "Hinterlasse einen Kommentar, um deine Gefühle zu teilen!"
     },
     "new2": {
         "introduce": "Introduce",

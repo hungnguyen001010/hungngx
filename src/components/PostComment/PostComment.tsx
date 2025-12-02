@@ -186,6 +186,9 @@ const PostComment: React.FC<IPostCommentProps> = ({
                         className="comment-list finter"
                         itemLayout="horizontal"
                         dataSource={[...comments].sort((a, b) => b.likeCount - a.likeCount)}
+                        locale={{
+                            emptyText: <div className="flex flex-col items-center py-5 text-gray-500">{t("new.please_comment")}</div>,
+                        }}
                         renderItem={comment => (
                             <Comment
                                 key={comment.commentId}
