@@ -14,7 +14,7 @@ export const DiaBanner = () => {
         {
             src: "images/funding/lpbank-banner.png",
             alt: "Banner LPBank",
-            href: "https://lpbank.com.vn/ca-nhan",
+            href: "https://lpbank.com.vn/ca-nhan/tai-khoan-thanh-toan/detail-tai-khoan-thanh-toan/1868",
         },
         {
             src: "images/funding/vnvc-banner.png",
@@ -94,7 +94,7 @@ export const BannerFooter = () => {
         {
             logoUrl: "images/funding/footer-lpbank.png",
             label: "Footer Banner LPBank",
-            linkUrl: "https://lpbank.com.vn/ca-nhan",
+            linkUrl: "https://lpbank.com.vn/ca-nhan/uu-dai/2065",
         },
         {
             logoUrl: "images/funding/footer-mbbank.png",

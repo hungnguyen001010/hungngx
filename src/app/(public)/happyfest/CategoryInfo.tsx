@@ -25,7 +25,7 @@ const CategoryInfoClient = ({ category, categoryIds }: { category: ICategory; ca
             fetchPostsByMutilCategoryIdAsync({
                 categoryIds,
                 page: 0,
-                pageSize: 12,
+                pageSize: 6,
                 more: false,
             }),
         );
