@@ -23,7 +23,7 @@ export const DualBanner = () => {
                 {banners.map((banner, index) => (
                     <a key={index} href={banner.href} className="block" rel="nofollow noreferrer noopener" target="blank">
                         <div className="relative w-full aspect-[1188/226] overflow-hidden rounded-lg shadow">
-                            <Image src={getStatic(banner.src)} alt={banner.alt} fill className="object-cover" />
+                            <Image src={getStatic(banner.src)} alt={banner.alt} fill className="object-cover" priority={true} />
                         </div>
                     </a>
                 ))}
