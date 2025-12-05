@@ -789,6 +789,10 @@ h6 {
     /* Giữ tỷ lệ ảnh */
 }
 
+.marquee-content:hover {
+    animation-play-state: paused;
+}
+
 @keyframes scroll {
     0% {
         transform: translateX(0);

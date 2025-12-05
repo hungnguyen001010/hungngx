@@ -155,18 +155,3 @@ export const VietnamStoreIframe = () => {
         </div>
     );
 };
-
-export const VideoLive = () => {
-    return (
-        <div className="w-full session-width mb-5">
-            <h2 className="font-merr-title color-title text-center mx-6">Khai Mạc Lễ Hội Pháo Hoa Quốc Tế Đà Nẵng 2025, DIFF 2025, Đà Nẵng – Kỷ Nguyên Mới</h2>
-            <iframe
-                src="https://www.youtube.com/embed/5dIZj6izVho?si=wY77PEZWgTNIWOK8"
-                title=" Khai Mạc Lễ Hội Pháo Hoa Quốc Tế Đà Nẵng 2025, DIFF 2025, Đà Nẵng – Kỷ Nguyên Mới "
-                loading="lazy"
-                className="w-full border-none h-[450px] md:h-[600px]"
-                allowFullScreen
-            />
-        </div>
-    );
-};
