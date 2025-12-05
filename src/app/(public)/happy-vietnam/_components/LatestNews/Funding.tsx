@@ -83,7 +83,7 @@ export const BannerFooter = () => {
         {
             logoUrl: "images/funding/footer-agribank.png",
             label: "Footer Banner Agribank",
-            linkUrl: "https://www.agribank.com.vn/vn/home8",
+            linkUrl: "https://www.agribank.com.vn/vn/home",
         },
         {
             logoUrl: "images/funding/footer-lpbank.png",
