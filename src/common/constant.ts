@@ -100,6 +100,10 @@ export const MAP_WEB_DOMAIN = {
         domain: NEXT_PUBLIC_DOMAIN_HAPPY,
         path: "/happy-tayninh",
     },
+    FEST: {
+        domain: NEXT_PUBLIC_DOMAIN_HAPPY,
+        path: "",
+    },
     FOREIGN: {
         domain: PUBLIC_DOMAIN_FOREIGN,
         path: "",

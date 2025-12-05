@@ -8,6 +8,7 @@ import { getLang } from "@/utils/vlang";
 import LDJson from "./lgjson";
 import { menuSidebarHappy } from "@/common/menuSidebarHappy";
 import CategoryInfoClient from "./CategoryInfo";
+import ChildInfoClient from "./ChildInfoClient";
 
 export async function generateMetadata() {
     const category = await getCategoryBySlug("ngay-hoi-viet-nam-hanh-phuc-vietnam-happy-fest-2025");
@@ -63,8 +64,11 @@ export default async function Page() {
                     minHeight: "900px",
                 }}
             >
-                <div className="w-full flex-center">
+                <div className="w-full max-w-[1192px] mx-auto flex-center flex-col">
                     <CategoryInfoClient category={category} categoryIds={categoryIds} />
+                    {categoryChild.map(child => (
+                        <ChildInfoClient key={child?.categoryId} title={child?.label || "Vietnam Happy Fest 2025"} categoryId={child?.categoryId} />
+                    ))}
                 </div>
             </div>
         </LayoutMain>
