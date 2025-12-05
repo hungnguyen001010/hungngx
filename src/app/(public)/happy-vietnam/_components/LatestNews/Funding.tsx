@@ -1,7 +1,8 @@
+"use client";
 import { useAuth } from "@/providers/auth";
 import Image from "next/image";
 
-export const DualBanner = () => {
+export const DiaBanner = () => {
     const { getStatic } = useAuth();
 
     const banners = [
@@ -14,6 +15,11 @@ export const DualBanner = () => {
             src: "images/funding/lpbank-banner.png",
             alt: "Banner LPBank",
             href: "https://lpbank.com.vn/ca-nhan",
+        },
+        {
+            src: "images/funding/vnvc-banner.png",
+            alt: "Banner VNVC",
+            href: "https://vnvc.vn/tin-tuc-hoat-dong/vnvc-he-thong-trung-tam-tiem-chung-vac-xin-tot-nhat-viet-nam-2025/?utm_source=happy.vietnam.vn&utm_medium=ChuongTrinhVNHanhPhuc",
         },
     ];
 
@@ -77,7 +83,7 @@ export const VNVCBanner = () => {
 };
 
 export const BannerFooter = () => {
-    const { getStatic } = useAuth();
+    const { getStatic, isMobile } = useAuth();
 
     const items = [
         {
@@ -107,20 +113,22 @@ export const BannerFooter = () => {
     const loopItems = [...items, ...items, ...items, ...items];
 
     return (
-        <div className="container mx-auto">
-            <div className="marquee mt-8 mb-8 overflow-hidden">
-                <div className="marquee-content">
-                    {loopItems.map((item, idx) => (
-                        <div
-                            key={idx}
-                            className="inline-block mx-6 cursor-pointer"
-                            onClick={() => window.open(item.linkUrl || "#", "_blank", "noopener,noreferrer")}
-                        >
-                            <div className="relative w-[220px] aspect-[16/9]">
-                                <Image src={getStatic(item.logoUrl)} alt={item.label} fill className="object-cover" sizes="220px" />
+        <div className={`bg-white w-full text-sm ${!isMobile ? "flex-center pl-[80px]" : ""}`}>
+            <div className="container mx-auto">
+                <div className="marquee mt-8 mb-8 overflow-hidden">
+                    <div className="marquee-content">
+                        {loopItems.map((item, idx) => (
+                            <div
+                                key={idx}
+                                className="inline-block mx-6 cursor-pointer"
+                                onClick={() => window.open(item.linkUrl || "#", "_blank", "noopener,noreferrer")}
+                            >
+                                <div className="relative w-[220px] aspect-[16/9]">
+                                    <Image src={getStatic(item.logoUrl)} alt={item.label} fill className="object-cover" sizes="220px" />
+                                </div>
                             </div>
-                        </div>
-                    ))}
+                        ))}
+                    </div>
                 </div>
             </div>
         </div>
