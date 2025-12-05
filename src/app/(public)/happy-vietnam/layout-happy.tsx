@@ -7,6 +7,7 @@ import { ICategory } from "@/models/category";
 import { getCategoryBySlug } from "@/modules/categories/get-category";
 import { IPageSidebarSetting } from "@/models/websetting";
 import { menuSidebarHappy } from "@/common/menuSidebarHappy";
+import { BannerFooter } from "./_components/LatestNews/Funding";
 
 export default async function LayoutHappy({
     children,

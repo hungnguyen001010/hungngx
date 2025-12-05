@@ -17,6 +17,7 @@ import { getTagBySlug } from "@/modules/tags/get-tag";
 import NewsSectionHome from "@/layouts/original/components/NewsSectionHome";
 import { getCategoryBySlug } from "@/modules/categories/get-category";
 import { IPageSidebarSetting } from "@/models/websetting";
+import { BannerFooter } from "./happy-vietnam/_components/LatestNews/Funding";
 
 export async function NewsSectionTag({ slug, id, limit }: { slug: string; id?: string; child?: number; limit?: number }) {
     let postTag = null;
@@ -135,6 +136,7 @@ export default async function LandingLayout({ children }: { children: React.Reac
         <main className="flex min-h-screen flex-col items-center">
             <Header vLang={vLang} />
             {children}
+            <BannerFooter />
             <Footer />
         </main>
     );
