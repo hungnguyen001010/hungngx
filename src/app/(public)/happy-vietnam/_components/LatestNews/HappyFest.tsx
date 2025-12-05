@@ -42,7 +42,7 @@ const HappyFest = () => {
             <div className="w-full max-w-[1224px] flex-center flex-col">
                 <Layout className="pt-10 px-4 flex flex-col gap-6 bg-[#EFF6FF]">
                     <Header className="bg-[#EFF6FF] px-0 flex flex-col gap-2 h-full">
-                        <h2 className="font-merr-h1 text-[#142A6C] mb-0 cursor-pointer" onClick={() => useOpen(MAP_WEB_DOMAIN.VIETNAM, CategorySlug, "_blank")}>
+                        <h2 className="font-merr-h1 text-[#142A6C] mb-0 cursor-pointer" onClick={() => useOpen(MAP_WEB_DOMAIN.FEST, CategorySlug, "_blank")}>
                             Vietnam Happy Fest 2025
                         </h2>
                     </Header>
@@ -97,7 +97,7 @@ const HappyFest = () => {
                                     color="primary"
                                     variant="filled"
                                     className="px-4 py-2 rounded-md flex mx-auto justify-center"
-                                    onClick={() => useOpen(MAP_WEB_DOMAIN.VIETNAM, CategorySlug, "_blank")}
+                                    onClick={() => useOpen(MAP_WEB_DOMAIN.FEST, CategorySlug, "_blank")}
                                 >
                                     {t("share.seen_more")}
                                 </Button>
