@@ -9,7 +9,7 @@ import VideoHappyVietNamContest from "./VideoHappyVietNamContest";
 import React, { useEffect } from "react";
 import PhotoNewHappy from "./PhotoNewHappy";
 import HappyFest from "./HappyFest";
-import { BannerFooter, DualBanner, MBBankBanner } from "./Funding";
+import { BannerFooter, DualBanner, MBBankBanner, VNVCBanner } from "./Funding";
 
 const LatestNews = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const is2025 = happyEvent.name == "2025";
@@ -32,6 +32,7 @@ const LatestNews = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
             <PhotoNewHappy happyEvent={happyEvent} />
             <PhotoCollectionHappyVNContest happyEvent={happyEvent}></PhotoCollectionHappyVNContest>
             <PhotoHappyVietNamContest happyEvent={happyEvent}></PhotoHappyVietNamContest>
+            {is2025 && <VNVCBanner />}
             <VideoHappyVietNamContest happyEvent={happyEvent}></VideoHappyVietNamContest>
             <BannerFooter />
         </React.Fragment>

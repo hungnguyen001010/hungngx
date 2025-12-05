@@ -44,8 +44,32 @@ export const MBBankBanner = () => {
     return (
         <div className="w-full bg-[#EFF6FF]">
             <a href={banner.href} target="_blank" className="block">
-                <div className="relative max-w-[1224px] mx-auto aspect-[1349/370] overflow-hidden rounded-lg shadow">
-                    <Image src={getStatic(banner.src)} alt={banner.alt} fill className="object-cover" />
+                <div className="max-w-[1224px] mx-auto px-4">
+                    <div className="relative aspect-[1349/370] overflow-hidden rounded-lg shadow">
+                        <Image src={getStatic(banner.src)} alt={banner.alt} fill className="object-cover" />
+                    </div>
+                </div>
+            </a>
+        </div>
+    );
+};
+
+export const VNVCBanner = () => {
+    const { getStatic } = useAuth();
+
+    const banner = {
+        src: "images/funding/vnvc-banner.png",
+        alt: "Banner VNVC",
+        href: "https://vnvc.vn/tin-tuc-hoat-dong/vnvc-he-thong-trung-tam-tiem-chung-vac-xin-tot-nhat-viet-nam-2025/?utm_source=happy.vietnam.vn&utm_medium=ChuongTrinhVNHanhPhuc",
+    };
+
+    return (
+        <div className="w-full bg-[#EFF6FF] pt-2">
+            <a href={banner.href} target="_blank" rel="nofollow noreferrer noopener" className="block">
+                <div className="max-w-[1224px] mx-auto px-4">
+                    <div className="relative aspect-[1188/226] overflow-hidden rounded-lg shadow">
+                        <Image src={getStatic(banner.src)} alt={banner.alt} fill className="object-cover" />
+                    </div>
                 </div>
             </a>
         </div>
@@ -70,6 +94,13 @@ export const BannerFooter = () => {
             logoUrl: "images/funding/footer-mbbank.png",
             label: "Footer Banner MBBank",
             linkUrl: "https://www.vietnam.vn/category/mb",
+        },
+
+        {
+            logoUrl: "images/funding/footer-vnvc.png",
+            label: "Footer Banner VNVC",
+            linkUrl:
+                "https://vnvc.vn/tin-tuc-hoat-dong/vnvc-he-thong-trung-tam-tiem-chung-vac-xin-tot-nhat-viet-nam-2025/?utm_source=happy.vietnam.vn&utm_medium=ChuongTrinhVNHanhPhuc",
         },
     ];
 
