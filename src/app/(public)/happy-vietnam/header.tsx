@@ -31,7 +31,7 @@ export default function HeaderHPVN() {
 
     return (
         <div className="w-full flex-center mb-5 mt-0">
-            <div className="w-full max-w-[792px] px-4">
+            <div className="w-full max-w-[1792px] px-4">
                 <div
                     className={`${isMobile ? "" : "flex-center"}`}
                     style={{ overflowX: "auto", whiteSpace: "nowrap", border: 0, borderBottom: "1px solid rgba(5, 5, 5, 0.06)", boxShadow: "none" }}
@@ -62,6 +62,12 @@ export default function HeaderHPVN() {
                         </Menu.Item>
                         <Menu.Item key="/happy-vietnam/contest-guide" className="px-2">
                             <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={"/contest-guide"} target="_router" title={t("hpvn.guide")} />
+                        </Menu.Item>
+                        <Menu.Item key="/happy-vietnam/contest-award" className="px-2">
+                            <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={"/contest-award"} target="_router" title={`Giải thưởng`} />
+                        </Menu.Item>
+                        <Menu.Item key="/happy-vietnam/contest-collection" className="px-2">
+                            <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={"/contest-collection"} target="_router" title={`Bộ sưu tập`} />
                         </Menu.Item>
                     </Menu>
                 </div>
