@@ -136,3 +136,22 @@ export const setViewPostById = async (id: string) => {
     }
     return true;
 };
+
+export const getListPostsByCategory = async (cateogryId: string, page: number, pageSize: number, child?: number) => {
+    const lang = getLangClient();
+
+    let param = "";
+
+    if (child !== undefined) {
+        param += "&child=" + child;
+    }
+
+    const data = await getApiRequest<GetListPostResponse>(`/page/category/${cateogryId}?page=${page}&limit=${pageSize}${param}`, {
+        vLang: lang,
+    });
+
+    if (!data || data.error != 0 || !data.data || !data.data || !data.data.listNewsPage) {
+        return [];
+    }
+    return data.data.listNewsPage;
+};

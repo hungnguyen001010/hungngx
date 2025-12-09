@@ -65,7 +65,7 @@ export const NEXT_PUBLIC_S3_BUCKET = process.env.NEXT_PUBLIC_S3_BUCKET || "vietn
 
 export const NEXT_PUBLIC_VPHOTO_URL = process.env.NEXT_PUBLIC_VPHOTO_URL || "https://vphoto.vietnam.vn";
 
-export const NEXT_PUBLIC_CDN_STATIC = process.env.NEXT_PUBLIC_CDN_STATIC;
+export const NEXT_PUBLIC_CDN_STATIC = process.env.NEXT_PUBLIC_CDN_STATIC || "";
 
 export const PUBLIC_DOMAIN_FOREIGN = process.env.NEXT_PUBLIC_DOMAIN_FOREIGN || "https://thongtin.vietnam.vn";
 
