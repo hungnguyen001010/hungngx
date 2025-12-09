@@ -5,7 +5,6 @@ import { IPost } from "@/models/post";
 import { ICategory } from "@/models/category";
 import { Button } from "antd";
 import { PostAuthorSectionCard } from "@/components/PostAuthorSectionCard";
-import EmptyData from "@/components/EmptyData";
 import { useAuth } from "@/providers/auth";
 import { getListPostsByCategory } from "@/modules/pages/get-post-client";
 import LoadingData from "@/components/LoadingData";
@@ -14,32 +13,32 @@ type Props = {
     category: ICategory;
     child?: number;
     pageSize?: number;
+    initialPosts: IPost[];
 };
 
-const CategoryPostClient = ({ category, child, pageSize = 6 }: Props) => {
+const CategoryPostClient = ({ category, child, pageSize = 6, initialPosts }: Props) => {
     const { t } = useAuth();
-    const [posts, setPosts] = useState<IPost[]>([]);
+    const [posts, setPosts] = useState<IPost[]>(initialPosts);
     const [page, setPage] = useState(0);
     const [loading, setLoading] = useState(false);
     const [hasMore, setHasMore] = useState(true);
 
-    const fetchPosts = async (nextPage: number, append: boolean) => {
+    const fetchMorePosts = async () => {
         try {
             setLoading(true);
+            const nextPage = page + 1;
 
             const res = await getListPostsByCategory(category?.categoryId, nextPage, pageSize, child);
 
             if (!res || res.length === 0) {
-                if (!append) setPosts([]);
                 setHasMore(false);
                 return;
             }
 
-            setPosts(prev => (append ? [...prev, ...res] : res));
+            setPosts(prev => [...prev, ...res]);
             setPage(nextPage);
         } catch (error) {
             console.error("Error getListPostsByCategory:", error);
-            if (!append) setPosts([]);
             setHasMore(false);
         } finally {
             setLoading(false);
@@ -47,17 +46,12 @@ const CategoryPostClient = ({ category, child, pageSize = 6 }: Props) => {
     };
 
     useEffect(() => {
-        setPosts([]);
+        setPosts(initialPosts);
         setPage(0);
         setHasMore(true);
-        fetchPosts(0, false);
-    }, [category?.categoryId]);
+    }, [category?.categoryId, initialPosts]);
 
-    const handleFetchMore = () => {
-        if (loading || !hasMore) return;
-        fetchPosts(page + 1, true);
-    };
-    if (!loading && posts.length === 0) return <LoadingData />;
+    if (!posts || posts.length === 0) return <LoadingData />;
 
     return (
         <div className="w-full max-w-[1192px]">
@@ -74,7 +68,7 @@ const CategoryPostClient = ({ category, child, pageSize = 6 }: Props) => {
                     color="primary"
                     variant="filled"
                     className="px-4 py-2 rounded-md flex mx-auto justify-center mt-3"
-                    onClick={handleFetchMore}
+                    onClick={fetchMorePosts}
                     loading={loading}
                 >
                     {t("share.seen_more")}
