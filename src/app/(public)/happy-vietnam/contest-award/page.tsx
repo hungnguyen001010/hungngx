@@ -1,10 +1,9 @@
 import { getMetaSeo } from "@/utils/metaseo-utils";
 
-import { getPageBySlug } from "@/modules/pages/get-page";
 import LayoutHappy from "../layout-happy";
-import AwardDetail from "./AwardDetail";
 import { getHpvnHome } from "@/modules/hpvn/get-hpvn";
 import { notFound } from "next/navigation";
+import TabBar from "./TabBar";
 
 export async function generateMetadata() {
     const metaSeo = getMetaSeo({});
@@ -13,7 +12,7 @@ export async function generateMetadata() {
     };
 }
 
-export default async function Page({ params: { slug = "" } }: { params: any }) {
+export default async function Page({}: { params: any }) {
     const hpvnEvents = await getHpvnHome();
 
     if (!hpvnEvents) {
@@ -22,7 +21,7 @@ export default async function Page({ params: { slug = "" } }: { params: any }) {
 
     return (
         <LayoutHappy>
-            <AwardDetail />
+            <TabBar data={hpvnEvents} />
         </LayoutHappy>
     );
 }

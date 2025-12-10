@@ -4,13 +4,12 @@ import { getLangClient } from "@/utils/vlang-client";
 
 export const getListAwardClient = async (type: string) => {
     const lang = getLangClient();
-
-    const data = await getApiRequest<GetAllFigureResponse>(`/award?type=${type}`, {
+    const data = await getApiRequest<any>(`/award?type=${type}`, {
         vLang: lang,
     });
 
     if (!data || data.error != 0 || !data.data || !data.data || !data.data.figures) {
         return [];
     }
-    return data.data.figures;
+    return data.data;
 };

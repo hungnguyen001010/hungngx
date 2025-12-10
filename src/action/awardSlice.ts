@@ -1,21 +1,21 @@
-import { IAuthor } from "@/models/author";
+import { IAward } from "@/models/award";
 import { IStatus } from "@/models/types";
-import { getAllFigureClient } from "@/modules/authors/get-author-client";
 import { getListAwardClient } from "@/modules/award/get-list-award-client";
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { createSlice } from "@reduxjs/toolkit";
+import awardMockData from "@/mockData/awardMockData.json";
 
 interface AwardState {
-    figures: IAuthor[];
+    awards: IAward[];
     status?: IStatus;
 }
 
 const initialState: AwardState = {
-    figures: [] as IAuthor[],
+    awards: [] as IAward[],
     status: "init",
 };
 
-export const fetchAllAwardAsync = createAsyncThunk<IAuthor[], { type: number }>("awards/fetchAllAwardAsync", async ({ type }, thunkApi) => {
+export const fetchAllAwardAsync = createAsyncThunk<IAward[], { type: any }>("awards/fetchAllAwardAsync", async ({ type }, thunkApi) => {
     try {
         const data = await getListAwardClient(String(type));
         return data;
@@ -27,14 +27,26 @@ export const fetchAllAwardAsync = createAsyncThunk<IAuthor[], { type: number }>(
 const awardSlice = createSlice({
     name: "awards",
     initialState,
-    reducers: {},
+    reducers: {
+        loadMockData: (state, action) => {
+            const { type } = action.payload;
+            // Filter mock data by type if needed
+            const filteredData = awardMockData.filter(award => award.list.includes(type) || type === "ALL");
+            state.awards = filteredData as IAward[];
+            state.status = "succeeded";
+        },
+        clearAwards: state => {
+            state.awards = [];
+            state.status = "init";
+        },
+    },
     extraReducers: builder => {
         builder
             .addCase(fetchAllAwardAsync.pending, state => {
                 state.status = "loading";
             })
             .addCase(fetchAllAwardAsync.fulfilled, (state, action) => {
-                state.figures = action.payload;
+                state.awards = action.payload;
                 state.status = "succeeded";
             })
             .addCase(fetchAllAwardAsync.rejected, (state, action) => {
@@ -43,4 +55,5 @@ const awardSlice = createSlice({
     },
 });
 
+export const { loadMockData, clearAwards } = awardSlice.actions;
 export default awardSlice;
