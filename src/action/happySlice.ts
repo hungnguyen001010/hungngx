@@ -49,6 +49,7 @@ interface SubmissionState {
         status: IStatus;
         comments: IComment[];
         likeIds: Record<string, boolean>;
+        enablePhotoNavigation: boolean;
     };
     related?: {
         author: {
@@ -111,6 +112,7 @@ const initialState: SubmissionState = {
         status: "init",
         comments: [],
         likeIds: {},
+        enablePhotoNavigation: true,
     },
     related: {
         author: {
@@ -277,8 +279,12 @@ const happySlice = createSlice({
         setPopupSubmission: (state, action) => {
             state.submissionModel.open = action.payload?.open;
             state.submissionModel.submission = action.payload?.submission;
+            state.submissionModel.enablePhotoNavigation = action.payload?.enablePhotoNavigation ?? true;
             state.submissionModel.comments = [];
             state.submissionModel.likeIds = {};
+        },
+        setEnablePhotoNavigation: (state, action) => {
+            state.submissionModel.enablePhotoNavigation = action.payload;
         },
     },
     extraReducers: builder => {
@@ -451,5 +457,5 @@ const happySlice = createSlice({
     },
 });
 
-export const { initSearchSubmissions, reSetSubmissions, setPopupSubmission } = happySlice.actions;
+export const { initSearchSubmissions, reSetSubmissions, setPopupSubmission, setEnablePhotoNavigation } = happySlice.actions;
 export default happySlice;

@@ -15,14 +15,17 @@ const initialState: AwardState = {
     status: "init",
 };
 
-export const fetchAllAwardAsync = createAsyncThunk<IAward[], { type: any }>("awards/fetchAllAwardAsync", async ({ type }, thunkApi) => {
-    try {
-        const data = await getListAwardClient(String(type));
-        return data;
-    } catch (err: any) {
-        return thunkApi.rejectWithValue({ error: err.data });
-    }
-});
+export const fetchAllAwardAsync = createAsyncThunk<IAward[], { type: any; eventId: string }>(
+    "awards/fetchAllAwardAsync",
+    async ({ type, eventId }, thunkApi) => {
+        try {
+            const data = await getListAwardClient(String(type), String(eventId));
+            return data;
+        } catch (err: any) {
+            return thunkApi.rejectWithValue({ error: err.data });
+        }
+    },
+);
 
 const awardSlice = createSlice({
     name: "awards",

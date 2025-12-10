@@ -1,13 +1,14 @@
 "use client";
 
 import { CrownOutlined, TrophyOutlined } from "@ant-design/icons";
-import { Badge, Card, Col, Modal, Row, Segmented } from "antd";
+import { Badge, Card, Col, Row, Segmented } from "antd";
 import { useState, useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "@/store/store";
 import { fetchAllAwardAsync, loadMockData } from "@/action/awardSlice";
 import LoadingData from "@/components/LoadingData";
 import { IHpvnEvent } from "@/models/hpvn";
 import { useAuth } from "@/providers/auth";
+import { setPopupSubmission } from "@/action/happySlice";
 
 interface Props {
     data: IHpvnEvent;
@@ -19,8 +20,6 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
     const awards = useAppSelector(state => state.award?.awards || []);
     const status = useAppSelector(state => state.award?.status);
 
-    const [modalOpen, setModalOpen] = useState(false);
-    const [modalImg, setModalImg] = useState("");
     const [segment, setSegment] = useState("PHOTO");
     const [useMockData, setUseMockData] = useState(true);
 
@@ -34,7 +33,7 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
         if (useMockData) {
             dispatch(loadMockData({ type: segment }));
         } else {
-            dispatch(fetchAllAwardAsync({ type: segment }));
+            dispatch(fetchAllAwardAsync({ type: segment, eventId: data.eventId }));
         }
     }, [segment, dispatch, data, useMockData]);
 
@@ -65,7 +64,7 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                         if (useMockData) {
                             dispatch(loadMockData({ type: value }));
                         } else {
-                            dispatch(fetchAllAwardAsync({ type: value }));
+                            dispatch(fetchAllAwardAsync({ type: value, eventId: data.eventId }));
                         }
                     }}
                     style={{ background: "#f2f2f2", fontWeight: 500 }}
@@ -173,7 +172,7 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                                             <TrophyOutlined style={{ color: "#333", fontSize: 18 }} /> {award.name}
                                                         </div>
                                                     )}
-                                                    {submission.type === "PHOTO" && submission.data?.resources?.length >= 1 && (
+                                                    {submission.type === "PHOTO_ALBUM" && submission.data?.resources?.length > 1 && (
                                                         <div
                                                             style={{
                                                                 position: "absolute",
@@ -211,12 +210,11 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                                                     borderRadius: 8,
                                                                     cursor: "pointer",
                                                                 }}
-                                                                onClick={() => {
-                                                                    setModalImg(submission.data?.resources?.[0]?.resourceId || submission.author?.avatar || "");
-                                                                    setModalOpen(true);
-                                                                }}
                                                             />
                                                         }
+                                                        onClick={() => {
+                                                            dispatch(setPopupSubmission({ open: true, submission: submission, enablePhotoNavigation: false }));
+                                                        }}
                                                         style={{
                                                             borderRadius: 12,
                                                             boxShadow: "0 6px 24px rgba(0,0,0,0.18), 0 1.5px 6px rgba(0,0,0,0.10)",
@@ -273,10 +271,6 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                     )}
                 </div>
             )}
-
-            <Modal open={modalOpen} footer={null} onCancel={() => setModalOpen(false)} centered width={600}>
-                <img src={modalImg} alt="Chi tiết giải" style={{ width: "100%", borderRadius: 12 }} />
-            </Modal>
         </div>
     );
 };

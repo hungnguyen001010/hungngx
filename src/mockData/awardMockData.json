@@ -6,7 +6,7 @@
             {
                 "submissionId": "sub_001",
                 "title": "Vẻ đẹp của Hạ Long",
-                "type": "PHOTO",
+                "type": "PHOTO_ALBUM",
                 "location": "Quảng Ninh",
                 "country": "Vietnam",
                 "province": "Quảng Ninh",
@@ -17,6 +17,11 @@
                 "data": {
                     "resourceIds": ["res_001"],
                     "resources": [
+                        {
+                            "resourceId": "https://images.unsplash.com/photo-1539650116574-75c0c6d73600",
+                            "thumpId": "thumb_001",
+                            "desc": "Ảnh vịnh Hạ Long tuyệt đẹp"
+                        },
                         {
                             "resourceId": "https://images.unsplash.com/photo-1539650116574-75c0c6d73600",
                             "thumpId": "thumb_001",
