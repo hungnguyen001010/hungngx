@@ -3,24 +3,25 @@ import { getMetaSeo } from "@/utils/metaseo-utils";
 import { getPageBySlug } from "@/modules/pages/get-page";
 import LayoutHappy from "../layout-happy";
 import AwardDetail from "./AwardDetail";
+import { getHpvnHome } from "@/modules/hpvn/get-hpvn";
+import { notFound } from "next/navigation";
 
-export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
-    const metaSeo = getMetaSeo({
-        type: "article",
-        other: {
-            "article:publisher": "https://www.facebook.com/congthongtinvietnam",
-        },
-    });
+export async function generateMetadata() {
+    const metaSeo = getMetaSeo({});
     return {
         ...metaSeo,
     };
 }
 
 export default async function Page({ params: { slug = "" } }: { params: any }) {
-    const page = await getPageBySlug("happy-vietnam");
+    const hpvnEvents = await getHpvnHome();
+
+    if (!hpvnEvents) {
+        return notFound();
+    }
 
     return (
-        <LayoutHappy pageSidebar={page?.setting?.sidebar}>
+        <LayoutHappy>
             <AwardDetail />
         </LayoutHappy>
     );

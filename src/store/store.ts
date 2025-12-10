@@ -2,9 +2,7 @@
 
 import { configureStore } from "@reduxjs/toolkit";
 import { setupListeners } from "@reduxjs/toolkit/query";
-import { createBrowserHistory } from "history";
 import { combineReducers } from "redux";
-import { createReduxHistoryContext } from "redux-first-history";
 import { TypedUseSelectorHook, useDispatch, useSelector } from "react-redux";
 import webSettingSlice from "@/action/websettingSlice";
 import eventSlice from "@/action/eventSlice";
@@ -22,6 +20,7 @@ import commentSlice from "@/action/commentSlice";
 import bookmarkSlice from "@/action/bookmarkSlice";
 import docViewerSlice from "@/action/docViewerSlice";
 import figureSlice from "@/action/figureSlice";
+import awardSlice from "@/action/awardSlice";
 
 export const store = configureStore({
     devTools: process.env.NODE_ENV === "development",
@@ -42,6 +41,7 @@ export const store = configureStore({
         bookmark: bookmarkSlice.reducer,
         docViewer: docViewerSlice.reducer,
         figure: figureSlice.reducer,
+        award: awardSlice.reducer,
     }),
 });
 
