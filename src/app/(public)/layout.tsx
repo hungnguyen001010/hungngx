@@ -136,7 +136,6 @@ export default async function LandingLayout({ children }: { children: React.Reac
         <main className="flex min-h-screen flex-col items-center">
             <Header vLang={vLang} />
             {children}
-            <BannerFooter />
             <Footer />
         </main>
     );
