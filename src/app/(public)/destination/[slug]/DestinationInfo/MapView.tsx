@@ -52,7 +52,7 @@ const MapView: FC<Props> = ({ srcMap, displayName }) => {
                 onCancel={() => setOpen(false)}
                 footer={null}
                 centered
-                width="80%"
+                width="95%"
                 styles={{
                     body: {
                         padding: 0,
