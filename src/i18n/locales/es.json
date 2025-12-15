@@ -343,7 +343,10 @@
         "please_wait": "Esta obra está actualmente en revisión. Por favor, vuelva más tarde.",
         "rejected_message": "Esta obra ha sido rechazada y no está disponible para su visualización.",
         "beforeStart": "El período de envío aún no se ha abierto. El Comité Organizador agradece sinceramente su interés y le invita cordialmente a regresar cuando el concurso comience oficialmente.",
-        "afterEnd": "El período de envío ha finalizado. El Comité Organizador agradece sinceramente su interés y su participación."
+        "afterEnd": "El período de envío ha finalizado. El Comité Organizador agradece sinceramente su interés y su participación.",
+        "noAward": "No hay datos de premios disponibles",
+        "award": "Premio",
+        "collection": "Colección"
     },
     "thaonk": {
         "comment": "Kommentar",

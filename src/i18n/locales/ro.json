@@ -342,7 +342,10 @@
         "please_wait": "Această lucrare este în prezent în curs de revizuire. Vă rugăm să reveniți mai târziu.",
         "rejected_message": "Această lucrare a fost respinsă și nu este disponibilă pentru vizualizare.",
         "beforeStart": "Perioada de trimitere nu a fost încă deschisă. Comitetul de Organizare vă mulțumește sincer pentru interesul acordat și vă invită să reveniți atunci când concursul va începe oficial.",
-        "afterEnd": "Perioada de trimitere s-a încheiat. Comitetul de Organizare vă mulțumește sincer pentru interesul și participarea dumneavoastră."
+        "afterEnd": "Perioada de trimitere s-a încheiat. Comitetul de Organizare vă mulțumește sincer pentru interesul și participarea dumneavoastră.",
+        "noAward": "Nu există date despre premii",
+        "award": "Premiu",
+        "collection": "Colecție"
     },
     "thaonk": {
         "comment": "Comentariu",

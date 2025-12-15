@@ -346,7 +346,10 @@
         "submitOkms": "Cảm ơn bạn đã gửi bài dự thi! Tác phẩm hiện đang chờ phê duyệt. Hãy theo dõi tại mục 'Tác phẩm của tôi' để cập nhật trạng thái.",
         "submitFailms": "Có lỗi xảy ra trong quá trình gửi. Vui lòng thử lại hoặc liên hệ với chúng tôi để được hỗ trợ",
         "beforeStart": "Hiện nay chưa đến thời gian mở nhận tác phẩm. Ban Tổ chức trân trọng cảm ơn sự quan tâm của Quý thí sinh và kính mời Quý thí sinh quay lại vào thời gian chính thức bắt đầu cuộc thi.",
-        "afterEnd": "Thời gian nhận tác phẩm đã kết thúc. Ban Tổ chức xin chân thành cảm ơn sự quan tâm và tham gia của Quý thí sinh."
+        "afterEnd": "Thời gian nhận tác phẩm đã kết thúc. Ban Tổ chức xin chân thành cảm ơn sự quan tâm và tham gia của Quý thí sinh.",
+        "noAward": "Chưa có dữ liệu giải thưởng",
+        "award": "Giải thưởng",
+        "collection": "Bộ sưu tập"
     },
     "thaonk": {
         "comment": "Bình luận",

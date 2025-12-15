@@ -3,7 +3,6 @@ import { IStatus } from "@/models/types";
 import { getListAwardClient } from "@/modules/award/get-list-award-client";
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { createSlice } from "@reduxjs/toolkit";
-import awardMockData from "@/mockData/awardMockData.json";
 
 interface AwardState {
     awards: IAward[];
@@ -31,13 +30,6 @@ const awardSlice = createSlice({
     name: "awards",
     initialState,
     reducers: {
-        loadMockData: (state, action) => {
-            const { type } = action.payload;
-            // Filter mock data by type if needed
-            const filteredData = awardMockData.filter(award => award.list.includes(type) || type === "ALL");
-            state.awards = filteredData as IAward[];
-            state.status = "succeeded";
-        },
         clearAwards: state => {
             state.awards = [];
             state.status = "init";
@@ -58,5 +50,5 @@ const awardSlice = createSlice({
     },
 });
 
-export const { loadMockData, clearAwards } = awardSlice.actions;
+export const { clearAwards } = awardSlice.actions;
 export default awardSlice;

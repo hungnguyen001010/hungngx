@@ -64,11 +64,11 @@ export default function HeaderHPVN() {
                             <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={"/contest-guide"} target="_router" title={t("hpvn.guide")} />
                         </Menu.Item>
                         <Menu.Item key="/happy-vietnam/contest-award" className="px-2">
-                            <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={"/contest-award"} target="_router" title={`Giải thưởng`} />
+                            <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={"/contest-award"} target="_router" title={t("hpvn.award")} />
                         </Menu.Item>
-                        <Menu.Item key="/happy-vietnam/contest-collection" className="px-2">
-                            <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={"/contest-collection"} target="_router" title={`Bộ sưu tập`} />
-                        </Menu.Item>
+                        {/* <Menu.Item key="/happy-vietnam/contest-collection" className="px-2">
+                            <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={"/contest-collection"} target="_router" title={t("hpvn.collection")} />
+                        </Menu.Item> */}
                     </Menu>
                 </div>
             </div>

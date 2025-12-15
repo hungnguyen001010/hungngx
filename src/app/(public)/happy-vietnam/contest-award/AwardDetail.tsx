@@ -4,11 +4,12 @@ import { CrownOutlined, TrophyOutlined } from "@ant-design/icons";
 import { Badge, Card, Col, Row, Segmented } from "antd";
 import { useState, useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "@/store/store";
-import { fetchAllAwardAsync, loadMockData } from "@/action/awardSlice";
+import { fetchAllAwardAsync } from "@/action/awardSlice";
 import LoadingData from "@/components/LoadingData";
 import { IHpvnEvent } from "@/models/hpvn";
 import { useAuth } from "@/providers/auth";
 import { setPopupSubmission } from "@/action/happySlice";
+import { getS3URL } from "@/utils/url-utils";
 
 interface Props {
     data: IHpvnEvent;
@@ -21,7 +22,6 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
     const status = useAppSelector(state => state.award?.status);
 
     const [segment, setSegment] = useState("PHOTO");
-    const [useMockData, setUseMockData] = useState(true);
 
     const segmentOptions = [
         { label: t("share.photo"), value: "PHOTO" },
@@ -30,47 +30,23 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
     ];
 
     useEffect(() => {
-        if (useMockData) {
-            dispatch(loadMockData({ type: segment }));
-        } else {
-            dispatch(fetchAllAwardAsync({ type: segment, eventId: data.eventId }));
-        }
-    }, [segment, dispatch, data, useMockData]);
+        dispatch(fetchAllAwardAsync({ type: segment, eventId: data.eventId }));
+    }, [segment, dispatch, data]);
 
     return (
         <div style={{ maxWidth: 1200, margin: "0 auto", padding: "32px 16px" }}>
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", marginBottom: 32 }}>
-                <div style={{ marginBottom: 16 }}>
-                    <button
-                        onClick={() => setUseMockData(!useMockData)}
-                        style={{
-                            padding: "8px 16px",
-                            borderRadius: "6px",
-                            border: "1px solid #d9d9d9",
-                            background: useMockData ? "#1890ff" : "#fff",
-                            color: useMockData ? "#fff" : "#000",
-                            cursor: "pointer",
-                            fontSize: "14px",
-                        }}
-                    >
-                        {useMockData ? "🎭 Dùng Mock Data" : "🌐 Dùng API Data"}
-                    </button>
-                </div>
                 <Segmented
                     options={segmentOptions}
                     value={segment}
                     onChange={value => {
                         setSegment(value);
-                        if (useMockData) {
-                            dispatch(loadMockData({ type: value }));
-                        } else {
-                            dispatch(fetchAllAwardAsync({ type: value, eventId: data.eventId }));
-                        }
+                        dispatch(fetchAllAwardAsync({ type: value, eventId: data.eventId }));
                     }}
                     style={{ background: "#f2f2f2", fontWeight: 500 }}
                 />
             </div>
-            {status === "loading" && !useMockData ? (
+            {status === "loading" ? (
                 <LoadingData />
             ) : (
                 <div>
@@ -202,7 +178,8 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                                         hoverable
                                                         cover={
                                                             <img
-                                                                src={submission.data?.resources?.[0]?.resourceId || submission.author?.avatar}
+                                                                //src={submission.data?.resources?.[0]?.resourceId || submission.author?.avatar}
+                                                                src={getS3URL(submission?.data?.resources?.[0]?.thumpId)}
                                                                 alt={submission.title}
                                                                 style={{
                                                                     height: imgHeight,
@@ -266,7 +243,7 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                     ) : (
                         <div style={{ textAlign: "center", padding: "48px 16px", color: "#999" }}>
                             <TrophyOutlined style={{ fontSize: 48, marginBottom: 16 }} />
-                            <p>Chưa có dữ liệu giải thưởng</p>
+                            <p>{t("hpvn.noAward")}</p>
                         </div>
                     )}
                 </div>
