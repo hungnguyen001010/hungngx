@@ -61,6 +61,28 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                         <Col xs={24} sm={12} md={8} lg={7}>
                                             <div style={{ textAlign: "center" }}>
                                                 <div style={{ position: "relative" }}>
+                                                    {/* Runner-up label (left) */}
+                                                    <div
+                                                        style={{
+                                                            position: "absolute",
+                                                            top: 12,
+                                                            left: 12,
+                                                            zIndex: 3,
+                                                            background: "linear-gradient(90deg, #C0C0C0 60%, #F5F5F5 100%)",
+                                                            color: "#444",
+                                                            padding: "6px 12px",
+                                                            borderRadius: 10,
+                                                            fontWeight: "bold",
+                                                            boxShadow: "0 4px 12px rgba(0,0,0,0.12)",
+                                                            display: "flex",
+                                                            alignItems: "center",
+                                                            gap: 8,
+                                                            fontSize: 13,
+                                                        }}
+                                                    >
+                                                        <TrophyOutlined style={{ color: "#444", fontSize: 16 }} />
+                                                        Giải nhì
+                                                    </div>
                                                     {awards[1].submissions[0].type === "PHOTO_ALBUM" &&
                                                         awards[1].submissions[0].data?.resources?.length > 1 && (
                                                             <div
@@ -106,6 +128,7 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                                             borderRadius: 12,
                                                             boxShadow: "0 4px 16px rgba(0,0,0,0.15)",
                                                             border: "2px solid #C0C0C0",
+                                                            overflow: "hidden",
                                                         }}
                                                     >
                                                         <Card.Meta
@@ -192,6 +215,7 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                                                 borderRadius: 16,
                                                                 boxShadow: "0 12px 40px rgba(255,215,0,0.3), 0 4px 16px rgba(0,0,0,0.15)",
                                                                 border: "3px solid #FFD700",
+                                                                overflow: "hidden",
                                                             }}
                                                             bodyStyle={{ padding: 20 }}
                                                         >
@@ -213,6 +237,28 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                         <Col xs={24} sm={12} md={8} lg={7}>
                                             <div style={{ textAlign: "center" }}>
                                                 <div style={{ position: "relative" }}>
+                                                    {/* Runner-up label (right) */}
+                                                    <div
+                                                        style={{
+                                                            position: "absolute",
+                                                            top: 12,
+                                                            left: 12,
+                                                            zIndex: 3,
+                                                            background: "linear-gradient(90deg, #C0C0C0 60%, #F5F5F5 100%)",
+                                                            color: "#444",
+                                                            padding: "6px 12px",
+                                                            borderRadius: 10,
+                                                            fontWeight: "bold",
+                                                            boxShadow: "0 4px 12px rgba(0,0,0,0.12)",
+                                                            display: "flex",
+                                                            alignItems: "center",
+                                                            gap: 8,
+                                                            fontSize: 13,
+                                                        }}
+                                                    >
+                                                        <TrophyOutlined style={{ color: "#444", fontSize: 16 }} />
+                                                        Giải nhì
+                                                    </div>
                                                     {awards[1].submissions[1].type === "PHOTO_ALBUM" &&
                                                         awards[1].submissions[1].data?.resources?.length > 1 && (
                                                             <div
@@ -258,6 +304,7 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                                             borderRadius: 12,
                                                             boxShadow: "0 4px 16px rgba(0,0,0,0.15)",
                                                             border: "2px solid #C0C0C0",
+                                                            overflow: "hidden",
                                                         }}
                                                     >
                                                         <Card.Meta
@@ -339,6 +386,7 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                                         borderRadius: 12,
                                                         boxShadow: "0 6px 20px rgba(0,0,0,0.15)",
                                                         border: "2px solid #CD7F32",
+                                                        overflow: "hidden",
                                                     }}
                                                 >
                                                     <Card.Meta
@@ -417,6 +465,7 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                                         borderRadius: 12,
                                                         boxShadow: "0 4px 16px rgba(0,0,0,0.1)",
                                                         border: "1px solid #8B4513",
+                                                        overflow: "hidden",
                                                     }}
                                                 >
                                                     <Card.Meta

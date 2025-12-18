@@ -18,7 +18,37 @@ export const fetchAllAwardAsync = createAsyncThunk<IAward[], { type: any; eventI
     "awards/fetchAllAwardAsync",
     async ({ type, eventId }, thunkApi) => {
         try {
-            const data = await getListAwardClient(String(type), String(eventId));
+            const reqType = String(type);
+            // If requesting PHOTO, also fetch PHOTO_ALBUM and merge by award name
+            if (reqType === "PHOTO") {
+                const [photoAwards, albumAwards] = await Promise.all([
+                    getListAwardClient("PHOTO", String(eventId)),
+                    getListAwardClient("PHOTO_ALBUM", String(eventId)),
+                ]);
+
+                const mergedMap = new Map<string, IAward>();
+
+                // Add photo awards first
+                for (const a of photoAwards || []) {
+                    mergedMap.set(a.name || "", { ...a, submissions: a.submissions ? [...a.submissions] : [] });
+                }
+
+                // Merge album awards into existing by name, or add new
+                for (const a of albumAwards || []) {
+                    const key = a.name || "";
+                    if (mergedMap.has(key)) {
+                        const existing = mergedMap.get(key)!;
+                        existing.submissions = [...(existing.submissions || []), ...(a.submissions || [])];
+                        mergedMap.set(key, existing);
+                    } else {
+                        mergedMap.set(key, { ...a, submissions: a.submissions ? [...a.submissions] : [] });
+                    }
+                }
+
+                return Array.from(mergedMap.values());
+            }
+
+            const data = await getListAwardClient(reqType, String(eventId));
             return data;
         } catch (err: any) {
             return thunkApi.rejectWithValue({ error: err.data });
