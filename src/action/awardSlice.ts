@@ -45,10 +45,29 @@ export const fetchAllAwardAsync = createAsyncThunk<IAward[], { type: any; eventI
                     }
                 }
 
-                return Array.from(mergedMap.values());
+                const merged = Array.from(mergedMap.values());
+                // sort by numeric rank (missing or non-numeric ranks move to the end)
+                merged.sort((x, y) => {
+                    const rx = x?.rank == null ? Number.POSITIVE_INFINITY : Number(x.rank as any);
+                    const ry = y?.rank == null ? Number.POSITIVE_INFINITY : Number(y.rank as any);
+                    const nx = Number.isNaN(rx) ? Number.POSITIVE_INFINITY : rx;
+                    const ny = Number.isNaN(ry) ? Number.POSITIVE_INFINITY : ry;
+                    return nx - ny;
+                });
+                return merged;
             }
 
             const data = await getListAwardClient(reqType, String(eventId));
+            // ensure results are sorted by rank as well
+            if (Array.isArray(data)) {
+                data.sort((x, y) => {
+                    const rx = x?.rank == null ? Number.POSITIVE_INFINITY : Number(x.rank as any);
+                    const ry = y?.rank == null ? Number.POSITIVE_INFINITY : Number(y.rank as any);
+                    const nx = Number.isNaN(rx) ? Number.POSITIVE_INFINITY : rx;
+                    const ny = Number.isNaN(ry) ? Number.POSITIVE_INFINITY : ry;
+                    return nx - ny;
+                });
+            }
             return data;
         } catch (err: any) {
             return thunkApi.rejectWithValue({ error: err.data });
