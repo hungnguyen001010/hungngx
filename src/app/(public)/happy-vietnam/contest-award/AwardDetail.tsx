@@ -22,6 +22,29 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
 
     const [segment, setSegment] = useState("PHOTO");
 
+    // Return label styles (gradient background, text color, icon color) based on award rank or index
+    const getLabelStyle = (award?: any, idx?: number) => {
+        const rank = award && award.rank != null ? Number(award.rank) : NaN;
+
+        const presets: Record<string, any> = {
+            1: { bg: "linear-gradient(90deg, #FFD700 60%, #FFFACD 100%)", color: "#595959", icon: "#595959" }, // gold
+            2: { bg: "linear-gradient(90deg, #C0C0C0 60%, #F5F5F5 100%)", color: "#444", icon: "#444" }, // silver
+            3: { bg: "linear-gradient(90deg, #CD7F32 60%, #F5E6D4 100%)", color: "#5a3b20", icon: "#5a3b20" }, // bronze
+        };
+
+        const others = [
+            { bg: "linear-gradient(90deg,#1E90FF 30%, #F3E7D9 100%)", color: "#3a240f", icon: "#3a240f" },
+            { bg: "linear-gradient(90deg,#3CB371 60%, #E6F7EF 100%)", color: "#0b5a3b", icon: "#0b5a3b" },
+            { bg: "linear-gradient(90deg,#6A5ACD 60%, #EFEAFF 100%)", color: "#2f2366", icon: "#2f2366" },
+            { bg: "linear-gradient(90deg,#1E90FF 60%, #E6F2FF 100%)", color: "#083a66", icon: "#083a66" },
+            { bg: "linear-gradient(90deg,#FF69B4 60%, #FFEAF6 100%)", color: "#5a1f44", icon: "#5a1f44" },
+        ];
+
+        if (!Number.isNaN(rank) && presets[String(rank)]) return presets[String(rank)];
+        const i = typeof idx === "number" ? Math.abs(idx) % others.length : 0;
+        return others[i];
+    };
+
     // Filter mock data by segment type
     //const awards = awardMockData.filter(award => award.type === segment);
 
@@ -39,6 +62,15 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
 
     return (
         <div style={{ maxWidth: 1200, margin: "0 auto", padding: "32px 16px" }}>
+            <style>{`
+                .award-grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; }
+                @media (max-width: 768px) {
+                    .award-grid-5 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+                    /* On mobile, move the winner column to the top of the row */
+                    .winner-col { order: -1; }
+                    .second-col-left, .second-col-right { order: 0; }
+                }
+            `}</style>
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", marginBottom: 32 }}>
                 <Segmented
                     options={segmentOptions}
@@ -58,7 +90,7 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                 <Row gutter={[24, 24]} justify="center" align="bottom">
                                     {/* Giải nhì trái */}
                                     {awards[1] && awards[1].submissions?.[0] && (
-                                        <Col xs={24} sm={12} md={8} lg={7}>
+                                        <Col className="second-col-left" xs={24} sm={12} md={8} lg={7}>
                                             <div style={{ textAlign: "center" }}>
                                                 <div style={{ position: "relative" }}>
                                                     {/* Runner-up label (left) */}
@@ -68,8 +100,8 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                                             top: 12,
                                                             left: 12,
                                                             zIndex: 3,
-                                                            background: "linear-gradient(90deg, #C0C0C0 60%, #F5F5F5 100%)",
-                                                            color: "#444",
+                                                            background: getLabelStyle(awards[1], 1).bg,
+                                                            color: getLabelStyle(awards[1], 1).color,
                                                             padding: "6px 12px",
                                                             borderRadius: 10,
                                                             fontWeight: "bold",
@@ -80,7 +112,7 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                                             fontSize: 13,
                                                         }}
                                                     >
-                                                        <TrophyOutlined style={{ color: "#444", fontSize: 16 }} />
+                                                        <TrophyOutlined style={{ color: getLabelStyle(awards[1], 1).icon, fontSize: 16 }} />
                                                         Giải nhì
                                                     </div>
                                                     {awards[1].submissions[0].type === "PHOTO_ALBUM" &&
@@ -147,7 +179,7 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
 
                                     {/* Giải nhất ở giữa */}
                                     {awards[0] && (
-                                        <Col xs={24} sm={12} md={12} lg={10}>
+                                        <Col className="winner-col" xs={24} sm={12} md={12} lg={10}>
                                             <div style={{ textAlign: "center" }}>
                                                 {awards[0].submissions?.slice(0, 1).map((submission, idx) => (
                                                     <div key={submission.submissionId || idx} style={{ position: "relative" }}>
@@ -157,8 +189,8 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                                                 top: 12,
                                                                 left: 12,
                                                                 zIndex: 2,
-                                                                background: "linear-gradient(90deg, #FFD700 60%, #FFFACD 100%)",
-                                                                color: "#595959",
+                                                                background: getLabelStyle(awards[0], 0).bg,
+                                                                color: getLabelStyle(awards[0], 0).color,
                                                                 padding: "8px 16px",
                                                                 borderRadius: 12,
                                                                 fontWeight: "bold",
@@ -168,7 +200,7 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                                                 gap: 8,
                                                             }}
                                                         >
-                                                            <CrownOutlined style={{ color: "#595959", fontSize: 20 }} />
+                                                            <CrownOutlined style={{ color: getLabelStyle(awards[0], 0).icon, fontSize: 20 }} />
                                                             WINNER
                                                         </div>
                                                         {submission.type === "PHOTO_ALBUM" && submission.data?.resources?.length > 1 && (
@@ -234,7 +266,7 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
 
                                     {/* Giải nhì phải */}
                                     {awards[1] && awards[1].submissions?.[1] && (
-                                        <Col xs={24} sm={12} md={8} lg={7}>
+                                        <Col className="second-col-right" xs={24} sm={12} md={8} lg={7}>
                                             <div style={{ textAlign: "center" }}>
                                                 <div style={{ position: "relative" }}>
                                                     {/* Runner-up label (right) */}
@@ -244,8 +276,8 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                                             top: 12,
                                                             left: 12,
                                                             zIndex: 3,
-                                                            background: "linear-gradient(90deg, #C0C0C0 60%, #F5F5F5 100%)",
-                                                            color: "#444",
+                                                            background: getLabelStyle(awards[1], 1).bg,
+                                                            color: getLabelStyle(awards[1], 1).color,
                                                             padding: "6px 12px",
                                                             borderRadius: 10,
                                                             fontWeight: "bold",
@@ -256,7 +288,7 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                                             fontSize: 13,
                                                         }}
                                                     >
-                                                        <TrophyOutlined style={{ color: "#444", fontSize: 16 }} />
+                                                        <TrophyOutlined style={{ color: getLabelStyle(awards[1], 1).icon, fontSize: 16 }} />
                                                         Giải nhì
                                                     </div>
                                                     {awards[1].submissions[1].type === "PHOTO_ALBUM" &&
@@ -326,28 +358,33 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
 
                         {/* Hàng thứ 2: 3 giải ba */}
                         {awards[2] && (
-                            <div className="flex justify-center items-center flex-col" style={{ marginBottom: 48 }}>
-                                <h3
-                                    style={{
-                                        fontSize: 24,
-                                        fontWeight: 600,
-                                        marginBottom: 24,
-                                        color: "#CD7F32",
-                                        textAlign: "center",
-                                        display: "flex",
-                                        alignItems: "center",
-                                        justifyContent: "center",
-                                        gap: 12,
-                                    }}
-                                >
-                                    <TrophyOutlined style={{ color: "#CD7F32", fontSize: 28 }} />
-                                    {awards[2].name}
-                                    <Badge count={awards[2].submissions?.length || 0} style={{ background: "#CD7F32" }} />
-                                </h3>
+                            <div style={{ marginBottom: 48 }}>
                                 <Row gutter={[24, 24]} justify="center">
                                     {awards[2].submissions?.slice(0, 3).map((submission, idx) => (
                                         <Col key={submission.submissionId || idx} xs={24} sm={12} md={8} lg={8}>
                                             <div style={{ position: "relative" }}>
+                                                {/* Award label for third place on each card */}
+                                                <div
+                                                    style={{
+                                                        position: "absolute",
+                                                        top: 12,
+                                                        left: 12,
+                                                        zIndex: 3,
+                                                        background: getLabelStyle(awards[2], 2).bg,
+                                                        color: getLabelStyle(awards[2], 2).color,
+                                                        padding: "6px 12px",
+                                                        borderRadius: 10,
+                                                        fontWeight: "bold",
+                                                        boxShadow: "0 4px 12px rgba(0,0,0,0.12)",
+                                                        display: "flex",
+                                                        alignItems: "center",
+                                                        gap: 8,
+                                                        fontSize: 13,
+                                                    }}
+                                                >
+                                                    <TrophyOutlined style={{ color: getLabelStyle(awards[2], 2).icon, fontSize: 16 }} />
+                                                    {awards[2].name}
+                                                </div>
                                                 {submission.type === "PHOTO_ALBUM" && submission.data?.resources?.length > 1 && (
                                                     <div
                                                         style={{
@@ -404,92 +441,190 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                         {/* Render any remaining awards (encouragement, special, popular, style, etc.) as blocks */}
                         {awards.slice(3).map((award, awardIndex) => (
                             <div key={award.name || awardIndex} style={{ marginBottom: 48 }}>
-                                <h3
-                                    style={{
-                                        fontSize: 20,
-                                        fontWeight: 600,
-                                        marginBottom: 24,
-                                        color: "#8B4513",
-                                        textAlign: "center",
-                                        display: "flex",
-                                        alignItems: "center",
-                                        justifyContent: "center",
-                                        gap: 12,
-                                    }}
-                                >
-                                    <TrophyOutlined style={{ color: "#8B4513", fontSize: 24 }} />
-                                    {award.name}
-                                    <Badge count={award.submissions?.length || 0} style={{ background: "#8B4513" }} />
-                                </h3>
-
-                                <Row gutter={[20, 20]}>
-                                    {award.submissions?.map((submission, idx) => (
-                                        <Col key={submission.submissionId || idx} xs={24} sm={12} md={6} lg={6}>
-                                            <div style={{ position: "relative" }}>
-                                                {submission.type === "PHOTO_ALBUM" && submission.data?.resources?.length > 1 && (
+                                {/* Special layout for the 4th award (awardIndex === 0 in slice(3)) => 5 per row */}
+                                {awardIndex === 0 ? (
+                                    <div className="award-grid-5">
+                                        {award.submissions?.map((submission, idx) => (
+                                            <div key={submission.submissionId || idx} style={{ boxSizing: "border-box", width: "100%" }}>
+                                                <div style={{ position: "relative" }}>
+                                                    {/* Award label for this award on each card */}
                                                     <div
                                                         style={{
                                                             position: "absolute",
-                                                            top: 8,
-                                                            right: 8,
-                                                            zIndex: 2,
-                                                            background: "rgba(0,0,0,0.7)",
-                                                            color: "#fff",
-                                                            padding: "4px 8px",
-                                                            borderRadius: "50px",
-                                                            fontSize: 11,
+                                                            top: 12,
+                                                            left: 12,
+                                                            zIndex: 3,
+                                                            background: getLabelStyle(award, awardIndex).bg,
+                                                            color: getLabelStyle(award, awardIndex).color,
+                                                            padding: "6px 12px",
+                                                            borderRadius: 10,
                                                             fontWeight: "bold",
+                                                            boxShadow: "0 4px 12px rgba(0,0,0,0.12)",
+                                                            display: "flex",
+                                                            alignItems: "center",
+                                                            gap: 8,
+                                                            fontSize: 12,
                                                         }}
                                                     >
-                                                        + {submission.data?.resources?.length}
+                                                        <TrophyOutlined style={{ color: getLabelStyle(award, awardIndex).icon, fontSize: 14 }} />
+                                                        {award.name}
                                                     </div>
-                                                )}
-
-                                                <Card
-                                                    hoverable
-                                                    cover={
-                                                        <img
-                                                            src={getS3URL(submission?.data?.resources?.[0]?.thumpId)}
-                                                            alt={submission.title}
+                                                    {submission.type === "PHOTO_ALBUM" && submission.data?.resources?.length > 1 && (
+                                                        <div
                                                             style={{
-                                                                height: 180,
-                                                                objectFit: "cover",
-                                                                borderRadius: 8,
+                                                                position: "absolute",
+                                                                top: 8,
+                                                                right: 8,
+                                                                zIndex: 2,
+                                                                background: "rgba(0,0,0,0.7)",
+                                                                color: "#fff",
+                                                                padding: "4px 8px",
+                                                                borderRadius: "50px",
+                                                                fontSize: 11,
+                                                                fontWeight: "bold",
                                                             }}
-                                                        />
-                                                    }
-                                                    onClick={() => {
-                                                        dispatch(setPopupSubmission({ open: true, submission: submission, enablePhotoNavigation: false }));
-                                                    }}
-                                                    style={{
-                                                        borderRadius: 12,
-                                                        boxShadow: "0 4px 16px rgba(0,0,0,0.1)",
-                                                        border: "1px solid #8B4513",
-                                                        overflow: "hidden",
-                                                    }}
-                                                >
-                                                    <Card.Meta
-                                                        title={
-                                                            <span
+                                                        >
+                                                            + {submission.data?.resources?.length}
+                                                        </div>
+                                                    )}
+
+                                                    <Card
+                                                        hoverable
+                                                        cover={
+                                                            <img
+                                                                src={getS3URL(submission?.data?.resources?.[0]?.thumpId)}
+                                                                alt={submission.title}
                                                                 style={{
-                                                                    fontSize: 14,
-                                                                    fontWeight: 600,
-                                                                    display: "block",
-                                                                    overflow: "hidden",
-                                                                    textOverflow: "ellipsis",
-                                                                    whiteSpace: "nowrap",
+                                                                    height: 180,
+                                                                    objectFit: "cover",
+                                                                    borderRadius: 8,
                                                                 }}
-                                                            >
-                                                                {submission.title}
-                                                            </span>
+                                                            />
                                                         }
-                                                        description={<span style={{ fontSize: 12, color: "#666" }}>{submission.author?.displayName}</span>}
-                                                    />
-                                                </Card>
+                                                        onClick={() => {
+                                                            dispatch(setPopupSubmission({ open: true, submission: submission, enablePhotoNavigation: false }));
+                                                        }}
+                                                        style={{
+                                                            borderRadius: 12,
+                                                            boxShadow: "0 4px 16px rgba(0,0,0,0.1)",
+                                                            border: "1px solid #8B4513",
+                                                            overflow: "hidden",
+                                                        }}
+                                                    >
+                                                        <Card.Meta
+                                                            title={
+                                                                <span
+                                                                    style={{
+                                                                        fontSize: 14,
+                                                                        fontWeight: 600,
+                                                                        display: "block",
+                                                                        overflow: "hidden",
+                                                                        textOverflow: "ellipsis",
+                                                                        whiteSpace: "nowrap",
+                                                                    }}
+                                                                >
+                                                                    {submission.title}
+                                                                </span>
+                                                            }
+                                                            description={<span style={{ fontSize: 12, color: "#666" }}>{submission.author?.displayName}</span>}
+                                                        />
+                                                    </Card>
+                                                </div>
                                             </div>
-                                        </Col>
-                                    ))}
-                                </Row>
+                                        ))}
+                                    </div>
+                                ) : (
+                                    <Row gutter={[20, 20]} justify={awardIndex === 1 ? "center" : "start"}>
+                                        {award.submissions?.map((submission, idx) => (
+                                            <Col key={submission.submissionId || idx} xs={24} sm={12} md={6} lg={6}>
+                                                <div style={{ position: "relative" }}>
+                                                    {/* Award label for this award on each card */}
+                                                    <div
+                                                        style={{
+                                                            position: "absolute",
+                                                            top: 12,
+                                                            left: 12,
+                                                            zIndex: 3,
+                                                            background: getLabelStyle(award, awardIndex).bg,
+                                                            color: getLabelStyle(award, awardIndex).color,
+                                                            padding: "6px 12px",
+                                                            borderRadius: 10,
+                                                            fontWeight: "bold",
+                                                            boxShadow: "0 4px 12px rgba(0,0,0,0.12)",
+                                                            display: "flex",
+                                                            alignItems: "center",
+                                                            gap: 8,
+                                                            fontSize: 12,
+                                                        }}
+                                                    >
+                                                        <TrophyOutlined style={{ color: getLabelStyle(award, awardIndex).icon, fontSize: 14 }} />
+                                                        {award.name}
+                                                    </div>
+                                                    {submission.type === "PHOTO_ALBUM" && submission.data?.resources?.length > 1 && (
+                                                        <div
+                                                            style={{
+                                                                position: "absolute",
+                                                                top: 8,
+                                                                right: 8,
+                                                                zIndex: 2,
+                                                                background: "rgba(0,0,0,0.7)",
+                                                                color: "#fff",
+                                                                padding: "4px 8px",
+                                                                borderRadius: "50px",
+                                                                fontSize: 11,
+                                                                fontWeight: "bold",
+                                                            }}
+                                                        >
+                                                            + {submission.data?.resources?.length}
+                                                        </div>
+                                                    )}
+
+                                                    <Card
+                                                        hoverable
+                                                        cover={
+                                                            <img
+                                                                src={getS3URL(submission?.data?.resources?.[0]?.thumpId)}
+                                                                alt={submission.title}
+                                                                style={{
+                                                                    height: 180,
+                                                                    objectFit: "cover",
+                                                                    borderRadius: 8,
+                                                                }}
+                                                            />
+                                                        }
+                                                        onClick={() => {
+                                                            dispatch(setPopupSubmission({ open: true, submission: submission, enablePhotoNavigation: false }));
+                                                        }}
+                                                        style={{
+                                                            borderRadius: 12,
+                                                            boxShadow: "0 4px 16px rgba(0,0,0,0.1)",
+                                                            border: "1px solid #8B4513",
+                                                            overflow: "hidden",
+                                                        }}
+                                                    >
+                                                        <Card.Meta
+                                                            title={
+                                                                <span
+                                                                    style={{
+                                                                        fontSize: 14,
+                                                                        fontWeight: 600,
+                                                                        display: "block",
+                                                                        overflow: "hidden",
+                                                                        textOverflow: "ellipsis",
+                                                                        whiteSpace: "nowrap",
+                                                                    }}
+                                                                >
+                                                                    {submission.title}
+                                                                </span>
+                                                            }
+                                                            description={<span style={{ fontSize: 12, color: "#666" }}>{submission.author?.displayName}</span>}
+                                                        />
+                                                    </Card>
+                                                </div>
+                                            </Col>
+                                        ))}
+                                    </Row>
+                                )}
                             </div>
                         ))}
                     </div>
