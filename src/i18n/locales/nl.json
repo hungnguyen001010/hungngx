@@ -342,7 +342,10 @@
         "please_wait": "Dit werk wordt momenteel beoordeeld. Kom later nog eens terug.",
         "rejected_message": "Dit werk is afgewezen en kan niet worden bekeken.",
         "beforeStart": "De inzendingsperiode is nog niet geopend. Het organisatiecomité dankt u hartelijk voor uw interesse en nodigt u vriendelijk uit terug te keren wanneer de wedstrijd officieel van start gaat.",
-        "afterEnd": "De inzendingsperiode is afgelopen. Het organisatiecomité dankt u hartelijk voor uw interesse en deelname."
+        "afterEnd": "De inzendingsperiode is afgelopen. Het organisatiecomité dankt u hartelijk voor uw interesse en deelname.",
+        "noAward": "Geen prijsgegevens beschikbaar",
+        "award": "Prijs",
+        "collection": "Collectie"
     },
     "thaonk": {
         "comment": "Reactie",

@@ -61,11 +61,16 @@ export default function HeaderHPVN() {
             label: <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={"/contest-guide"} target="_router" title={t("hpvn.guide")} />,
             className: "px-2",
         },
+        {
+            key: "/happy-vietnam/contest-award",
+            label: <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={"/contest-award"} target="_router" title={t("hpvn.award")} />,
+            className: "px-2",
+        },
     ];
 
     return (
         <div className="w-full flex-center mb-5 mt-0">
-            <div className="w-full max-w-[792px] px-4">
+            <div className="w-full max-w-[1792px] px-4">
                 <div
                     className={`${isMobile ? "" : "flex-center"}`}
                     style={{

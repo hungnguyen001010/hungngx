@@ -17,7 +17,7 @@ const ContestEntryDetailPost = () => {
     const [isFullScreen, setIsFullScreen] = useState(false);
     const imageRef = useRef<HTMLDivElement>(null);
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
-    const { submission, open, comments } = useSelector((state: RootState) => state.happy.submissionModel);
+    const { submission, open, comments, enablePhotoNavigation } = useSelector((state: RootState) => state.happy.submissionModel);
     const dispatch = useAppDispatch();
     const { isMobile } = useAuth();
     const videoRef = useRef<HTMLVideoElement>(null);
@@ -131,7 +131,6 @@ const ContestEntryDetailPost = () => {
         <Modal
             title=""
             open={open}
-            onClose={handleClose}
             onCancel={handleClose}
             footer={null}
             closeIcon={false}
@@ -204,7 +203,7 @@ const ContestEntryDetailPost = () => {
                                 />
                                 <Button icon={<FullscreenOutlined />} className="bg-white text-black" shape="circle" onClick={handleFullscreen} />
                             </div>
-                            {(submission?.type === "PHOTO_ALBUM" || (submission?.type === "PHOTO" && authorSubmissions?.length > 1)) && (
+                            {submission?.type === "PHOTO_ALBUM" || (submission?.type === "PHOTO" && enablePhotoNavigation && authorSubmissions?.length > 1) ? (
                                 <>
                                     <Button
                                         icon={<LeftOutlined />}
@@ -219,7 +218,7 @@ const ContestEntryDetailPost = () => {
                                         onClick={handleNextImage}
                                     />
                                 </>
-                            )}
+                            ) : null}
                         </div>
                     </Col>
                     <Col span={isMobile ? 24 : 9} style={{ height: "100%", overflowY: "auto" }} className="px-0 bg-white min-h-screen">

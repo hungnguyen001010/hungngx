@@ -21,18 +21,10 @@ const LatestNews = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
                     <HighlightPhotosSection happyEvent={happyEvent} />
                 </React.Fragment>
             )}
-            {is2025 && (
-                <>
-                    <DiaBanner />
-                    <HappyFest />
-                    <MBBankBanner />
-                </>
-            )}
             <HappyVietNamNews happyEvent={happyEvent}></HappyVietNamNews>
             <PhotoNewHappy happyEvent={happyEvent} />
             <PhotoCollectionHappyVNContest happyEvent={happyEvent}></PhotoCollectionHappyVNContest>
             <PhotoHappyVietNamContest happyEvent={happyEvent}></PhotoHappyVietNamContest>
-            {is2025 && <DiaBanner />}
             <VideoHappyVietNamContest happyEvent={happyEvent}></VideoHappyVietNamContest>
         </React.Fragment>
     );
