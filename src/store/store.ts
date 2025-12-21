@@ -1,29 +1,29 @@
-'use client';
+"use client";
 
-import { configureStore } from '@reduxjs/toolkit';
-import { setupListeners } from '@reduxjs/toolkit/query';
-import { createBrowserHistory } from 'history';
-import { combineReducers } from 'redux';
-import { createReduxHistoryContext } from 'redux-first-history';
-import { TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux';
-import webSettingSlice from '@/action/websettingSlice';
-import eventSlice from '@/action/eventSlice';
-import eventHeroSlice from '@/action/eventHeroSlice';
-import userSlice from '@/action/userSlice';
-import relationAuthorSlice from '@/action/relationAuthorSlice';
-import eventAuthorSlice from '@/action/eventAuthorSlice';
-import postAuthorSlice from '@/action/postAuthorSlice';
-import categorySlice from '@/action/categorySlice';
-import postSlice from '@/action/postSlice';
-import eventDetailSlice from '@/action/eventDetailSlice';
-import happySlice from '@/action/happySlice';
-import popupModalSlice from '@/action/popupModalSlice';
-import commentSlice from '@/action/commentSlice';
-import bookmarkSlice from '@/action/bookmarkSlice';
-import docViewerSlice from '@/action/docViewerSlice';
+import { configureStore } from "@reduxjs/toolkit";
+import { setupListeners } from "@reduxjs/toolkit/query";
+import { combineReducers } from "redux";
+import { TypedUseSelectorHook, useDispatch, useSelector } from "react-redux";
+import webSettingSlice from "@/action/websettingSlice";
+import eventSlice from "@/action/eventSlice";
+import eventHeroSlice from "@/action/eventHeroSlice";
+import userSlice from "@/action/userSlice";
+import relationAuthorSlice from "@/action/relationAuthorSlice";
+import eventAuthorSlice from "@/action/eventAuthorSlice";
+import postAuthorSlice from "@/action/postAuthorSlice";
+import categorySlice from "@/action/categorySlice";
+import postSlice from "@/action/postSlice";
+import eventDetailSlice from "@/action/eventDetailSlice";
+import happySlice from "@/action/happySlice";
+import popupModalSlice from "@/action/popupModalSlice";
+import commentSlice from "@/action/commentSlice";
+import bookmarkSlice from "@/action/bookmarkSlice";
+import docViewerSlice from "@/action/docViewerSlice";
+import figureSlice from "@/action/figureSlice";
+import awardSlice from "@/action/awardSlice";
 
 export const store = configureStore({
-    devTools: process.env.NODE_ENV === 'development',
+    devTools: process.env.NODE_ENV === "development",
     reducer: combineReducers({
         user: userSlice.reducer,
         relation: relationAuthorSlice.reducer,
@@ -40,6 +40,8 @@ export const store = configureStore({
         comment: commentSlice.reducer,
         bookmark: bookmarkSlice.reducer,
         docViewer: docViewerSlice.reducer,
+        figure: figureSlice.reducer,
+        award: awardSlice.reducer,
     }),
 });
 

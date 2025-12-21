@@ -342,7 +342,10 @@
         "please_wait": "Dette arbeidet er for øyeblikket under vurdering. Vennligst kom tilbake senere.",
         "rejected_message": "Dette arbeidet har blitt avslått og er ikke tilgjengelig for visning.",
         "beforeStart": "Innsendingsperioden har ennå ikke åpnet. Arrangørkomiteen takker deg oppriktig for din interesse og inviterer deg til å komme tilbake når konkurransen offisielt starter.",
-        "afterEnd": "Innsendingsperioden er avsluttet. Arrangørkomiteen takker deg oppriktig for din interesse og deltakelse."
+        "afterEnd": "Innsendingsperioden er avsluttet. Arrangørkomiteen takker deg oppriktig for din interesse og deltakelse.",
+        "noAward": "Ingen prisdata tilgjengelig",
+        "award": "Pris",
+        "collection": "Samling"
     },
     "thaonk": {
         "comment": "Kommentar",

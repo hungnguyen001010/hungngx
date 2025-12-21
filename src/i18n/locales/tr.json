@@ -342,7 +342,10 @@
         "please_wait": "Bu çalışma şu anda incelenmektedir. Lütfen daha sonra tekrar kontrol edin.",
         "rejected_message": "Bu çalışma reddedildi ve görüntülenemiyor.",
         "beforeStart": "Başvuru dönemi henüz açılmadı. Düzenleme Komitesi ilginiz için içtenlikle teşekkür eder ve yarışma resmi olarak başladığında tekrar gelmenizi rica eder.",
-        "afterEnd": "Başvuru dönemi sona erdi. Düzenleme Komitesi ilginiz ve katılımınız için içtenlikle teşekkür eder."
+        "afterEnd": "Başvuru dönemi sona erdi. Düzenleme Komitesi ilginiz ve katılımınız için içtenlikle teşekkür eder.",
+        "noAward": "Ödül verisi mevcut değil",
+        "award": "Ödül",
+        "collection": "Koleksiyon"
     },
     "thaonk": {
         "comment": "Yorum",

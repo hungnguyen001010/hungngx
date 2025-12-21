@@ -1,4 +1,5 @@
 import {
+    GetAllFigureResponse,
     GetAuthorResponse,
     GetListAuthorResponse,
     GetListTopDestinationResponse,
@@ -29,7 +30,7 @@ export const getAuthorByUsername = async (username: string) => {
     const data = await getApiRequest<GetAuthorResponse>(`/user/author/${username}`, {
         vLang: lang,
         next: {
-            revalidate: DEFAULT_REVALIDATE
+            revalidate: DEFAULT_REVALIDATE,
         },
     });
 
@@ -95,4 +96,15 @@ export const getAuthorAllSitemap = async (accountType: number) => {
         };
     }
     return data.data;
+};
+
+export const getAllFigure = async () => {
+    const lang = await getLang();
+
+    const data = await getApiRequest<GetAllFigureResponse>(`/account/figure/list`, { vLang: lang });
+
+    if (!data || data.error != 0 || !data.data || !data.data || !data.data.figures) {
+        return [];
+    }
+    return data.data.figures;
 };
