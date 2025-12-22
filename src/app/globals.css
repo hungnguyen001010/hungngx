@@ -4,12 +4,12 @@
 
 body,
 html {
-    font-family: 'Inter', sans-serif;
+    font-family: "Inter", sans-serif;
 }
 
 :root {
-  --font-inter: 'Inter', sans-serif;
-  --font-merriweather: 'Merriweather';
+    --font-inter: "Inter", sans-serif;
+    --font-merriweather: "Merriweather";
 }
 
 /* Apply Merriweather font to titles */
@@ -19,7 +19,7 @@ h3,
 h4,
 h5,
 h6 {
-    font-family: 'Merriweather', serif;
+    font-family: "Merriweather", serif;
 }
 
 /* Apply Merriweather font to Ant Design Typography.Title */
@@ -29,7 +29,7 @@ h6 {
 .ant-typography h4,
 .ant-typography h5,
 .ant-typography h6 {
-    font-family: 'Merriweather', serif;
+    font-family: "Merriweather", serif;
 }
 
 @layer utilities {
@@ -303,7 +303,6 @@ h6 {
     letter-spacing: 0px;
 }
 
-
 .font-inter-body-2-trong {
     font-family: var(--font-inter);
     font-size: 14px;
@@ -487,7 +486,7 @@ h6 {
     color: #111827;
 }
 
-.font-merr-body>p {
+.font-merr-body > p {
     font-family: var(--font-merriweather);
     font-size: 18px;
     font-weight: 300;
@@ -501,7 +500,7 @@ h6 {
 }
 
 .ctext {
-    color: #808080;
+    color: #666666;
 }
 
 .cp-hover {
@@ -685,7 +684,7 @@ h6 {
     text-align: left;
     text-underline-position: from-font;
     text-decoration-skip-ink: none;
-    color: #808080;
+    color: #666666;
 }
 
 .menu-active {
@@ -788,6 +787,10 @@ h6 {
     /* Chiều cao cố định */
     object-fit: contain;
     /* Giữ tỷ lệ ảnh */
+}
+
+.marquee-content:hover {
+    animation-play-state: paused;
 }
 
 @keyframes scroll {
@@ -951,45 +954,46 @@ h6 {
 }
 
 .v-link-title-new {
-    color: #1E1E1E;
+    color: #1e1e1e;
 }
 
 .v-link-title-new:hover {
-    color: #1E3A8A !important;
+    color: #1e3a8a !important;
 }
 
 .v-link-title-new:not(:disabled):not(.v-link-title-new-disabled):active {
-    color: #1E3A8A !important;
+    color: #1e3a8a !important;
 }
 
 .v-link-title-new a:hover {
-    color: #1E3A8A !important;
+    color: #1e3a8a !important;
 }
 
 .v-link-title-active {
-    color: #1E3A8A;
+    color: #1e3a8a;
 }
 
 .v-link-title-active:hover {
-    color: #1E3A8A !important;
+    color: #1e3a8a !important;
 }
 
 .v-link-title-active:not(:disabled):not(.v-link-title-active-disabled):active {
-    color: #1E3A8A !important;
+    color: #1e3a8a !important;
 }
 
 .v-link-title-active a:hover {
-    color: #1E3A8A !important;
+    color: #1e3a8a !important;
 }
 
 .v-card .ant-card-cover img:hover {
     --tw-scale-x: 1.05;
     --tw-scale-y: 1.05;
-    transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+    transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y))
+        scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
 
 .v-card .ant-card-cover img {
-    transition-duration: .7s;
+    transition-duration: 0.7s;
 }
 
 .v-card .ant-card-hoverable {
@@ -1040,11 +1044,12 @@ h6 {
 .v-img:hover {
     --tw-scale-x: 1.05;
     --tw-scale-y: 1.05;
-    transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+    transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y))
+        scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
 
 .v-img {
-    transition-duration: .7s;
+    transition-duration: 0.7s;
 }
 
 .v-page {
@@ -1069,7 +1074,7 @@ h6 {
     width: 100% !important;
 }
 
-.v-upload-mutil>.ant-upload-list-text {
+.v-upload-mutil > .ant-upload-list-text {
     margin-top: -36px;
 }
 

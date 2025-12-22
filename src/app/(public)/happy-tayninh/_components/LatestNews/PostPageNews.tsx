@@ -125,7 +125,7 @@ const PostPage = ({ submission, contentClassName, mySub = false }: Props) => {
                                 <Text className="font-bold">{submission?.author?.displayName}</Text>
                                 <Tooltip title={getFullDate(submission?.tsPublished)}>
                                     <p
-                                        className="font-normal text-[#808080]"
+                                        className="font-normal text-[#666666]"
                                         suppressHydrationWarning
                                         style={{
                                             width: "fit-content",

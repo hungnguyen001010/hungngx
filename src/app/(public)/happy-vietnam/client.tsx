@@ -2,22 +2,21 @@
 
 import React, { useEffect, useState } from "react";
 import LatestNews from "./_components/LatestNews";
-import { Tabs, TabsProps } from "antd";
+import { Tabs } from "antd";
 import { IHpvnEvent } from "@/models/hpvn";
 
 const ClientCommopment = ({ hpvnEvents }: { hpvnEvents: IHpvnEvent[] }) => {
     const [activeKey, setActiveKey] = useState(hpvnEvents?.[0]?.slug || "happy-2025");
 
     useEffect(() => {
-        if (typeof window === "undefined") {
-            return;
-        }
+        if (typeof window === "undefined") return;
 
         const handleHashChange = () => {
-            setActiveKey(window.location.hash?.split("#")[1]);
+            const hash = window.location.hash?.replace("#", "");
+            if (hash) setActiveKey(hash);
         };
 
-        handleHashChange(); // lấy lần đầu khi component mount
+        handleHashChange(); // Lấy hash ban đầu
         window.addEventListener("hashchange", handleHashChange);
 
         return () => {
@@ -25,30 +24,26 @@ const ClientCommopment = ({ hpvnEvents }: { hpvnEvents: IHpvnEvent[] }) => {
         };
     }, []);
 
-    const changeHash = (newHash: string) => {
-        window.location.hash = newHash;
-    };
+    const items = hpvnEvents.map(event => ({
+        key: event.slug,
+        label: <div className="custom-tab">{event.name}</div>,
+        children: <LatestNews happyEvent={event} />,
+    }));
+
     return (
         <div className="w-full flex-center">
             <div className="w-full">
                 <div className="custom-tabs">
                     <Tabs
                         className="menu-happy"
-                        key={activeKey}
-                        defaultActiveKey={activeKey}
+                        activeKey={activeKey}
+                        items={items}
                         onChange={key => {
-                            changeHash(key);
+                            setActiveKey(key);
+                            window.location.hash = key;
                         }}
                         tabBarStyle={{ borderBottom: "none" }}
-                    >
-                        {hpvnEvents.map((hpvnEvent, idx) => {
-                            return (
-                                <Tabs.TabPane key={hpvnEvent.slug} tab={<div className="custom-tab">{hpvnEvent.name}</div>}>
-                                    <LatestNews happyEvent={hpvnEvent} />
-                                </Tabs.TabPane>
-                            );
-                        })}
-                    </Tabs>
+                    />
                 </div>
             </div>
         </div>

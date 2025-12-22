@@ -17,6 +17,7 @@ import { getTagBySlug } from "@/modules/tags/get-tag";
 import NewsSectionHome from "@/layouts/original/components/NewsSectionHome";
 import { getCategoryBySlug } from "@/modules/categories/get-category";
 import { IPageSidebarSetting } from "@/models/websetting";
+import { BannerFooter } from "./happy-vietnam/_components/LatestNews/Funding";
 
 export async function NewsSectionTag({ slug, id, limit }: { slug: string; id?: string; child?: number; limit?: number }) {
     let postTag = null;
@@ -151,21 +152,6 @@ export const VietnamStoreIframe = () => {
                 title="Vietnam Store"
                 loading="lazy"
                 className="w-full border-none h-[850px] md:h-[1350px] lg:h-[900px]"
-            />
-        </div>
-    );
-};
-
-export const VideoLive = () => {
-    return (
-        <div className="w-full session-width mb-5">
-            <h2 className="font-merr-title color-title text-center mx-6">Khai Mạc Lễ Hội Pháo Hoa Quốc Tế Đà Nẵng 2025, DIFF 2025, Đà Nẵng – Kỷ Nguyên Mới</h2>
-            <iframe
-                src="https://www.youtube.com/embed/5dIZj6izVho?si=wY77PEZWgTNIWOK8"
-                title=" Khai Mạc Lễ Hội Pháo Hoa Quốc Tế Đà Nẵng 2025, DIFF 2025, Đà Nẵng – Kỷ Nguyên Mới "
-                loading="lazy"
-                className="w-full border-none h-[450px] md:h-[600px]"
-                allowFullScreen
             />
         </div>
     );

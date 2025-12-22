@@ -57,13 +57,13 @@ export const API_VERSION = process.env.NEXT_PUBLIC_API_PREFIX_VERSION || "api";
 
 export const NEXT_PUBLIC_API_LOGIN = process.env.NEXT_PUBLIC_API_LOGIN || "https://api.vietnam.vn";
 
-export const NEXT_PUBLIC_S3_URL = process.env.NEXT_PUBLIC_S3_URL || "https://www.vietnam.vn/vietnam";
+export const NEXT_PUBLIC_S3_URL = process.env.NEXT_PUBLIC_S3_URL || "https://vstatic.vietnam.vn/vietnam";
 
 export const NEXT_PUBLIC_S3_HAPPY_URL = process.env.NEXT_PUBLIC_S3_HAPPY_URL || NEXT_PUBLIC_S3_URL;
 
 export const NEXT_PUBLIC_S3_BUCKET = process.env.NEXT_PUBLIC_S3_BUCKET || "vietnam";
 
-export const NEXT_PUBLIC_VPHOTO_URL = process.env.NEXT_PUBLIC_VPHOTO_URL || "";
+export const NEXT_PUBLIC_VPHOTO_URL = process.env.NEXT_PUBLIC_VPHOTO_URL || "https://vphoto.vietnam.vn";
 
 export const NEXT_PUBLIC_CDN_STATIC = process.env.NEXT_PUBLIC_CDN_STATIC || "";
 
@@ -99,6 +99,10 @@ export const MAP_WEB_DOMAIN = {
     TAYNINH: {
         domain: NEXT_PUBLIC_DOMAIN_HAPPY,
         path: "/happy-tayninh",
+    },
+    FEST: {
+        domain: NEXT_PUBLIC_DOMAIN_HAPPY,
+        path: "",
     },
     FOREIGN: {
         domain: PUBLIC_DOMAIN_FOREIGN,

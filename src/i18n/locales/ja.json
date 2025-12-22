@@ -428,6 +428,11 @@
         "last": ""
     },
     "tund": {
+        "destination": {
+            "overview": "概要",
+            "map360": "360°マップを見る",
+            "explore360": "VR360を体験する"
+        },
         "vote_tayninh": "Happy Tây Ninh コンテストの応募作品を探索する",
         "photo_album_tayninh": "Happy Tây Ninh フォトアルバムコンテスト",
         "video_tayninh": "Happy Tây Ninh ビデオコンテスト",
@@ -497,7 +502,8 @@
         "event": "イベント",
         "in_progress": "進行中",
         "upcoming": "近日開催",
-        "has_taken_place": "終了済み"
+        "has_taken_place": "終了済み",
+        "please_comment": "ぜひコメントして、あなたの気持ちをシェアしてください！"
     },
     "new2": {
         "introduce": "Introduce",

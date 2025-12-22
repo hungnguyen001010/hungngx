@@ -427,6 +427,11 @@
         "last": ""
     },
     "tund": {
+        "destination": {
+            "overview": "Översikt",
+            "map360": "Visa 360°-karta",
+            "explore360": "Upplev VR360"
+        },
         "vote_tayninh": "Utforska tävlingsbidragen till Happy Tây Ninh",
         "photo_album_tayninh": "Happy Tây Ninh fotoalbumtävling",
         "video_tayninh": "Happy Tây Ninh videotävling",
@@ -496,7 +501,8 @@
         "event": "Evenemang",
         "in_progress": "Pågår",
         "upcoming": "Kommande",
-        "has_taken_place": "Har ägt rum"
+        "has_taken_place": "Har ägt rum",
+        "please_comment": "Lämna en kommentar för att dela dina känslor!"
     },
     "new2": {
         "introduce": "Introduktion",

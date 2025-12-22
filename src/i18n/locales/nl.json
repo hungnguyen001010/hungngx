@@ -427,6 +427,11 @@
         "last": ""
     },
     "tund": {
+        "destination": {
+            "overview": "Overzicht",
+            "map360": "Bekijk 360° kaart",
+            "explore360": "Ervaar VR360"
+        },
         "vote_tayninh": "Ontdek de inzendingen voor de wedstrijd Happy Tây Ninh",
         "photo_album_tayninh": "Happy Tây Ninh fotoalbumwedstrijd",
         "video_tayninh": "Happy Tây Ninh videowedstrijd",
@@ -496,7 +501,8 @@
         "event": "Evenement",
         "in_progress": "Bezig",
         "upcoming": "Aankomend",
-        "has_taken_place": "Heeft plaatsgevonden"
+        "has_taken_place": "Heeft plaatsgevonden",
+        "please_comment": "Laat een reactie achter om je gevoelens te delen!"
     },
     "new2": {
         "introduce": "Introductie",

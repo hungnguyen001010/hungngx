@@ -428,6 +428,11 @@
         "last": ""
     },
     "tund": {
+        "destination": {
+            "overview": "ទិដ្ឋភាពទូទៅ",
+            "map360": "មើលផែនទី 360°",
+            "explore360": "បទពិសោធន៍ VR360"
+        },
         "vote_tayninh": "ស្វែងយល់អំពីស្នាដៃប្រកួតរបស់ Happy Tây Ninh",
         "photo_album_tayninh": "ការប្រកួតអាល់ប៊ុមរូបថត Happy Tây Ninh",
         "video_tayninh": "ការប្រកួតវីដេអូ Happy Tây Ninh",
@@ -497,7 +502,8 @@
         "event": "ព្រឹត្តិការណ៍",
         "in_progress": "កំពុងបន្ត",
         "upcoming": "នឹងកើតឡើង",
-        "has_taken_place": "បានបញ្ចប់"
+        "has_taken_place": "បានបញ្ចប់",
+        "please_comment": "សូមអធិប្បាយដើម្បីចែករំលែកអារម្មណ៍របស់អ្នក!"
     },
     "new2": {
         "introduce": "Introduce",

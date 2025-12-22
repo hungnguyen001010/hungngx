@@ -427,6 +427,11 @@
         "last": ""
     },
     "tund": {
+        "destination": {
+            "overview": "Gambaran Keseluruhan",
+            "map360": "Lihat Peta 360°",
+            "explore360": "Alami VR360"
+        },
         "vote_tayninh": "Terokai hasil penyertaan pertandingan Happy Tây Ninh",
         "photo_album_tayninh": "Pertandingan album foto Happy Tây Ninh",
         "video_tayninh": "Pertandingan video Happy Tây Ninh",
@@ -496,7 +501,8 @@
         "event": "Acara",
         "in_progress": "Sedang berlangsung",
         "upcoming": "Akan datang",
-        "has_taken_place": "Telah berlangsung"
+        "has_taken_place": "Telah berlangsung",
+        "please_comment": "Sila tinggalkan komen untuk berkongsi perasaan anda!"
     },
     "new2": {
         "introduce": "Pengenalan",

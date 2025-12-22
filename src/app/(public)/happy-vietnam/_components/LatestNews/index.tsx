@@ -8,6 +8,8 @@ import PhotoHappyVietNamContest from "./PhotoHappyVietNamContest";
 import VideoHappyVietNamContest from "./VideoHappyVietNamContest";
 import React, { useEffect } from "react";
 import PhotoNewHappy from "./PhotoNewHappy";
+import HappyFest from "./HappyFest";
+import { BannerFooter, DiaBanner, MBBankBanner, VNVCBanner } from "./Funding";
 
 const LatestNews = ({ happyEvent }: { happyEvent: IHpvnEvent }) => {
     const is2025 = happyEvent.name == "2025";

@@ -80,24 +80,24 @@ const Footer = () => {
                                     <p className="font-semibold" style={{ marginBottom: "2px" }}>
                                         {t("thaonk.res_content")}
                                     </p>
-                                    <p className="font-inter-body-2b text-[#808080] mb-0">{t("thaonk.name_res_content")}</p>
+                                    <p className="font-inter-body-2b text-[#666666] mb-0">{t("thaonk.name_res_content")}</p>
                                 </div>
                                 <div className="">
                                     <p className="finter-cuc-lm mb-0">{t("thaonk.head_office")}</p>
                                     <div className="text-sm mt-2 flex">
                                         <MapPinIcon className="h-6 w-6 mr-2" />
-                                        <span className="font-inter-body-2b text-[#808080]">{t("thaonk.bus_addr")}</span>
+                                        <span className="font-inter-body-2b text-[#666666]">{t("thaonk.bus_addr")}</span>
                                     </div>
                                     <div className="text-sm mt-2 flex items-center">
                                         <PhoneIcon className="h-4 w-4 mr-2" />
-                                        <span className="font-inter-body-2b text-[#808080] flex flex-wrap max-w-[320px]">
+                                        <span className="font-inter-body-2b text-[#666666] flex flex-wrap max-w-[320px]">
                                             <span>(024) 3824 5630 -&nbsp;</span>
                                             <span>Fax: (024) 38250546</span>
                                         </span>
                                     </div>
                                     <div className="text-sm mt-2 flex items-center">
                                         <EnvelopeIcon className="h-4 w-4 mr-2" />
-                                        <span className="font-inter-body-2b text-[#808080]">info@vietnam.vn</span>
+                                        <span className="font-inter-body-2b text-[#666666]">info@vietnam.vn</span>
                                     </div>
                                 </div>
                             </div>
@@ -126,12 +126,12 @@ const Footer = () => {
                                             <li key={id}>
                                                 <a
                                                     key={id}
-                                                    // href={item.linkUrl}
+                                                    href={item.linkUrl}
                                                     onClick={e => {
                                                         e.preventDefault();
                                                         handleClick(item);
                                                     }}
-                                                    className="text-[#808080] text-sm hover:text-blue-600"
+                                                    className="text-[#666666] text-sm hover:text-blue-600"
                                                 >
                                                     {item.label}
                                                 </a>
@@ -147,7 +147,7 @@ const Footer = () => {
                             <h4 className="text-sm font-semibold mb-2">{t("thaonk.support")}</h4>
                             <ul className="flex flex-col gap-[9px]">
                                 <li>
-                                    <a href="tel:+842438245630" target="_blank" className="text-[#808080] text-sm hover:text-blue-600">
+                                    <a href="tel:+842438245630" target="_blank" className="text-[#666666] text-sm hover:text-blue-600">
                                         {t("thaonk.help_center")}
                                     </a>
                                 </li>
@@ -155,7 +155,7 @@ const Footer = () => {
                                     <a
                                         href={getLink(MAP_WEB_DOMAIN.VIETNAM, "/contact-us")}
                                         target="_blank"
-                                        className="text-[#808080] text-sm hover:text-blue-600"
+                                        className="text-[#666666] text-sm hover:text-blue-600"
                                     >
                                         {t("thaonk.send_fb")}
                                     </a>
@@ -174,7 +174,7 @@ const Footer = () => {
                             {isHappy ? t("tund.happy_license") : t("thaonk.bus_license")}
                         </span>
                         <div className={`flex ${isMobile ? "flex-col space-y-4" : "space-x-4"}`}>
-                            <span className="finter-tech text-gray-400">
+                            <span className="finter-tech text-[#666666]">
                                 {t("share.follow")}{" "}
                                 <span className="font-bold font-inter-body-2-trong text-blue-900 cp-hover mr-1" onClick={() => gotoHome()}>
                                     Vietnam.vn
@@ -182,19 +182,34 @@ const Footer = () => {
                                 {t("thaonk.on")}
                             </span>
                             <span className={`flex flex-row gap-3 ${isMobile ? "flex-row" : ""}`}>
-                                <a href="https://www.facebook.com/congthongtinvietnam" target="_blank" rel="noopener noreferrer">
+                                <a
+                                    href="https://www.facebook.com/congthongtinvietnam"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="Facebook Vietnam.vn"
+                                >
                                     <FacebookIcon />
                                 </a>
-                                <a href="https://zalo.me/3420943243086424317" target="_blank" rel="noopener noreferrer">
+                                <a href="https://zalo.me/3420943243086424317" target="_blank" rel="noopener noreferrer" aria-label="Zalo Vietnam.vn">
                                     <ZaloIcon />
                                 </a>
-                                <a href="https://www.instagram.com/vietnam.vn_official?igsh=MTA5cXl5dnl6cDFjMg%3D%3D" target="_blank" rel="noopener noreferrer">
+                                <a
+                                    href="https://www.instagram.com/vietnam.vn_official?igsh=MTA5cXl5dnl6cDFjMg%3D%3D"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="Instagram Vietnam.vn"
+                                >
                                     <InstagramIcon />
                                 </a>
-                                <a href="https://www.tiktok.com/@vietnam.vn_official?_t=8mJJOgXUyNm&_r=1" target="_blank" rel="noopener noreferrer">
+                                <a
+                                    href="https://www.tiktok.com/@vietnam.vn_official?_t=8mJJOgXUyNm&_r=1"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label="TikTok Vietnam.vn"
+                                >
                                     <TiktokIcon />
                                 </a>
-                                <a href="https://www.youtube.com/@ttdnhappyvietnam" target="_blank" rel="noopener noreferrer">
+                                <a href="https://www.youtube.com/@ttdnhappyvietnam" target="_blank" rel="noopener noreferrer" aria-label="Youtube Vietnam.vn">
                                     <YoutubeIcon />
                                 </a>
                             </span>

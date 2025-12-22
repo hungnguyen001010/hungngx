@@ -46,7 +46,7 @@ const CommentActivity = () => {
                             }}
                         >
                             <Tooltip title={getFullDate(comment.tsCreated)}>
-                                <Typography.Text className={comment.status == "REJECT" ? "text-red-400" : "text-gray-400"} suppressHydrationWarning>
+                                <Typography.Text className={comment.status == "REJECT" ? "text-red-400" : "text-[#666666]"} suppressHydrationWarning>
                                     {formatDate(comment.tsCreated)}{" "}
                                     {comment.status == "WAITING"
                                         ? "(" + t("new.wating_approve") + ")"
@@ -58,8 +58,8 @@ const CommentActivity = () => {
 
                             {comment?.parent && (
                                 <div className="flex row ">
-                                    <ArrowTurnDownRightIcon className="w-5 h-5 text-gray-400" />
-                                    <Typography.Text className="text-gray-400">
+                                    <ArrowTurnDownRightIcon className="w-5 h-5 text-[#666666]" />
+                                    <Typography.Text className="text-[#666666]">
                                         {" "}
                                         {t("share.relay")}{" "}
                                         {comment?.parent?.author?.userId == profile.userId ? t("new.is_you") : comment?.parent?.author?.displayName}{" "}

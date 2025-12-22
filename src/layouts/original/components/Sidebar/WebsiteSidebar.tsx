@@ -61,9 +61,9 @@ const WebsiteSidebarItem = ({ isHovered, item }: { isHovered: boolean; item: IMe
                     item?.children &&
                     item.children.length > 0 &&
                     (isNews ? (
-                        <UpOutlined style={{ color: "#808080" }} onClick={() => setIsNews(false)} />
+                        <UpOutlined style={{ color: "#666666" }} onClick={() => setIsNews(false)} />
                     ) : (
-                        <DownOutlined style={{ color: "#808080" }} onClick={() => setIsNews(true)} />
+                        <DownOutlined style={{ color: "#666666" }} onClick={() => setIsNews(true)} />
                     ))}
             </div>
             <div className={`flex flex-col justify-center w-[212px] finter-news text-[#1E1E1E] ${(isHappyVietnam || isNews) && isHovered ? "flex" : "hidden"}`}>
@@ -217,7 +217,7 @@ const WebsiteSidebar = ({ isOpen, onClose, vLang, menu }: { isOpen?: boolean; on
                     }}
                 >
                     <div className="first-group-icon px-6 space-y-6 finter-left">
-                        {isMobile && (
+                        {/* {isMobile && (
                             <React.Fragment>
                                 <a
                                     href=""
@@ -269,10 +269,11 @@ const WebsiteSidebar = ({ isOpen, onClose, vLang, menu }: { isOpen?: boolean; on
                                     )}
                                 </div>
                             </React.Fragment>
-                        )}
+                        )} */}
                         <a
                             href={getLink(MAP_WEB_DOMAIN.VIETNAM, "")}
                             className={`flex-items-center gap-2 text-[#0B0C0D] hover:text-blue-900 ${isHovered ? "w-[244px]" : ""}`}
+                            aria-label={t("new.home")}
                         >
                             <HomeIcon className="h-6 w-6" />
                             <span className={`${isHovered ? "block" : "hidden"}`}>{t("new.home")}</span>
@@ -280,6 +281,7 @@ const WebsiteSidebar = ({ isOpen, onClose, vLang, menu }: { isOpen?: boolean; on
                         <a
                             href={getLink(MAP_WEB_DOMAIN.VIETNAM, "data")}
                             className={`flex-items-center gap-2 text-[#0B0C0D] hover:text-blue-900 ${isHovered ? "w-[244px]" : ""}`}
+                            aria-label={t("tund.data")}
                         >
                             <BookOpenIcon className="h-6 w-6" />
                             <span className={`${isHovered ? "block" : "hidden"}`}>{t("tund.data")}</span>
@@ -302,9 +304,9 @@ const WebsiteSidebar = ({ isOpen, onClose, vLang, menu }: { isOpen?: boolean; on
                                 >
                                     <span onClick={() => useOpen(menu?.domain || MAP_WEB_DOMAIN.CATEGORY, menu?.value)}>{menu?.name}</span>
                                     {isNews ? (
-                                        <UpOutlined style={{ color: "#808080" }} onClick={() => setIsNews(false)} />
+                                        <UpOutlined style={{ color: "#666666" }} onClick={() => setIsNews(false)} />
                                     ) : (
-                                        <DownOutlined style={{ color: "#808080" }} onClick={() => setIsNews(true)} />
+                                        <DownOutlined style={{ color: "#666666" }} onClick={() => setIsNews(true)} />
                                     )}
                                 </div>
                             </div>
@@ -322,6 +324,7 @@ const WebsiteSidebar = ({ isOpen, onClose, vLang, menu }: { isOpen?: boolean; on
                             href="tel:+842438245630"
                             target="_blank"
                             className={`px-6 flex-items-center gap-2 text-[#0B0C0D] hover:text-blue-900 ${isHovered ? "w-[240px]" : ""}`}
+                            aria-label={t("tund.help")}
                         >
                             <QuestionMarkCircleIcon className="h-6 w-6" />
                             <span className={`${isHovered ? "block" : "hidden"}`}>{t("tund.help")}</span>
@@ -330,6 +333,7 @@ const WebsiteSidebar = ({ isOpen, onClose, vLang, menu }: { isOpen?: boolean; on
                             href={getLink(MAP_WEB_DOMAIN.VIETNAM, "/contact-us")}
                             target="_blank"
                             className={`px-6 flex-items-center gap-2 text-[#0B0C0D] hover:text-blue-900 ${isHovered ? "w-[240px]" : ""}`}
+                            aria-label={t("tund.send_feedback")}
                         >
                             <PencilSquareIcon className="h-6 w-6" />
                             <span className={`${isHovered ? "block" : "hidden"}`}>{t("tund.send_feedback")}</span>
@@ -341,7 +345,7 @@ const WebsiteSidebar = ({ isOpen, onClose, vLang, menu }: { isOpen?: boolean; on
                             }}
                         />
                         <div className={` ${isHovered ? "px-6" : "px-1 text-center"}`}>
-                            <span className="text-[#808080] font-inter-by">Powered by </span>
+                            <span className="text-[#666666] font-inter-by">Powered by </span>
                             <span className="finter-tech text-[#0B0C0D] cp-hover" onClick={() => window.open("https://techcity.cloud/", "_blank")}>
                                 Techcity
                             </span>

@@ -427,6 +427,11 @@
         "last": ""
     },
     "tund": {
+        "destination": {
+            "overview": "Обзор",
+            "map360": "Посмотреть карту 360°",
+            "explore360": "Испытать VR360"
+        },
         "vote_tayninh": "Откройте для себя конкурсные работы Happy Tây Ninh",
         "photo_album_tayninh": "Конкурс фотоальбомов Happy Tây Ninh",
         "video_tayninh": "Конкурс видео Happy Tây Ninh",
@@ -496,7 +501,8 @@
         "event": "Событие",
         "in_progress": "В процессе",
         "upcoming": "Скоро начнется",
-        "has_taken_place": "Завершено"
+        "has_taken_place": "Завершено",
+        "please_comment": "Оставьте комментарий, чтобы поделиться своими чувствами!"
     },
     "new2": {
         "introduce": "Introduce",

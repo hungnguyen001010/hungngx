@@ -11,6 +11,7 @@ import { LayoutMain } from "../../layout";
 import EventRecomendSection from "./EventRecomendSection";
 import { getS3URL } from "@/utils/url-utils";
 import { getDateSEO } from "@/utils/dayutils";
+import "./page.css";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
     if (!slug) {

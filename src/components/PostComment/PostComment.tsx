@@ -27,7 +27,14 @@ interface IPostCommentProps {
     totalCommentCounter?: number;
 }
 
-const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", commentName = "", commentCounter = 0, totalCommentCounter = null,  showTop }) => {
+const PostComment: React.FC<IPostCommentProps> = ({
+    postId = "",
+    type = "POST",
+    commentName = "",
+    commentCounter = 0,
+    totalCommentCounter = null,
+    showTop,
+}) => {
     const [replyContent, setReplyContent] = useState("");
     const [activeCommentId, setActiveCommentId] = useState<string | null>(null);
     const [newCommentContent, setNewCommentContent] = useState("");
@@ -48,7 +55,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
         if (statusUser == "init" || statusUser == "loading") {
             return;
         }
-        if(totalCommentCounter == null || totalCommentCounter > 0) {
+        if (totalCommentCounter == null || totalCommentCounter > 0) {
             dispatch(fetchCommentSubmissionAsync({ id: postId, type: type }));
         }
     }, [postId, statusUser, dispatch, type]);
@@ -166,7 +173,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
                         <PaperAirplaneIcon
                             onClick={handleAddNewComment}
                             className={`absolute right-2 top-1/2 -translate-y-1/2 h-6 w-6 ${
-                                newCommentContent ? "text-blue-500" : "text-gray-400"
+                                newCommentContent ? "text-blue-500" : "text-[#666666]"
                             } cursor-pointer`}
                         />
                     </div>
@@ -179,6 +186,9 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
                         className="comment-list finter"
                         itemLayout="horizontal"
                         dataSource={[...comments].sort((a, b) => b.likeCount - a.likeCount)}
+                        locale={{
+                            emptyText: <div className="flex flex-col items-center py-5 text-gray-500">{t("new.please_comment")}</div>,
+                        }}
                         renderItem={comment => (
                             <Comment
                                 key={comment.commentId}
@@ -239,7 +249,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
 						/>
 						<PaperAirplaneIcon
 							onClick={handleAddNewComment}
-							className={`absolute right-2 top-1/2 transform -translate-y-1/2 h-6 w-6 ${newCommentContent ? 'text-blue-500' : 'text-gray-400'} cursor-pointer`} />
+							className={`absolute right-2 top-1/2 transform -translate-y-1/2 h-6 w-6 ${newCommentContent ? 'text-blue-500' : 'text-[#666666]'} cursor-pointer`} />
 					</div> */}
                 </TabPane>
                 <TabPane tab={t("thaonk.newest")} key="2">
@@ -307,7 +317,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
 						/>
 						<PaperAirplaneIcon
 							onClick={handleAddNewComment}
-							className={`absolute right-2 top-1/2 transform -translate-y-1/2 h-6 w-6 ${newCommentContent ? 'text-blue-500' : 'text-gray-400'} cursor-pointer`} />
+							className={`absolute right-2 top-1/2 transform -translate-y-1/2 h-6 w-6 ${newCommentContent ? 'text-blue-500' : 'text-[#666666]'} cursor-pointer`} />
 					</div> */}
                 </TabPane>
             </Tabs>
@@ -318,7 +328,7 @@ const PostComment: React.FC<IPostCommentProps> = ({ postId = "", type = "POST", 
                         <PaperAirplaneIcon
                             onClick={handleAddNewComment}
                             className={`absolute right-2 top-1/2 transform -translate-y-1/2 h-6 w-6 ${
-                                newCommentContent ? "text-blue-500" : "text-gray-400"
+                                newCommentContent ? "text-blue-500" : "text-[#666666]"
                             } cursor-pointer`}
                         />
                     </div>

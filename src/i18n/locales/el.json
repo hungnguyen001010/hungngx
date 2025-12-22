@@ -427,6 +427,11 @@
         "last": ""
     },
     "tund": {
+        "destination": {
+            "overview": "Επισκόπηση",
+            "map360": "Προβολή χάρτη 360°",
+            "explore360": "Ζήστε το VR360"
+        },
         "vote_tayninh": "Ανακαλύψτε τα έργα που συμμετέχουν στον διαγωνισμό Happy Tây Ninh",
         "photo_album_tayninh": "Διαγωνισμός άλμπουμ φωτογραφιών Happy Tây Ninh",
         "video_tayninh": "Διαγωνισμός βίντεο Happy Tây Ninh",
@@ -496,7 +501,8 @@
         "event": "Εκδήλωση",
         "in_progress": "Σε εξέλιξη",
         "upcoming": "Επερχόμενα",
-        "has_taken_place": "Έχει πραγματοποιηθεί"
+        "has_taken_place": "Έχει πραγματοποιηθεί",
+        "please_comment": "Αφήστε ένα σχόλιο για να μοιραστείτε τα συναισθήματά σας!"
     },
     "new2": {
         "introduce": "Εισαγωγή",

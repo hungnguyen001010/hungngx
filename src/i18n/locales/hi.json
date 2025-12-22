@@ -427,6 +427,11 @@
         "last": ""
     },
     "tund": {
+        "destination": {
+            "overview": "सारांश",
+            "map360": "360° मानचित्र देखें",
+            "explore360": "VR360 का अनुभव करें"
+        },
         "vote_tayninh": "Happy Tây Ninh प्रतियोगिता की प्रविष्टियों की खोज करें",
         "photo_album_tayninh": "Happy Tây Ninh फोटो एलबम प्रतियोगिता",
         "video_tayninh": "Happy Tây Ninh वीडियो प्रतियोगिता",
@@ -496,7 +501,8 @@
         "event": "कार्यक्रम",
         "in_progress": "चालू है",
         "upcoming": "आगामी",
-        "has_taken_place": "हो चुका है"
+        "has_taken_place": "हो चुका है",
+        "please_comment": "अपनी भावनाएँ साझा करने के लिए कृपया एक टिप्पणी करें!"
     },
     "new2": {
         "introduce": "परिचय",

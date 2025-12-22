@@ -3,7 +3,7 @@ const packageJson = await import("./package.json", { assert: { type: "json" } })
 
 console.log("start build with version", packageJson.name, packageJson.version, process.env.NEXT_PUBLIC_CORE_WORKER);
 
-const version = packageJson.version || "1.4.3.8";
+const version = packageJson.version || "1.4.3.8.9";
 
 const nextConfig = {
     reactStrictMode: false,
@@ -31,12 +31,32 @@ const nextConfig = {
         },
     },
     images: {
-        domains: ["zmp-community.zdn.vn"],
+        domains: ["zmp-community.zdn.vn", "vietnam.vn", "vrviet.vn"],
         remotePatterns: [
             {
                 protocol: "http",
                 hostname: "103.168.58.133",
                 port: "8000",
+                pathname: "/**",
+            },
+            {
+                protocol: "https",
+                hostname: "vietnam.vn",
+                pathname: "/**",
+            },
+            {
+                protocol: "https",
+                hostname: "*.vietnam.vn",
+                pathname: "/**",
+            },
+            {
+                protocol: "https",
+                hostname: "vrviet.vn",
+                pathname: "/**",
+            },
+            {
+                protocol: "https",
+                hostname: "*.vrviet.vn",
                 pathname: "/**",
             },
         ],
