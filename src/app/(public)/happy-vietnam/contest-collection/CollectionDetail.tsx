@@ -1,11 +1,10 @@
 "use client";
 
-import { BookOutlined, CameraOutlined, EyeOutlined, HeartOutlined, PlayCircleOutlined, ShareAltOutlined, UserOutlined } from "@ant-design/icons";
-import { Badge, Button, Card, Col, Divider, Row, Segmented, Typography } from "antd";
+import { BookOutlined, CameraOutlined, EyeOutlined, HeartOutlined, PlayCircleOutlined, ShareAltOutlined } from "@ant-design/icons";
+import { Card, Col, Divider, Row, Segmented, Typography } from "antd";
 import { useState, useEffect } from "react";
-import { useAppDispatch, useAppSelector } from "@/store/store";
+import { useAppDispatch } from "@/store/store";
 import { setPopupSubmission } from "@/action/happySlice";
-import LoadingData from "@/components/LoadingData";
 import { IHpvnEvent } from "@/models/hpvn";
 import { ICollection } from "@/models/collection";
 import { useAuth } from "@/providers/auth";
@@ -217,141 +216,21 @@ const CollectionDetail: React.FC<Props> = ({ data }) => {
                         />
                     </div>
 
-                    {/* Submissions Grid */}
-                    <Row gutter={[24, 24]}>
+                    {/* Submissions Grid - thumbnails only (fixed-height, variable-width rows) */}
+                    <div className="thumb-row" style={{ marginBottom: 16 }}>
                         {filteredSubmissions.map((submission, idx) => (
-                            <Col xs={24} sm={12} md={8} lg={6} key={submission.submissionId || idx}>
-                                <Card
-                                    hoverable
-                                    onClick={() => handleSubmissionClick(submission)}
-                                    style={{
-                                        borderRadius: 12,
-                                        overflow: "hidden",
-                                        boxShadow: "0 4px 16px rgba(0,0,0,0.1)",
-                                        transition: "all 0.3s ease",
-                                    }}
-                                    cover={
-                                        <div style={{ position: "relative" }}>
-                                            <img
-                                                src={getS3URL(submission.data?.resources?.[0]?.thumpId)}
-                                                alt={submission.title}
-                                                style={{
-                                                    height: 200,
-                                                    width: "100%",
-                                                    objectFit: "cover",
-                                                }}
-                                            />
-
-                                            {/* Type Badge */}
-                                            <div
-                                                style={{
-                                                    position: "absolute",
-                                                    top: 8,
-                                                    left: 8,
-                                                    background: "rgba(0,0,0,0.8)",
-                                                    color: "#fff",
-                                                    padding: "4px 8px",
-                                                    borderRadius: 6,
-                                                    fontSize: 12,
-                                                    fontWeight: "bold",
-                                                    display: "flex",
-                                                    alignItems: "center",
-                                                    gap: 4,
-                                                }}
-                                            >
-                                                {getTypeIcon(submission.type)}
-                                                {submission.type === "PHOTO_ALBUM"
-                                                    ? `${submission.data?.resources?.length} ảnh`
-                                                    : submission.type === "VIDEO"
-                                                    ? "Video"
-                                                    : "Ảnh"}
-                                            </div>
-
-                                            {/* Vote Badge */}
-                                            {submission.voteCounter > 0 && (
-                                                <div
-                                                    style={{
-                                                        position: "absolute",
-                                                        top: 8,
-                                                        right: 8,
-                                                        background: submission.voted ? "#ff4d4f" : "rgba(0,0,0,0.8)",
-                                                        color: "#fff",
-                                                        padding: "4px 8px",
-                                                        borderRadius: 6,
-                                                        fontSize: 12,
-                                                        fontWeight: "bold",
-                                                        display: "flex",
-                                                        alignItems: "center",
-                                                        gap: 4,
-                                                    }}
-                                                >
-                                                    <HeartOutlined />
-                                                    {submission.voteCounter}
-                                                </div>
-                                            )}
-                                        </div>
-                                    }
-                                >
-                                    <div style={{ padding: "8px 0" }}>
-                                        <Title
-                                            level={5}
-                                            style={{
-                                                margin: "0 0 8px 0",
-                                                fontSize: 16,
-                                                fontWeight: 600,
-                                            }}
-                                            ellipsis
-                                        >
-                                            {submission.title}
-                                        </Title>
-
-                                        {/* Author */}
-                                        <div
-                                            style={{
-                                                display: "flex",
-                                                alignItems: "center",
-                                                gap: 8,
-                                                marginBottom: 8,
-                                            }}
-                                        >
-                                            <img
-                                                src={getS3URL(submission.author?.avatar)}
-                                                alt={submission.author?.displayName}
-                                                style={{
-                                                    width: 20,
-                                                    height: 20,
-                                                    borderRadius: "50%",
-                                                    objectFit: "cover",
-                                                }}
-                                            />
-                                            <Text style={{ fontSize: 12, color: "#666" }}>{submission.author?.displayName}</Text>
-                                        </div>
-
-                                        {/* Stats */}
-                                        <div
-                                            style={{
-                                                display: "flex",
-                                                justifyContent: "space-between",
-                                                alignItems: "center",
-                                                fontSize: 12,
-                                                color: "#999",
-                                            }}
-                                        >
-                                            <span>{formatDate(submission.tsPublished)}</span>
-                                            <div style={{ display: "flex", gap: 12 }}>
-                                                <span>
-                                                    <HeartOutlined /> {submission.voteCounter}
-                                                </span>
-                                                <span>
-                                                    <ShareAltOutlined /> {submission.sharedCounter}
-                                                </span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </Card>
-                            </Col>
+                            <div
+                                key={submission.submissionId || idx}
+                                className="thumb-item"
+                                title={submission.title}
+                                onClick={() => handleSubmissionClick(submission)}
+                                role="button"
+                                style={{ cursor: "pointer" }}
+                            >
+                                <img src={getS3URL(submission.data?.resources?.[0]?.thumpId)} alt={submission.title} />
+                            </div>
                         ))}
-                    </Row>
+                    </div>
 
                     {filteredSubmissions.length === 0 && (
                         <div
