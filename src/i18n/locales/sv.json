@@ -342,7 +342,10 @@
         "please_wait": "Detta verk granskas för närvarande. Vänligen kom tillbaka senare.",
         "rejected_message": "Detta verk har avvisats och är inte tillgängligt för visning.",
         "beforeStart": "Inlämningsperioden har ännu inte öppnat. Organisationskommittén tackar er uppriktigt för ert intresse och inbjuder er vänligen att återvända när tävlingen officiellt börjar.",
-        "afterEnd": "Inlämningsperioden har avslutats. Organisationskommittén tackar er uppriktigt för ert intresse och ert deltagande."
+        "afterEnd": "Inlämningsperioden har avslutats. Organisationskommittén tackar er uppriktigt för ert intresse och ert deltagande.",
+        "noAward": "Inga tillgängliga prisuppgifter",
+        "award": "Utmärkelse",
+        "collection": "Kollektion"
     },
     "thaonk": {
         "comment": "Kommentar",

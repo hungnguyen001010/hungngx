@@ -7,7 +7,7 @@ import { getPageBySlug } from "@/modules/pages/get-page";
 import { getCategoryBySlug } from "@/modules/categories/get-category";
 import { getMetaSeo } from "@/utils/metaseo-utils";
 import { getLang } from "@/utils/vlang";
-import { getLinkByLang, getLinkVietnamPage, getS3URL } from "@/utils/url-utils";
+import { getLinkByLang } from "@/utils/url-utils";
 import CategoryInfo from "./CategoryInfo";
 
 export async function generateMetadata() {
