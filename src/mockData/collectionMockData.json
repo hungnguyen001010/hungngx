@@ -1,0 +1,1121 @@
+[
+    {
+        "id": "collection001",
+        "name": "Vẻ Đẹp Hạ Long",
+        "description": "Khám phá những góc nhìn tuyệt đẹp của Vịnh Hạ Long qua ống kính của các nhiếp ảnh gia tài năng",
+        "thumbnail": "https://picsum.photos/800/600?random=1",
+        "totalSubmissions": 24,
+        "submissions": [
+            {
+                "submissionId": "sub001",
+                "title": "Hoàng hôn trên Vịnh Hạ Long",
+                "content": "Khoảnh khắc tuyệt đẹp của hoàng hôn tại Vịnh Hạ Long với những tảng đá vôi hùng vĩ",
+                "type": "PHOTO",
+                "status": "PUBLISHED",
+                "location": "Quảng Ninh",
+                "province": "quang_ninh",
+                "district": "ha_long",
+                "country": "vn",
+                "orgType": "INDIVIDUAL",
+                "tsPublished": 1702219800000,
+                "tsUpdated": 1702219800000,
+                "voteCounter": 156,
+                "commentCounter": 12,
+                "sharedCounter": 23,
+                "voted": false,
+                "eventId": "event001",
+                "author": {
+                    "authorId": "author001",
+                    "userId": "user001",
+                    "displayName": "Nguyễn Văn Minh",
+                    "avatar": "https://i.pravatar.cc/150?img=1",
+                    "email": "minh@example.com",
+                    "phone": "0901234567"
+                },
+                "event": {
+                    "eventId": "event001",
+                    "eventName": "Happy Vietnam 2024",
+                    "eventDescription": "Cuộc thi ảnh du lịch Việt Nam",
+                    "startDate": 1672531200000,
+                    "endDate": 1704067200000
+                },
+                "data": {
+                    "resources": [
+                        {
+                            "resourceId": "res001",
+                            "thumpId": "https://picsum.photos/1200/800?random=2",
+                            "desc": "Hoàng hôn tại Hạ Long"
+                        }
+                    ]
+                }
+            },
+            {
+                "submissionId": "sub002",
+                "title": "Hang Sửng Sốt - Kỳ quan thiên nhiên",
+                "content": "Vẻ đẹp huyền bí của Hang Sửng Sốt với những nhũ đá kỳ thú",
+                "type": "PHOTO_ALBUM",
+                "status": "PUBLISHED",
+                "location": "Quảng Ninh",
+                "province": "quang_ninh",
+                "district": "ha_long",
+                "country": "vn",
+                "orgType": "INDIVIDUAL",
+                "tsPublished": 1702133400000,
+                "tsUpdated": 1702133400000,
+                "voteCounter": 89,
+                "commentCounter": 8,
+                "sharedCounter": 12,
+                "voted": true,
+                "eventId": "event001",
+                "author": {
+                    "authorId": "author002",
+                    "userId": "user002",
+                    "displayName": "Trần Thị Lan",
+                    "avatar": "https://i.pravatar.cc/150?img=2",
+                    "email": "lan@example.com",
+                    "phone": "0902345678"
+                },
+                "event": {
+                    "eventId": "event001",
+                    "eventName": "Happy Vietnam 2024",
+                    "eventDescription": "Cuộc thi ảnh du lịch Việt Nam",
+                    "startDate": 1672531200000,
+                    "endDate": 1704067200000
+                },
+                "data": {
+                    "resources": [
+                        {
+                            "resourceId": "res002",
+                            "thumpId": "https://picsum.photos/600/900?random=3",
+                            "desc": "Lối vào hang Sửng Sốt"
+                        },
+                        {
+                            "resourceId": "res003",
+                            "thumpId": "https://picsum.photos/800/800?random=4",
+                            "desc": "Nhũ đá trong hang"
+                        },
+                        {
+                            "resourceId": "res004",
+                            "thumpId": "https://picsum.photos/400/800?random=5",
+                            "desc": "Ánh sáng tự nhiên"
+                        }
+                    ]
+                }
+            },
+            {
+                "submissionId": "sub003",
+                "title": "Du thuyền truyền thống trên vịnh",
+                "content": "Những chiếc thuyền buồm truyền thống tạo nên vẻ đẹp cổ điển của Vịnh Hạ Long",
+                "type": "VIDEO",
+                "status": "PUBLISHED",
+                "location": "Quảng Ninh",
+                "province": "quang_ninh",
+                "district": "ha_long",
+                "country": "vn",
+                "orgType": "INDIVIDUAL",
+                "tsPublished": 1702047000000,
+                "tsUpdated": 1702047000000,
+                "voteCounter": 134,
+                "commentCounter": 18,
+                "sharedCounter": 27,
+                "voted": true,
+                "eventId": "event001",
+                "author": {
+                    "authorId": "author005",
+                    "userId": "user005",
+                    "displayName": "Lê Minh Tuấn",
+                    "avatar": "https://i.pravatar.cc/150?img=5",
+                    "email": "tuan@example.com",
+                    "phone": "0905678901"
+                },
+                "event": {
+                    "eventId": "event001",
+                    "eventName": "Happy Vietnam 2024",
+                    "eventDescription": "Cuộc thi ảnh du lịch Việt Nam",
+                    "startDate": 1672531200000,
+                    "endDate": 1704067200000
+                },
+                "data": {
+                    "resources": [
+                        {
+                            "resourceId": "res007",
+                            "thumpId": "https://picsum.photos/1000/600?random=6",
+                            "desc": "Video du thuyền trên vịnh"
+                        }
+                    ]
+                }
+            },
+            {
+                "submissionId": "sub004",
+                "title": "Đảo Ti Tốp - Thiên đường xanh",
+                "content": "Bãi cát trắng mịn màng và làn nước trong xanh của đảo Ti Tốp",
+                "type": "PHOTO",
+                "status": "PUBLISHED",
+                "location": "Quảng Ninh",
+                "province": "quang_ninh",
+                "district": "ha_long",
+                "country": "vn",
+                "orgType": "INDIVIDUAL",
+                "tsPublished": 1701960600000,
+                "tsUpdated": 1701960600000,
+                "voteCounter": 192,
+                "commentCounter": 21,
+                "sharedCounter": 38,
+                "voted": false,
+                "eventId": "event001",
+                "author": {
+                    "authorId": "author006",
+                    "userId": "user006",
+                    "displayName": "Phạm Thị Hương",
+                    "avatar": "https://i.pravatar.cc/150?img=6",
+                    "email": "huong@example.com",
+                    "phone": "0906789012"
+                },
+                "event": {
+                    "eventId": "event001",
+                    "eventName": "Happy Vietnam 2024",
+                    "eventDescription": "Cuộc thi ảnh du lịch Việt Nam",
+                    "startDate": 1672531200000,
+                    "endDate": 1704067200000
+                },
+                "data": {
+                    "resources": [
+                        {
+                            "resourceId": "res008",
+                            "thumpId": "https://picsum.photos/600/600?random=7",
+                            "desc": "Bãi biển Ti Tốp"
+                        }
+                    ]
+                }
+            },
+            {
+                "submissionId": "sub005",
+                "title": "Làng chài Cửa Vạn",
+                "content": "Cuộc sống bình yên của người dân làng chài Cửa Vạn giữa lòng vịnh",
+                "type": "PHOTO_ALBUM",
+                "status": "PUBLISHED",
+                "location": "Quảng Ninh",
+                "province": "quang_ninh",
+                "district": "ha_long",
+                "country": "vn",
+                "orgType": "ORGANIZATION",
+                "tsPublished": 1701874200000,
+                "tsUpdated": 1701874200000,
+                "voteCounter": 145,
+                "commentCounter": 16,
+                "sharedCounter": 31,
+                "voted": true,
+                "eventId": "event001",
+                "author": {
+                    "authorId": "author007",
+                    "userId": "user007",
+                    "displayName": "Đỗ Văn Hải",
+                    "avatar": "https://i.pravatar.cc/150?img=7",
+                    "email": "hai@example.com",
+                    "phone": "0907890123"
+                },
+                "event": {
+                    "eventId": "event001",
+                    "eventName": "Happy Vietnam 2024",
+                    "eventDescription": "Cuộc thi ảnh du lịch Việt Nam",
+                    "startDate": 1672531200000,
+                    "endDate": 1704067200000
+                },
+                "data": {
+                    "resources": [
+                        {
+                            "resourceId": "res009",
+                            "thumpId": "https://picsum.photos/500/800?random=8",
+                            "desc": "Nhà nổi làng chài"
+                        },
+                        {
+                            "resourceId": "res010",
+                            "thumpId": "https://picsum.photos/900/600?random=9",
+                            "desc": "Thúng chai truyền thống"
+                        },
+                        {
+                            "resourceId": "res011",
+                            "thumpId": "https://picsum.photos/600/900?random=10",
+                            "desc": "Ngư dân đánh cá"
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "id": "collection002",
+        "name": "Sà Pa Mùa Lúa Chín",
+        "description": "Ruộng bậc thang Sà Pa trong mùa lúa chín vàng óng ánh dưới ánh nắng",
+        "thumbnail": "https://picsum.photos/800/600?random=22",
+        "totalSubmissions": 18,
+        "submissions": [
+            {
+                "submissionId": "sub006",
+                "title": "Ruộng bậc thang Mường Hoa",
+                "content": "Những thửa ruộng bậc thang đẹp nhất Sà Pa vào mùa lúa chín",
+                "type": "PHOTO",
+                "status": "PUBLISHED",
+                "location": "Lào Cai",
+                "province": "lao_cai",
+                "district": "sapa",
+                "country": "vn",
+                "orgType": "INDIVIDUAL",
+                "tsPublished": 1702047000000,
+                "tsUpdated": 1702047000000,
+                "voteCounter": 178,
+                "commentCounter": 15,
+                "sharedCounter": 34,
+                "voted": true,
+                "eventId": "event001",
+                "author": {
+                    "authorId": "author003",
+                    "userId": "user003",
+                    "displayName": "Vàng Seo Sù",
+                    "avatar": "https://i.pravatar.cc/150?img=3",
+                    "email": "su@example.com",
+                    "phone": "0903456789"
+                },
+                "event": {
+                    "eventId": "event001",
+                    "eventName": "Happy Vietnam 2024",
+                    "eventDescription": "Cuộc thi ảnh du lịch Việt Nam",
+                    "startDate": 1672531200000,
+                    "endDate": 1704067200000
+                },
+                "data": {
+                    "resources": [
+                        {
+                            "resourceId": "res005",
+                            "thumpId": "https://picsum.photos/1000/1000?random=12",
+                            "desc": "Ruộng bậc thang vàng óng"
+                        }
+                    ]
+                }
+            },
+            {
+                "submissionId": "sub007",
+                "title": "Sương mù Sà Pa buổi sáng",
+                "content": "Khung cảnh thơ mộng của Sà Pa trong làn sương mù buổi sáng sớm",
+                "type": "VIDEO",
+                "status": "PUBLISHED",
+                "location": "Lào Cai",
+                "province": "lao_cai",
+                "district": "sapa",
+                "country": "vn",
+                "orgType": "INDIVIDUAL",
+                "tsPublished": 1701960600000,
+                "tsUpdated": 1701960600000,
+                "voteCounter": 156,
+                "commentCounter": 12,
+                "sharedCounter": 28,
+                "voted": false,
+                "eventId": "event001",
+                "author": {
+                    "authorId": "author008",
+                    "userId": "user008",
+                    "displayName": "Hoàng Văn Đức",
+                    "avatar": "https://i.pravatar.cc/150?img=8",
+                    "email": "duc@example.com",
+                    "phone": "0908901234"
+                },
+                "event": {
+                    "eventId": "event001",
+                    "eventName": "Happy Vietnam 2024",
+                    "eventDescription": "Cuộc thi ảnh du lịch Việt Nam",
+                    "startDate": 1672531200000,
+                    "endDate": 1704067200000
+                },
+                "data": {
+                    "resources": [
+                        {
+                            "resourceId": "res012",
+                            "thumpId": "https://picsum.photos/600/900?random=13",
+                            "desc": "Sương mù bao phủ thị trấn"
+                        }
+                    ]
+                }
+            },
+            {
+                "submissionId": "sub008",
+                "title": "Chợ tình Sà Pa",
+                "content": "Nét văn hóa đặc sắc của người dân tộc thiểu số tại chợ tình Sà Pa",
+                "type": "PHOTO_ALBUM",
+                "status": "PUBLISHED",
+                "location": "Lào Cai",
+                "province": "lao_cai",
+                "district": "sapa",
+                "country": "vn",
+                "orgType": "INDIVIDUAL",
+                "tsPublished": 1701874200000,
+                "tsUpdated": 1701874200000,
+                "voteCounter": 203,
+                "commentCounter": 19,
+                "sharedCounter": 42,
+                "voted": true,
+                "eventId": "event001",
+                "author": {
+                    "authorId": "author009",
+                    "userId": "user009",
+                    "displayName": "Lý Thị Mây",
+                    "avatar": "https://i.pravatar.cc/150?img=9",
+                    "email": "may@example.com",
+                    "phone": "0909012345"
+                },
+                "event": {
+                    "eventId": "event001",
+                    "eventName": "Happy Vietnam 2024",
+                    "eventDescription": "Cuộc thi ảnh du lịch Việt Nam",
+                    "startDate": 1672531200000,
+                    "endDate": 1704067200000
+                },
+                "data": {
+                    "resources": [
+                        {
+                            "resourceId": "res013",
+                            "thumpId": "https://picsum.photos/800/800?random=14",
+                            "desc": "Trang phục truyền thống"
+                        },
+                        {
+                            "resourceId": "res014",
+                            "thumpId": "https://picsum.photos/450/800?random=15",
+                            "desc": "Phiên chợ nhộn nhịp"
+                        },
+                        {
+                            "resourceId": "res015",
+                            "thumpId": "https://picsum.photos/1200/800?random=16",
+                            "desc": "Nụ cười thân thiện"
+                        }
+                    ]
+                }
+            },
+            {
+                "submissionId": "sub009",
+                "title": "Đỉnh Fansipan - Nóc nhà Đông Dương",
+                "content": "Chinh phục đỉnh cao nhất Việt Nam trong khung cảnh hùng vĩ",
+                "type": "PHOTO",
+                "status": "PUBLISHED",
+                "location": "Lào Cai",
+                "province": "lao_cai",
+                "district": "sapa",
+                "country": "vn",
+                "orgType": "INDIVIDUAL",
+                "tsPublished": 1701787800000,
+                "tsUpdated": 1701787800000,
+                "voteCounter": 267,
+                "commentCounter": 23,
+                "sharedCounter": 51,
+                "voted": false,
+                "eventId": "event001",
+                "author": {
+                    "authorId": "author010",
+                    "userId": "user010",
+                    "displayName": "Nguyễn Thành Long",
+                    "avatar": "https://i.pravatar.cc/150?img=10",
+                    "email": "long@example.com",
+                    "phone": "0910123456"
+                },
+                "event": {
+                    "eventId": "event001",
+                    "eventName": "Happy Vietnam 2024",
+                    "eventDescription": "Cuộc thi ảnh du lịch Việt Nam",
+                    "startDate": 1672531200000,
+                    "endDate": 1704067200000
+                },
+                "data": {
+                    "resources": [
+                        {
+                            "resourceId": "res016",
+                            "thumpId": "https://picsum.photos/700/1000?random=18",
+                            "desc": "Đỉnh Fansipan trong sương"
+                        }
+                    ]
+                }
+            }
+        ]
+    },
+    {
+        "id": "collection003",
+        "name": "Phố Cổ Hội An",
+        "description": "Nét đẹp cổ kính của phố cổ Hội An qua từng góc phố, từng ngôi nhà cổ",
+        "thumbnail": "https://picsum.photos/800/600?random=17",
+        "totalSubmissions": 32,
+        "submissions": [
+            {
+                "submissionId": "sub010",
+                "title": "Đèn lồng rực rỡ phố Hội An",
+                "content": "Những chiếc đèn lồng đầy màu sắc thắp sáng con phố cổ Hội An về đêm",
+                "type": "PHOTO",
+                "status": "PUBLISHED",
+                "location": "Quảng Nam",
+                "province": "quang_nam",
+                "district": "hoi_an",
+                "country": "vn",
+                "orgType": "INDIVIDUAL",
+                "tsPublished": 1701960600000,
+                "tsUpdated": 1701960600000,
+                "voteCounter": 267,
+                "commentCounter": 23,
+                "sharedCounter": 56,
+                "voted": true,
+                "eventId": "event001",
+                "author": {
+                    "authorId": "author004",
+                    "userId": "user004",
+                    "displayName": "Nguyễn Thị Mai",
+                    "avatar": "https://i.pravatar.cc/150?img=4",
+                    "email": "mai@example.com",
+                    "phone": "0904567890"
+                },
+                "event": {
+                    "eventId": "event001",
+                    "eventName": "Happy Vietnam 2024",
+                    "eventDescription": "Cuộc thi ảnh du lịch Việt Nam",
+                    "startDate": 1672531200000,
+                    "endDate": 1704067200000
+                },
+                "data": {
+                    "resources": [
+                        {
+                            "resourceId": "res006",
+                            "thumpId": "https://picsum.photos/600/600?random=19",
+                            "desc": "Đèn lồng phố cổ"
+                        }
+                    ]
+                }
+            },
+            {
+                "submissionId": "sub011",
+                "title": "Chùa Cầu Hội An",
+                "content": "Biểu tượng nổi tiếng nhất của phố cổ Hội An - Chùa Cầu cổ kính",
+                "type": "PHOTO",
+                "status": "PUBLISHED",
+                "location": "Quảng Nam",
+                "province": "quang_nam",
+                "district": "hoi_an",
+                "country": "vn",
+                "orgType": "INDIVIDUAL",
+                "tsPublished": 1701874200000,
+                "tsUpdated": 1701874200000,
+                "voteCounter": 189,
+                "commentCounter": 17,
+                "sharedCounter": 39,
+                "voted": false,
+                "eventId": "event001",
+                "author": {
+                    "authorId": "author011",
+                    "userId": "user011",
+                    "displayName": "Trần Văn Kiên",
+                    "avatar": "https://i.pravatar.cc/150?img=11",
+                    "email": "kien@example.com",
+                    "phone": "0911234567"
+                },
+                "event": {
+                    "eventId": "event001",
+                    "eventName": "Happy Vietnam 2024",
+                    "eventDescription": "Cuộc thi ảnh du lịch Việt Nam",
+                    "startDate": 1672531200000,
+                    "endDate": 1704067200000
+                },
+                "data": {
+                    "resources": [
+                        {
+                            "resourceId": "res017",
+                            "thumpId": "https://picsum.photos/600/900?random=20",
+                            "desc": "Chùa Cầu cổ kính"
+                        }
+                    ]
+                }
+            },
+            {
+                "submissionId": "sub012",
+                "title": "Thuyền thúng trên sông Thu Bồn",
+                "content": "Trải nghiệm độc đáo với thuyền thúng trên sông Thu Bồn",
+                "type": "PHOTO",
+                "status": "PUBLISHED",
+                "location": "Quảng Nam",
+                "province": "quang_nam",
+                "district": "hoi_an",
+                "country": "vn",
+                "orgType": "ORGANIZATION",
+                "tsPublished": 1701787800000,
+                "tsUpdated": 1701787800000,
+                "voteCounter": 145,
+                "commentCounter": 14,
+                "sharedCounter": 32,
+                "voted": true,
+                "eventId": "event001",
+                "author": {
+                    "authorId": "author012",
+                    "userId": "user012",
+                    "displayName": "Lê Thị Hoa",
+                    "avatar": "https://i.pravatar.cc/150?img=12",
+                    "email": "hoa@example.com",
+                    "phone": "0912345678"
+                },
+                "event": {
+                    "eventId": "event001",
+                    "eventName": "Happy Vietnam 2024",
+                    "eventDescription": "Cuộc thi ảnh du lịch Việt Nam",
+                    "startDate": 1672531200000,
+                    "endDate": 1704067200000
+                },
+                "data": {
+                    "resources": [
+                        {
+                            "resourceId": "res018",
+                            "thumpId": "https://picsum.photos/900/600?random=24",
+                            "desc": "Thuyền thúng trên sông"
+                        }
+                    ]
+                }
+            },
+            {
+                "submissionId": "sub013",
+                "title": "Rừng dừa Bảy Mẫu",
+                "content": "Khung cảnh xanh mướt của rừng dừa Bảy Mẫu với những chiếc thúng chai",
+                "type": "PHOTO",
+                "status": "PUBLISHED",
+                "location": "Quảng Nam",
+                "province": "quang_nam",
+                "district": "hoi_an",
+                "country": "vn",
+                "orgType": "INDIVIDUAL",
+                "tsPublished": 1701701400000,
+                "tsUpdated": 1701701400000,
+                "voteCounter": 178,
+                "commentCounter": 16,
+                "sharedCounter": 35,
+                "voted": false,
+                "eventId": "event001",
+                "author": {
+                    "authorId": "author013",
+                    "userId": "user013",
+                    "displayName": "Phạm Minh Đức",
+                    "avatar": "https://i.pravatar.cc/150?img=13",
+                    "email": "ducpham@example.com",
+                    "phone": "0913456789"
+                },
+                "event": {
+                    "eventId": "event001",
+                    "eventName": "Happy Vietnam 2024",
+                    "eventDescription": "Cuộc thi ảnh du lịch Việt Nam",
+                    "startDate": 1672531200000,
+                    "endDate": 1704067200000
+                },
+                "data": {
+                    "resources": [
+                        {
+                            "resourceId": "res019",
+                            "thumpId": "https://picsum.photos/800/800?random=25",
+                            "desc": "Rừng dừa xanh mướt"
+                        },
+                        {
+                            "resourceId": "res020",
+                            "thumpId": "https://picsum.photos/500/800?random=26",
+                            "desc": "Thúng chai trên sông"
+                        },
+                        {
+                            "resourceId": "res021",
+                            "thumpId": "https://picsum.photos/800/600?random=22",
+                            "desc": "Người dân địa phương"
+                        }
+                    ]
+                }
+            },
+            {
+                "submissionId": "sub014",
+                "title": "Ẩm thực phố cổ Hội An",
+                "content": "Hương vị độc đáo của các món ăn truyền thống Hội An",
+                "type": "PHOTO",
+                "status": "PUBLISHED",
+                "location": "Quảng Nam",
+                "province": "quang_nam",
+                "district": "hoi_an",
+                "country": "vn",
+                "orgType": "INDIVIDUAL",
+                "tsPublished": 1701615000000,
+                "tsUpdated": 1701615000000,
+                "voteCounter": 156,
+                "commentCounter": 22,
+                "sharedCounter": 29,
+                "voted": true,
+                "eventId": "event001",
+                "author": {
+                    "authorId": "author014",
+                    "userId": "user014",
+                    "displayName": "Võ Thị Lan",
+                    "avatar": "https://i.pravatar.cc/150?img=14",
+                    "email": "lanvo@example.com",
+                    "phone": "0914567890"
+                },
+                "event": {
+                    "eventId": "event001",
+                    "eventName": "Happy Vietnam 2024",
+                    "eventDescription": "Cuộc thi ảnh du lịch Việt Nam",
+                    "startDate": 1672531200000,
+                    "endDate": 1704067200000
+                },
+                "data": {
+                    "resources": [
+                        {
+                            "resourceId": "res022",
+                            "thumpId": "https://picsum.photos/800/1000?random=23",
+                            "desc": "Cao lầu Hội An"
+                        }
+                    ]
+                }
+            },
+            {
+                "submissionId": "sub010",
+                "title": "Đèn lồng rực rỡ phố Hội An",
+                "content": "Những chiếc đèn lồng đầy màu sắc thắp sáng con phố cổ Hội An về đêm",
+                "type": "PHOTO",
+                "status": "PUBLISHED",
+                "location": "Quảng Nam",
+                "province": "quang_nam",
+                "district": "hoi_an",
+                "country": "vn",
+                "orgType": "INDIVIDUAL",
+                "tsPublished": 1701960600000,
+                "tsUpdated": 1701960600000,
+                "voteCounter": 267,
+                "commentCounter": 23,
+                "sharedCounter": 56,
+                "voted": true,
+                "eventId": "event001",
+                "author": {
+                    "authorId": "author004",
+                    "userId": "user004",
+                    "displayName": "Nguyễn Thị Mai",
+                    "avatar": "https://i.pravatar.cc/150?img=4",
+                    "email": "mai@example.com",
+                    "phone": "0904567890"
+                },
+                "event": {
+                    "eventId": "event001",
+                    "eventName": "Happy Vietnam 2024",
+                    "eventDescription": "Cuộc thi ảnh du lịch Việt Nam",
+                    "startDate": 1672531200000,
+                    "endDate": 1704067200000
+                },
+                "data": {
+                    "resources": [
+                        {
+                            "resourceId": "res006",
+                            "thumpId": "https://picsum.photos/600/600?random=19",
+                            "desc": "Đèn lồng phố cổ"
+                        }
+                    ]
+                }
+            },
+            {
+                "submissionId": "sub011",
+                "title": "Chùa Cầu Hội An",
+                "content": "Biểu tượng nổi tiếng nhất của phố cổ Hội An - Chùa Cầu cổ kính",
+                "type": "PHOTO",
+                "status": "PUBLISHED",
+                "location": "Quảng Nam",
+                "province": "quang_nam",
+                "district": "hoi_an",
+                "country": "vn",
+                "orgType": "INDIVIDUAL",
+                "tsPublished": 1701874200000,
+                "tsUpdated": 1701874200000,
+                "voteCounter": 189,
+                "commentCounter": 17,
+                "sharedCounter": 39,
+                "voted": false,
+                "eventId": "event001",
+                "author": {
+                    "authorId": "author011",
+                    "userId": "user011",
+                    "displayName": "Trần Văn Kiên",
+                    "avatar": "https://i.pravatar.cc/150?img=11",
+                    "email": "kien@example.com",
+                    "phone": "0911234567"
+                },
+                "event": {
+                    "eventId": "event001",
+                    "eventName": "Happy Vietnam 2024",
+                    "eventDescription": "Cuộc thi ảnh du lịch Việt Nam",
+                    "startDate": 1672531200000,
+                    "endDate": 1704067200000
+                },
+                "data": {
+                    "resources": [
+                        {
+                            "resourceId": "res017",
+                            "thumpId": "https://picsum.photos/600/900?random=20",
+                            "desc": "Chùa Cầu cổ kính"
+                        }
+                    ]
+                }
+            },
+            {
+                "submissionId": "sub012",
+                "title": "Thuyền thúng trên sông Thu Bồn",
+                "content": "Trải nghiệm độc đáo với thuyền thúng trên sông Thu Bồn",
+                "type": "PHOTO",
+                "status": "PUBLISHED",
+                "location": "Quảng Nam",
+                "province": "quang_nam",
+                "district": "hoi_an",
+                "country": "vn",
+                "orgType": "ORGANIZATION",
+                "tsPublished": 1701787800000,
+                "tsUpdated": 1701787800000,
+                "voteCounter": 145,
+                "commentCounter": 14,
+                "sharedCounter": 32,
+                "voted": true,
+                "eventId": "event001",
+                "author": {
+                    "authorId": "author012",
+                    "userId": "user012",
+                    "displayName": "Lê Thị Hoa",
+                    "avatar": "https://i.pravatar.cc/150?img=12",
+                    "email": "hoa@example.com",
+                    "phone": "0912345678"
+                },
+                "event": {
+                    "eventId": "event001",
+                    "eventName": "Happy Vietnam 2024",
+                    "eventDescription": "Cuộc thi ảnh du lịch Việt Nam",
+                    "startDate": 1672531200000,
+                    "endDate": 1704067200000
+                },
+                "data": {
+                    "resources": [
+                        {
+                            "resourceId": "res018",
+                            "thumpId": "https://picsum.photos/900/600?random=24",
+                            "desc": "Thuyền thúng trên sông"
+                        }
+                    ]
+                }
+            },
+            {
+                "submissionId": "sub013",
+                "title": "Rừng dừa Bảy Mẫu",
+                "content": "Khung cảnh xanh mướt của rừng dừa Bảy Mẫu với những chiếc thúng chai",
+                "type": "PHOTO",
+                "status": "PUBLISHED",
+                "location": "Quảng Nam",
+                "province": "quang_nam",
+                "district": "hoi_an",
+                "country": "vn",
+                "orgType": "INDIVIDUAL",
+                "tsPublished": 1701701400000,
+                "tsUpdated": 1701701400000,
+                "voteCounter": 178,
+                "commentCounter": 16,
+                "sharedCounter": 35,
+                "voted": false,
+                "eventId": "event001",
+                "author": {
+                    "authorId": "author013",
+                    "userId": "user013",
+                    "displayName": "Phạm Minh Đức",
+                    "avatar": "https://i.pravatar.cc/150?img=13",
+                    "email": "ducpham@example.com",
+                    "phone": "0913456789"
+                },
+                "event": {
+                    "eventId": "event001",
+                    "eventName": "Happy Vietnam 2024",
+                    "eventDescription": "Cuộc thi ảnh du lịch Việt Nam",
+                    "startDate": 1672531200000,
+                    "endDate": 1704067200000
+                },
+                "data": {
+                    "resources": [
+                        {
+                            "resourceId": "res019",
+                            "thumpId": "https://picsum.photos/800/800?random=25",
+                            "desc": "Rừng dừa xanh mướt"
+                        },
+                        {
+                            "resourceId": "res020",
+                            "thumpId": "https://picsum.photos/500/800?random=26",
+                            "desc": "Thúng chai trên sông"
+                        },
+                        {
+                            "resourceId": "res021",
+                            "thumpId": "https://picsum.photos/800/600?random=22",
+                            "desc": "Người dân địa phương"
+                        }
+                    ]
+                }
+            },
+            {
+                "submissionId": "sub014",
+                "title": "Ẩm thực phố cổ Hội An",
+                "content": "Hương vị độc đáo của các món ăn truyền thống Hội An",
+                "type": "PHOTO",
+                "status": "PUBLISHED",
+                "location": "Quảng Nam",
+                "province": "quang_nam",
+                "district": "hoi_an",
+                "country": "vn",
+                "orgType": "INDIVIDUAL",
+                "tsPublished": 1701615000000,
+                "tsUpdated": 1701615000000,
+                "voteCounter": 156,
+                "commentCounter": 22,
+                "sharedCounter": 29,
+                "voted": true,
+                "eventId": "event001",
+                "author": {
+                    "authorId": "author014",
+                    "userId": "user014",
+                    "displayName": "Võ Thị Lan",
+                    "avatar": "https://i.pravatar.cc/150?img=14",
+                    "email": "lanvo@example.com",
+                    "phone": "0914567890"
+                },
+                "event": {
+                    "eventId": "event001",
+                    "eventName": "Happy Vietnam 2024",
+                    "eventDescription": "Cuộc thi ảnh du lịch Việt Nam",
+                    "startDate": 1672531200000,
+                    "endDate": 1704067200000
+                },
+                "data": {
+                    "resources": [
+                        {
+                            "resourceId": "res022",
+                            "thumpId": "https://picsum.photos/800/1000?random=23",
+                            "desc": "Cao lầu Hội An"
+                        }
+                    ]
+                }
+            },
+            {
+                "submissionId": "sub010",
+                "title": "Đèn lồng rực rỡ phố Hội An",
+                "content": "Những chiếc đèn lồng đầy màu sắc thắp sáng con phố cổ Hội An về đêm",
+                "type": "PHOTO",
+                "status": "PUBLISHED",
+                "location": "Quảng Nam",
+                "province": "quang_nam",
+                "district": "hoi_an",
+                "country": "vn",
+                "orgType": "INDIVIDUAL",
+                "tsPublished": 1701960600000,
+                "tsUpdated": 1701960600000,
+                "voteCounter": 267,
+                "commentCounter": 23,
+                "sharedCounter": 56,
+                "voted": true,
+                "eventId": "event001",
+                "author": {
+                    "authorId": "author004",
+                    "userId": "user004",
+                    "displayName": "Nguyễn Thị Mai",
+                    "avatar": "https://i.pravatar.cc/150?img=4",
+                    "email": "mai@example.com",
+                    "phone": "0904567890"
+                },
+                "event": {
+                    "eventId": "event001",
+                    "eventName": "Happy Vietnam 2024",
+                    "eventDescription": "Cuộc thi ảnh du lịch Việt Nam",
+                    "startDate": 1672531200000,
+                    "endDate": 1704067200000
+                },
+                "data": {
+                    "resources": [
+                        {
+                            "resourceId": "res006",
+                            "thumpId": "https://picsum.photos/600/600?random=19",
+                            "desc": "Đèn lồng phố cổ"
+                        }
+                    ]
+                }
+            },
+            {
+                "submissionId": "sub011",
+                "title": "Chùa Cầu Hội An",
+                "content": "Biểu tượng nổi tiếng nhất của phố cổ Hội An - Chùa Cầu cổ kính",
+                "type": "PHOTO",
+                "status": "PUBLISHED",
+                "location": "Quảng Nam",
+                "province": "quang_nam",
+                "district": "hoi_an",
+                "country": "vn",
+                "orgType": "INDIVIDUAL",
+                "tsPublished": 1701874200000,
+                "tsUpdated": 1701874200000,
+                "voteCounter": 189,
+                "commentCounter": 17,
+                "sharedCounter": 39,
+                "voted": false,
+                "eventId": "event001",
+                "author": {
+                    "authorId": "author011",
+                    "userId": "user011",
+                    "displayName": "Trần Văn Kiên",
+                    "avatar": "https://i.pravatar.cc/150?img=11",
+                    "email": "kien@example.com",
+                    "phone": "0911234567"
+                },
+                "event": {
+                    "eventId": "event001",
+                    "eventName": "Happy Vietnam 2024",
+                    "eventDescription": "Cuộc thi ảnh du lịch Việt Nam",
+                    "startDate": 1672531200000,
+                    "endDate": 1704067200000
+                },
+                "data": {
+                    "resources": [
+                        {
+                            "resourceId": "res017",
+                            "thumpId": "https://picsum.photos/600/900?random=20",
+                            "desc": "Chùa Cầu cổ kính"
+                        }
+                    ]
+                }
+            },
+            {
+                "submissionId": "sub012",
+                "title": "Thuyền thúng trên sông Thu Bồn",
+                "content": "Trải nghiệm độc đáo với thuyền thúng trên sông Thu Bồn",
+                "type": "PHOTO",
+                "status": "PUBLISHED",
+                "location": "Quảng Nam",
+                "province": "quang_nam",
+                "district": "hoi_an",
+                "country": "vn",
+                "orgType": "ORGANIZATION",
+                "tsPublished": 1701787800000,
+                "tsUpdated": 1701787800000,
+                "voteCounter": 145,
+                "commentCounter": 14,
+                "sharedCounter": 32,
+                "voted": true,
+                "eventId": "event001",
+                "author": {
+                    "authorId": "author012",
+                    "userId": "user012",
+                    "displayName": "Lê Thị Hoa",
+                    "avatar": "https://i.pravatar.cc/150?img=12",
+                    "email": "hoa@example.com",
+                    "phone": "0912345678"
+                },
+                "event": {
+                    "eventId": "event001",
+                    "eventName": "Happy Vietnam 2024",
+                    "eventDescription": "Cuộc thi ảnh du lịch Việt Nam",
+                    "startDate": 1672531200000,
+                    "endDate": 1704067200000
+                },
+                "data": {
+                    "resources": [
+                        {
+                            "resourceId": "res018",
+                            "thumpId": "https://picsum.photos/900/600?random=24",
+                            "desc": "Thuyền thúng trên sông"
+                        }
+                    ]
+                }
+            },
+            {
+                "submissionId": "sub013",
+                "title": "Rừng dừa Bảy Mẫu",
+                "content": "Khung cảnh xanh mướt của rừng dừa Bảy Mẫu với những chiếc thúng chai",
+                "type": "PHOTO",
+                "status": "PUBLISHED",
+                "location": "Quảng Nam",
+                "province": "quang_nam",
+                "district": "hoi_an",
+                "country": "vn",
+                "orgType": "INDIVIDUAL",
+                "tsPublished": 1701701400000,
+                "tsUpdated": 1701701400000,
+                "voteCounter": 178,
+                "commentCounter": 16,
+                "sharedCounter": 35,
+                "voted": false,
+                "eventId": "event001",
+                "author": {
+                    "authorId": "author013",
+                    "userId": "user013",
+                    "displayName": "Phạm Minh Đức",
+                    "avatar": "https://i.pravatar.cc/150?img=13",
+                    "email": "ducpham@example.com",
+                    "phone": "0913456789"
+                },
+                "event": {
+                    "eventId": "event001",
+                    "eventName": "Happy Vietnam 2024",
+                    "eventDescription": "Cuộc thi ảnh du lịch Việt Nam",
+                    "startDate": 1672531200000,
+                    "endDate": 1704067200000
+                },
+                "data": {
+                    "resources": [
+                        {
+                            "resourceId": "res019",
+                            "thumpId": "https://picsum.photos/800/800?random=25",
+                            "desc": "Rừng dừa xanh mướt"
+                        },
+                        {
+                            "resourceId": "res020",
+                            "thumpId": "https://picsum.photos/500/800?random=26",
+                            "desc": "Thúng chai trên sông"
+                        },
+                        {
+                            "resourceId": "res021",
+                            "thumpId": "https://picsum.photos/800/600?random=22",
+                            "desc": "Người dân địa phương"
+                        }
+                    ]
+                }
+            },
+            {
+                "submissionId": "sub014",
+                "title": "Ẩm thực phố cổ Hội An",
+                "content": "Hương vị độc đáo của các món ăn truyền thống Hội An",
+                "type": "PHOTO",
+                "status": "PUBLISHED",
+                "location": "Quảng Nam",
+                "province": "quang_nam",
+                "district": "hoi_an",
+                "country": "vn",
+                "orgType": "INDIVIDUAL",
+                "tsPublished": 1701615000000,
+                "tsUpdated": 1701615000000,
+                "voteCounter": 156,
+                "commentCounter": 22,
+                "sharedCounter": 29,
+                "voted": true,
+                "eventId": "event001",
+                "author": {
+                    "authorId": "author014",
+                    "userId": "user014",
+                    "displayName": "Võ Thị Lan",
+                    "avatar": "https://i.pravatar.cc/150?img=14",
+                    "email": "lanvo@example.com",
+                    "phone": "0914567890"
+                },
+                "event": {
+                    "eventId": "event001",
+                    "eventName": "Happy Vietnam 2024",
+                    "eventDescription": "Cuộc thi ảnh du lịch Việt Nam",
+                    "startDate": 1672531200000,
+                    "endDate": 1704067200000
+                },
+                "data": {
+                    "resources": [
+                        {
+                            "resourceId": "res022",
+                            "thumpId": "https://picsum.photos/800/1000?random=23",
+                            "desc": "Cao lầu Hội An"
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+]

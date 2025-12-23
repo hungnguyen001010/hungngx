@@ -42,6 +42,11 @@ export default function HeaderHPVN() {
             className: "px-2",
         },
         {
+            key: "/happy-vietnam/contest-award",
+            label: <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={"/contest-award"} target="_router" title={t("hpvn.award")} />,
+            className: "px-2",
+        },
+        {
             key: "/happy-vietnam/contest-entry",
             label: <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={"/contest-entry/photo-contest"} target="_router" title={t("hpvn.contest")} />,
             className: "px-2",
@@ -61,11 +66,12 @@ export default function HeaderHPVN() {
             label: <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={"/contest-guide"} target="_router" title={t("hpvn.guide")} />,
             className: "px-2",
         },
-        {
-            key: "/happy-vietnam/contest-award",
-            label: <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={"/contest-award"} target="_router" title={t("hpvn.award")} />,
-            className: "px-2",
-        },
+
+        // {
+        //     key: "/happy-vietnam/contest-collection",
+        //     label: <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={"/contest-collection"} target="_router" title={t("hpvn.collection")} />,
+        //     className: "px-2",
+        // },
     ];
 
     return (
@@ -84,7 +90,7 @@ export default function HeaderHPVN() {
                     <Menu
                         theme="light"
                         mode="horizontal"
-                        className={`bg-white mb-[1px] ${isMobile ? "min-w-[560px]" : "w-full justify-center"}`}
+                        className={`bg-white mb-[1px] ${isMobile ? "min-w-[700px]" : "w-full justify-center"}`}
                         selectedKeys={[selectedKey]}
                         style={{ borderBottom: "0" }}
                         items={items}

@@ -91,8 +91,8 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                     {/* Giải nhì trái */}
                                     {awards[1] && awards[1].submissions?.[0] && (
                                         <Col className="second-col-left" xs={24} sm={12} md={8} lg={7}>
-                                            <div style={{ textAlign: "center" }}>
-                                                <div style={{ position: "relative" }}>
+                                            <div style={{ textAlign: "left" }}>
+                                                <div title={awards[1].submissions[0].title} style={{ position: "relative" }}>
                                                     {/* Runner-up label (left) */}
                                                     <div
                                                         style={{
@@ -164,7 +164,11 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                                         }}
                                                     >
                                                         <Card.Meta
-                                                            title={<span style={{ fontSize: 16, fontWeight: 600 }}>{awards[1].submissions[0].title}</span>}
+                                                            title={
+                                                                <span title={awards[1].submissions[0].title} style={{ fontSize: 16, fontWeight: 600 }}>
+                                                                    {awards[1].submissions[0].title}
+                                                                </span>
+                                                            }
                                                             description={
                                                                 <span style={{ fontSize: 14, color: "#666" }}>
                                                                     {awards[1].submissions[0].author?.displayName}
@@ -180,9 +184,9 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                     {/* Giải nhất ở giữa */}
                                     {awards[0] && (
                                         <Col className="winner-col" xs={24} sm={12} md={12} lg={10}>
-                                            <div style={{ textAlign: "center" }}>
+                                            <div style={{ textAlign: "left" }}>
                                                 {awards[0].submissions?.slice(0, 1).map((submission, idx) => (
-                                                    <div key={submission.submissionId || idx} style={{ position: "relative" }}>
+                                                    <div key={submission.submissionId || idx} title={submission.title} style={{ position: "relative" }}>
                                                         <div
                                                             style={{
                                                                 position: "absolute",
@@ -201,7 +205,7 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                                             }}
                                                         >
                                                             <CrownOutlined style={{ color: getLabelStyle(awards[0], 0).icon, fontSize: 20 }} />
-                                                            WINNER
+                                                            Giải nhất
                                                         </div>
                                                         {submission.type === "PHOTO_ALBUM" && submission.data?.resources?.length > 1 && (
                                                             <div
@@ -252,7 +256,11 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                                             bodyStyle={{ padding: 20 }}
                                                         >
                                                             <Card.Meta
-                                                                title={<span style={{ fontSize: 18, fontWeight: 700 }}>{submission.title}</span>}
+                                                                title={
+                                                                    <span title={submission.title} style={{ fontSize: 18, fontWeight: 700 }}>
+                                                                        {submission.title}
+                                                                    </span>
+                                                                }
                                                                 description={
                                                                     <span style={{ fontSize: 16, color: "#666" }}>{submission.author?.displayName}</span>
                                                                 }
@@ -267,8 +275,8 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                     {/* Giải nhì phải */}
                                     {awards[1] && awards[1].submissions?.[1] && (
                                         <Col className="second-col-right" xs={24} sm={12} md={8} lg={7}>
-                                            <div style={{ textAlign: "center" }}>
-                                                <div style={{ position: "relative" }}>
+                                            <div style={{ textAlign: "left" }}>
+                                                <div title={awards[1].submissions[1].title} style={{ position: "relative" }}>
                                                     {/* Runner-up label (right) */}
                                                     <div
                                                         style={{
@@ -340,7 +348,11 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                                         }}
                                                     >
                                                         <Card.Meta
-                                                            title={<span style={{ fontSize: 16, fontWeight: 600 }}>{awards[1].submissions[1].title}</span>}
+                                                            title={
+                                                                <span title={awards[1].submissions[1].title} style={{ fontSize: 16, fontWeight: 600 }}>
+                                                                    {awards[1].submissions[1].title}
+                                                                </span>
+                                                            }
                                                             description={
                                                                 <span style={{ fontSize: 14, color: "#666" }}>
                                                                     {awards[1].submissions[1].author?.displayName}
@@ -362,7 +374,7 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                 <Row gutter={[24, 24]} justify="center">
                                     {awards[2].submissions?.slice(0, 3).map((submission, idx) => (
                                         <Col key={submission.submissionId || idx} xs={24} sm={12} md={8} lg={8}>
-                                            <div style={{ position: "relative" }}>
+                                            <div title={submission.title} style={{ position: "relative" }}>
                                                 {/* Award label for third place on each card */}
                                                 <div
                                                     style={{
@@ -427,7 +439,11 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                                     }}
                                                 >
                                                     <Card.Meta
-                                                        title={<span style={{ fontSize: 16, fontWeight: 600 }}>{submission.title}</span>}
+                                                        title={
+                                                            <span title={submission.title} style={{ fontSize: 16, fontWeight: 600 }}>
+                                                                {submission.title}
+                                                            </span>
+                                                        }
                                                         description={<span style={{ fontSize: 14, color: "#666" }}>{submission.author?.displayName}</span>}
                                                     />
                                                 </Card>
@@ -446,7 +462,7 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                     <div className="award-grid-5">
                                         {award.submissions?.map((submission, idx) => (
                                             <div key={submission.submissionId || idx} style={{ boxSizing: "border-box", width: "100%" }}>
-                                                <div style={{ position: "relative" }}>
+                                                <div title={submission.title} style={{ position: "relative" }}>
                                                     {/* Award label for this award on each card */}
                                                     <div
                                                         style={{
@@ -514,6 +530,7 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                                         <Card.Meta
                                                             title={
                                                                 <span
+                                                                    title={submission.title}
                                                                     style={{
                                                                         fontSize: 14,
                                                                         fontWeight: 600,
@@ -537,7 +554,7 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                     <Row gutter={[20, 20]} justify={awardIndex === 1 ? "center" : "start"}>
                                         {award.submissions?.map((submission, idx) => (
                                             <Col key={submission.submissionId || idx} xs={24} sm={12} md={6} lg={6}>
-                                                <div style={{ position: "relative" }}>
+                                                <div title={submission.title} style={{ position: "relative" }}>
                                                     {/* Award label for this award on each card */}
                                                     <div
                                                         style={{
@@ -605,6 +622,7 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                                         <Card.Meta
                                                             title={
                                                                 <span
+                                                                    title={submission.title}
                                                                     style={{
                                                                         fontSize: 14,
                                                                         fontWeight: 600,
