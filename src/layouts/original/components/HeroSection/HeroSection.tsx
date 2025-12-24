@@ -50,7 +50,7 @@ const HeroSection = ({ posts, lazy = false }: { posts: IPost[]; lazy?: boolean }
                 ))}
             </Slider>
             <div
-                className="absolute left-0 top-0 w-[56px] h-full flex-items-center z-1 cp-hover"
+                className="absolute left-0 top-0 w-[56px] h-full flex-items-center z-0 cp-hover"
                 onClick={() => {
                     document.querySelectorAll(".hero-section .slick-prev").forEach(prev => {
                         (prev as HTMLElement).click();
@@ -60,7 +60,7 @@ const HeroSection = ({ posts, lazy = false }: { posts: IPost[]; lazy?: boolean }
                 <ChevronLeftIcon className="w-14 h-14 text-white rounded-full p-2 cursor-pointer" />
             </div>
             <div
-                className="absolute right-0 top-0 w-[56px] h-full flex-items-center z-1 cp-hover"
+                className="absolute right-0 top-0 w-[56px] h-full flex-items-center z-0 cp-hover"
                 onClick={() => {
                     document.querySelectorAll(".hero-section .slick-next").forEach(next => {
                         (next as HTMLElement).click();

@@ -1,4 +1,12 @@
 .slick-prev,
 .slick-next {
-  display: none !important;
+    display: none !important;
+}
+
+.hero-section .cp-hover {
+    pointer-events: none;
+}
+
+.hero-section .cp-hover > * {
+    pointer-events: auto;
 }
