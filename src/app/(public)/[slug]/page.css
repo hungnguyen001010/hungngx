@@ -126,7 +126,7 @@
 }
 
 .content-auth-www-mpi-gov-vn img {
-    width: calc(100vw - 32px);
+    max-width: calc(100vw - 32px);
 }
 
 .content-auth-www-mpi-gov-vn table {
