@@ -1,21 +1,16 @@
 "use client";
 
-import { BookOutlined, CameraOutlined, EyeOutlined, HeartOutlined, PlayCircleOutlined, ShareAltOutlined } from "@ant-design/icons";
-import { Card, Col, Divider, Row, Segmented, Typography, Select, Badge } from "antd";
+import { Col, Divider, Row, Segmented, Typography, Select, Badge } from "antd";
 import { useState, useEffect } from "react";
 import { useAppDispatch } from "@/store/store";
 import { setPopupSubmission } from "@/action/happySlice";
 import { IHpvnEvent } from "@/models/hpvn";
 import { ICollection } from "@/models/collection";
 import { useAuth } from "@/providers/auth";
-import { formatDate } from "@/utils/dayutils";
 import { getS3URL } from "@/utils/url-utils";
 import collectionMockData from "@/mockData/collectionMockData.json";
 import Masonry, { ResponsiveMasonry } from "react-responsive-masonry";
 import { ISubmission } from "@/models/submission";
-
-const { Title, Paragraph, Text } = Typography;
-
 interface Props {
     data: IHpvnEvent;
 }

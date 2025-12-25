@@ -1,24 +1,24 @@
-import { IAward } from "@/models/award";
+import { ICollection } from "@/models/collection";
 import { IStatus } from "@/models/types";
-import { getListAwardClient } from "@/modules/award/get-list-award-client";
+import { getListCollectionClient } from "@/modules/collection/get-list-collection-client";
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import { createSlice } from "@reduxjs/toolkit";
 
-interface AwardState {
-    awards: IAward[];
+interface CollectionState {
+    collections: ICollection[];
     status?: IStatus;
 }
 
-const initialState: AwardState = {
-    awards: [] as IAward[],
+const initialState: CollectionState = {
+    collections: [] as ICollection[],
     status: "init",
 };
 
-export const fetchAllAwardAsync = createAsyncThunk<IAward[], { type: any; eventId: string }>(
-    "awards/fetchAllAwardAsync",
+export const fetchAllCollectionAsync = createAsyncThunk<ICollection[], { type: any; eventId: string }>(
+    "collections/fetchAllCollectionAsync",
     async ({ type, eventId }, thunkApi) => {
         try {
-            const data = await getListAwardClient(String(type), String(eventId));
+            const data = await getListCollectionClient(String(type), String(eventId));
             return data;
         } catch (err: any) {
             return thunkApi.rejectWithValue({ error: err.data });
@@ -26,29 +26,29 @@ export const fetchAllAwardAsync = createAsyncThunk<IAward[], { type: any; eventI
     },
 );
 
-const awardSlice = createSlice({
-    name: "awards",
+const collectionSlice = createSlice({
+    name: "collections",
     initialState,
     reducers: {
-        clearAwards: state => {
-            state.awards = [];
+        clearCollections: state => {
+            state.collections = [];
             state.status = "init";
         },
     },
     extraReducers: builder => {
         builder
-            .addCase(fetchAllAwardAsync.pending, state => {
+            .addCase(fetchAllCollectionAsync.pending, state => {
                 state.status = "loading";
             })
-            .addCase(fetchAllAwardAsync.fulfilled, (state, action) => {
-                state.awards = action.payload;
+            .addCase(fetchAllCollectionAsync.fulfilled, (state, action) => {
+                state.collections = action.payload;
                 state.status = "succeeded";
             })
-            .addCase(fetchAllAwardAsync.rejected, (state, action) => {
+            .addCase(fetchAllCollectionAsync.rejected, (state, action) => {
                 state.status = "failed";
             });
     },
 });
 
-export const { clearAwards } = awardSlice.actions;
-export default awardSlice;
+export const { clearCollections } = collectionSlice.actions;
+export default collectionSlice;
