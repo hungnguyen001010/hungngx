@@ -113,7 +113,7 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                                         }}
                                                     >
                                                         <TrophyOutlined style={{ color: getLabelStyle(awards[1], 1).icon, fontSize: 16 }} />
-                                                        Giải nhì
+                                                        {awards[1]?.name || "Giải Nhì"}
                                                     </div>
                                                     {awards[1].submissions[0].type === "PHOTO_ALBUM" &&
                                                         awards[1].submissions[0].data?.resources?.length > 1 && (
@@ -205,7 +205,7 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                                             }}
                                                         >
                                                             <CrownOutlined style={{ color: getLabelStyle(awards[0], 0).icon, fontSize: 20 }} />
-                                                            Giải nhất
+                                                            {awards[0]?.name || "Giải Nhất"}
                                                         </div>
                                                         {submission.type === "PHOTO_ALBUM" && submission.data?.resources?.length > 1 && (
                                                             <div
@@ -297,7 +297,7 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                                         }}
                                                     >
                                                         <TrophyOutlined style={{ color: getLabelStyle(awards[1], 1).icon, fontSize: 16 }} />
-                                                        Giải nhì
+                                                        {awards[1]?.name || "Giải Nhì"}
                                                     </div>
                                                     {awards[1].submissions[1].type === "PHOTO_ALBUM" &&
                                                         awards[1].submissions[1].data?.resources?.length > 1 && (
@@ -395,7 +395,7 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                                     }}
                                                 >
                                                     <TrophyOutlined style={{ color: getLabelStyle(awards[2], 2).icon, fontSize: 16 }} />
-                                                    {awards[2].name}
+                                                    {awards[2]?.name || "Giải Ba"}
                                                 </div>
                                                 {submission.type === "PHOTO_ALBUM" && submission.data?.resources?.length > 1 && (
                                                     <div
