@@ -126,7 +126,7 @@
 }
 
 .content-auth-www-mpi-gov-vn img {
-    max-width: calc(100vw - 32px);
+    width: calc(100vw - 32px);
 }
 
 .content-auth-www-mpi-gov-vn table {
@@ -139,6 +139,11 @@
         height: 100% !important;
         object-fit: cover;
     }
+}
+
+.content-auth-baoangiang-com-vn img {
+    max-width: 100% !important;
+    height: auto !important;
 }
 
 iframe[data-lexical-iframe] {
