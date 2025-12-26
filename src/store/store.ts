@@ -21,6 +21,7 @@ import bookmarkSlice from "@/action/bookmarkSlice";
 import docViewerSlice from "@/action/docViewerSlice";
 import figureSlice from "@/action/figureSlice";
 import awardSlice from "@/action/awardSlice";
+import collectionSlice from "@/action/collectionSlice";
 
 export const store = configureStore({
     devTools: process.env.NODE_ENV === "development",
@@ -42,6 +43,7 @@ export const store = configureStore({
         docViewer: docViewerSlice.reducer,
         figure: figureSlice.reducer,
         award: awardSlice.reducer,
+        collection: collectionSlice.reducer,
     }),
 });
 

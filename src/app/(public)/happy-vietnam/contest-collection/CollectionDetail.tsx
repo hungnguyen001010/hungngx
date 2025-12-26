@@ -2,13 +2,14 @@
 
 import { Col, Divider, Row, Segmented, Typography, Select, Badge } from "antd";
 import { useState, useEffect } from "react";
-import { useAppDispatch } from "@/store/store";
+import { useAppDispatch, useAppSelector } from "@/store/store";
 import { setPopupSubmission } from "@/action/happySlice";
 import { IHpvnEvent } from "@/models/hpvn";
 import { ICollection } from "@/models/collection";
 import { useAuth } from "@/providers/auth";
 import { getS3URL } from "@/utils/url-utils";
 import collectionMockData from "@/mockData/collectionMockData.json";
+import { fetchAllCollectionAsync, fetchAllSubmissionAsync } from "@/action/collectionSlice";
 import Masonry, { ResponsiveMasonry } from "react-responsive-masonry";
 import { ISubmission } from "@/models/submission";
 interface Props {
@@ -19,9 +20,10 @@ const CollectionDetail: React.FC<Props> = ({ data }) => {
     const { t } = useAuth();
     const dispatch = useAppDispatch();
 
-    const [collections] = useState<ICollection[]>(collectionMockData as unknown as ICollection[]);
+    const collections = useAppSelector(state => state.collection.collections || []);
     const [selectedCollection, setSelectedCollection] = useState<ICollection | null>(null);
     const [segment, setSegment] = useState("PHOTO");
+    const [submissions, setSubmissions] = useState<ISubmission[]>([]);
 
     const exhibitionOptions = collections.map(c => ({ label: c.name || `#${c.id}`, value: String(c.id) }));
 
@@ -31,22 +33,48 @@ const CollectionDetail: React.FC<Props> = ({ data }) => {
         { label: t("share.photo_album"), value: "PHOTO_ALBUM" },
     ];
 
+    // load collections for the event on mount
     useEffect(() => {
-        if (collections.length > 0) {
-            setSelectedCollection(collections[0]);
-        }
+        dispatch(fetchAllCollectionAsync({ eventId: String(data.eventId) }));
+    }, [data?.eventId, dispatch]);
+
+    // when collections in store update, pick the first as selected if none
+    useEffect(() => {
+        if (Array.isArray(collections) && collections.length > 0) {
+            setSelectedCollection(prev => prev || collections[0]);
+        } else setSelectedCollection(null);
     }, [collections]);
+
+    // load submissions when selected collection or segment changes
+    useEffect(() => {
+        let mounted = true;
+        if (!selectedCollection) {
+            setSubmissions([]);
+            return;
+        }
+
+        (async () => {
+            try {
+                const payload = await dispatch(fetchAllSubmissionAsync({ collectionId: String(selectedCollection.id), type: String(segment) })).unwrap();
+                if (mounted && Array.isArray(payload)) {
+                    setSubmissions(payload);
+                }
+            } catch (err) {
+                console.error("fetch submissions failed", err);
+                setSubmissions([]);
+            }
+        })();
+
+        return () => {
+            mounted = false;
+        };
+    }, [selectedCollection, segment, dispatch]);
 
     const handleSubmissionClick = (submission: any) => {
         dispatch(setPopupSubmission({ open: true, submission }));
     };
 
-    const filterSubmissionsByType = (submissions: any[], type: string) => {
-        if (type === "ALL") return submissions;
-        return submissions.filter(sub => sub.type === type);
-    };
-
-    const filteredSubmissions = selectedCollection ? filterSubmissionsByType(selectedCollection.submissions || [], segment) : [];
+    const filteredSubmissions = submissions.filter(s => (segment === "ALL" ? true : s.type === segment));
 
     return (
         <div style={{ maxWidth: 1200, margin: "0 auto", padding: "32px 16px" }}>
@@ -54,7 +82,7 @@ const CollectionDetail: React.FC<Props> = ({ data }) => {
                 <Col>
                     <Select
                         style={{ minWidth: 240 }}
-                        placeholder={t("happy.select_exhibition") || "Chọn cuộc triển lãm"}
+                        disabled={collections.length === 0}
                         options={exhibitionOptions}
                         value={selectedCollection ? String(selectedCollection.id) : undefined}
                         onChange={val => {
