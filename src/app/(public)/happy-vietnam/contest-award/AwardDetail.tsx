@@ -10,6 +10,7 @@ import { useAuth } from "@/providers/auth";
 import { setPopupSubmission } from "@/action/happySlice";
 import { getS3URL } from "@/utils/url-utils";
 import AwardTooltip from "./AwardTooltip";
+import AwardCard from "./AwardCard";
 
 interface Props {
     data: IHpvnEvent;
@@ -137,41 +138,19 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                                                 + {awards[1].submissions[0].data?.resources?.length}
                                                             </div>
                                                         )}
-                                                    <Popover content={<AwardTooltip data={awards[1].submissions[0]} />}>
-                                                        <Card
-                                                            className="award-card"
-                                                            hoverable
-                                                            cover={
-                                                                <img
-                                                                    src={getS3URL(awards[1].submissions[0]?.data?.resources?.[0]?.thumpId)}
-                                                                    alt={awards[1].submissions[0].title}
-                                                                    style={{
-                                                                        height: 200,
-                                                                        objectFit: "cover",
-                                                                        borderRadius: 8,
-                                                                    }}
-                                                                />
-                                                            }
-                                                            onClick={() => {
-                                                                dispatch(
-                                                                    setPopupSubmission({
-                                                                        open: true,
-                                                                        submission: awards[1].submissions[0],
-                                                                        enablePhotoNavigation: false,
-                                                                    }),
-                                                                );
-                                                            }}
-                                                            style={{ borderRadius: 12 }}
-                                                        >
-                                                            <Card.Meta
-                                                                description={
-                                                                    <span style={{ fontSize: 14, color: "#666" }}>
-                                                                        {awards[1].submissions[0].author?.displayName}
-                                                                    </span>
-                                                                }
-                                                            />
-                                                        </Card>
-                                                    </Popover>
+                                                    <AwardCard
+                                                        submission={awards[1].submissions[0]}
+                                                        size="medium"
+                                                        onOpen={() => {
+                                                            dispatch(
+                                                                setPopupSubmission({
+                                                                    open: true,
+                                                                    submission: awards[1].submissions[0],
+                                                                    enablePhotoNavigation: false,
+                                                                }),
+                                                            );
+                                                        }}
+                                                    />
                                                 </div>
                                             </div>
                                         </Col>
@@ -221,45 +200,19 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                                                 + {submission.data?.resources?.length}
                                                             </div>
                                                         )}
-                                                        <Popover trigger={"hover"} content={<AwardTooltip data={submission} />}>
-                                                            <Card
-                                                                className="award-card"
-                                                                hoverable
-                                                                cover={
-                                                                    <img
-                                                                        src={getS3URL(submission?.data?.resources?.[0]?.thumpId)}
-                                                                        alt={submission.title}
-                                                                        style={{
-                                                                            height: 320,
-                                                                            objectFit: "cover",
-                                                                            borderRadius: 12,
-                                                                        }}
-                                                                    />
-                                                                }
-                                                                onClick={() => {
-                                                                    dispatch(
-                                                                        setPopupSubmission({
-                                                                            open: true,
-                                                                            submission: submission,
-                                                                            enablePhotoNavigation: false,
-                                                                        }),
-                                                                    );
-                                                                }}
-                                                                style={{ borderRadius: 16 }}
-                                                                bodyStyle={{ padding: 20 }}
-                                                            >
-                                                                <Card.Meta
-                                                                    title={
-                                                                        <span title={submission.title} style={{ fontSize: 18, fontWeight: 700 }}>
-                                                                            {submission.title}
-                                                                        </span>
-                                                                    }
-                                                                    description={
-                                                                        <span style={{ fontSize: 16, color: "#666" }}>{submission.author?.displayName}</span>
-                                                                    }
-                                                                />
-                                                            </Card>
-                                                        </Popover>
+                                                        <AwardCard
+                                                            submission={submission}
+                                                            size="large"
+                                                            onOpen={() => {
+                                                                dispatch(
+                                                                    setPopupSubmission({
+                                                                        open: true,
+                                                                        submission: submission,
+                                                                        enablePhotoNavigation: false,
+                                                                    }),
+                                                                );
+                                                            }}
+                                                        />
                                                     </div>
                                                 ))}
                                             </div>
@@ -312,46 +265,19 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                                                 + {awards[1].submissions[1].data?.resources?.length}
                                                             </div>
                                                         )}
-                                                    <Popover trigger={"hover"} content={<AwardTooltip data={awards[1].submissions[1]} />}>
-                                                        <Card
-                                                            className="award-card"
-                                                            hoverable
-                                                            cover={
-                                                                <img
-                                                                    src={getS3URL(awards[1].submissions[1]?.data?.resources?.[0]?.thumpId)}
-                                                                    alt={awards[1].submissions[1].title}
-                                                                    style={{
-                                                                        height: 200,
-                                                                        objectFit: "cover",
-                                                                        borderRadius: 8,
-                                                                    }}
-                                                                />
-                                                            }
-                                                            onClick={() => {
-                                                                dispatch(
-                                                                    setPopupSubmission({
-                                                                        open: true,
-                                                                        submission: awards[1].submissions[1],
-                                                                        enablePhotoNavigation: false,
-                                                                    }),
-                                                                );
-                                                            }}
-                                                            style={{ borderRadius: 12 }}
-                                                        >
-                                                            <Card.Meta
-                                                                title={
-                                                                    <span title={awards[1].submissions[1].title} style={{ fontSize: 16, fontWeight: 600 }}>
-                                                                        {awards[1].submissions[1].title}
-                                                                    </span>
-                                                                }
-                                                                description={
-                                                                    <span style={{ fontSize: 14, color: "#666" }}>
-                                                                        {awards[1].submissions[1].author?.displayName}
-                                                                    </span>
-                                                                }
-                                                            />
-                                                        </Card>
-                                                    </Popover>
+                                                    <AwardCard
+                                                        submission={awards[1].submissions[1]}
+                                                        size="medium"
+                                                        onOpen={() => {
+                                                            dispatch(
+                                                                setPopupSubmission({
+                                                                    open: true,
+                                                                    submission: awards[1].submissions[1],
+                                                                    enablePhotoNavigation: false,
+                                                                }),
+                                                            );
+                                                        }}
+                                                    />
                                                 </div>
                                             </div>
                                         </Col>
@@ -407,36 +333,19 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                                         + {submission.data?.resources?.length}
                                                     </div>
                                                 )}
-                                                <Popover trigger={"hover"} content={<AwardTooltip data={submission} />}>
-                                                    <Card
-                                                        className="award-card"
-                                                        hoverable
-                                                        cover={
-                                                            <img
-                                                                src={getS3URL(submission?.data?.resources?.[0]?.thumpId)}
-                                                                alt={submission.title}
-                                                                style={{
-                                                                    height: 200,
-                                                                    objectFit: "cover",
-                                                                    borderRadius: 8,
-                                                                }}
-                                                            />
-                                                        }
-                                                        onClick={() => {
-                                                            dispatch(setPopupSubmission({ open: true, submission: submission, enablePhotoNavigation: false }));
-                                                        }}
-                                                        style={{ borderRadius: 12 }}
-                                                    >
-                                                        <Card.Meta
-                                                            title={
-                                                                <span title={submission.title} style={{ fontSize: 16, fontWeight: 600 }}>
-                                                                    {submission.title}
-                                                                </span>
-                                                            }
-                                                            description={<span style={{ fontSize: 14, color: "#666" }}>{submission.author?.displayName}</span>}
-                                                        />
-                                                    </Card>
-                                                </Popover>
+                                                <AwardCard
+                                                    submission={submission}
+                                                    size="small"
+                                                    onOpen={() => {
+                                                        dispatch(
+                                                            setPopupSubmission({
+                                                                open: true,
+                                                                submission: submission,
+                                                                enablePhotoNavigation: false,
+                                                            }),
+                                                        );
+                                                    }}
+                                                />
                                             </div>
                                         </Col>
                                     ))}
@@ -493,50 +402,19 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                                             + {submission.data?.resources?.length}
                                                         </div>
                                                     )}
-                                                    <Popover trigger={"hover"} content={<AwardTooltip data={submission} />}>
-                                                        <Card
-                                                            className="award-card"
-                                                            hoverable
-                                                            cover={
-                                                                <img
-                                                                    src={getS3URL(submission?.data?.resources?.[0]?.thumpId)}
-                                                                    alt={submission.title}
-                                                                    style={{
-                                                                        height: 180,
-                                                                        objectFit: "cover",
-                                                                        borderRadius: 8,
-                                                                    }}
-                                                                />
-                                                            }
-                                                            onClick={() => {
-                                                                dispatch(
-                                                                    setPopupSubmission({ open: true, submission: submission, enablePhotoNavigation: false }),
-                                                                );
-                                                            }}
-                                                            style={{ borderRadius: 12 }}
-                                                        >
-                                                            <Card.Meta
-                                                                title={
-                                                                    <span
-                                                                        title={submission.title}
-                                                                        style={{
-                                                                            fontSize: 14,
-                                                                            fontWeight: 600,
-                                                                            display: "block",
-                                                                            overflow: "hidden",
-                                                                            textOverflow: "ellipsis",
-                                                                            whiteSpace: "nowrap",
-                                                                        }}
-                                                                    >
-                                                                        {submission.title}
-                                                                    </span>
-                                                                }
-                                                                description={
-                                                                    <span style={{ fontSize: 12, color: "#666" }}>{submission.author?.displayName}</span>
-                                                                }
-                                                            />
-                                                        </Card>
-                                                    </Popover>
+                                                    <AwardCard
+                                                        submission={submission}
+                                                        size="small"
+                                                        onOpen={() => {
+                                                            dispatch(
+                                                                setPopupSubmission({
+                                                                    open: true,
+                                                                    submission: submission,
+                                                                    enablePhotoNavigation: false,
+                                                                }),
+                                                            );
+                                                        }}
+                                                    />
                                                 </div>
                                             </div>
                                         ))}
@@ -545,7 +423,7 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                     <Row gutter={[20, 20]} justify={awardIndex === 1 ? "center" : "start"}>
                                         {award.submissions?.map((submission, idx) => (
                                             <Col key={submission.submissionId || idx} xs={24} sm={12} md={6} lg={6}>
-                                                <div title={submission.title} style={{ position: "relative" }}>
+                                                <div style={{ position: "relative" }}>
                                                     {/* Award label for this award on each card */}
                                                     <div
                                                         style={{
@@ -587,52 +465,19 @@ const AwardDetail: React.FC<Props> = ({ data }) => {
                                                         </div>
                                                     )}
 
-                                                    <Popover trigger={"hover"} content={<AwardTooltip data={submission} />}>
-                                                        <Card
-                                                            hoverable
-                                                            cover={
-                                                                <img
-                                                                    src={getS3URL(submission?.data?.resources?.[0]?.thumpId)}
-                                                                    alt={submission.title}
-                                                                    style={{
-                                                                        height: 180,
-                                                                        objectFit: "cover",
-                                                                        borderRadius: 8,
-                                                                    }}
-                                                                />
-                                                            }
-                                                            onClick={() => {
-                                                                dispatch(
-                                                                    setPopupSubmission({ open: true, submission: submission, enablePhotoNavigation: false }),
-                                                                );
-                                                            }}
-                                                            style={{
-                                                                borderRadius: 12,
-                                                                boxShadow: "0 4px 16px rgba(0,0,0,0.1)",
-                                                                overflow: "hidden",
-                                                            }}
-                                                        >
-                                                            <Card.Meta
-                                                                title={
-                                                                    <span
-                                                                        style={{
-                                                                            fontSize: 14,
-                                                                            fontWeight: 600,
-                                                                            display: "block",
-                                                                            overflow: "hidden",
-                                                                            textOverflow: "ellipsis",
-                                                                            whiteSpace: "nowrap",
-                                                                        }}
-                                                                    >
-                                                                        {submission.title}
-                                                                    </span>
-                                                                }
-                                                                description={
-                                                                    <span style={{ fontSize: 12, color: "#666" }}>{submission.author?.displayName}</span>
-                                                                }
-                                                            />
-                                                        </Card>
-                                                    </Popover>
+                                                    <AwardCard
+                                                        submission={submission}
+                                                        size="small"
+                                                        onOpen={() => {
+                                                            dispatch(
+                                                                setPopupSubmission({
+                                                                    open: true,
+                                                                    submission: submission,
+                                                                    enablePhotoNavigation: false,
+                                                                }),
+                                                            );
+                                                        }}
+                                                    />
                                                 </div>
                                             </Col>
                                         ))}
