@@ -345,7 +345,8 @@
         "afterEnd": "Perioada de trimitere s-a încheiat. Comitetul de Organizare vă mulțumește sincer pentru interesul și participarea dumneavoastră.",
         "noAward": "Nu există date despre premii",
         "award": "Premiu",
-        "collection": "Colecție"
+        "collection": "Expoziție",
+        "noCollection": "Nu există date despre expoziție"
     },
     "thaonk": {
         "comment": "Comentariu",

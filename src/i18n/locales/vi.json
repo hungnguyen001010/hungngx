@@ -349,7 +349,8 @@
         "afterEnd": "Thời gian nhận tác phẩm đã kết thúc. Ban Tổ chức xin chân thành cảm ơn sự quan tâm và tham gia của Quý thí sinh.",
         "noAward": "Chưa có dữ liệu giải thưởng",
         "award": "Giải thưởng",
-        "collection": "Bộ sưu tập"
+        "collection": "Triển lãm",
+        "noCollection": "Chưa có dữ liệu triển lãm"
     },
     "thaonk": {
         "comment": "Bình luận",

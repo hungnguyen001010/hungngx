@@ -346,7 +346,8 @@
         "afterEnd": "Der Einreichungszeitraum ist beendet. Das Organisationskomitee dankt Ihnen herzlich für Ihr Interesse und Ihre Teilnahme.",
         "noAward": "Keine Preisdaten verfügbar",
         "award": "Auszeichnung",
-        "collection": "Sammlung"
+        "collection": "Ausstellung",
+        "noCollection": "Keine Ausstellungsdaten vorhanden"
     },
     "thaonk": {
         "comment": "Kommentar",

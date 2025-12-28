@@ -345,7 +345,8 @@
         "afterEnd": "O período de submissão terminou. O Comitê Organizador agradece sinceramente o seu interesse e a sua participação.",
         "noAward": "Nenhum dado de prêmio disponível",
         "award": "Prêmio",
-        "collection": "Coleção"
+        "collection": "Exposição",
+        "noCollection": "Não há dados de exposição"
     },
     "thaonk": {
         "comment": "Comentário",

@@ -345,7 +345,8 @@
         "afterEnd": "Tempoh penghantaran telah berakhir. Jawatankuasa Penganjur dengan tulus mengucapkan terima kasih atas minat dan penyertaan anda.",
         "noAward": "Tiada data anugerah tersedia",
         "award": "Anugerah",
-        "collection": "Koleksi"
+        "collection": "Pameran",
+        "noCollection": "Tiada data pameran"
     },
     "thaonk": {
         "comment": "Komen",

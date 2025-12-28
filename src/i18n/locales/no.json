@@ -345,7 +345,8 @@
         "afterEnd": "Innsendingsperioden er avsluttet. Arrangørkomiteen takker deg oppriktig for din interesse og deltakelse.",
         "noAward": "Ingen prisdata tilgjengelig",
         "award": "Pris",
-        "collection": "Samling"
+        "collection": "Utstilling",
+        "noCollection": "Ingen utstillingsdata"
     },
     "thaonk": {
         "comment": "Kommentar",

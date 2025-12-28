@@ -346,7 +346,8 @@
         "afterEnd": "The submission period has ended. The Organizing Committee sincerely thanks you for your interest and participation.",
         "noAward": "No award data available",
         "award": "Award",
-        "collection": "Collection"
+        "collection": "Exhibition",
+        "noCollection": "No exhibition data available"
     },
     "thaonk": {
         "comment": "Comment",

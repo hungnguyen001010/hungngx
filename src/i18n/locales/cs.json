@@ -345,7 +345,8 @@
         "afterEnd": "Období pro zasílání příspěvků již skončilo. Organizátoři vám srdečně děkují za váš zájem a účast.",
         "noAward": "Žádná data o oceněních",
         "award": "Ocenění",
-        "collection": "Kolekce"
+        "collection": "Výstava",
+        "noCollection": "Žádná data o výstavě"
     },
     "thaonk": {
         "comment": "Komentář",

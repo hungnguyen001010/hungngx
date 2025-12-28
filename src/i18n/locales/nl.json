@@ -345,7 +345,8 @@
         "afterEnd": "De inzendingsperiode is afgelopen. Het organisatiecomité dankt u hartelijk voor uw interesse en deelname.",
         "noAward": "Geen prijsgegevens beschikbaar",
         "award": "Prijs",
-        "collection": "Collectie"
+        "collection": "Tentoonstelling",
+        "noCollection": "Geen tentoonstellingsgegevens"
     },
     "thaonk": {
         "comment": "Reactie",

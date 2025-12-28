@@ -346,7 +346,8 @@
         "afterEnd": "作品の応募期間は終了しました。主催者は皆様のご関心とご参加に心より感謝申し上げます。",
         "noAward": "受賞データはありません",
         "award": "賞",
-        "collection": "コレクション"
+        "collection": "展示会",
+        "noCollection": "展示会のデータがありません"
     },
     "thaonk": {
         "comment": "コメント",
