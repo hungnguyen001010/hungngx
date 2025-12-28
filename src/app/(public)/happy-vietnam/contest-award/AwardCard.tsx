@@ -25,6 +25,16 @@ export default function AwardCard({ submission, labelText, labelStyle, size = "s
     const height = sizeToHeight[size] || 180;
     const img = getS3URL(submission?.data?.resources?.[0]?.thumpId);
 
+    const titleStyle: React.CSSProperties = {
+        fontSize: size === "large" ? 18 : 14,
+        fontWeight: 600,
+        display: "block",
+        wordBreak: "break-word",
+        whiteSpace: isMobile ? "normal" : "nowrap",
+        overflow: isMobile ? "visible" : "hidden",
+        textOverflow: isMobile ? "unset" : "ellipsis",
+    };
+
     const card = (
         <Card
             className={className || "award-card"}
@@ -36,7 +46,7 @@ export default function AwardCard({ submission, labelText, labelStyle, size = "s
         >
             <Card.Meta
                 title={
-                    <span title={submission.title} style={{ fontSize: size === "large" ? 18 : 14, fontWeight: 600 }}>
+                    <span title={submission.title} style={titleStyle}>
                         {submission.title}
                     </span>
                 }
