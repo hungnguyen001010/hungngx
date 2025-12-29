@@ -14,9 +14,9 @@ export const getListCollectionClient = async (eventId: string) => {
     return data.data.exhibitions;
 };
 
-export const getListSubmissionByCollectionClient = async (collectionId: string, type: string) => {
+export const getListSubmissionByCollectionClient = async (collectionId: string, type: string, page: number, limit: number) => {
     const lang = getLangClient();
-    const data = await getApiRequest<any>(`/happy/exhibition/${collectionId}/submissions?type=${type}&page=0&limit=100`, {
+    const data = await getApiRequest<any>(`/happy/exhibition/${collectionId}/submissions?type=${type}&page=${page}&limit=${limit}`, {
         vLang: lang,
     });
 
