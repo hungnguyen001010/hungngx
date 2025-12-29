@@ -12,6 +12,7 @@ import collectionMockData from "@/mockData/collectionMockData.json";
 import { fetchAllCollectionAsync, fetchAllSubmissionAsync } from "@/action/collectionSlice";
 import Masonry, { ResponsiveMasonry } from "react-responsive-masonry";
 import { ISubmission } from "@/models/submission";
+import { TrophyOutlined } from "@ant-design/icons";
 interface Props {
     data: IHpvnEvent;
 }
@@ -109,6 +110,7 @@ const CollectionDetail: React.FC<Props> = ({ data }) => {
                                         <img
                                             key={s.submissionId}
                                             src={getS3URL(s.data.resources?.[0]?.thumpId)}
+                                            loading="lazy"
                                             alt={s.title}
                                             style={{
                                                 width: "100%",
@@ -131,7 +133,10 @@ const CollectionDetail: React.FC<Props> = ({ data }) => {
                     </Masonry>
                 </ResponsiveMasonry>
             ) : (
-                <div>{t("happy.no_exhibition") || "Không có triển lãm"}</div>
+                <div style={{ textAlign: "center", padding: "48px 16px", color: "#999" }}>
+                    <TrophyOutlined style={{ fontSize: 48, marginBottom: 16 }} />
+                    <p>{t("hpvn.noCollection")}</p>
+                </div>
             )}
         </div>
     );
