@@ -399,19 +399,6 @@ h6 {
 }
 
 /* Header background and optional overlay */
-.header-bg {
-    background-image: url('/assets/images/header-bg.png');
-    background-size: contain;
-    background-position: left center;
-    background-repeat: no-repeat;
-}
-
-.header-mobile-bg {
-    background-image: url('/assets/images/header-bg-mobile.png');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-}
 
 .header-bg-overlay {
     background-color: rgba(0, 0, 0, 0.28);
