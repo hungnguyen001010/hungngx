@@ -201,7 +201,7 @@ const Header = ({ vLang }: { vLang: string }) => {
 
     if (isMobile) {
         return (
-            <header className="bg-white shadow w-full">
+            <header className="shadow w-full">
                 <div className="mx-auto flex justify-between items-center px-4">
                     <div className="flex items-center">
                         <h2>
@@ -250,12 +250,13 @@ const Header = ({ vLang }: { vLang: string }) => {
                         <AuthenTitle />
                     </div>
                 </div>
+                <div className="header-mobile-bg min-h-[80px]"></div>
             </header>
         );
     }
 
     return (
-        <header className="bg-white shadow w-full">
+        <header className="header-bg shadow w-full">
             <div className="mx-auto flex justify-between items-center py-2 pl-4 pr-8">
                 <div className="flex items-center">
                     <h2>
