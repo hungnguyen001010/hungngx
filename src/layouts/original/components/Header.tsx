@@ -201,7 +201,7 @@ const Header = ({ vLang }: { vLang: string }) => {
 
     if (isMobile) {
         return (
-            <header className="shadow w-full relative min-h-[80px]">
+            <header className="shadow w-full relative">
                 <div className="mx-auto flex justify-between items-center px-4 relative z-10">
                     <div className="flex items-center">
                         <h2>
@@ -264,7 +264,7 @@ const Header = ({ vLang }: { vLang: string }) => {
     }
 
     return (
-        <header className="shadow w-full relative min-h-[120px]">
+        <header className="shadow w-full relative">
             {/* Desktop header background image */}
             <img
                 src={getStatic("/assets/images/header-bg.png")}
