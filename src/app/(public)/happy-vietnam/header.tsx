@@ -4,11 +4,14 @@ import { MAP_WEB_DOMAIN } from "@/common/constant";
 import LinkHref from "@/components/LinkHref";
 import { useAuth } from "@/providers/auth";
 import { Menu } from "antd";
-import { usePathname } from "next/navigation";
+import { useParams, usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useHash } from "./_components/getHash";
 
 export default function HeaderHPVN() {
     const pathname = usePathname();
+    const hash = useHash();
+
     const { t, isMobile } = useAuth();
 
     const getPathName = (pathname: string) => {
@@ -33,47 +36,40 @@ export default function HeaderHPVN() {
     const items = [
         {
             key: "/happy-vietnam",
-            label: <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={"/"} target="_router" title={t("hpvn.news")} />,
+            label: <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={`/${hash}`} target="_router" title={t("hpvn.news")} />,
             className: "px-2",
         },
         {
             key: "/happy-vietnam/contest-rules",
-            label: <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={"/contest-rules"} target="_router" title={t("hpvn.tlct")} />,
+            label: <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={`/contest-rules${hash}`} target="_router" title={t("hpvn.tlct")} />,
             className: "px-2",
         },
         {
             key: "/happy-vietnam/contest-award",
-            label: <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={"/contest-award"} target="_router" title={t("hpvn.award")} />,
+            label: <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={`/contest-award${hash}`} target="_router" title={t("hpvn.award")} />,
             className: "px-2",
         },
         {
             key: "/happy-vietnam/contest-entry",
-            label: <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={"/contest-entry/photo-contest"} target="_router" title={t("hpvn.contest")} />,
+            label: <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={`/contest-entry/photo-contest${hash}`} target="_router" title={t("hpvn.contest")} />,
             className: "px-2",
         },
         {
             key: "/happy-vietnam/vote",
-            label: <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={"/vote"} target="_router" title={t("tund.submission")} />,
+            label: <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={`/vote${hash}`} target="_router" title={t("tund.submission")} />,
             className: "px-2",
         },
         {
             key: "/happy-vietnam/my-submission",
-            label: <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={"/my-submission"} target="_router" title={t("tund.mysubmit")} />,
+            label: <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={`/my-submission${hash}`} target="_router" title={t("tund.mysubmit")} />,
             className: "px-2",
         },
         {
             key: "/happy-vietnam/contest-guide",
-            label: <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={"/contest-guide"} target="_router" title={t("hpvn.guide")} />,
+            label: <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={`/contest-guide${hash}`} target="_router" title={t("hpvn.guide")} />,
             className: "px-2",
         },
-
-        // {
-        //     key: "/happy-vietnam/contest-collection",
-        //     label: <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={"/contest-collection"} target="_router" title={t("hpvn.collection")} />,
-        //     className: "px-2",
-        // },
     ];
-
     return (
         <div className="w-full flex-center mb-5 mt-0">
             <div className="w-full max-w-[1792px] px-4">

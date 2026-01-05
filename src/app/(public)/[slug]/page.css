@@ -141,6 +141,11 @@
     }
 }
 
+.content-auth-baoangiang-com-vn img {
+    max-width: 100% !important;
+    height: auto !important;
+}
+
 iframe[data-lexical-iframe] {
     width: 100%;
     max-width: 100%;
