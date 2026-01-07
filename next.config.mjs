@@ -3,7 +3,7 @@ const packageJson = await import("./package.json", { assert: { type: "json" } })
 
 console.log("start build with version", packageJson.name, packageJson.version, process.env.NEXT_PUBLIC_CORE_WORKER);
 
-const version = packageJson.version || "1.4.3.8.9.6";
+const version = packageJson.version || "1.4.3.9.9";
 
 const nextConfig = {
     reactStrictMode: false,

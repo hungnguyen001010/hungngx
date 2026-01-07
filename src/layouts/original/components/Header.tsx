@@ -149,7 +149,6 @@ const Header = ({ vLang }: { vLang: string }) => {
 
     const { isMobile, useOpen, gotoHome, getLink } = useAuth();
 
-    const router = useRouter();
     const pathname = usePathname();
 
     const toggleDropdown = () => {
@@ -201,8 +200,8 @@ const Header = ({ vLang }: { vLang: string }) => {
 
     if (isMobile) {
         return (
-            <header className="shadow w-full relative">
-                <div className="mx-auto flex justify-between items-center px-4 relative z-10">
+            <header className="bg-white shadow w-full">
+                <div className="mx-auto flex justify-between items-center px-4">
                     <div className="flex items-center">
                         <h2>
                             <a href={getLink(MAP_WEB_DOMAIN.VIETNAM, "/", "_self")} title={META_DATA.title}>
@@ -249,32 +248,14 @@ const Header = ({ vLang }: { vLang: string }) => {
                         </div>
                         <AuthenTitle />
                     </div>
-                    {/* Mobile header background image */}
                 </div>
-                <img
-                    src={getStatic("/assets/images/header-bg-mobile.png")}
-                    alt="Header background"
-                    className="inset-0 w-full h-full object-cover z-0"
-                    fetchPriority="high"
-                    loading="eager"
-                    aria-hidden="true"
-                />
             </header>
         );
     }
 
     return (
-        <header className="shadow w-full relative">
-            {/* Desktop header background image */}
-            <img
-                src={getStatic("/assets/images/header-bg.png")}
-                alt="Header background"
-                className="absolute inset-0 h-full object-contain object-left z-0"
-                fetchPriority="high"
-                loading="eager"
-                aria-hidden="true"
-            />
-            <div className="mx-auto flex justify-between items-center py-2 pl-4 pr-8 relative z-10">
+        <header className="bg-white shadow w-full">
+            <div className="mx-auto flex justify-between items-center py-2 pl-4 pr-8">
                 <div className="flex items-center">
                     <h2>
                         <a href={getLink(MAP_WEB_DOMAIN.VIETNAM, "/", "_self")} title={META_DATA.title}>
