@@ -4,7 +4,7 @@ import { CloseOutlined, LeftOutlined, RightOutlined, ZoomInOutlined, ZoomOutOutl
 
 type Props = {
     visible: boolean;
-    images: string[];
+    images: { url: string; caption?: string }[];
     currentIndex: number;
     setCurrentIndex: (n: number) => void;
     onClose: () => void;
@@ -202,28 +202,47 @@ const ImageGallery: React.FC<Props> = ({ visible, images, currentIndex, setCurre
                     overflow: "hidden",
                 }}
             >
-                <img
-                    ref={imgRef}
-                    src={images[currentIndex]}
-                    alt={`img-${currentIndex}`}
-                    onClick={onImgClick}
-                    onDoubleClick={onImgDouble}
-                    onLoad={onImgLoad}
-                    onTouchStart={onTouchStart}
-                    onTouchEnd={onTouchEnd}
-                    style={{
-                        // keep portrait images at natural aspect ratio and fit to viewport height
-                        maxWidth: zoomed ? "none" : isPortrait ? "none" : "100%",
-                        maxHeight: zoomed ? "none" : isPortrait ? "90vh" : "100%",
-                        width: zoomed ? "auto" : isPortrait ? "auto" : "100%",
-                        height: zoomed ? "auto" : isPortrait ? "auto" : "auto",
-                        transition: "transform 200ms ease",
-                        transform: zoomed ? "scale(2)" : "scale(1)",
-                        cursor: zoomed ? "zoom-out" : "zoom-in",
-                        userSelect: "none",
-                        touchAction: "none",
-                    }}
-                />
+                <div style={{ display: "flex", flexDirection: "column", alignItems: "center", width: "100%" }}>
+                    <img
+                        ref={imgRef}
+                        src={images[currentIndex].url}
+                        alt={`img-${currentIndex}`}
+                        onClick={onImgClick}
+                        onDoubleClick={onImgDouble}
+                        onLoad={onImgLoad}
+                        onTouchStart={onTouchStart}
+                        onTouchEnd={onTouchEnd}
+                        style={{
+                            maxWidth: zoomed ? "none" : isPortrait ? "none" : "100%",
+                            maxHeight: zoomed ? "none" : isPortrait ? "90vh" : "100%",
+                            width: zoomed ? "auto" : isPortrait ? "auto" : "100%",
+                            height: zoomed ? "auto" : isPortrait ? "auto" : "auto",
+                            transition: "transform 200ms ease",
+                            transform: zoomed ? "scale(2)" : "scale(1)",
+                            cursor: zoomed ? "zoom-out" : "zoom-in",
+                            userSelect: "none",
+                            touchAction: "none",
+                        }}
+                    />
+                    {images[currentIndex].caption && images[currentIndex].caption.trim() !== "" && (
+                        <div
+                            style={{
+                                color: "#fff",
+                                textAlign: "center",
+                                marginTop: 12,
+                                fontSize: 16,
+                                background: "rgba(0,0,0,0.4)",
+                                padding: "6px 10px",
+                                borderRadius: 8,
+                                maxWidth: "80vw",
+                                marginLeft: "auto",
+                                marginRight: "auto",
+                            }}
+                        >
+                            {images[currentIndex].caption}
+                        </div>
+                    )}
+                </div>
             </div>
 
             {images.length > 1 && (
@@ -259,9 +278,8 @@ const ImageGallery: React.FC<Props> = ({ visible, images, currentIndex, setCurre
             <div
                 style={{
                     position: "fixed",
-                    bottom: 12,
-                    left: "50%",
-                    transform: "translateX(-50%)",
+                    top: 12,
+                    left: 12,
                     zIndex: 10001,
                     color: "#fff",
                     fontSize: 14,

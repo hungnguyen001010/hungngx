@@ -21,11 +21,11 @@ const ContentPost = ({ postDetail }: { postDetail: IPostDetail }) => {
     // const postDetail = await getPostBySlug(slug);
     const dispatch = useAppDispatch();
 
-    const { statusUser, profile, useActionPermisson, getLink } = useAuth();
+    const { statusUser, getLink } = useAuth();
 
     const link = getLink(MAP_WEB_DOMAIN.POST, postDetail?.slug, "_blank");
 
-    const [images, setImages] = useState<string[]>([]);
+    const [images, setImages] = useState<{ url: string; caption?: string }[]>([]);
     const [galleryOpen, setGalleryOpen] = useState(false);
     const [currentIndex, setCurrentIndex] = useState(0);
 
@@ -40,10 +40,55 @@ const ContentPost = ({ postDetail }: { postDetail: IPostDetail }) => {
     useEffect(() => {
         const content = postDetail?.layout?.content || "";
         try {
-            const matches = Array.from(content.matchAll(/<img[^>]+src=["']([^"']+)["'][^>]*>/g));
-            const urls = matches.map(m => m[1]);
-            setImages(urls);
-            console.log("Images", urls);
+            // Regex lấy figure chứa img, figcaption hoặc em
+            const figureMatches = Array.from(content.matchAll(/<figure[^>]*>[\s\S]*?<img[^>]+src=["']([^"']+)["'][^>]*>[\s\S]*?<\/figure>/g));
+            const figures = figureMatches.map(m => {
+                const figureHtml = m[0];
+                const url = m[1];
+                // Nếu có figcaption thì lấy, nếu không thì lấy <em> gần ảnh nhất (sau <img>) trong figure
+                let caption = "";
+                const figcaptionMatch = figureHtml.match(/<figcaption[^>]*>([\s\S]*?)<\/figcaption>/);
+                if (figcaptionMatch && figcaptionMatch[1]) {
+                    caption = figcaptionMatch[1].replace(/<[^>]+>/g, "").trim();
+                } else {
+                    // Tìm <em> gần <img> nhất (sau <img>) trong figure
+                    const imgTagMatch = figureHtml.match(/<img[^>]+src=["'][^"']+["'][^>]*>/);
+                    let emMatch;
+                    if (imgTagMatch) {
+                        // Lấy phần sau <img>
+                        const afterImg = figureHtml.slice(figureHtml.indexOf(imgTagMatch[0]) + imgTagMatch[0].length);
+                        emMatch = afterImg.match(/<em[^>]*>([\s\S]*?)<\/em>/);
+                    }
+                    if (emMatch && emMatch[1]) {
+                        caption = emMatch[1].replace(/<[^>]+>/g, "").trim();
+                    }
+                }
+                return { url, caption };
+            });
+
+            // Lấy hình không nằm trong figure
+            const imgMatches = Array.from(content.matchAll(/<img[^>]+src=["']([^"']+)["'][^>]*>/g));
+            const imgUrls = imgMatches.map(m => m[1]);
+            // Loại bỏ hình đã nằm trong figure
+            const figureUrls = figures.map(f => f.url);
+            // Với mỗi ảnh ngoài figure, tìm <em> gần nhất phía sau nó (nếu có)
+            const imgs = imgMatches
+                .filter(m => !figureUrls.includes(m[1]))
+                .map(m => {
+                    const imgTag = m[0];
+                    const imgIdx = content.indexOf(imgTag);
+                    let caption = "";
+                    if (imgIdx !== -1) {
+                        const afterImg = content.slice(imgIdx + imgTag.length);
+                        const emMatch = afterImg.match(/<em[^>]*>([\s\S]*?)<\/em>/);
+                        if (emMatch && emMatch[1]) {
+                            caption = emMatch[1].replace(/<[^>]+>/g, "").trim();
+                        }
+                    }
+                    return { url: m[1], caption };
+                });
+
+            setImages([...figures, ...imgs]);
         } catch (e) {
             setImages([]);
         }
@@ -61,7 +106,7 @@ const ContentPost = ({ postDetail }: { postDetail: IPostDetail }) => {
             if (!img) return;
 
             // find index by matching src; fallback to first image
-            let idx = images.findIndex(s => s === img.src || img.src.endsWith(s) || s.endsWith(img.src));
+            let idx = images.findIndex(s => s.url === img.src || img.src.endsWith(s.url) || s.url.endsWith(img.src));
             if (idx < 0) {
                 const domImgs = Array.from(editor.querySelectorAll("img")) as HTMLImageElement[];
                 idx = domImgs.findIndex(d => d === img);
