@@ -125,7 +125,7 @@ const ImageGallery: React.FC<Props> = ({ visible, images, currentIndex, setCurre
             style={{
                 position: "fixed",
                 inset: 0,
-                background: "rgba(0,0,0,0.95)",
+                background: "rgba(0,0,0,0.9)",
                 zIndex: 9999,
                 display: "flex",
                 alignItems: "center",
@@ -203,27 +203,80 @@ const ImageGallery: React.FC<Props> = ({ visible, images, currentIndex, setCurre
                 }}
             >
                 <div style={{ display: "flex", flexDirection: "column", alignItems: "center", width: "100%" }}>
-                    <img
-                        ref={imgRef}
-                        src={images[currentIndex].url}
-                        alt={`img-${currentIndex}`}
-                        onClick={onImgClick}
-                        onDoubleClick={onImgDouble}
-                        onLoad={onImgLoad}
-                        onTouchStart={onTouchStart}
-                        onTouchEnd={onTouchEnd}
+                    {images.length > 1 && (
+                        <div
+                            style={{
+                                display: "flex",
+                                gap: 8,
+                                marginBottom: 18,
+                                justifyContent: "center",
+                                overflowX: "auto",
+                                padding: "8px 0",
+                                maxWidth: "90vw",
+                            }}
+                        >
+                            {images.map((img, idx) => (
+                                <img
+                                    key={img.url + idx}
+                                    src={img.url}
+                                    alt={`thumb-${idx}`}
+                                    onClick={e => {
+                                        e.stopPropagation();
+                                        setCurrentIndex(idx);
+                                    }}
+                                    style={{
+                                        width: 60,
+                                        height: 60,
+                                        objectFit: "cover",
+                                        borderRadius: 6,
+                                        border: idx === currentIndex ? "2px solid #fff" : "2px solid transparent",
+                                        boxShadow: idx === currentIndex ? "0 0 0 2px #1976d2" : "none",
+                                        cursor: "pointer",
+                                        opacity: idx === currentIndex ? 1 : 0.7,
+                                        transition: "border 0.2s, box-shadow 0.2s, opacity 0.2s",
+                                    }}
+                                />
+                            ))}
+                        </div>
+                    )}
+                    <div
                         style={{
-                            maxWidth: zoomed ? "none" : isPortrait ? "none" : "100%",
-                            maxHeight: zoomed ? "none" : isPortrait ? "90vh" : "100%",
-                            width: zoomed ? "auto" : isPortrait ? "auto" : "100%",
-                            height: zoomed ? "auto" : isPortrait ? "auto" : "auto",
-                            transition: "transform 200ms ease",
-                            transform: zoomed ? "scale(2)" : "scale(1)",
-                            cursor: zoomed ? "zoom-out" : "zoom-in",
-                            userSelect: "none",
-                            touchAction: "none",
+                            width: "80vw",
+                            maxWidth: 900,
+                            height: "70vh",
+                            maxHeight: "70vh",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            background: "rgba(0,0,0,0.9)",
+                            borderRadius: 12,
+                            overflow: "hidden",
                         }}
-                    />
+                    >
+                        <img
+                            ref={imgRef}
+                            src={images[currentIndex].url}
+                            alt={`img-${currentIndex}`}
+                            onClick={onImgClick}
+                            onDoubleClick={onImgDouble}
+                            onLoad={onImgLoad}
+                            onTouchStart={onTouchStart}
+                            onTouchEnd={onTouchEnd}
+                            style={{
+                                maxWidth: "100%",
+                                maxHeight: "100%",
+                                width: "auto",
+                                height: "auto",
+                                transition: "transform 200ms ease",
+                                transform: zoomed ? "scale(2)" : "scale(1)",
+                                cursor: zoomed ? "zoom-out" : "zoom-in",
+                                userSelect: "none",
+                                touchAction: "none",
+                                display: "block",
+                                margin: "auto",
+                            }}
+                        />
+                    </div>
                     {images[currentIndex].caption && images[currentIndex].caption.trim() !== "" && (
                         <div
                             style={{
@@ -231,13 +284,14 @@ const ImageGallery: React.FC<Props> = ({ visible, images, currentIndex, setCurre
                                 textAlign: "center",
                                 marginTop: 12,
                                 fontSize: 16,
-                                background: "rgba(0,0,0,0.4)",
+                                background: "rgba(0,0,0,0)",
                                 padding: "6px 10px",
                                 borderRadius: 8,
-                                maxWidth: "80vw",
+                                maxWidth: "100vw",
                                 marginLeft: "auto",
                                 marginRight: "auto",
                             }}
+                            className="line-clamp-3"
                         >
                             {images[currentIndex].caption}
                         </div>
