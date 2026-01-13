@@ -149,7 +149,6 @@ const Header = ({ vLang }: { vLang: string }) => {
 
     const { isMobile, useOpen, gotoHome, getLink } = useAuth();
 
-    const router = useRouter();
     const pathname = usePathname();
 
     const toggleDropdown = () => {
