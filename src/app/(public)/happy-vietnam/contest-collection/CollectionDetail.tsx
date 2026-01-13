@@ -1,6 +1,6 @@
 "use client";
 
-import { Col, Divider, Row, Segmented, Typography, Select, Badge, Button } from "antd";
+import { Col, Divider, Row, Segmented, Typography, Select, Badge, Button, Popover } from "antd";
 import { useState, useEffect } from "react";
 import { useAppDispatch, useAppSelector } from "@/store/store";
 import { setPopupSubmission } from "@/action/happySlice";
@@ -13,12 +13,13 @@ import { fetchAllCollectionAsync, fetchAllSubmissionAsync } from "@/action/colle
 import Masonry, { ResponsiveMasonry } from "react-responsive-masonry";
 import { ISubmission } from "@/models/submission";
 import { TrophyOutlined } from "@ant-design/icons";
+import AwardTooltip from "../contest-award/AwardTooltip";
 interface Props {
     data: IHpvnEvent;
 }
 
 const CollectionDetail: React.FC<Props> = ({ data }) => {
-    const { t } = useAuth();
+    const { t, isMobile } = useAuth();
     const dispatch = useAppDispatch();
 
     const collections = useAppSelector(state => state.collection.collections || []);
@@ -99,31 +100,60 @@ const CollectionDetail: React.FC<Props> = ({ data }) => {
                         <Masonry gutter="12px">
                             {filteredSubmissions.map((s: ISubmission) => {
                                 const count = s.data?.resources?.length || 0;
-                                return (
-                                    <div key={s.submissionId} style={{ breakInside: "avoid" }}>
-                                        <div style={{ position: "relative" }}>
-                                            <img
-                                                key={s.submissionId}
-                                                src={getS3URL(s.data.resources?.[0]?.thumpId)}
-                                                loading="lazy"
-                                                alt={s.title}
-                                                style={{
-                                                    width: "100%",
-                                                    borderRadius: 8,
-                                                    cursor: "pointer",
-                                                    display: "block",
-                                                }}
-                                                onClick={() => handleSubmissionClick(s)}
-                                            />
+                                if (isMobile)
+                                    return (
+                                        <div key={s.submissionId} style={{ breakInside: "avoid" }}>
+                                            <div style={{ position: "relative" }}>
+                                                <img
+                                                    key={s.submissionId}
+                                                    src={getS3URL(s.data.resources?.[0]?.thumpId)}
+                                                    loading="lazy"
+                                                    alt={s.title}
+                                                    style={{
+                                                        width: "100%",
+                                                        borderRadius: 8,
+                                                        cursor: "pointer",
+                                                        display: "block",
+                                                    }}
+                                                    onClick={() => handleSubmissionClick(s)}
+                                                />
 
-                                            {s.type === "PHOTO_ALBUM" && (
-                                                <div style={{ position: "absolute", top: 8, right: 8 }}>
-                                                    <Badge count={`+${count}`} overflowCount={999} style={{ backgroundColor: "rgba(0,0,0,0.65)" }} />
-                                                </div>
-                                            )}
+                                                {s.type === "PHOTO_ALBUM" && (
+                                                    <div style={{ position: "absolute", top: 8, right: 8 }}>
+                                                        <Badge count={`+${count}`} overflowCount={999} style={{ backgroundColor: "rgba(0,0,0,0.65)" }} />
+                                                    </div>
+                                                )}
+                                            </div>
                                         </div>
-                                    </div>
-                                );
+                                    );
+                                else
+                                    return (
+                                        <Popover key={s.submissionId} trigger={"hover"} content={<AwardTooltip data={s} />}>
+                                            <div key={s.submissionId} style={{ breakInside: "avoid" }}>
+                                                <div style={{ position: "relative" }}>
+                                                    <img
+                                                        key={s.submissionId}
+                                                        src={getS3URL(s.data.resources?.[0]?.thumpId)}
+                                                        loading="lazy"
+                                                        alt={s.title}
+                                                        style={{
+                                                            width: "100%",
+                                                            borderRadius: 8,
+                                                            cursor: "pointer",
+                                                            display: "block",
+                                                        }}
+                                                        onClick={() => handleSubmissionClick(s)}
+                                                    />
+
+                                                    {s.type === "PHOTO_ALBUM" && (
+                                                        <div style={{ position: "absolute", top: 8, right: 8 }}>
+                                                            <Badge count={`+${count}`} overflowCount={999} style={{ backgroundColor: "rgba(0,0,0,0.65)" }} />
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            </div>
+                                        </Popover>
+                                    );
                             })}
                         </Masonry>
                     </ResponsiveMasonry>
