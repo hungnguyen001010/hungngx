@@ -345,7 +345,8 @@
         "afterEnd": "A benyújtási időszak véget ért. A Szervezőbizottság őszintén köszöni érdeklődését és részvételét.",
         "noAward": "Nincs elérhető díjadat",
         "award": "Díj",
-        "collection": "Gyűjtemény"
+        "collection": "Kiállítás",
+        "noCollection": "Nincs kiállítási adat"
     },
     "thaonk": {
         "comment": "Hozzászólás",

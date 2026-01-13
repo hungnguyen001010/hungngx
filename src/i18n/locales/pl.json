@@ -345,7 +345,8 @@
         "afterEnd": "Okres nadsyłania prac dobiegł końca. Komitet Organizacyjny serdecznie dziękuje za zainteresowanie i udział.",
         "noAward": "Brak dostępnych danych o nagrodach",
         "award": "Nagroda",
-        "collection": "Kolekcja"
+        "collection": "Wystawa",
+        "noCollection": "Brak danych wystawy"
     },
     "thaonk": {
         "comment": "Komentarz",

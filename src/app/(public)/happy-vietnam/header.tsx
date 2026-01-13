@@ -50,6 +50,11 @@ export default function HeaderHPVN() {
             className: "px-2",
         },
         {
+            key: "/happy-vietnam/contest-collection",
+            label: <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={"/contest-collection"} target="_router" title={t("hpvn.collection")} />,
+            className: "px-2",
+        },
+        {
             key: "/happy-vietnam/contest-entry",
             label: <LinkHref type={MAP_WEB_DOMAIN.HAPPY} href={`/contest-entry/photo-contest${hash}`} target="_router" title={t("hpvn.contest")} />,
             className: "px-2",

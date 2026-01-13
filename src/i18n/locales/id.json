@@ -345,7 +345,8 @@
         "afterEnd": "Periode pengiriman telah berakhir. Panitia Penyelenggara dengan tulus berterima kasih atas minat dan partisipasi Anda.",
         "noAward": "Tidak ada data penghargaan",
         "award": "Penghargaan",
-        "collection": "Koleksi"
+        "collection": "Pameran",
+        "noCollection": "Tidak ada data pameran"
     },
     "thaonk": {
         "comment": "Komentar",

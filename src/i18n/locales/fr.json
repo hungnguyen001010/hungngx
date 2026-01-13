@@ -24,7 +24,8 @@
         "afterEnd": "La période de soumission est terminée. Le Comité d'organisation vous remercie sincèrement de votre intérêt et de votre participation.",
         "noAward": "Aucune donnée de récompense disponible",
         "award": "Récompense",
-        "collection": "Collection"
+        "collection": "Exposition",
+        "noCollection": "Aucune donnée d’exposition"
     },
     "layout": {
         "drawer": {

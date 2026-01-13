@@ -345,7 +345,8 @@
         "afterEnd": "Başvuru dönemi sona erdi. Düzenleme Komitesi ilginiz ve katılımınız için içtenlikle teşekkür eder.",
         "noAward": "Ödül verisi mevcut değil",
         "award": "Ödül",
-        "collection": "Koleksiyon"
+        "collection": "Sergi",
+        "noCollection": "Sergi verisi yok"
     },
     "thaonk": {
         "comment": "Yorum",

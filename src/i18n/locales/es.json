@@ -346,7 +346,8 @@
         "afterEnd": "El período de envío ha finalizado. El Comité Organizador agradece sinceramente su interés y su participación.",
         "noAward": "No hay datos de premios disponibles",
         "award": "Premio",
-        "collection": "Colección"
+        "collection": "Exposición",
+        "noCollection": "No hay datos de exposición"
     },
     "thaonk": {
         "comment": "Kommentar",

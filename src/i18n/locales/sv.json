@@ -345,7 +345,8 @@
         "afterEnd": "Inlämningsperioden har avslutats. Organisationskommittén tackar er uppriktigt för ert intresse och ert deltagande.",
         "noAward": "Inga tillgängliga prisuppgifter",
         "award": "Utmärkelse",
-        "collection": "Kollektion"
+        "collection": "Utställning",
+        "noCollection": "Inga utställningsdata"
     },
     "thaonk": {
         "comment": "Kommentar",
