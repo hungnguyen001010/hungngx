@@ -1,7 +1,4 @@
-import { IAuthor } from "./author";
-import { ICategory } from "./category";
 import { IMetaSEO } from "./metaseo";
-import { ITag } from "./tag";
 import { IPageSetting } from "./websetting";
 
 export interface IPage {

@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { Row, Col } from "antd";
 import VideoCard, { IVideoCardProps } from "./VideoCard"; // Adjust the import path as necessary
 import { useAuth } from "@/providers/auth";
 import { MAP_WEB_DOMAIN } from "@/common/constant";

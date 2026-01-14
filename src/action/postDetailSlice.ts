@@ -1,6 +1,5 @@
-import { IPostDetail } from "@/models/post";
 import { IResponseState, IStatus } from "@/models/types";
-import { setViewPostById, getPostBySlug } from "@/modules/pages/get-post-client";
+import { setViewPostById } from "@/modules/pages/get-post-client";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
 interface PostDetailState {

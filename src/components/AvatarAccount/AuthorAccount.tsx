@@ -1,10 +1,9 @@
 "use client";
-import React from "react";
-import { useAuth } from "@/providers/auth";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
-import { IAuthor } from "@/models/author";
-import { getS3URL } from "@/utils/url-utils";
 import { cn } from "@/lib/utils";
+import { IAuthor } from "@/models/author";
+import { useAuth } from "@/providers/auth";
+import { getS3URL } from "@/utils/url-utils";
 
 export default function AuthorAccount({ author, className }: { author: IAuthor; className?: string }) {
     const { getLink } = useAuth();

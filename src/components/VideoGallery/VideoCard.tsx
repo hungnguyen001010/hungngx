@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useRef, useState } from "react";
-import { Row, Col, Card, Modal, Typography } from "antd";
-import { PlayCircleOutlined } from "@ant-design/icons";
+import React from "react";
+import { Row, Col, Card } from "antd";
 import PlayIcon from "../Icons/PlayIcon";
 import { useAuth } from "@/providers/auth";
 import { popupVideoLink } from "@/action/popupModalSlice";

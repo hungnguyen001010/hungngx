@@ -1,35 +1,16 @@
-import Header from "@/layouts/original/components/Header";
-import { Col, Row } from "antd";
-import Sidebar from "@/layouts/original/components/Sidebar/Sidebar";
-import Footer from "@/layouts/original/components/Footer";
-import HeroSection from "@/layouts/original/components/HeroSection/HeroSection";
-import { getPostByCategories, getPostByCategory, getPostByCategoryAndChild, getPostByTag, getPostByTagAndChild, getPostByTags } from "@/modules/pages/get-post";
-import ContestEntryDetailPost from "./happy-vietnam/_components/ContestEntryDetail/Post";
-import ModelLogin from "../../components/client/ModelLogin";
-import ModelShareLink from "../../components/client/ModelShareLink";
-import { getLang } from "@/utils/vlang";
-import { getMenu } from "@/modules/globals/get-menu";
-import { getFooter } from "@/modules/globals/get-setting";
 import ModelVideoLink from "@/components/client/ModelVideoLink";
-import { IMenuSidebar } from "@/models/types";
+import Footer from "@/layouts/original/components/Footer";
+import Header from "@/layouts/original/components/Header";
+import HeroSection from "@/layouts/original/components/HeroSection/HeroSection";
 import Navigation from "@/layouts/original/components/Navigation";
-import { getTagBySlug } from "@/modules/tags/get-tag";
 import NewsSectionHome from "@/layouts/original/components/NewsSectionHome";
-import { getCategoryBySlug } from "@/modules/categories/get-category";
+import Sidebar from "@/layouts/original/components/Sidebar/Sidebar";
+import { IMenuSidebar } from "@/models/types";
 import { IPageSidebarSetting } from "@/models/websetting";
-import { BannerFooter } from "./happy-vietnam/_components/LatestNews/Funding";
-
-export async function NewsSectionTag({ slug, id, limit }: { slug: string; id?: string; child?: number; limit?: number }) {
-    let postTag = null;
-    if (!id || id.length <= 0) {
-        postTag = await getTagBySlug(slug);
-        id = postTag?.tagId;
-    }
-
-    const postRes = await getPostByTagAndChild(id, limit);
-
-    return <NewsSectionHome type="tag" categoryInfo={postRes?.tag} posts={postRes?.listNewsPage || []} />;
-}
+import { getCategoryBySlug } from "@/modules/categories/get-category";
+import { getPostByCategories, getPostByCategoryAndChild } from "@/modules/pages/get-post";
+import { getLang } from "@/utils/vlang";
+import { Col, Row } from "antd";
 
 export async function NewsSectionCategory({ slug, id, child, limit, tick }: { slug?: string; id?: string; child?: number; limit?: number; tick?: number }) {
     let postCate = null;
@@ -76,9 +57,6 @@ export async function NewsSection({
     if (type == "page") {
         return <NewsSectionPage id={id} slug={slug} child={child} limit={limit} tick={tick} />;
     }
-    if (type == "tag") {
-        return <NewsSectionTag id={id} slug={slug} limit={limit} />;
-    }
     return <div></div>;
 }
 
@@ -121,10 +99,8 @@ export async function LayoutMain({
                     {children}
                 </Col>
             </Row>
-            <ModelLogin />
-            <ModelShareLink />
+
             <ModelVideoLink />
-            <ContestEntryDetailPost />
         </div>
     );
 }
@@ -140,19 +116,3 @@ export default async function LandingLayout({ children }: { children: React.Reac
         </main>
     );
 }
-
-export const VietnamStoreIframe = () => {
-    return (
-        <div className="w-full session-width">
-            <a href="https://www.vietnam.vn/store/">
-                <h2 className="font-merr-title color-title mx-6">Book Store</h2>
-            </a>
-            <iframe
-                src="https://www.vietnam.vn/store/box-vietnam/"
-                title="Vietnam Store"
-                loading="lazy"
-                className="w-full border-none h-[850px] md:h-[1350px] lg:h-[900px]"
-            />
-        </div>
-    );
-};

@@ -37,7 +37,13 @@ export function getListSiteMapPost(startDate: Date, currentDate: Date, vlang: st
     return sitemaps;
 }
 
-export function getListSiteMapTag(maxSeq: number, limit: number, range: number, currentDate: Date, vlang: string): { url: string; seq: number; lastUpdate: Date }[] {
+export function getListSiteMapTag(
+    maxSeq: number,
+    limit: number,
+    range: number,
+    currentDate: Date,
+    vlang: string,
+): { url: string; seq: number; lastUpdate: Date }[] {
     const sitemaps: { url: string; seq: number; lastUpdate: Date }[] = [];
     let current = 1;
 
@@ -68,7 +74,9 @@ export function getListSiteMapTag(maxSeq: number, limit: number, range: number, 
         sitemaps[sitemaps.length - 1].lastUpdate = new Date();
     }
 
-    const res = sitemaps.sort((a: { url: string; seq: number; lastUpdate: Date }, b: { url: string; seq: number; lastUpdate: Date }) => b.seq - a.seq).slice(0, limit);
+    const res = sitemaps
+        .sort((a: { url: string; seq: number; lastUpdate: Date }, b: { url: string; seq: number; lastUpdate: Date }) => b.seq - a.seq)
+        .slice(0, limit);
 
     return res;
 }

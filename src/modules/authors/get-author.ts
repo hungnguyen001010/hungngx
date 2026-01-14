@@ -6,8 +6,6 @@ import {
     GetListTopFigureResponse,
     GetListTopOrganizationResponse,
 } from "@/app/interfaces/api-response/api-response";
-import { ListEventResponse, ListUserResponse } from "@/app/interfaces/api-response/api-success-response";
-import { UserInfoType } from "@/app/interfaces/types";
 import { DEFAULT_REVALIDATE } from "@/common/constant";
 import { IAuthor } from "@/models/author";
 import { getApiRequest } from "@/utils/make-api-request";

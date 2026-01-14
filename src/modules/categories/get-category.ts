@@ -1,5 +1,4 @@
 import { GetCategoryResponse, GetListCategoryResponse, GetListTreeDataResponse } from "@/app/interfaces/api-response/api-response";
-import { DEFAULT_REVALIDATE } from "@/common/constant";
 import { ICategory } from "@/models/category";
 import { getApiRequest } from "@/utils/make-api-request";
 import { getLang } from "@/utils/vlang";

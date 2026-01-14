@@ -7,7 +7,7 @@ import { useAuth } from "@/providers/auth";
 import { DownOutlined, UpOutlined, CloseOutlined } from "@ant-design/icons";
 import { BookOpenIcon, NewspaperIcon, PencilSquareIcon, QuestionMarkCircleIcon, ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/outline";
 import HomeIcon from "@heroicons/react/24/outline/HomeIcon";
-import { Affix, Col } from "antd";
+import { Affix } from "antd";
 import { usePathname } from "next/navigation";
 import Cookies from "js-cookie";
 import { useState } from "react";

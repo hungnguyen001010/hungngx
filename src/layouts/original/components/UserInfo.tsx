@@ -1,14 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
-import { Avatar, Dropdown, Menu, Space } from "antd";
-import { DownOutlined, LogoutOutlined } from "@ant-design/icons";
-import { postLogout } from "@/modules/auth/post-logout";
-import AvatarDefault from "./AvatarDefault";
-import { IAuthor } from "@/models/author";
-import { getS3URL } from "@/utils/url-utils";
 import { MAP_WEB_DOMAIN, TOKEN_COOKIE_NAME } from "@/common/constant";
+import { IAuthor } from "@/models/author";
+import { postLogout } from "@/modules/auth/post-logout";
 import { useAuth } from "@/providers/auth";
+import { getS3URL } from "@/utils/url-utils";
+import { DownOutlined, LogoutOutlined } from "@ant-design/icons";
+import { Dropdown, Menu, Space } from "antd";
+import AvatarDefault from "./AvatarDefault";
 
 export function UserInfo({ profile }: { profile: IAuthor }) {
     const { useOpen } = useAuth();

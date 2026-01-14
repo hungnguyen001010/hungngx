@@ -1,9 +1,8 @@
-import type { Metadata } from "next";
 import { META_DATA } from "@/common/constant";
 import { IMetaSEO } from "@/models/metaseo";
-import { getS3URL } from "./url-utils";
-import { headers } from "next/headers";
+import type { Metadata } from "next";
 import { AlternateLinkDescriptor, Languages } from "next/dist/lib/metadata/types/alternative-urls-types";
+import { getS3URL } from "./url-utils";
 
 export const getMetaSeo = (
     info?: {

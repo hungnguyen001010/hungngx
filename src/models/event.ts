@@ -1,7 +1,5 @@
 import { IAuthor } from './author';
-import { ICategory } from './category';
 import { IMetaSEO } from './metaseo';
-import { ITag } from './tag';
 
 export interface IEvent {
   eventId: string;

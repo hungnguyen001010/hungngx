@@ -1,7 +1,0 @@
-.editable-input .ant-form-item-label {
-  margin-bottom: 0; /* Remove space between label and input */
-}
-
-.editable-input .ant-input {
-  margin-left: 1rem; /* Adjust margin to align with label */
-}

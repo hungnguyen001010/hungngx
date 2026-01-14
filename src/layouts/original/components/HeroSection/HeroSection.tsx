@@ -1,7 +1,7 @@
 "use client";
 
 import Slider from "react-slick";
-import { ChevronLeftIcon, ChevronRightIcon, PlayIcon } from "@heroicons/react/24/outline";
+import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
 import "./herosection.css";
 import { IPost } from "@/models/post";
 import { MAP_WEB_DOMAIN } from "@/common/constant";

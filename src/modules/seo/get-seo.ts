@@ -1,7 +1,6 @@
-import { GetPageDetailResponse, GetPostDetailResponse, GetSeoSiteMapResponse } from "@/app/interfaces/api-response/api-response";
+import { GetSeoSiteMapResponse } from "@/app/interfaces/api-response/api-response";
 import { ISeoSitemap } from "@/models/seo";
 import { getApiRequest } from "@/utils/make-api-request";
-import { getLang } from "@/utils/vlang";
 
 export const getAllSeo = async () => {
     const data = await getApiRequest<GetSeoSiteMapResponse>("/seo/sitemap", {

@@ -1,52 +1,51 @@
-import { UserInfoType, PostType, PageType, CategoryType, EventType, InteractionType, IMenu } from "../types";
+import { CategoryType, EventType, IMenu, InteractionType, PageType, PostType, UserInfoType } from "../types";
 
 export interface ApiSuccessResponse<T> {
-  error: 0;
-  success: true;
-  data: T;
-  message?: string;
+    error: 0;
+    success: true;
+    data: T;
+    message?: string;
 }
 
 export interface DeleteResponse {
-  docs?: any[];
-  errors?: string[];
-  message?: string;
+    docs?: any[];
+    errors?: string[];
+    message?: string;
 }
 
 export interface MenuListResponse {
-  error: number;
-  menu: IMenu[];
+    error: number;
+    menu: IMenu[];
 }
 
 export interface FooterListResponse {
-  error: number;
-  footer: IMenu[];
+    error: number;
+    footer: IMenu[];
 }
 
 export interface GetUserInfoResponse {
-  user: UserInfoType;
-  token: string;
+    user: UserInfoType;
+    token: string;
 }
 
 export type ListCategoryResponse = {
-  docs: CategoryType[]
-}
+    docs: CategoryType[];
+};
 export type ListUserResponse = {
-  docs: UserInfoType[]
-}
+    docs: UserInfoType[];
+};
 
 export type ListPostResponse = {
-  docs: PostType[]
-}
+    docs: PostType[];
+};
 
 export type ListPageResponse = {
-  docs: PageType[]
-}
+    docs: PageType[];
+};
 
 export type ListEventResponse = {
-  docs: EventType[]
-}
+    docs: EventType[];
+};
 export type InteractionTypeResponse = {
-  docs: InteractionType[]
-}
-
+    docs: InteractionType[];
+};

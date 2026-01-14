@@ -1,22 +1,20 @@
-import type { Metadata } from "next";
-import localFont from "next/font/local";
+import { DEFAULT_LANG, META_DATA, NEXT_PUBLIC_CDN_STATIC, NEXT_PUBLIC_S3_URL } from "@/common/constant";
+import { getAllsetting } from "@/modules/globals/get-setting";
+import { AuthProvider } from "@/providers/auth";
+import ReactQueryProvider from "@/providers/ReactQuery";
+import { SettingsProvider } from "@/providers/setting";
+import { setLocale } from "@/utils/dayutils";
+import { getLang } from "@/utils/vlang";
 import "@fontsource/inter";
 import "antd/dist/reset.css";
+import type { Metadata } from "next";
+import { Inter, Merriweather } from "next/font/google";
+import { headers } from "next/headers";
 import "react-quill/dist/quill.snow.css";
 import "swiper/css";
 import "swiper/css/navigation";
 import "./globals.css";
 import ThemeProvider from "./ThemeProvider";
-import { AuthProvider } from "@/providers/auth";
-import { headers, cookies } from "next/headers";
-import { DEFAULT_LANG, LANG_COOKIE_NAME, MAP_WEB_DOMAIN, META_DATA, NEXT_PUBLIC_CDN_STATIC, NEXT_PUBLIC_S3_URL } from "@/common/constant";
-import { SettingsProvider } from "@/providers/setting";
-import { getAllsetting, getWebsetting as getWebSettings } from "@/modules/globals/get-setting";
-import { getLang } from "@/utils/vlang";
-import { getS3URL } from "@/utils/url-utils";
-import { setLocale } from "@/utils/dayutils";
-import { Inter, Merriweather } from "next/font/google";
-import ReactQueryProvider from "@/providers/ReactQuery";
 
 const inter = Inter({
     subsets: ["latin", "vietnamese"],

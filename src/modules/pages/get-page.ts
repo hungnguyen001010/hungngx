@@ -1,4 +1,4 @@
-import { GetPageDetailResponse, GetPostDetailResponse } from "@/app/interfaces/api-response/api-response";
+import { GetPageDetailResponse } from "@/app/interfaces/api-response/api-response";
 import { DEFAULT_REVALIDATE } from "@/common/constant";
 import { getApiRequest } from "@/utils/make-api-request";
 import { getLang } from "@/utils/vlang";

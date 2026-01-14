@@ -1,15 +1,14 @@
 "use client";
 
-import { useAuth } from "@/providers/auth";
-import { useState } from "react";
-import WebsiteSidebar from "./WebsiteSidebar";
-import MobileSidebar from "./MobileSidebar";
-import React from "react";
-import { IMenuSidebar } from "@/models/types";
-import { useSettings } from "@/providers/setting";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
+import { IMenuSidebar } from "@/models/types";
 import { IPageSidebarSetting } from "@/models/websetting";
+import { useAuth } from "@/providers/auth";
+import { useSettings } from "@/providers/setting";
 import { usePathname } from "next/navigation";
+import React from "react";
+import MobileSidebar from "./MobileSidebar";
+import WebsiteSidebar from "./WebsiteSidebar";
 
 const Sidebar = ({
     isOpen,
@@ -24,7 +23,7 @@ const Sidebar = ({
     menuSidebar?: IMenuSidebar;
     pageSidebar?: IPageSidebarSetting;
 }) => {
-    const { isMobile, lang, setLang, useOpen, getLink } = useAuth();
+    const { isMobile } = useAuth();
     const { sidebar } = useSettings();
     const pathname = usePathname();
     const checkActiveDomain = (domain, linkUrl) => {

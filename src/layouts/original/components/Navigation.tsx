@@ -5,7 +5,6 @@ import NestedMenu from "./NestedMenu";
 import { MenuOutlined } from "@ant-design/icons";
 import { useAuth } from "@/providers/auth";
 import { usePathname } from "next/navigation";
-import { IMenu } from "@/app/interfaces/types";
 import { useState } from "react";
 import Sidebar from "./Sidebar/Sidebar";
 import React from "react";

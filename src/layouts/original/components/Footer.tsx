@@ -1,6 +1,6 @@
 "use client";
 
-import { EnvelopeIcon, MapIcon, MapPinIcon, PhoneIcon } from "@heroicons/react/24/outline";
+import { EnvelopeIcon, MapPinIcon, PhoneIcon } from "@heroicons/react/24/outline";
 import FacebookIcon from "../../../components/Icons/FacebookIcon";
 import ZaloIcon from "../../../components/Icons/ZaloIcon";
 import InstagramIcon from "../../../components/Icons/InstagramIcon";
@@ -12,7 +12,6 @@ import { subListTwo } from "@/utils/common-utils";
 import { usePathname, useRouter } from "next/navigation";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { useSettings } from "@/providers/setting";
-import { useEffect, useState } from "react";
 import { getS3URL } from "@/utils/url-utils";
 
 const Footer = () => {

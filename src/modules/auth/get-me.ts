@@ -1,4 +1,4 @@
-import { GetUserInfoResponse, PostResourceResponse } from "@/app/interfaces/api-response/api-response";
+import { GetUserInfoResponse } from "@/app/interfaces/api-response/api-response";
 import { IAuthor } from "@/models/author";
 import { makeApiRequest, postApiRequest } from "@/utils/make-api-request";
 

@@ -1,7 +1,7 @@
 import { GetPageSEOResponse, GetSettingResponse } from "@/app/interfaces/api-response/api-response";
-import { FooterListResponse, ListPostResponse, MenuListResponse } from "@/app/interfaces/api-response/api-success-response";
+import { FooterListResponse } from "@/app/interfaces/api-response/api-success-response";
 import { DEFAULT_REVALIDATE } from "@/common/constant";
-import { ISetting, IWebSetting } from "@/models/websetting";
+import { ISetting } from "@/models/websetting";
 import { getApiRequest, makeApiRequest } from "@/utils/make-api-request";
 import { getLang } from "@/utils/vlang";
 

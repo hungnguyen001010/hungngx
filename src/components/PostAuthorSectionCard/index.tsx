@@ -1,15 +1,13 @@
 "use client";
 import { MAP_WEB_DOMAIN } from "@/common/constant";
 import { formatDate } from "@/utils/dayutils";
-import { ICategory } from "@/models/category";
 import { IPost } from "@/models/post";
 import { useAuth } from "@/providers/auth";
-import { getLinkPost, getS3URL } from "@/utils/url-utils";
+import { getS3URL } from "@/utils/url-utils";
 import PlayIcon from "../Icons/PlayIcon";
 import React from "react";
 import { popupVideoLink } from "@/action/popupModalSlice";
 import { useAppDispatch } from "@/store/store";
-import OrganizationAccount from "../AvatarAccount/OrganizationAccount";
 import { cn } from "@/lib/utils";
 import AuthorAccount from "../AvatarAccount/AuthorAccount";
 

@@ -1,4 +1,4 @@
-import { IPost, IPostDetail } from "@/models/post";
+import { IPost } from "@/models/post";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { IStatus } from "@/models/types";
 import {

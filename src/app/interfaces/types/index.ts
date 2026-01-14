@@ -1,4 +1,3 @@
-
 export interface User {
     id: string;
     name?: string | null;
@@ -16,8 +15,8 @@ export interface UserInfo {
 }
 //
 export interface ObjectType {
-    createdAt: string
-    updatedAt: string
+    createdAt: string;
+    updatedAt: string;
 }
 export interface ObjectIdType extends ObjectType {
     id: string;
@@ -35,9 +34,7 @@ export interface UserInfoType extends ObjectIdType {
     password?: string | null;
     photo?: ImageType;
     coverPhoto?: ImageType;
-
 }
-
 
 //Menu
 export interface MenuLinkType {
@@ -71,7 +68,6 @@ export interface MenuAddType {
     navItems: [];
 }
 
-
 // Category
 
 export interface CategoryType extends ObjectIdType {
@@ -92,7 +88,6 @@ export interface AddCategoryType {
     title: string;
     slug: string;
     parent?: CategoryType | null;
-
 }
 // Tag
 export interface TagType extends ObjectIdType {
@@ -136,7 +131,6 @@ export interface RichTextType {
 
 export interface BlogContentType {
     richText: RichTextType[];
-
 }
 
 export interface ContentType {
@@ -166,7 +160,6 @@ export interface PostType extends ObjectIdType {
     excerpt: RichTextType[];
     content: ContentType[];
     meta?: PostMetaType;
-
 }
 
 export interface PageType extends ObjectIdType {
@@ -181,7 +174,6 @@ export interface PageType extends ObjectIdType {
     excerpt: RichTextType[];
     content: ContentType[];
     meta?: PostMetaType;
-
 }
 
 export interface EventType extends ObjectIdType {
@@ -197,9 +189,7 @@ export interface EventType extends ObjectIdType {
     excerpt: RichTextType[];
     content: ContentType[];
     meta?: PostMetaType;
-
 }
-
 
 export interface PostUpdateType {
     title: string;
@@ -210,7 +200,6 @@ export interface AddPostType {
     title: string;
     slug: string;
 }
-
 
 export interface InteractionRelationType {
     relationTo: string;

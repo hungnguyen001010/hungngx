@@ -1,5 +1,4 @@
 import { GetListPostResponse } from "@/app/interfaces/api-response/api-response";
-import { IEvent, IEventDetail } from "@/models/event";
 import { IPost } from "@/models/post";
 import { IStatus } from "@/models/types";
 import { getPostsByAuthor, getPostsByFigure } from "@/modules/pages/get-post-client";

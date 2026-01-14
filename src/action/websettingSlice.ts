@@ -1,5 +1,4 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import { IAuthor } from '../models/author';
 import { IResponseState, IStatus } from '../models/types';
 import { IWebSetting } from '../models/websetting';
 // import { webSettingServices } from '../services/websetting-service';

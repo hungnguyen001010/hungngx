@@ -1,11 +1,11 @@
 "use client";
 
-import React from "react";
-import { useServerInsertedHTML } from "next/navigation";
+import { store } from "@/store/store";
 import { StyleProvider, createCache, extractStyle } from "@ant-design/cssinjs";
 import { ConfigProvider } from "antd";
+import { useServerInsertedHTML } from "next/navigation";
+import React from "react";
 import { Provider as ReduxStoreProvider } from "react-redux";
-import { store } from "@/store/store";
 
 export default function ThemeProvider({ children }: { children: React.ReactNode }) {
     const [cache] = React.useState(() => createCache()); // gets antd cached styles

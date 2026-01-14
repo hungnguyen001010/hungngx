@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { User } from "@/app/interfaces/types";
 import { AuthContext, TargetOpen, WebDomainType } from "./types";
 import { isMobile as isMobileDetect } from "react-device-detect";
@@ -10,9 +10,8 @@ import { useSelector } from "react-redux";
 import { useRouter } from "next/navigation";
 import { popupLoginSubmission, popupShareLink } from "@/action/popupModalSlice";
 import { translateText } from "@/utils/translate-utils";
-import { LANG_COOKIE_NAME, MAP_WEB_DOMAIN, NEXT_PUBLIC_CDN_STATIC, PUBLIC_DOMAIN_WEB } from "@/common/constant";
+import { LANG_COOKIE_NAME, MAP_WEB_DOMAIN, NEXT_PUBLIC_CDN_STATIC } from "@/common/constant";
 import Cookies from "js-cookie";
-import dayjs from "dayjs";
 import { setLocale } from "@/utils/dayutils";
 
 const Context = createContext({} as AuthContext);

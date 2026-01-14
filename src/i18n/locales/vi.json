@@ -519,5 +519,8 @@
             "INDIVIDUAL": "Cá nhân",
             "ORGANIZATION": "Tổ chức"
         }
+    },
+    "enterprise": {
+        "award": "Giải thưởng"
     }
 }

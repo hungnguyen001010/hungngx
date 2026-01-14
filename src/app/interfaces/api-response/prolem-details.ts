@@ -1,5 +1,5 @@
 export interface ProblemDetails {
-  title: string;
-  status: number;
-  detail?: string;
+    title: string;
+    status: number;
+    detail?: string;
 }

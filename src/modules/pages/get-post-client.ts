@@ -1,4 +1,4 @@
-import { GetListEventResponse, GetListPostResponse, GetPostDetailResponse } from "@/app/interfaces/api-response/api-response";
+import { GetListPostResponse, GetPostDetailResponse } from "@/app/interfaces/api-response/api-response";
 import { getApiRequest } from "@/utils/make-api-request";
 import { getLangClient } from "@/utils/vlang-client";
 

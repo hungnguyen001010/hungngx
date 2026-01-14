@@ -1,4 +1,3 @@
-import { IEventDetail } from '@/models/event';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { IRelation } from '@/models/author';
 import { IResponseState, IStatus } from '@/models/types';

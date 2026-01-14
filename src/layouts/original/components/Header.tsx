@@ -4,13 +4,11 @@ import { ChevronDownIcon, MagnifyingGlassIcon } from "@heroicons/react/24/outlin
 import { useState } from "react";
 import VietNameseFlagIcon from "../../../components/Icons/VietNameseFlagIcon";
 import EnglishFlagIcon from "../../../components/Icons/EnglishFlagIcon";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useAuth } from "@/providers/auth";
-import ButtonLink from "@/components/client/common/btn-link";
 import { UserInfo } from "./UserInfo";
-import { LANG_COOKIE_NAME, MAP_WEB_DOMAIN, META_DATA, PUBLIC_DOMAIN_WEB } from "@/common/constant";
+import { LANG_COOKIE_NAME, MAP_WEB_DOMAIN, META_DATA } from "@/common/constant";
 import Cookies from "js-cookie";
-import FrenchIcon from "@/components/Icons/FrenchIcon";
 import RussianFlagIcon from "@/components/Icons/RussianFlagIcon";
 import ArabicFlagIcon from "@/components/Icons/ArabicFlagIcon";
 import SpanishFlagIcon from "@/components/Icons/SpanishFlagIcon";
