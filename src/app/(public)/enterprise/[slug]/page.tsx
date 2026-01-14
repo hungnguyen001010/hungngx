@@ -7,11 +7,11 @@ import { getMetaSeo } from "../../../../utils/metaseo-utils";
 import { getLinkByLang } from "../../../../utils/url-utils";
 import { getLang } from "../../../../utils/vlang";
 import CategoryInfo from "../../_components/NewSection/EnterpriseNew";
-import { LayoutMain } from "../../layout";
-import LDJsonEnterprise from "./lgjson";
-
 import EnterpriseVideoGallery from "../../_components/VideoSection/EnterpriseVideoGallery";
 import AwardComponent from "../../_components/award/Award";
+import ExchangeRate from "../../_components/exchange/ExchangeRate";
+import { LayoutMain } from "../../layout";
+import LDJsonEnterprise from "./lgjson";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
     if (!slug) {
@@ -73,6 +73,7 @@ export default async function Page({ params: { slug = "home" } }) {
             <div className="v-page">
                 <div className=" w-full session-width">
                     <AwardComponent posts={postsAward} />
+                    <ExchangeRate />
                     <EnterpriseVideoGallery postsVideo={postsVideo} />
                     <CategoryInfo category={category} posts={posts} />
                 </div>

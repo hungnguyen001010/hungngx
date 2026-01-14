@@ -1,0 +1,56 @@
+.exchange-scope .bl_cctinhtoan .container {
+    width: 100%;
+    margin: 0;
+    padding: 8px;
+}
+
+.exchange-scope .bl_cctinhtoan .bl_title h1 {
+    font-size: 28px !important;
+    color: #010101;
+    display: inline-block;
+    font-weight: bold;
+}
+
+/* nếu trong html có padding0 */
+.exchange-scope .bl_cctinhtoan .padding0 {
+    padding: 0;
+}
+.exchange-scope .bl_cctinhtoan .luu_ycc {
+    font-size: 14px;
+    color: #ae1c3f;
+    font-style: italic;
+    margin-top: 20px;
+    display: inline-block;
+    width: 100%;
+}
+
+/* table look */
+.exchange-scope .bl_cctinhtoan table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+.exchange-scope .bl_cctinhtoan th,
+.exchange-scope .bl_cctinhtoan td {
+    border: 1px solid #e5e7eb;
+    padding: 10px 12px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.exchange-scope .bl_cctinhtoan thead th {
+    background: #f9fafb;
+    color: #111827;
+    font-weight: 600;
+}
+
+.exchange-scope .bl_cctinhtoan tbody tr:nth-child(even) td {
+    background: #fcfcfd;
+}
+
+/* responsive */
+.exchange-scope {
+    width: 100%;
+    overflow-x: auto;
+}

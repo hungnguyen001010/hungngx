@@ -65,7 +65,6 @@ const AwardItem = ({ post }: { post: IPost }) => {
 };
 
 export default function AwardComponent({ posts }) {
-    console.log("tund", posts);
     const { isMobile, t } = useAuth();
     const settings = {
         dots: true,

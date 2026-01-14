@@ -5,7 +5,6 @@ import VideoGallery, { IVideoGalleryProps } from "@/components/VideoGallery/Vide
 import { IPost } from "@/models/post";
 import { useAuth } from "@/providers/auth";
 import { getS3URL } from "@/utils/url-utils";
-import React from "react";
 
 const EnterpriseVideoGallery = ({ postsVideo }: { postsVideo: IPost[] }) => {
     const posts = postsVideo;
