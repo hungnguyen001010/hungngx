@@ -12,7 +12,7 @@ import { Button } from "antd";
 import { useEffect } from "react";
 import { useSelector } from "react-redux";
 
-const CategoryInfo = ({ category, posts }: { category: ICategory; posts: IPost[] }) => {
+const EnterpriseNew = ({ category, posts }: { category: ICategory; posts: IPost[] }) => {
     const dispatch = useAppDispatch();
     const postNews = useSelector((state: RootState) => state.posts.posts);
     const page = useSelector((state: RootState) => state.posts.page);
@@ -66,4 +66,4 @@ const CategoryInfo = ({ category, posts }: { category: ICategory; posts: IPost[]
     );
 };
 
-export default CategoryInfo;
+export default EnterpriseNew;

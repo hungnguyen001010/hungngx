@@ -6,7 +6,7 @@ import { IPost } from "@/models/post";
 import { useAuth } from "@/providers/auth";
 import { getS3URL } from "@/utils/url-utils";
 
-const EnterpriseVideoGallery = ({ postsVideo }: { postsVideo: IPost[] }) => {
+const EnterpriseVideoGallery = ({ title, postsVideo }: { title: string; postsVideo: IPost[] }) => {
     const posts = postsVideo;
     const { isMobile } = useAuth();
 
@@ -45,7 +45,12 @@ const EnterpriseVideoGallery = ({ postsVideo }: { postsVideo: IPost[] }) => {
         className: "p-5",
     } as IVideoGalleryProps;
 
-    return <VideoGallery {...videoGalleryProps} />;
+    return (
+        <div>
+            <h2 className="mt-5 px-2 text-[#142A6C] font-merriweather text-3xl leading-[49.5px] font-bold">{title}</h2>
+            <VideoGallery {...videoGalleryProps} />
+        </div>
+    );
 };
 
 export default EnterpriseVideoGallery;
