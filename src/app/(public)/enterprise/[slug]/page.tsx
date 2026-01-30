@@ -8,10 +8,15 @@ import { getLinkByLang } from "../../../../utils/url-utils";
 import { getLang } from "../../../../utils/vlang";
 import EnterpriseNew from "../../_components/NewSection/EnterpriseNew";
 import EnterpriseVideoGallery from "../../_components/VideoSection/EnterpriseVideoGallery";
-import AwardComponent from "../../_components/award/Award";
+import AwardComponent from "../../_components/award/AwardSection";
 import ExchangeRate from "../../_components/exchange/ExchangeRate";
 import { LayoutMain } from "../../layout";
 import LDJsonEnterprise from "./lgjson";
+import IntroSection from "../../_components/IntroSection/Intro";
+import Introduce from "../../_components/IntroSection/Introduce";
+import Intro from "../../_components/IntroSection/Intro";
+import EnterpriseNewsSection from "../../_components/BusinessNews/EnterpriseNewsSection";
+import AwardSection from "../../_components/award/AwardSection";
 
 export async function generateMetadata({ params: { slug = "" } }: { params: { slug: string } }) {
     if (!slug) {
@@ -70,10 +75,20 @@ export default async function Page({ params: { slug = "home" } }) {
     return (
         <LayoutMain hero={categoryIds} menuSidebar={menuSidebar} pageSidebar={category?.setting?.sidebar}>
             <LDJsonEnterprise category={category} />
+
             <div className="v-page">
                 <div className=" w-full session-width">
-                    <AwardComponent posts={postsAward} />
-                    <ExchangeRate />
+                    <Introduce description={category?.description || "description"} />
+                    <Intro />
+                </div>
+                <div className="w-full text-center bg-rose-50 py-14">
+                    <div className="container mx-auto px-4">
+                        <AwardSection />
+                        <ExchangeRate />
+                    </div>
+                </div>
+                <div className="w-full session-width">
+                    <EnterpriseNewsSection />
                     <EnterpriseVideoGallery title={categoryVideo?.description || "Video"} postsVideo={postsVideo} />
                     <EnterpriseNew category={category} posts={posts} />
                 </div>

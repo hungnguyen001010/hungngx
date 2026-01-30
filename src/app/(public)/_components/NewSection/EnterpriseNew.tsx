@@ -40,13 +40,13 @@ const EnterpriseNew = ({ category, posts }: { category: ICategory; posts: IPost[
     return (
         <div className="w-full max-w-[1192px]">
             <section className="w-full p-2">
-                <h1 className="mt-5 text-[#142A6C] font-merriweather text-3xl leading-[49.5px] font-bold">{category?.description}</h1>
+                <h1 className="mt-5 text-[#142A6C] font-merriweather text-3xl leading-[49.5px] font-bold">News</h1>
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 md:gap-y-10 md:gap-x-3">
                     {posts.map((item, index) => {
-                        return <PostAuthorSectionCard key={index} post={item} />;
+                        return <PostAuthorSectionCard key={index} post={item} classTitle="text-black hover:text-[#AF0B35]" />;
                     })}
                     {postNews.map((item, index) => {
-                        return <PostAuthorSectionCard key={index} post={item} />;
+                        return <PostAuthorSectionCard key={index} post={item} classTitle="text-black hover:text-[#AF0B35]" />;
                     })}
                 </div>
                 {posts?.length == 0 && <EmptyData text="Không tìm thấy bài viết nào" />}

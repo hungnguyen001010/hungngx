@@ -11,18 +11,16 @@ import { useAppDispatch } from "@/store/store";
 import { cn } from "@/lib/utils";
 import AuthorAccount from "../AvatarAccount/AuthorAccount";
 
-export const PostAuthorSectionCard = ({
-    post,
-    className = null,
-    figure = false,
-    offTime = false,
-}: {
+interface Props {
     post: IPost;
     type?: number;
     className?: string | undefined;
     figure?: boolean;
     offTime?: boolean;
-}) => {
+    classTitle?: string | undefined;
+}
+
+export const PostAuthorSectionCard = ({ post, className = null, figure = false, offTime = false, classTitle = null }: Props) => {
     const { isMobile, useOpen, t, getLink } = useAuth();
     const dispatch = useAppDispatch();
 
@@ -61,8 +59,8 @@ export const PostAuthorSectionCard = ({
                 )}
             </div>
             <div className="w-full flex-col flex gap-2">
-                <h3 className="font-inter-body-2-trong cursor-pointer v-link-title overflow-hidden mb-0 line-clamp-3">
-                    <a className="v-link-title" title={post.title} href={getLink(MAP_WEB_DOMAIN.POST, post.slug)}>
+                <h3 className="font-inter-body-2-trong cursor-pointer overflow-hidden mb-0 line-clamp-3">
+                    <a className={classTitle ? classTitle : "v-link-title"} title={post.title} href={getLink(MAP_WEB_DOMAIN.POST, post.slug)}>
                         {post.title}
                     </a>
                 </h3>
